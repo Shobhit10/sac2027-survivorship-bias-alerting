@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (instance) (stdvar without (instance, pod) (changes(req_total{code!="500"}[5m] offset 5m))) or vector(1)) < 0.01

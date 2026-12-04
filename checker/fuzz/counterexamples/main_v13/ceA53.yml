@@ -1,0 +1,61 @@
+# ceA53: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2170532 (generator seed 2170532, template rec_cond)
+# loss: removal of ['e1'] at 1575s; post-drain after 2295s (W* = 720s)
+# resolved key {'pod': 'all'} at 2340s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: rec[(avg by(pod)(rate(C{m}[w])) > c),static]
+rule_files:
+- ceA53.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: 0+150x180
+  - series: req_total{code="200",instance="e3",job="db",pod="p3"}
+    values: 0+30x180
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: all
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: all
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: all
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: 0+150x104 stale
+  - series: req_total{code="200",instance="e3",job="db",pod="p3"}
+    values: 0+30x180
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: all
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg by (pod) (rate(req_total{code!="500"}[2m]))
+    eval_time: 39m
+    exp_samples:
+    - labels: '{pod="p3"}'
+      value: 1.9999999999999998
+  - expr: avg by (pod) (rate(req_total{code!="500"}[2m])) > 9
+    eval_time: 39m
+    exp_samples: []

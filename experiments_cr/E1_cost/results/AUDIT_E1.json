@@ -1,0 +1,59 @@
+{
+ "checked": 632,
+ "mismatches": [],
+ "budget_counts_audit": {
+  "C": {
+   "cells": 14,
+   "within": 0,
+   "R1": 0,
+   "R2": 2
+  },
+  "Od": {
+   "cells": 14,
+   "within": 0,
+   "R1": 0,
+   "R2": 2
+  },
+  "Ob": {
+   "cells": 14,
+   "within": 1,
+   "R1": 1,
+   "R2": 14
+  },
+  "Oc": {
+   "cells": 14,
+   "within": 1,
+   "R1": 2,
+   "R2": 1
+  },
+  "Obc": {
+   "cells": 14,
+   "within": 14,
+   "R1": 14,
+   "R2": 14
+  }
+ },
+ "safety_audit": {
+  "C": {
+   "n": 20,
+   "false": 0
+  },
+  "Od": {
+   "n": 20,
+   "false": 0
+  },
+  "Ob": {
+   "n": 20,
+   "false": 0
+  },
+  "Oc": {
+   "n": 20,
+   "false": 0
+  },
+  "Obc": {
+   "n": 20,
+   "false": 0
+  }
+ },
+ "cpu_metric_vs_proc_max_rel_dev": 0.002016129032257973
+}

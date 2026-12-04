@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 1m
+  rules:
+  - alert: C2
+    expr: (app_y <= on(job) group_left() min without (instance, pod) (app_x))

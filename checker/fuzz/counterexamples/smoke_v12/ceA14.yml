@@ -1,0 +1,70 @@
+# ceA14: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1003677 (generator seed 1003677, template idiom:share)
+# loss: scrape_failure of ['e3'] at 1875s; post-drain after 2235s (W* = 360s)
+# resolved key {'code': '500'} at 2280s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (sum by(code)(rate(C[w])) / on() group_left sum by()(rate(C[w])))
+rule_files:
+- ceA14.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: 0+15x176
+  - series: req_total{code="500",instance="e3",job="db",pod="p3"}
+    values: 0+750x176
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+    - exp_labels:
+        code: '500'
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+    - exp_labels:
+        code: '500'
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+    - exp_labels:
+        code: '500'
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: 0+15x176
+  - series: req_total{code="500",instance="e3",job="db",pod="p3"}
+    values: 0+750x124 stale
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+    - exp_labels:
+        code: '500'
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+  promql_expr_test:
+  - expr: sum by (code) (rate(req_total[2m])) / on() group_left() sum by () (rate(req_total[2m]))
+    eval_time: 38m
+    exp_samples:
+    - labels: '{code="200"}'
+      value: 1.0

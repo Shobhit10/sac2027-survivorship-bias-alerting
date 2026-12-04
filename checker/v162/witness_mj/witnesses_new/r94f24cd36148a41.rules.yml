@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr94f24cd36148a41
+    expr: sum by (instance) (rate(node_disk_read_bytes_total[10m])) / 1024 / 1024 > 1000
+    for: 10m

@@ -1,0 +1,125 @@
+rule_files:
+- r6e6ca1f6e8a5ac5.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_network_receive_bytes_total{device="g",instance="shared:80",job="a"}
+    values: 0+117x43
+  - series: node_network_speed_bytes{device="g",instance="shared:80",job="b"}
+    values: 1x43
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 41m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 42m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 43m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_network_receive_bytes_total{device="g",instance="shared:80",job="a"}
+    values: 0+117x29 stale _x12
+  - series: node_network_speed_bytes{device="g",instance="shared:80",job="b"}
+    values: 1x43
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 41m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: Wr6e6ca1f6e8a5ac5
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_network_receive_bytes_total|node_network_speed_bytes", instance="shared:80", job=~"b"})
+    eval_time: 41m
+    exp_samples:
+    - labels: '{}'
+      value: 1

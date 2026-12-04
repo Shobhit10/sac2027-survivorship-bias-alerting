@@ -1,0 +1,92 @@
+# C1 mechanical_v2 witness for rule k15_unless_up, contract original (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2', 'e3', 'e4', 'e5'], 'event': 'scrape_failure', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=6 bad=['e1', 'e2', 'e3', 'e4', 'e5'] split=['job']
+# replay: promtool test rules k15_unless_up_original.yml
+rule_files:
+- k15_unless_up_original.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j"}
+    values: 1000+0.049999999995x154
+  - series: err_total{instance="e2",job="j"}
+    values: 1000+0.049999999995x154
+  - series: err_total{instance="e3",job="j"}
+    values: 1000+0.049999999995x154
+  - series: err_total{instance="e4",job="j"}
+    values: 1000+0.049999999995x154
+  - series: err_total{instance="e5",job="j"}
+    values: 1000+0.049999999995x154
+  - series: err_total{instance="e6",job="j"}
+    values: 1000+1500x154
+  - series: up{instance="e1",job="j"}
+    values: 1x154
+  - series: up{instance="e2",job="j"}
+    values: 1x154
+  - series: up{instance="e3",job="j"}
+    values: 1x154
+  - series: up{instance="e4",job="j"}
+    values: 1x154
+  - series: up{instance="e5",job="j"}
+    values: 1x154
+  - series: up{instance="e6",job="j"}
+    values: 1x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j"}
+    values: 1000+0.049999999995x119 stale
+  - series: err_total{instance="e2",job="j"}
+    values: 1000+0.049999999995x119 stale
+  - series: err_total{instance="e3",job="j"}
+    values: 1000+0.049999999995x119 stale
+  - series: err_total{instance="e4",job="j"}
+    values: 1000+0.049999999995x119 stale
+  - series: err_total{instance="e5",job="j"}
+    values: 1000+0.049999999995x119 stale
+  - series: err_total{instance="e6",job="j"}
+    values: 1000+1500x154
+  - series: up{instance="e1",job="j"}
+    values: 1x119 0x34
+  - series: up{instance="e2",job="j"}
+    values: 1x119 0x34
+  - series: up{instance="e3",job="j"}
+    values: 1x119 0x34
+  - series: up{instance="e4",job="j"}
+    values: 1x119 0x34
+  - series: up{instance="e5",job="j"}
+    values: 1x119 0x34
+  - series: up{instance="e6",job="j"}
+    values: 1x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: clamp_min(count by (job) (up{job="api"}), scalar(rate(req_total{code!="500"}[5m]))) > 0.5

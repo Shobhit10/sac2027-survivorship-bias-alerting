@@ -1,0 +1,70 @@
+# ceA68: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2211488 (generator seed 2211488, template cond_unless_gate)
+# loss: scrape_failure of ['e1'] at 1860s; post-drain after 2520s (W* = 660s)
+# resolved key {'job': 'db', 'instance': 'e2', 'pod': 'p2'} at 2580s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: ((rate(C[w]) * on(job) group_left count by(job)(rate(B[w]))) < scalar(G))
+rule_files:
+- ceA68.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: '0x96'
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 100x96
+  - series: lat_bucket{instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+60x96
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 48m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: '0x96'
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 100x61 stale
+  - series: lat_bucket{instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+60x96
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 48m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(err_total[5m]) * on(job) group_left() count by (job) (rate(lat_bucket[2m]))
+    eval_time: 43m
+    exp_samples:
+    - labels: '{instance="e2",job="db",pod="p2"}'
+      value: 0.0

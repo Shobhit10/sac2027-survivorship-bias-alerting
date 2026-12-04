@@ -1,0 +1,167 @@
+rule_files:
+- rff0b230a65b9a29.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_filesystem_files_free{device="g",instance="shared:80",job="b",mountpoint="/rootfs"}
+    values: 0.11x38
+  - series: node_filesystem_files{device="g",instance="shared:80",job="a",mountpoint="/rootfs"}
+    values: 10x38
+  - series: node_filesystem_files{device="g",instance="shared:80",job="b",mountpoint="/rootfs"}
+    values: 20x38
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="a",mountpoint="/rootfs"}
+    values: '0x38'
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="b",mountpoint="/rootfs"}
+    values: 1.02e-07x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 25m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 26m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 27m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 28m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 29m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 36m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 37m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 38m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_filesystem_files_free{device="g",instance="shared:80",job="b",mountpoint="/rootfs"}
+    values: 0.11x38
+  - series: node_filesystem_files{device="g",instance="shared:80",job="a",mountpoint="/rootfs"}
+    values: 10x29 stale _x7
+  - series: node_filesystem_files{device="g",instance="shared:80",job="b",mountpoint="/rootfs"}
+    values: 20x38
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="a",mountpoint="/rootfs"}
+    values: 0x29 stale _x7
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="b",mountpoint="/rootfs"}
+    values: 1.02e-07x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 25m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 26m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 27m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 28m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 29m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: /rootfs
+  - eval_time: 36m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrff0b230a65b9a29
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_filesystem_files|node_filesystem_files_free|node_filesystem_readonly", instance="shared:80", job=~"b"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 3

@@ -1,0 +1,26 @@
+unit_id,stratum,key,v162_exp_level,assurance,first_tierA_world,hidden,c3,wdiff,witness_key,m,expr
+Uf15cbddd0a,S5_unsupported,github/rd45d533174280bd,unsupported,unknown,2,True,True,False,{},M-persist,sum(scylla_gossip_live) >= (count(scylla_node_operation_mode == 3) - 1) * count(scylla_gossip_live)
+Ucd26d3e385,S5_unsupported,github/ra84104dbf9a4fa5,unsupported,unknown,6,True,True,True,"{""component"": ""odds"", ""job"": ""k"", ""instance"": ""e1""}",M-persist,[text withheld: licence]
+U0b60fe47f4,S5_unsupported,github/rb81fd9e543574a8,unsupported,unknown,9,True,True,True,"{""job"": ""j3"", ""instance"": ""e1""}",M-persist,[text withheld: licence]
+U5a2382e329,S5_unsupported,github/r79be7168986b5e3,unsupported,unknown,1418,False,True,False,"{""cronjob"": ""iam-token-service-rotator"", ""namespace"": ""a""}",M-persist,[text withheld: licence]
+U8f075078ae,S5_unsupported,github/r6899bb6736c1f58,unsupported,unknown,217,True,True,True,{},M-persist,[text withheld: licence]
+Uef9ce477eb,S5_unsupported,github/rfb30c7d5c9a8ab5,unsupported,unknown,14,True,True,True,"{""namespace"": ""a"", ""ref"": ""a"", ""name"": ""b""}",M-vanish,[text withheld: licence]
+U3f648245d0,S5_unsupported,github/rb0166f8c1d0b2f9,unsupported,unknown,37,False,True,False,"{""symbol"": ""WEX"", ""job"": ""j"", ""instance"": ""e2""}",M-persist,[text withheld: licence]
+Ubbd7c048d8,S5_unsupported,github/rb54fc2b8bb6da6f,unsupported,unknown,8,True,True,False,{},M-persist,[text withheld: licence]
+Ue9a7a35528,S5_unsupported,github/r99b32800712e55c,unsupported,unknown,0,True,True,False,"{""instance"": ""e5"", ""job"": ""prometheus""}",M-persist,"pg_exporter_last_scrape_error > 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 120)"
+U10f781b423,S5_unsupported,github/r33b14e86435975b,unsupported,unknown,1,True,True,False,"{""job"": ""k""}",M-vanish,[text withheld: licence]
+Ufdbe8c7a8f,S5_unsupported,github/rc77a0c43e5c57f7,unsupported,unknown,362,True,True,False,"{""instance"": ""e3"", ""job"": ""j3""}",M-persist,(fl_training_active == 1) and on() (increase(fl_aggregation_rounds_total[5m]) == 0) 
+U25013eb3d2,S5_unsupported,github/r81072eca2f0ef39,unsupported,unknown,133,True,False,False,"{""instance"": ""e3"", ""job"": ""j""}",M-persist,"pg_up == 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 120)"
+U982fe5e2c5,S5_unsupported,github/r529a1ef3cd55a77,unsupported,unknown,0,True,True,False,"{""instance"": ""e5"", ""job"": ""prometheus"", ""id"": ""/docker/x""}",M-persist,"changes(container_start_time_seconds{id=~""/docker/.+""}[2m]) > 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 180)"
+Uc9fb2b6120,S5_unsupported,github/rdcad6ea838ad299,unsupported,unknown,0,True,True,True,"{""instance"": ""e1"", ""job"": ""vybe""}",M-persist,"up{job=""vybe""} == 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 120)"
+U6069e087fd,S5_unsupported,github/r376b04ec54e93c6,unsupported,unknown,59,True,False,True,"{""redpanda_group"": ""a"", ""redpanda_topic"": ""a""}",M-vanish,[text withheld: licence]
+Ucee435f0d3,S5_unsupported,github/r8a1d887edaefa90,unsupported,unknown,10,True,True,True,"{""job"": ""cache-metrics"", ""instance"": ""e1""}",M-vanish,[text withheld: licence]
+U4e2c618032,S5_unsupported,github/r2ce27a988ad33d6,unsupported,unknown,34,True,True,False,{},M-persist,[text withheld: licence]
+U453d7c342d,S5_unsupported,github/rd0da3e5ec92b7a2,unsupported,unknown,101,True,True,True,"{""nodename"": ""a"", ""job"": ""j4"", ""instance"": ""e1""}",M-vanish,"(node_hwmon_temp_alarm != 0) * on (instance) group_left (nodename) node_uname_info{cluster=""k8s-prod""} "
+Ufea5c2e768,S5_unsupported,github/r4a9e59f606439e5,unsupported,unknown,29,True,False,True,"{""job"": ""prometheus"", ""instance"": ""e1""}",M-persist,"redis_up == 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 120)"
+U0e1bf3a5ab,S5_unsupported,github/r1aeadbd1e7242fc,unsupported,unknown,91,True,True,True,"{""cluster"": ""a""}",M-persist,[text withheld: licence]
+Ufe7db44079,S5_unsupported,github/r86a1b7cf57ffaed,unsupported,unknown,59,False,True,True,"{""instance"": ""e1"", ""job"": ""k""}",M-vanish,[text withheld: licence]
+U62ac561d55,S5_unsupported,pilot/r9fb07d169aea20f,unsupported,unknown,149,True,True,False,{},M-vanish,"(ceph_health_detail{name=""MON_DOWN""} == 1) * on() group_right() (count(ceph_mon_quorum_status == 1) == bool (floor(count(ceph_mon_metadata) / 2) + 1)) == 1"
+U42f23c4416,S5_unsupported,github/r1f36ad6b1ee534c,unsupported,unknown,56,True,True,True,"{""pod"": ""a"", ""namespace"": ""a"", ""node"": ""a""}",M-vanish,[text withheld: licence]
+U13d4e2b4f8,S5_unsupported,pilot/r8377f7905e03e22,unsupported,unknown,50,True,True,False,"{""horizontalpodautoscaler"": ""a""}",M-vanish,"max(quantile_over_time(0.5, kube_horizontalpodautoscaler_status_desired_replicas[1d]) == kube_horizontalpodautoscaler_spec_min_replicas) by (horizontalpodautoscaler) > 3"
+U240fda7578,S5_unsupported,github/rb1f3bb2f1c42e45,unsupported,unknown,10,True,True,False,"{""instance"": ""e4"", ""job"": ""prometheus""}",M-persist,"redis_exporter_last_scrape_error > 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 120)"

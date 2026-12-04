@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: count without (instance, pod, container) (irate(req_total{code=~"5.."}[10m]) + on(pod) group_left() rate(y_total[10m]))

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum without (instance, pod) (increase(x_total[10m] offset 1m) * irate(err_total[10m] offset 1m))

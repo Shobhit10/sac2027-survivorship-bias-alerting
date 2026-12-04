@@ -1,0 +1,56 @@
+# ceA59: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1041723 (generator seed 1041723, template bare)
+# loss: removal of ['e1'] at 1860s; post-drain after 2280s (W* = 420s)
+# resolved key {'pod': 'p4'} at 2340s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: min by(pod)((rate(C[w]) and on() G))
+rule_files:
+- ceA59.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 50x44
+  - series: x_total{instance="e4",job="api",pod="p4"}
+    values: 0+600x44
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p4
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p4
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p4
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 50x30 stale
+  - series: x_total{instance="e4",job="api",pod="p4"}
+    values: 0+600x44
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p4
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min by (pod) (rate(x_total[5m] offset 1m) and on() g)
+    eval_time: 39m
+    exp_samples: []

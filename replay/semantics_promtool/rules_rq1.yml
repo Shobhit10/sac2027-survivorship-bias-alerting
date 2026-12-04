@@ -1,0 +1,61 @@
+groups:
+  - name: rq1_offline
+    rules:
+      - alert: ErrRatio
+        expr: 'sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) / sum(rate(http_requests_total{job="svc"}[5m])) > 0.05'
+        for: 2m
+        labels: {severity: page}
+      - alert: ErrRatio_kff5
+        expr: 'sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) / sum(rate(http_requests_total{job="svc"}[5m])) > 0.05'
+        for: 2m
+        keep_firing_for: 5m
+        labels: {severity: page}
+      - alert: ErrRatio_kff15
+        expr: 'sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) / sum(rate(http_requests_total{job="svc"}[5m])) > 0.05'
+        for: 2m
+        keep_firing_for: 15m
+        labels: {severity: page}
+      - alert: ErrSum
+        expr: 'sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) > 5'
+        for: 2m
+        labels: {severity: page}
+      - alert: ErrRatioFallback
+        expr: '(sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) or vector(0)) / (sum(rate(http_requests_total{job="svc"}[5m])) or vector(1)) > 0.05'
+        for: 2m
+        labels: {severity: page}
+      - alert: AbsentReq
+        expr: 'absent(http_requests_total{job="svc"})'
+        for: 1m
+        labels: {severity: page}
+      - alert: MaxLat
+        expr: 'max(p99_latency_seconds{job="svc"}) > 1'
+        for: 2m
+        labels: {severity: page}
+      - alert: AvgLat
+        expr: 'avg(p99_latency_seconds{job="svc"}) > 1'
+        for: 2m
+        labels: {severity: page}
+      - alert: AbsentLat
+        expr: 'absent(p99_latency_seconds{job="svc"})'
+        for: 1m
+        labels: {severity: page}
+      - alert: MinLat_safe
+        expr: 'min(p99_latency_seconds{job="svc"}) > 1'
+        for: 2m
+        labels: {severity: page}
+      - alert: HistQ
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(request_duration_seconds_bucket{job="svc"}[5m]))) > 1'
+        for: 2m
+        labels: {severity: page}
+      - alert: Gate
+        expr: '(count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"}) > 0.5) and on() (count(instance_healthy{job="svc"}) >= 3)'
+        for: 2m
+        labels: {severity: page}
+      - alert: Fraction
+        expr: 'count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"}) > 0.5'
+        for: 2m
+        labels: {severity: page}
+      - alert: TargetDownStock
+        expr: '100 * (count(up == 0) BY (cluster, job, namespace, service) / count(up) BY (cluster, job, namespace, service)) > 10'
+        for: 2m
+        labels: {severity: page}

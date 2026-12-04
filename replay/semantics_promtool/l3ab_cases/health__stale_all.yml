@@ -1,0 +1,24 @@
+rule_files: []
+evaluation_interval: 1m
+tests:
+  - name: health__stale_all
+    interval: 1m
+    input_series:
+      - series: 'instance_healthy{job="svc",pod="p1"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'instance_healthy{job="svc",pod="p2"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'instance_healthy{job="svc",pod="p3"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'instance_healthy{job="svc",pod="p4"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+    promql_expr_test:
+      - expr: 'count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"})'
+        eval_time: 35m
+        exp_samples: []
+      - expr: 'count(instance_healthy{job="svc"})'
+        eval_time: 35m
+        exp_samples: []
+      - expr: 'absent(instance_healthy{job="svc"})'
+        eval_time: 35m
+        exp_samples: []

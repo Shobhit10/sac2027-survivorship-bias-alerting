@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "sum without (pod, instance, rcode) (rate(coredns_forward_responses_total{rcode=\"SERVFAIL\"}[5m])) / sum without (pod, instance, rcode) (rate(coredns_forward_responses_total[5m])) > 0.01"
+        for: "600s"
+        labels:
+          severity: "warning"

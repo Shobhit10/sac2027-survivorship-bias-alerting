@@ -1,0 +1,125 @@
+rule_files:
+- rececbf396ba61c5.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: container_fs_io_current{instance="shared:80",job="a",name="g"}
+    values: 0.79x38
+  - series: container_fs_io_current{instance="shared:80",job="b",name="g"}
+    values: 0.79x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 25m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 26m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 27m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 28m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 29m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 36m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 37m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 38m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: container_fs_io_current{instance="shared:80",job="a",name="g"}
+    values: 0.79x38
+  - series: container_fs_io_current{instance="shared:80",job="b",name="g"}
+    values: 0.79x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 25m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 26m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 27m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 28m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 29m
+    alertname: Wrececbf396ba61c5
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 36m
+    alertname: Wrececbf396ba61c5
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrececbf396ba61c5
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrececbf396ba61c5
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"container_fs_io_current", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

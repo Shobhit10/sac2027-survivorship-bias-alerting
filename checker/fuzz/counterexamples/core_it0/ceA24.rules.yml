@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - record: fz:r1
+    expr: g{job="api"} / g
+    labels:
+      team: t1
+  - alert: A
+    expr: min by (team) (fz:r1)

@@ -1,0 +1,169 @@
+== rules_alerting.go  3.13.2 sha256 98880EFCED4F19B7560FA9F44DE35735F7BC49D2A2E08419A5869113C2A90542  3.15.0 sha256 98880EFCED4F19B7560FA9F44DE35735F7BC49D2A2E08419A5869113C2A90542  identical=True
+warning: in the working copy of 'src\v3.13.2_rules_alerting.go', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src\v3.15.0_rules_alerting.go', LF will be replaced by CRLF the next time Git touches it
+== rules_group.go  3.13.2 sha256 F147D28EBAF0AEC89C0B103540A5336F18B89F8CAD071ED972E080EF802D3EF8  3.15.0 sha256 EFB8A7970BECCEC82E94FDDDA8A7DC5DF2B644438B1A43FAA48A9319DBF36EE6  identical=False
+warning: in the working copy of 'src\v3.13.2_rules_group.go', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src\v3.15.0_rules_group.go', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/src\\v3.13.2_rules_group.go" "b/src\\v3.15.0_rules_group.go"
+index 704fd13..1c88f3d 100644
+--- "a/src\\v3.13.2_rules_group.go"
++++ "b/src\\v3.15.0_rules_group.go"
+@@ -513,7 +513,12 @@ func (g *Group) Eval(ctx context.Context, ts time.Time) {
+ 
+ 		logger := g.logger.With("name", rule.Name(), "index", i)
+ 		ctx, sp := otel.Tracer("").Start(ctx, "rule")
+-		sp.SetAttributes(attribute.String("name", rule.Name()))
++		sp.SetAttributes(
++			attribute.String("group", g.Name()),
++			attribute.String("name", rule.Name()),
++			attribute.Stringer("query_offset", ruleQueryOffset),
++			attribute.Int("index", i),
++		)
+ 		defer func(t time.Time) {
+ 			sp.End()
+ 
+@@ -539,8 +544,7 @@ func (g *Group) Eval(ctx context.Context, ts time.Time) {
+ 
+ 			// Canceled queries are intentional termination of queries. This normally
+ 			// happens on shutdown and thus we skip logging of any errors here.
+-			var eqc promql.ErrQueryCanceled
+-			if !errors.As(err, &eqc) {
++			if _, ok := errors.AsType[promql.ErrQueryCanceled](err); !ok {
+ 				logger.Warn("Evaluating rule failed", "rule", rule, "err", err)
+ 			}
+ 			return
+@@ -548,6 +552,7 @@ func (g *Group) Eval(ctx context.Context, ts time.Time) {
+ 		rule.SetHealth(HealthGood)
+ 		rule.SetLastError(nil)
+ 		samplesTotal.Add(float64(len(vector)))
++		sp.SetAttributes(attribute.Int("num_series", len(vector)))
+ 
+ 		if ar, ok := rule.(*AlertingRule); ok {
+ 			ar.sendAlerts(ctx, ts, g.opts.ResendDelay, g.interval, g.opts.NotifyFunc)
+@@ -558,10 +563,22 @@ func (g *Group) Eval(ctx context.Context, ts time.Time) {
+ 			numDuplicates = 0
+ 		)
+ 
++		// The appender can block on storage and for simple queries it can
++		// be the majority of trace duration. Trace it using dedicated span
++		// so it's clear from the trace where did all the duration go.
++		_, appenderSp := otel.Tracer("").Start(ctx, "newAppender")
+ 		app := g.opts.Appendable.Appender(ctx)
++		appenderSp.End()
+ 		seriesReturned := make(map[string]labels.Labels, len(g.seriesInPreviousEval[i]))
+ 		defer func() {
+-			if err := app.Commit(); err != nil {
++			_, commitSp := otel.Tracer("").Start(ctx, "ruleCommit")
++			err := app.Commit()
++			if err != nil {
++				commitSp.RecordError(err)
++				commitSp.SetStatus(codes.Error, err.Error())
++			}
++			commitSp.End()
++			if err != nil {
+ 				rule.SetHealth(HealthBad)
+ 				rule.SetLastError(err)
+ 				sp.SetStatus(codes.Error, err.Error())
+@@ -573,6 +590,11 @@ func (g *Group) Eval(ctx context.Context, ts time.Time) {
+ 			g.seriesInPreviousEval[i] = seriesReturned
+ 		}()
+ 
++		// Trace the time to write the evaluation result samples into the
++		// appender. This span ends before the commit span starts.
++		_, appendSp := otel.Tracer("").Start(ctx, "ruleAppendResults")
++		defer appendSp.End()
++
+ 		for _, s := range vector {
+ 			if s.H != nil {
+ 				_, err = app.AppendHistogram(0, s.Metric, s.T, nil, s.H)
+@@ -938,7 +960,8 @@ func NewGroupMetrics(reg prometheus.Registerer) *Metrics {
+ 				Name:       "rule_evaluation_duration_seconds",
+ 				Help:       "The duration for a rule to execute.",
+ 				Objectives: map[float64]float64{0.5: 0.05, 0.9: 0.01, 0.99: 0.001},
+-			}),
++			},
++		),
+ 		EvalDurationHistogram: prometheus.NewHistogram(prometheus.HistogramOpts{
+ 			Namespace:                       namespace,
+ 			Name:                            "rule_evaluation_duration_histogram_seconds",
+== rules_manager.go  3.13.2 sha256 0C5AE4665D3E434597B793616B5A9F580CDD631A6A85F7D6527DBC5AA9E5DE60  3.15.0 sha256 7E0C2D65955D0BC066DEEACB4698F092017DFC5537D015E137BAA50769799956  identical=False
+warning: in the working copy of 'src\v3.13.2_rules_manager.go', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src\v3.15.0_rules_manager.go', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/src\\v3.13.2_rules_manager.go" "b/src\\v3.15.0_rules_manager.go"
+index 20aa470..9aee74d 100644
+--- "a/src\\v3.13.2_rules_manager.go"
++++ "b/src\\v3.15.0_rules_manager.go"
+@@ -29,6 +29,9 @@ import (
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	"github.com/prometheus/common/model"
+ 	"github.com/prometheus/common/promslog"
++	"go.opentelemetry.io/otel"
++	"go.opentelemetry.io/otel/attribute"
++	"go.opentelemetry.io/otel/trace"
+ 	"golang.org/x/sync/semaphore"
+ 
+ 	"github.com/prometheus/prometheus/model/labels"
+@@ -84,6 +87,25 @@ func DefaultEvalIterationFunc(ctx context.Context, g *Group, evalTimestamp time.
+ 	g.metrics.IterationsScheduled.WithLabelValues(GroupKey(g.file, g.name)).Inc()
+ 
+ 	start := time.Now()
++
++	// Start the group evaluation span at the scheduled evaluation time.
++	// This allows our trace to show if the actual evaluation was delayed.
++	ctx, sp := otel.Tracer("").Start(ctx, "rule group", trace.WithTimestamp(evalTimestamp))
++	sp.SetAttributes(
++		attribute.String("name", g.Name()),
++		attribute.String("file", g.File()),
++		attribute.Stringer("interval", g.interval),
++		attribute.String("scheduled", evalTimestamp.Format(time.RFC3339Nano)),
++	)
++	defer sp.End()
++
++	// If there's a delay then record that as a dedicated span, so it's clear
++	// from the trace that the whole group evaluated later then scheduled.
++	if start.After(evalTimestamp) {
++		_, delaySp := otel.Tracer("").Start(ctx, "scheduleDelay", trace.WithTimestamp(evalTimestamp))
++		delaySp.End(trace.WithTimestamp(start))
++	}
++
+ 	g.Eval(ctx, evalTimestamp)
+ 	timeSinceStart := time.Since(start)
+ 
+@@ -159,6 +181,12 @@ func NewManager(o *ManagerOptions) *Manager {
+ 		o.Context = context.Background()
+ 	}
+ 
++	// Default the logger first: the components built below capture it by value,
++	// so substituting it afterwards would leave them holding a nil logger.
++	if o.Logger == nil {
++		o.Logger = promslog.NewNopLogger()
++	}
++
+ 	if o.Metrics == nil {
+ 		o.Metrics = NewGroupMetrics(o.Registerer)
+ 	}
+@@ -183,10 +211,6 @@ func NewManager(o *ManagerOptions) *Manager {
+ 		o.RuleDependencyController = ruleDependencyController{}
+ 	}
+ 
+-	if o.Logger == nil {
+-		o.Logger = promslog.NewNopLogger()
+-	}
+-
+ 	// Register rule manager features if a registry is provided.
+ 	if o.FeatureRegistry != nil {
+ 		o.FeatureRegistry.Set(features.Rules, "concurrent_rule_eval", o.ConcurrentEvalsEnabled)
+@@ -310,7 +334,9 @@ func (m *Manager) Update(interval time.Duration, files []string, externalLabels
+ 				m.GroupLastEvalTime.DeleteLabelValues(n)
+ 				m.GroupLastDuration.DeleteLabelValues(n)
+ 				m.GroupRules.DeleteLabelValues(n)
+-				m.GroupSamples.DeleteLabelValues((n))
++				m.GroupSamples.DeleteLabelValues(n)
++				m.GroupLastRuleDurationSum.DeleteLabelValues(n)
++				m.GroupLastRestoreDuration.DeleteLabelValues(n)
+ 			}
+ 			wg.Done()
+ 		}(n, oldg)
+== rules_recording.go  3.13.2 sha256 5F62C4E95DFDA8815EB04332A73A6ADFEB1D4C0ADBE77E1BF8CAEB73D22A7326  3.15.0 sha256 5F62C4E95DFDA8815EB04332A73A6ADFEB1D4C0ADBE77E1BF8CAEB73D22A7326  identical=True
+warning: in the working copy of 'src\v3.13.2_rules_recording.go', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src\v3.15.0_rules_recording.go', LF will be replaced by CRLF the next time Git touches it

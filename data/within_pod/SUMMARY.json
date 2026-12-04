@@ -1,0 +1,655 @@
+{
+ "by_arm": {
+  "N": {
+   "L_latch_first_release_after_loss_s": {
+    "max": 140.3,
+    "median": 126.75,
+    "min": 119.2,
+    "n": 12
+   },
+   "confirmatory_n_reached": true,
+   "n_run": 12,
+   "n_valid": 12,
+   "ref_pooled_p99_fault": {
+    "max": 248.02786377708975,
+    "median": 247.2350571211229,
+    "min": 246.8719512195122
+   },
+   "rules": {
+    "B_availhold": {
+     "CI95": [
+      0.7354,
+      1.0
+     ],
+     "FR": 12,
+     "FR_gt": 12,
+     "UB1s": 1.0,
+     "at_risk": 12,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "B_cstar": {
+     "CI95": [
+      0.7151,
+      1.0
+     ],
+     "FR": 11,
+     "FR_gt": 11,
+     "UB1s": 1.0,
+     "at_risk": 11,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 11,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "B_lot1h": {
+     "CI95": [
+      0.0,
+      0.2646
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.2209,
+     "at_risk": 12,
+     "delay_max": 156.6814365386963,
+     "delay_med": 100.16017878055573,
+     "delay_n": 12,
+     "delay_p90": 151.24347305297852,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "H2gate": {
+     "CI95": [
+      0.7354,
+      1.0
+     ],
+     "FR": 12,
+     "FR_gt": 12,
+     "UB1s": 1.0,
+     "at_risk": 12,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "L_hold": {
+     "CI95": [
+      0.7354,
+      1.0
+     ],
+     "FR": 12,
+     "FR_gt": 12,
+     "UB1s": 1.0,
+     "at_risk": 12,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "L_latch": {
+     "CI95": [
+      0.7354,
+      1.0
+     ],
+     "FR": 12,
+     "FR_gt": 12,
+     "UB1s": 1.0,
+     "at_risk": 12,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "kff5m": {
+     "CI95": [
+      0.0,
+      0.2646
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.2209,
+     "at_risk": 12,
+     "delay_max": 371.5200889110565,
+     "delay_med": 363.28957998752594,
+     "delay_n": 12,
+     "delay_p90": 370.9956409931183,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "plain": {
+     "CI95": [
+      0.7354,
+      1.0
+     ],
+     "FR": 12,
+     "FR_gt": 12,
+     "UB1s": 1.0,
+     "at_risk": 12,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "src": {
+     "CI95": [
+      0.0,
+      0.2646
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.2209,
+     "at_risk": 12,
+     "delay_max": 139.94989728927612,
+     "delay_med": 126.38876867294312,
+     "delay_n": 12,
+     "delay_p90": 131.52008891105652,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "v2c_hold": {
+     "CI95": [
+      0.0,
+      0.2646
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.2209,
+     "at_risk": 12,
+     "delay_max": 199.94989728927612,
+     "delay_med": 186.38876867294312,
+     "delay_n": 12,
+     "delay_p90": 191.52008891105652,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    },
+    "v2c_latch": {
+     "CI95": [
+      0.0,
+      0.2646
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.2209,
+     "at_risk": 12,
+     "delay_max": 139.94989728927612,
+     "delay_med": 126.38876867294312,
+     "delay_n": 12,
+     "delay_p90": 131.52008891105652,
+     "indeterminate": 0,
+     "n_eval": 12,
+     "n_trials": 12,
+     "stuck": 0
+    }
+   },
+   "strict_profile": {
+    "mcnemar_v2c_vs_L_latch": {
+     "L_latch_FR": 12,
+     "L_latch_only": 12,
+     "excluded": [],
+     "p": 0.00048828125,
+     "pairs": 12,
+     "v2c_latch_FR": 0,
+     "v2c_latch_only": 0
+    },
+    "n": 12,
+    "rules": {
+     "L_hold": {
+      "CI95": [
+       0.7354,
+       1.0
+      ],
+      "FR": 12,
+      "FR_gt": 12,
+      "UB1s": 1.0,
+      "at_risk": 12,
+      "delay_max": null,
+      "delay_med": null,
+      "delay_n": 0,
+      "delay_p90": null,
+      "indeterminate": 0,
+      "n_eval": 12,
+      "n_trials": 12,
+      "stuck": 0
+     },
+     "L_latch": {
+      "CI95": [
+       0.7354,
+       1.0
+      ],
+      "FR": 12,
+      "FR_gt": 12,
+      "UB1s": 1.0,
+      "at_risk": 12,
+      "delay_max": null,
+      "delay_med": null,
+      "delay_n": 0,
+      "delay_p90": null,
+      "indeterminate": 0,
+      "n_eval": 12,
+      "n_trials": 12,
+      "stuck": 0
+     },
+     "plain": {
+      "CI95": [
+       0.7354,
+       1.0
+      ],
+      "FR": 12,
+      "FR_gt": 12,
+      "UB1s": 1.0,
+      "at_risk": 12,
+      "delay_max": null,
+      "delay_med": null,
+      "delay_n": 0,
+      "delay_p90": null,
+      "indeterminate": 0,
+      "n_eval": 12,
+      "n_trials": 12,
+      "stuck": 0
+     },
+     "src": {
+      "CI95": [
+       0.0,
+       0.2646
+      ],
+      "FR": 0,
+      "FR_gt": 0,
+      "UB1s": 0.2209,
+      "at_risk": 12,
+      "delay_max": 139.94989728927612,
+      "delay_med": 126.38876867294312,
+      "delay_n": 12,
+      "delay_p90": 131.52008891105652,
+      "indeterminate": 0,
+      "n_eval": 12,
+      "n_trials": 12,
+      "stuck": 0
+     },
+     "v2c_hold": {
+      "CI95": [
+       0.0,
+       0.2646
+      ],
+      "FR": 0,
+      "FR_gt": 0,
+      "UB1s": 0.2209,
+      "at_risk": 12,
+      "delay_max": 199.94989728927612,
+      "delay_med": 186.38876867294312,
+      "delay_n": 12,
+      "delay_p90": 191.52008891105652,
+      "indeterminate": 0,
+      "n_eval": 12,
+      "n_trials": 12,
+      "stuck": 0
+     },
+     "v2c_latch": {
+      "CI95": [
+       0.0,
+       0.2646
+      ],
+      "FR": 0,
+      "FR_gt": 0,
+      "UB1s": 0.2209,
+      "at_risk": 12,
+      "delay_max": 139.94989728927612,
+      "delay_med": 126.38876867294312,
+      "delay_n": 12,
+      "delay_p90": 131.52008891105652,
+      "indeterminate": 0,
+      "n_eval": 12,
+      "n_trials": 12,
+      "stuck": 0
+     }
+    }
+   },
+   "v2c_insuff_in_loss": "144/145",
+   "v2c_unknown_in_loss": "137/145"
+  },
+  "W": {
+   "L_latch_first_release_after_loss_s": {
+    "max": 139.7,
+    "median": 125.35,
+    "min": 118.3,
+    "n": 18
+   },
+   "confirmatory_n_reached": true,
+   "n_run": 18,
+   "n_valid": 18,
+   "ref_pooled_p99_fault": {
+    "max": 4109.539473684205,
+    "median": 3896.3373655914,
+    "min": 3682.5000000000045
+   },
+   "rules": {
+    "B_availhold": {
+     "CI95": [
+      0.8147,
+      1.0
+     ],
+     "FR": 18,
+     "FR_gt": 18,
+     "UB1s": 1.0,
+     "at_risk": 18,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "B_cstar": {
+     "CI95": [
+      0.782,
+      1.0
+     ],
+     "FR": 15,
+     "FR_gt": 15,
+     "UB1s": 1.0,
+     "at_risk": 15,
+     "delay_max": 72.1229178905487,
+     "delay_med": 71.93228459358215,
+     "delay_n": 2,
+     "delay_p90": 72.1229178905487,
+     "indeterminate": 0,
+     "n_eval": 15,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "B_lot1h": {
+     "CI95": [
+      0.0,
+      0.1853
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.1533,
+     "at_risk": 18,
+     "delay_max": 155.85512232780457,
+     "delay_med": 101.28880071640015,
+     "delay_n": 18,
+     "delay_p90": 139.38661932945251,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "H2gate": {
+     "CI95": [
+      0.8147,
+      1.0
+     ],
+     "FR": 18,
+     "FR_gt": 18,
+     "UB1s": 1.0,
+     "at_risk": 18,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "L_hold": {
+     "CI95": [
+      0.8147,
+      1.0
+     ],
+     "FR": 18,
+     "FR_gt": 18,
+     "UB1s": 1.0,
+     "at_risk": 18,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "L_latch": {
+     "CI95": [
+      0.8147,
+      1.0
+     ],
+     "FR": 18,
+     "FR_gt": 18,
+     "UB1s": 1.0,
+     "at_risk": 18,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "kff5m": {
+     "CI95": [
+      0.0,
+      0.1853
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.1533,
+     "at_risk": 18,
+     "delay_max": 400.7482371330261,
+     "delay_med": 363.37286961078644,
+     "delay_n": 18,
+     "delay_p90": 394.18681049346924,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "plain": {
+     "CI95": [
+      0.8147,
+      1.0
+     ],
+     "FR": 18,
+     "FR_gt": 18,
+     "UB1s": 1.0,
+     "at_risk": 18,
+     "delay_max": null,
+     "delay_med": null,
+     "delay_n": 0,
+     "delay_p90": null,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "src": {
+     "CI95": [
+      0.0,
+      0.1853
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.1533,
+     "at_risk": 18,
+     "delay_max": 139.38661932945251,
+     "delay_med": 125.0209664106369,
+     "delay_n": 18,
+     "delay_p90": 132.1229178905487,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "v2c_hold": {
+     "CI95": [
+      0.0,
+      0.1853
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.1533,
+     "at_risk": 18,
+     "delay_max": 208.43426370620728,
+     "delay_med": 186.18078923225403,
+     "delay_n": 18,
+     "delay_p90": 199.38661932945251,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    },
+    "v2c_latch": {
+     "CI95": [
+      0.0,
+      0.1853
+     ],
+     "FR": 0,
+     "FR_gt": 0,
+     "UB1s": 0.1533,
+     "at_risk": 18,
+     "delay_max": 148.43426370620728,
+     "delay_med": 126.18078923225403,
+     "delay_n": 18,
+     "delay_p90": 139.38661932945251,
+     "indeterminate": 0,
+     "n_eval": 18,
+     "n_trials": 18,
+     "stuck": 0
+    }
+   },
+   "v2c_insuff_in_loss": "214/216",
+   "v2c_unknown_in_loss": "203/216"
+  }
+ },
+ "dev": [
+  "DA1-W",
+  "DB1-N150"
+ ],
+ "fidelity": {
+  "checked": 30,
+  "n_trials": 30,
+  "ok": 30
+ },
+ "holm_v2c_vs_L_latch": {
+  "N": 0.00048828125,
+  "W": 1.52587890625e-05
+ },
+ "mcnemar": {
+  "N": {
+   "L_hold": {
+    "L_hold_FR": 12,
+    "L_hold_only": 12,
+    "excluded": [],
+    "p": 0.00048828125,
+    "pairs": 12,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   },
+   "L_latch": {
+    "L_latch_FR": 12,
+    "L_latch_only": 12,
+    "excluded": [],
+    "p": 0.00048828125,
+    "pairs": 12,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   },
+   "plain": {
+    "excluded": [],
+    "p": 0.00048828125,
+    "pairs": 12,
+    "plain_FR": 12,
+    "plain_only": 12,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   },
+   "src": {
+    "excluded": [],
+    "p": 1.0,
+    "pairs": 12,
+    "src_FR": 0,
+    "src_only": 0,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   }
+  },
+  "W": {
+   "L_hold": {
+    "L_hold_FR": 18,
+    "L_hold_only": 18,
+    "excluded": [],
+    "p": 7.62939453125e-06,
+    "pairs": 18,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   },
+   "L_latch": {
+    "L_latch_FR": 18,
+    "L_latch_only": 18,
+    "excluded": [],
+    "p": 7.62939453125e-06,
+    "pairs": 18,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   },
+   "plain": {
+    "excluded": [],
+    "p": 7.62939453125e-06,
+    "pairs": 18,
+    "plain_FR": 18,
+    "plain_only": 18,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   },
+   "src": {
+    "excluded": [],
+    "p": 1.0,
+    "pairs": 18,
+    "src_FR": 0,
+    "src_only": 0,
+    "v2c_latch_FR": 0,
+    "v2c_latch_only": 0
+   }
+  }
+ },
+ "n_trials": 30,
+ "n_valid": 30
+}

@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr084a5e400db72d7
+    expr: sum by (instance) (irate(node_disk_read_bytes_total[2m])) / 1024 / 1024 > 50
+    for: 5m

@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - record: fz:r1
+    expr: last_over_time(scrape_samples_scraped[5m] offset 5m) and on(job) rate(req_total{code=~"5.."}[10m])
+    labels:
+      team: t1
+  - alert: A
+    expr: fz:r1 / on(pod) q

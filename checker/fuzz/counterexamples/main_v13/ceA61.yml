@@ -1,0 +1,60 @@
+# ceA61: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2111608 (generator seed 2111608, template rec_cond)
+# loss: gap of ['e3'] at 1800s; post-drain after 2880s (W* = 1080s)
+# resolved key {'instance': 'agg'} at 2940s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: avg_over_time(rec[min by()((rate(C[w]) * on(instance,job,pod) group_right irate(C[w]))),static][w])
+rule_files:
+- ceA61.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e3",job="api",pod="p3"}
+    values: 0+30x108
+  - series: lat_count{instance="e3",job="api",pod="p3"}
+    values: 0+60x108
+  - series: lat_count{instance="e4",job="api",pod="p4"}
+    values: 0+60x108
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 54m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e3",job="api",pod="p3"}
+    values: 0+30x59
+  - series: lat_count{instance="e3",job="api",pod="p3"}
+    values: 0+60x59
+  - series: lat_count{instance="e4",job="api",pod="p4"}
+    values: 0+60x108
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 49m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 54m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg_over_time(fz:r1[2m])
+    eval_time: 49m
+    exp_samples: []

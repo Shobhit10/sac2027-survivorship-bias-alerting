@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: avg without (instance, pod, container) (g offset 5m or vector(0)) > 67.5

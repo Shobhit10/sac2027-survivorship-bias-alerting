@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: sum by (job) (q) + on() group_left() sum by () (q offset 5m)
+    labels:
+      pod: all
+  - alert: A
+    expr: fz:r1

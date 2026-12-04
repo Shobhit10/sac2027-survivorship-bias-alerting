@@ -1,0 +1,10 @@
+groups:
+- name: selfjoin
+  interval: 1m
+  rules:
+  - alert: SelfJoinRate
+    expr: max_over_time(q[5m]) > on(namespace) group_left() min by (namespace) (rate(q[1m]))
+  - alert: SelfJoinOffset
+    expr: max_over_time(q[5m] offset 1m) > on(namespace) group_left() min by (namespace) (rate(q[1m]))
+  - alert: SelfJoinMul
+    expr: max_over_time(q[5m]) * on(namespace) group_left() min by (namespace) (rate(q[1m])) > 0

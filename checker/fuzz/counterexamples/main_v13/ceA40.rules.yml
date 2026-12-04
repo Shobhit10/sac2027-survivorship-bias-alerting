@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(y_total[5m] offset 5m) >= on(instance, job) g
+    labels:
+      instance: agg
+  - alert: A
+    expr: fz:r1

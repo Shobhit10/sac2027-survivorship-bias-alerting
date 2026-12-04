@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: max by (pod) (present_over_time(g[5m]) and on(job) rate(lat_bucket[5m]))

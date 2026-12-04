@@ -1,0 +1,62 @@
+# ceA59: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2072325 (generator seed 2072325, template cond_unless_gate)
+# loss: gap of ['e1'] at 1560s; post-drain after 2190s (W* = 630s)
+# resolved key {'le': '0.1', 'job': 'api'} at 2220s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-fallback'), ('H3', 'M-persist')]
+# skeleton: ((sum by(le,job)(rate(B[w])) or on() G) < c)
+rule_files:
+- ceA59.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 10x79
+  - series: lat_bucket{instance="e1",job="api",le="0.1",pod="p1"}
+    values: 0+15x79
+  alert_rule_test:
+  - eval_time: 1530s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        le: '0.1'
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        le: '0.1'
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        le: '0.1'
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 10x79
+  - series: lat_bucket{instance="e1",job="api",le="0.1",pod="p1"}
+    values: 0+15x51
+  alert_rule_test:
+  - eval_time: 1530s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        le: '0.1'
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (le, job) (rate(lat_bucket[5m] offset 5m)) or on() g
+    eval_time: 37m
+    exp_samples:
+    - labels: g{instance="e2",job="db",pod="p2"}
+      value: 10.0

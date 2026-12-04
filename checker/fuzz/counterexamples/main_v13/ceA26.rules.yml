@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) ((rate(x_total[5m]) / 100) >= 0.09) or vector(0)) < 0.3

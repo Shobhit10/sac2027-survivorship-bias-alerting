@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum (sum_over_time(g[5m]) / on(instance, job, pod) group_right() up{job!="api"} offset 5m)

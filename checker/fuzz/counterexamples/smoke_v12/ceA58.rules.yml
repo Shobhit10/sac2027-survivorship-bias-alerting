@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (avg_over_time(scrape_samples_scraped[5m]) unless on(instance, job, pod) q) or on() vector(1)

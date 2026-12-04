@@ -1,0 +1,19 @@
+# C7 guard-cost: namespace and results volume (ps-bench only; nothing else in the cluster is touched).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ps-bench
+  labels:
+    app.kubernetes.io/part-of: paper-s-c7
+    istio-injection: disabled
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: c7-results
+  namespace: ps-bench
+  labels: {app.kubernetes.io/part-of: paper-s-c7}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: managed-csi
+  resources: {requests: {storage: 4Gi}}

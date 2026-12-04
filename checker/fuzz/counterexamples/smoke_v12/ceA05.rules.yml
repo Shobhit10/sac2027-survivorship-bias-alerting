@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: vector(1) and on() (rate(x_total[10m]) > 0.1)

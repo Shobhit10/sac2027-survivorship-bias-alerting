@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: clamp_max(count (q{job!="api"}), scalar(count (rate(y_total{job="api"}[1m])))) > 0.9

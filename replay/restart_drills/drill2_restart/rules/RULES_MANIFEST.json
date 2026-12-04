@@ -1,0 +1,47 @@
+{
+ "hashes": {
+  "public.rules.yml": "058CF4D8D1406D2206324A177FEEE2647FC2B813A59B8C0065631F07B01FDEBD",
+  "baselines.rules.yml": "578507210E58D6DBD775D43F99ACCE5AF996EAC5A5429359CE658BD3DD1F75CF",
+  "v2c.rules.yml": "0DB711D6D1B2CCDCFEE8AF8655162814389754BD20F4FA3834BC906206B9DD02",
+  "locked.rules.yml": "FB09613A403445D50FFD21574850C508B22BEFCF7E85D470C723CC6B15216FBE",
+  "v2c_persist.rules.yml": "E3859DC72693F6B16C4A714C15AF3913C5E48E70276C84C85AEA99BED9B6EFA8"
+ },
+ "v2c_rules": [
+  "paperS:eval_tick",
+  "paperS:catalogue_p99_dest_ms",
+  "paperS:catalogue_p99_src_ms",
+  "paperS:catalogue_up_count",
+  "paperS:catalogue_expected_count",
+  "paperS:catalogue_coverage_min",
+  "paperS:catalogue_missing_count",
+  "paperS:catalogue_slots_seen",
+  "paperS:catalogue_suff",
+  "paperS:catalogue_ok_suff",
+  "paperS_latch",
+  "paperS_latch_hold",
+  "paperS_unknown",
+  "paperS_insufficient"
+ ],
+ "locked_rules": [
+  "paperS:eval_tick",
+  "paperS:catalogue_p99_dest_ms",
+  "paperS:catalogue_p99_src_ms",
+  "paperS:catalogue_up_count",
+  "paperS:catalogue_expected_count",
+  "paperS:catalogue_coverage_min",
+  "paperS:catalogue_missing_count",
+  "paperS:catalogue_suff",
+  "paperS:catalogue_ok_suff",
+  "paperS_latch",
+  "paperS_latch_hold",
+  "paperS_unknown",
+  "paperS_insufficient"
+ ],
+ "cov_n": 3,
+ "h2_gate": 3,
+ "persist_rename_counts": {
+  "renamed_colon": 20,
+  "renamed_underscore": 7
+ },
+ "W": "15m"
+}

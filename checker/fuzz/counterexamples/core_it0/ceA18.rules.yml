@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by () (rate(x_total[5m]) * irate(lat_count[5m]))

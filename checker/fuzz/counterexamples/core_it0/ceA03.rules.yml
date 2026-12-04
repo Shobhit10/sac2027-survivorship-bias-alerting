@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: count by () (rate(err_total{job="db"}[5m]) / on(container, instance, job) rate(x_total[2m]))

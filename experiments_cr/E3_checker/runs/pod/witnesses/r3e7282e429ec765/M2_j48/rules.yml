@@ -1,0 +1,9 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "100 - (avg by (container)\n  (rate(container_cpu_usage_seconds_total{container=~\"synara.*\"}[5m]))\n* 100) > 80\n"
+        for: "900s"
+        labels:
+          component: "infrastructure"
+          severity: "warning"

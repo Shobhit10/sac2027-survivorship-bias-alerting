@@ -1,0 +1,354 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s0_control"
+    interval: "30s"
+    input_series:
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/progress/vn\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+15x19 300+0.15x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/progress/vn\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+15x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/progress/vn\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+15x19 300+0.15x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/progress/hkw\", service=\"app\", slo=\"login\", status_code=\"5ab\"}"
+        values: "0+0.03x19 0.6+0.15x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/progress/hkw\", service=\"app\", slo=\"login\", status_code=\"5ab\"}"
+        values: "0+0.03x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/progress/hkw\", service=\"app\", slo=\"login\", status_code=\"5ab\"}"
+        values: "0+0.03x19 0.6+0.15x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.15x19 3+402x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.15x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.15x19 3+402x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"57f\"}"
+        values: "0+0x19 0+462x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"57f\"}"
+        values: "0+0x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"57f\"}"
+        values: "0+0x19 0+462x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.135x19 2.7+27x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.135x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.135x19 2.7+27x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"58x\"}"
+        values: "0+30000x19 600000+300x70"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"58x\"}"
+        values: "0+30000x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"58x\"}"
+        values: "0+30000x19 600000+300x70"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x90"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x90"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x90"
+    alert_rule_test:
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1470s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1560s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1590s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1620s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1650s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1680s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1710s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1740s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1770s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1830s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1860s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1890s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1920s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1950s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1980s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2010s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2130s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2160s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2190s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2250s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2280s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2310s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2370s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2430s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2490s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2520s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2550s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2580s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2610s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+  - name: "s0_loss"
+    interval: "30s"
+    input_series:
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/progress/vn\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+15x19 300+0.15x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/progress/vn\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+15x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/progress/vn\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+15x19 300+0.15x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/progress/hkw\", service=\"app\", slo=\"login\", status_code=\"5ab\"}"
+        values: "0+0.03x19 0.6+0.15x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/progress/hkw\", service=\"app\", slo=\"login\", status_code=\"5ab\"}"
+        values: "0+0.03x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"GET\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/progress/hkw\", service=\"app\", slo=\"login\", status_code=\"5ab\"}"
+        values: "0+0.03x19 0.6+0.15x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.15x19 3+402x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.15x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.15x19 3+402x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"57f\"}"
+        values: "0+0x19 0+462x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"57f\"}"
+        values: "0+0x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/assessments/:id/attempts\", service=\"app\", slo=\"login\", status_code=\"57f\"}"
+        values: "0+0x19 0+462x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.135x19 2.7+27x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.135x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"status_code-a\"}"
+        values: "0+0.135x19 2.7+27x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"58x\"}"
+        values: "0+30000x19 600000+300x29 stale"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"58x\"}"
+        values: "0+30000x90"
+      - series: "lms_http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", method=\"POST\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", route=\"/api/v1/auth/login\", service=\"app\", slo=\"login\", status_code=\"58x\"}"
+        values: "0+30000x19 600000+300x29 stale"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x49 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x90"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x49 0+0x40"
+    alert_rule_test:
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1470s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1560s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1590s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1620s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1650s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1680s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1710s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1740s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1770s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1830s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1860s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1890s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1920s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1950s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1980s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2010s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2130s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2160s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2190s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2250s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2280s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2310s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2370s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2430s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2490s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2520s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2550s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2580s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2610s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

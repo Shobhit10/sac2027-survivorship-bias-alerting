@@ -1,0 +1,62 @@
+{
+ "alerta": {
+  "pid": 46548,
+  "create_time": 1791877693.3102283,
+  "args": [
+   "<demo>\\.venv\\Scripts\\python.exe",
+   "<demo>\\scripts\\alerta_server.py",
+   "19122"
+  ]
+ },
+ "recorder": {
+  "pid": 5016,
+  "create_time": 1791877698.0075243,
+  "args": [
+   "<demo>\\.venv\\Scripts\\python.exe",
+   "<demo>\\scripts\\recorder.py",
+   "<demo>\\results\\block\\am_notifications.jsonl"
+  ]
+ },
+ "service": {
+  "pid": 61716,
+  "create_time": 1791877698.029976,
+  "args": [
+   "<demo>\\.venv\\Scripts\\python.exe",
+   "<demo>\\scripts\\service.py",
+   "<demo>\\run\\block\\control.json",
+   "<demo>\\run\\block\\service.log"
+  ]
+ },
+ "probe": {
+  "pid": 66936,
+  "create_time": 1791877698.5697036,
+  "args": [
+   "<demo>\\.venv\\Scripts\\python.exe",
+   "<demo>\\scripts\\probe.py",
+   "<demo>\\results\\block\\probe.jsonl"
+  ]
+ },
+ "alertmanager": {
+  "pid": 65212,
+  "create_time": 1791877698.616802,
+  "args": [
+   "<tools>\\alertmanager-0.28.1.windows-amd64\\alertmanager.exe",
+   "--config.file=<demo>\\config\\alertmanager.yml",
+   "--storage.path=<demo>\\run\\block\\am_data",
+   "--web.listen-address=127.0.0.1:19121",
+   "--cluster.listen-address="
+  ]
+ },
+ "prometheus": {
+  "pid": 72072,
+  "create_time": 1791877699.3606596,
+  "args": [
+   "<tools>\\prometheus-3.15.0.windows-amd64\\prometheus.exe",
+   "--config.file=<demo>\\run\\block\\prometheus.yml",
+   "--storage.tsdb.path=<demo>\\run\\block\\prom_data",
+   "--web.listen-address=127.0.0.1:19120",
+   "--web.enable-lifecycle",
+   "--storage.tsdb.retention.time=1d"
+  ]
+ }
+}

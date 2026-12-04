@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "100 * (\n  (\n    max(container_memory_working_set_bytes{container_label_com_docker_compose_service=\"tmpfs-lab\"})\n    or\n    max(container_memory_working_set_bytes{name=~\".*tmpfs-lab.*\"})\n  ) / (\n    max(container_spec_memory_limit_bytes{container_label_com_docker_compose_service=\"tmpfs-lab\"})\n    or\n    max(container_spec_memory_limit_bytes{name=~\".*tmpfs-lab.*\"})\n  )\n) > 95"
+        for: "120s"
+        labels:
+          severity: "critical"

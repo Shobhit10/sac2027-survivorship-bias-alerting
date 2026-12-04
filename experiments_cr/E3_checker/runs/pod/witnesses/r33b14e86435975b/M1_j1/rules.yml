@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "(\n  sum by (job) (rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))\n    / sum by (job) (rate(http_server_requests_seconds_count[5m]))\n) > 0.05\nor\n(\n  sum(rate(http_errors_total[5m])) / sum(rate(http_requests_total[5m]))\n) > 0.05\n"
+        for: "300s"
+        labels:
+          severity: "warning"

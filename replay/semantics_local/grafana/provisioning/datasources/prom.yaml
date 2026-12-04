@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+- name: Prom-RQ1
+  uid: prom-rq1
+  type: prometheus
+  access: proxy
+  url: http://127.0.0.1:19090
+  isDefault: true
+  editable: false
+  jsonData:
+    timeInterval: 5s
+    httpMethod: POST
+    prometheusType: Prometheus
+    prometheusVersion: 3.15.0

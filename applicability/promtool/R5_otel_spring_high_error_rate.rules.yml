@@ -1,0 +1,12 @@
+# Reconstruction R5_otel_spring_high_error_rate: HighErrorRate as shipped at https://github.com/rajadilipkolli/spring-boot-microservices-series-v2/blob/5f5d6c221a94f0dc37162f7a6057373e4344689d/deployment/config/prometheus/config/alert-rules.yml
+# Rule text: MIT licence, (c) the repository's authors (rajadilipkolli/spring-boot-microservices-series-v2); copied unchanged.
+# Configuration shape: prometheus.yml L10-L14 (job otel-collector, honor_labels) + otel-collector-config.yml L29-L43
+# (OTLP -> prometheus exporter, metric_expiration default 5m).
+groups:
+- name: R5_otel_spring_high_error_rate
+  rules:
+  - alert: HighErrorRate
+    expr: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / sum(rate(http_server_requests_seconds_count[5m])) > 0.01
+    for: 5m
+    labels:
+      severity: critical

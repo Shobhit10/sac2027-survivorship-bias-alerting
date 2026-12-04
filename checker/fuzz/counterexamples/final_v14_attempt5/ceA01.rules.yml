@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(x_total[2m]) unless on(job) (stddev_over_time(up{job="api"}[10m]) unless on(instance) changes(req_total[5m]))

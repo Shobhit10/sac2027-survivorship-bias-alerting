@@ -1,0 +1,90 @@
+health__control        Fraction          pre_present=True  value={} 7.5E-01                   inputs_all_absent=False
+health__control        GateCount         pre_present=True  value={} 4E+00                     inputs_all_absent=False
+health__stale_k1       Fraction          pre_present=True  value={} 6.666666666666666E-01     inputs_all_absent=False
+health__stale_k1       GateCount         pre_present=True  value={} 3E+00                     inputs_all_absent=False
+health__stale_half     Fraction          pre_present=True  value={} 5E-01                     inputs_all_absent=False
+health__stale_half     GateCount         pre_present=True  value={} 2E+00                     inputs_all_absent=False
+health__stale_mixed    Fraction          pre_present=True  value={} 1E+00                     inputs_all_absent=False
+health__stale_mixed    GateCount         pre_present=True  value={} 2E+00                     inputs_all_absent=False
+health__stale_n-1      Fraction          pre_present=False value=None                         inputs_all_absent=False
+health__stale_n-1      GateCount         pre_present=True  value={} 1E+00                     inputs_all_absent=False
+health__gap_half       Fraction          pre_present=True  value={} 5E-01                     inputs_all_absent=False
+health__gap_half       GateCount         pre_present=True  value={} 2E+00                     inputs_all_absent=False
+health__stale_all      Fraction          pre_present=False value=None                         inputs_all_absent=True
+health__stale_all      GateCount         pre_present=False value=None                         inputs_all_absent=True
+health__gap_all        Fraction          pre_present=False value=None                         inputs_all_absent=True
+health__gap_all        GateCount         pre_present=False value=None                         inputs_all_absent=True
+health__recover_half   Fraction          pre_present=True  value={} 5E-01                     inputs_all_absent=False
+health__recover_half   GateCount         pre_present=True  value={} 2E+00                     inputs_all_absent=False
+hist__control          HistQ             pre_present=True  value={} 4.92E+00                  inputs_all_absent=False
+hist__stale_k1         HistQ             pre_present=True  value={} 4.88E+00                  inputs_all_absent=False
+hist__stale_half       HistQ             pre_present=True  value={} 9.9E-01                   inputs_all_absent=False
+hist__stale_mixed      HistQ             pre_present=True  value={} 4.92E+00                  inputs_all_absent=False
+hist__stale_n-1        HistQ             pre_present=True  value={} 9.9E-01                   inputs_all_absent=False
+hist__gap_half         HistQ             pre_present=True  value={} 9.9E-01                   inputs_all_absent=False
+hist__stale_all        HistQ             pre_present=False value=None                         inputs_all_absent=True
+hist__gap_all          HistQ             pre_present=False value=None                         inputs_all_absent=True
+hist__recover_half     HistQ             pre_present=True  value={} 9.9E-01                   inputs_all_absent=False
+http__control          ErrRatio          pre_present=True  value={} 5E-01                     inputs_all_absent=False
+http__control          ErrSum            pre_present=True  value={} 2E+01                     inputs_all_absent=False
+http__control          ErrRatioFallback  pre_present=True  value={} 5E-01                     inputs_all_absent=False
+http__stale_k1         ErrRatio          pre_present=True  value={} 3.333333333333333E-01     inputs_all_absent=False
+http__stale_k1         ErrSum            pre_present=True  value={} 1E+01                     inputs_all_absent=False
+http__stale_k1         ErrRatioFallback  pre_present=True  value={} 3.333333333333333E-01     inputs_all_absent=False
+http__stale_half       ErrRatio          pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__stale_half       ErrSum            pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__stale_half       ErrRatioFallback  pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__stale_mixed      ErrRatio          pre_present=True  value={} 5E-01                     inputs_all_absent=False
+http__stale_mixed      ErrSum            pre_present=True  value={} 1E+01                     inputs_all_absent=False
+http__stale_mixed      ErrRatioFallback  pre_present=True  value={} 5E-01                     inputs_all_absent=False
+http__stale_n-1        ErrRatio          pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__stale_n-1        ErrSum            pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__stale_n-1        ErrRatioFallback  pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__gap_half         ErrRatio          pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__gap_half         ErrSum            pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__gap_half         ErrRatioFallback  pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__stale_all        ErrRatio          pre_present=False value=None                         inputs_all_absent=True
+http__stale_all        ErrSum            pre_present=False value=None                         inputs_all_absent=True
+http__stale_all        ErrRatioFallback  pre_present=True  value={} 0E+00                     inputs_all_absent=True
+http__gap_all          ErrRatio          pre_present=False value=None                         inputs_all_absent=True
+http__gap_all          ErrSum            pre_present=False value=None                         inputs_all_absent=True
+http__gap_all          ErrRatioFallback  pre_present=True  value={} 0E+00                     inputs_all_absent=True
+http__recover_half     ErrRatio          pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__recover_half     ErrSum            pre_present=True  value={} 0E+00                     inputs_all_absent=False
+http__recover_half     ErrRatioFallback  pre_present=True  value={} 0E+00                     inputs_all_absent=False
+lat__control           MaxLat            pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat__control           AvgLat            pre_present=True  value={} 1.6E+00                   inputs_all_absent=False
+lat__stale_k1          MaxLat            pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat__stale_k1          AvgLat            pre_present=True  value={} 1.1333333333333333E+00    inputs_all_absent=False
+lat__stale_half        MaxLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__stale_half        AvgLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__stale_mixed       MaxLat            pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat__stale_mixed       AvgLat            pre_present=True  value={} 1.6E+00                   inputs_all_absent=False
+lat__stale_n-1         MaxLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__stale_n-1         AvgLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__gap_half          MaxLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__gap_half          AvgLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__stale_all         MaxLat            pre_present=False value=None                         inputs_all_absent=True
+lat__stale_all         AvgLat            pre_present=False value=None                         inputs_all_absent=True
+lat__gap_all           MaxLat            pre_present=False value=None                         inputs_all_absent=True
+lat__gap_all           AvgLat            pre_present=False value=None                         inputs_all_absent=True
+lat__recover_half      MaxLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat__recover_half      AvgLat            pre_present=True  value={} 2E-01                     inputs_all_absent=False
+lat_all__control       MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat_all__stale_k1      MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat_all__stale_half    MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat_all__stale_mixed   MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat_all__stale_n-1     MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat_all__gap_half      MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+lat_all__stale_all     MinLat_safe       pre_present=False value=None                         inputs_all_absent=True
+lat_all__gap_all       MinLat_safe       pre_present=False value=None                         inputs_all_absent=True
+lat_all__recover_half  MinLat_safe       pre_present=True  value={} 3E+00                     inputs_all_absent=False
+up__control            TargetDownStock   pre_present=True  value={cluster="c1", job="svc", na inputs_all_absent=False
+up__stale_k1           TargetDownStock   pre_present=True  value={cluster="c1", job="svc", na inputs_all_absent=False
+up__stale_half         TargetDownStock   pre_present=False value=None                         inputs_all_absent=False
+up__stale_mixed        TargetDownStock   pre_present=True  value={cluster="c1", job="svc", na inputs_all_absent=False
+up__stale_n-1          TargetDownStock   pre_present=False value=None                         inputs_all_absent=False
+up__gap_half           TargetDownStock   pre_present=False value=None                         inputs_all_absent=False
+up__stale_all          TargetDownStock   pre_present=False value=None                         inputs_all_absent=True
+up__gap_all            TargetDownStock   pre_present=False value=None                         inputs_all_absent=True
+up__recover_half       TargetDownStock   pre_present=False value=None                         inputs_all_absent=False

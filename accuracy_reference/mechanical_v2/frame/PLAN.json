@@ -1,0 +1,193 @@
+{
+ "N_units": {
+  "S1_flagged_witnessed": 937,
+  "S2_flagged_unconfirmed": 226,
+  "S3_conditional": 145,
+  "S4_not_flagged": 2778,
+  "S5_unsupported": 170
+ },
+ "scenarios": {
+  "central": {
+   "S1_flagged_witnessed": [
+    0.95,
+    0.92
+   ],
+   "S2_flagged_unconfirmed": [
+    0.85,
+    0.5
+   ],
+   "S3_conditional": [
+    0.9,
+    0.1
+   ],
+   "S4_not_flagged": [
+    0.9,
+    0.02
+   ],
+   "S5_unsupported": [
+    0.2,
+    0.4
+   ]
+  },
+  "pessimistic": {
+   "S1_flagged_witnessed": [
+    0.95,
+    0.85
+   ],
+   "S2_flagged_unconfirmed": [
+    0.85,
+    0.5
+   ],
+   "S3_conditional": [
+    0.9,
+    0.2
+   ],
+   "S4_not_flagged": [
+    0.9,
+    0.04
+   ],
+   "S5_unsupported": [
+    0.2,
+    0.5
+   ]
+  },
+  "optimistic": {
+   "S1_flagged_witnessed": [
+    0.95,
+    0.96
+   ],
+   "S2_flagged_unconfirmed": [
+    0.85,
+    0.6
+   ],
+   "S3_conditional": [
+    0.9,
+    0.05
+   ],
+   "S4_not_flagged": [
+    0.9,
+    0.01
+   ],
+   "S5_unsupported": [
+    0.2,
+    0.3
+   ]
+  }
+ },
+ "allocations": {
+  "A250": {
+   "S1_flagged_witnessed": 80,
+   "S2_flagged_unconfirmed": 50,
+   "S3_conditional": 20,
+   "S4_not_flagged": 80,
+   "S5_unsupported": 20
+  },
+  "A300": {
+   "S1_flagged_witnessed": 95,
+   "S2_flagged_unconfirmed": 60,
+   "S3_conditional": 25,
+   "S4_not_flagged": 95,
+   "S5_unsupported": 25
+  },
+  "A350": {
+   "S1_flagged_witnessed": 110,
+   "S2_flagged_unconfirmed": 65,
+   "S3_conditional": 25,
+   "S4_not_flagged": 125,
+   "S5_unsupported": 25
+  },
+  "A350b": {
+   "S1_flagged_witnessed": 100,
+   "S2_flagged_unconfirmed": 60,
+   "S3_conditional": 30,
+   "S4_not_flagged": 135,
+   "S5_unsupported": 25
+  }
+ },
+ "results": {
+  "A250|central": {
+   "n": 250,
+   "precision": 0.845,
+   "hw_precision": 0.054,
+   "recall": 0.923,
+   "hw_recall": 0.078
+  },
+  "A250|pessimistic": {
+   "n": 250,
+   "precision": 0.788,
+   "hw_precision": 0.068,
+   "recall": 0.856,
+   "hw_recall": 0.1
+  },
+  "A250|optimistic": {
+   "n": 250,
+   "precision": 0.896,
+   "hw_precision": 0.042,
+   "recall": 0.959,
+   "hw_recall": 0.057
+  },
+  "A300|central": {
+   "n": 300,
+   "precision": 0.845,
+   "hw_precision": 0.049,
+   "recall": 0.923,
+   "hw_recall": 0.071
+  },
+  "A300|pessimistic": {
+   "n": 300,
+   "precision": 0.788,
+   "hw_precision": 0.061,
+   "recall": 0.856,
+   "hw_recall": 0.092
+  },
+  "A300|optimistic": {
+   "n": 300,
+   "precision": 0.896,
+   "hw_precision": 0.038,
+   "recall": 0.959,
+   "hw_recall": 0.052
+  },
+  "A350|central": {
+   "n": 350,
+   "precision": 0.845,
+   "hw_precision": 0.045,
+   "recall": 0.923,
+   "hw_recall": 0.063
+  },
+  "A350|pessimistic": {
+   "n": 350,
+   "precision": 0.788,
+   "hw_precision": 0.057,
+   "recall": 0.856,
+   "hw_recall": 0.08
+  },
+  "A350|optimistic": {
+   "n": 350,
+   "precision": 0.896,
+   "hw_precision": 0.035,
+   "recall": 0.959,
+   "hw_recall": 0.046
+  },
+  "A350b|central": {
+   "n": 350,
+   "precision": 0.845,
+   "hw_precision": 0.048,
+   "recall": 0.923,
+   "hw_recall": 0.06
+  },
+  "A350b|pessimistic": {
+   "n": 350,
+   "precision": 0.788,
+   "hw_precision": 0.06,
+   "recall": 0.856,
+   "hw_recall": 0.077
+  },
+  "A350b|optimistic": {
+   "n": 350,
+   "precision": 0.896,
+   "hw_precision": 0.037,
+   "recall": 0.959,
+   "hw_recall": 0.044
+  }
+ }
+}

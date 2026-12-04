@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "(sum by (proxy) (rate(haproxy_backend_connection_errors_total[1m]))) > 100"
+        for: "60s"
+        labels:
+          severity: "critical"

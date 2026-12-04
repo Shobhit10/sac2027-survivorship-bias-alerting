@@ -1,0 +1,21 @@
+rule_files: []
+evaluation_interval: 1m
+tests:
+  - name: up__stale_n-1
+    interval: 1m
+    input_series:
+      - series: 'up{cluster="c1",job="svc",namespace="ns",service="svc",pod="p1"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'up{cluster="c1",job="svc",namespace="ns",service="svc",pod="p2"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'up{cluster="c1",job="svc",namespace="ns",service="svc",pod="p3"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _'
+      - series: 'up{cluster="c1",job="svc",namespace="ns",service="svc",pod="p4"}'
+        values: '1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1'
+    promql_expr_test:
+      - expr: '100 * (count(up == 0) BY (cluster, job, namespace, service) / count(up) BY (cluster, job, namespace, service))'
+        eval_time: 35m
+        exp_samples: []
+      - expr: 'absent(up{job="svc"})'
+        eval_time: 35m
+        exp_samples: []

@@ -1,0 +1,44 @@
+# ceA49: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1006267 (generator seed 1006267, template idiom:clamp_param)
+# loss: gap of ['e1'] at 1620s; post-drain after 2280s (W* = 660s)
+# resolved key {} at 2340s: level L1, class ?, manifestation M-fallback (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (clamp_max((sum(max_over_time(G[w])) or vector(c)),scalar(G)) < c)
+rule_files:
+- ceA49.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 100x88
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 100x53
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []

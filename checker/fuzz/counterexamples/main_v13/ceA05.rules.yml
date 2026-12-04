@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: avg (changes(lat_count[5m]) + max_over_time(q[5m] offset 1m))

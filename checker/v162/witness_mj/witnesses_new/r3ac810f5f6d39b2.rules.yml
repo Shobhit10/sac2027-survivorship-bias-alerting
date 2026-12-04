@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr3ac810f5f6d39b2
+    expr: avg by (instance) (rate(node_cpu_seconds_total{mode="iowait"}[5m])) * 100 > 10
+    for: 5m

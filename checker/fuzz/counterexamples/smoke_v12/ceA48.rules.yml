@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(lat_bucket[10m]) and on(job) (sum by (job) (g offset 5m) or vector(0))

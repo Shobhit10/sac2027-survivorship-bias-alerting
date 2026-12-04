@@ -1,0 +1,348 @@
+{
+ "inputs": {
+  "phase1": "corpus/evalset/mechanical_v2/results/PER_UNIT.csv",
+  "phase1_v162": "corpus/evalset/mechanical_v2/results/v162/verdicts_v162.jsonl (exp.level)",
+  "topup": "corpus/evalset/mechanical_v3/results/PER_UNIT_TOPUP.csv (column v162_exp)",
+  "topup_v162_crosscheck": "corpus/evalset/mechanical_v3/results/v162_topup_verdicts.jsonl (level)",
+  "frame": "corpus/evalset/mechanical_v2/frame/FRAME_UNITS.jsonl, FRAME_RULES.jsonl"
+ },
+ "problems": [],
+ "phase1_has_v162_exp_column": false,
+ "phase1_v162_vs_v161_mismatches": [],
+ "topup_v162_column_vs_verdict_file_mismatches": [],
+ "combined_units": 875,
+ "combined_unique_unit_ids": 875,
+ "combined_unique_keys": 875,
+ "per_stratum": {
+  "S1_flagged_witnessed": {
+   "combined_units": 100,
+   "combined_expected": 100,
+   "combined_match": true,
+   "phase1_units": 100,
+   "topup_units": 0,
+   "N_h_in_csv": [
+    937
+   ],
+   "N_h_frame_units": 937,
+   "N_h_expected": 937,
+   "N_h_match": true,
+   "e3_n_h": 30,
+   "e3_unit_ids": [
+    "U36b091e89d",
+    "U0c132af28b",
+    "Ua7945d29f8",
+    "U3626e5f9cc",
+    "Ue6f8298c7a",
+    "Ube90f2d45f",
+    "U4150f7541b",
+    "U6356eaf697",
+    "Ue403aec773",
+    "U2bb6fa988f",
+    "Uaa70be3278",
+    "U6a09615fd1",
+    "Uf783fa4dd3",
+    "U263ce4ac31",
+    "U8953185e94",
+    "Ubad250698e",
+    "Ud959e8f995",
+    "U59b98b04e0",
+    "Ud01fa0d131",
+    "Ud3769c9031",
+    "U21e6996eea",
+    "Udfd5c69a06",
+    "Ubfbf9aa660",
+    "Ua742bd450e",
+    "U5295a20bd3",
+    "U441b6dffa1",
+    "Uf100c98825",
+    "U44d5f2c586",
+    "U2ccb2596b0",
+    "U18f59d17a0"
+   ],
+   "e3_phase_counts": {
+    "1": 30
+   },
+   "e3_ref_declared_counts": {
+    "H": 29,
+    "N": 1
+   },
+   "e3_v162_counts": {
+    "L3": 30
+   },
+   "csv_expr_differs_from_corpus": [
+    "U21e6996eea"
+   ]
+  },
+  "S2_flagged_unconfirmed": {
+   "combined_units": 60,
+   "combined_expected": 60,
+   "combined_match": true,
+   "phase1_units": 60,
+   "topup_units": 0,
+   "N_h_in_csv": [
+    226
+   ],
+   "N_h_frame_units": 226,
+   "N_h_expected": 226,
+   "N_h_match": true,
+   "e3_n_h": 25,
+   "e3_unit_ids": [
+    "U1c3f08e7de",
+    "U96ef919806",
+    "Ubd8f0e49c8",
+    "U1c08c2898e",
+    "U0d6b4a54ef",
+    "U9da0e4cc96",
+    "U5e4d7b6c5d",
+    "U3f9f86b8a6",
+    "U132046309e",
+    "Uc930e16cea",
+    "U2399491798",
+    "Udb43b07f5a",
+    "U1c057dd761",
+    "U714f57f811",
+    "Ub3143aba95",
+    "Ue8c64fccae",
+    "U12eea2e2b2",
+    "U86a1ae1395",
+    "U6a8e55bc1b",
+    "U7eb5e05281",
+    "U6386f50d71",
+    "U473523048e",
+    "U21b32658ba",
+    "U009b27db0d",
+    "Ubc0dc1519b"
+   ],
+   "e3_phase_counts": {
+    "1": 25
+   },
+   "e3_ref_declared_counts": {
+    "H": 19,
+    "N": 5,
+    "OOM": 1
+   },
+   "e3_v162_counts": {
+    "L3": 25
+   },
+   "csv_expr_differs_from_corpus": [
+    "U12eea2e2b2",
+    "U86a1ae1395"
+   ]
+  },
+  "S3_conditional": {
+   "combined_units": 145,
+   "combined_expected": 145,
+   "combined_match": true,
+   "phase1_units": 25,
+   "topup_units": 120,
+   "N_h_in_csv": [
+    145
+   ],
+   "N_h_frame_units": 145,
+   "N_h_expected": 145,
+   "N_h_match": true,
+   "e3_n_h": 20,
+   "e3_unit_ids": [
+    "Uda74024dd7",
+    "Ud6288047ef",
+    "U80a38b7017",
+    "Udd69986f9b",
+    "U5554459450",
+    "U5e21d8c11a",
+    "U277376830a",
+    "U128e15fabf",
+    "Ub609632950",
+    "Ubbf644a771",
+    "Ua409e2c8b2",
+    "U01d810a520",
+    "U4e081891af",
+    "U8717e3b620",
+    "U1257783fd1",
+    "U1626ec600d",
+    "U311ef0cd36",
+    "U2ea95bd290",
+    "U728a05c656",
+    "Ude9ddb4af4"
+   ],
+   "e3_phase_counts": {
+    "T": 17,
+    "1": 3
+   },
+   "e3_ref_declared_counts": {
+    "N": 20
+   },
+   "e3_v162_counts": {
+    "L2-only": 20
+   },
+   "csv_expr_differs_from_corpus": [
+    "Uda74024dd7",
+    "Ud6288047ef",
+    "U80a38b7017",
+    "U5e21d8c11a",
+    "Ub609632950",
+    "Ubbf644a771",
+    "U8717e3b620",
+    "U1626ec600d"
+   ]
+  },
+  "S4_not_flagged": {
+   "combined_units": 400,
+   "combined_expected": 400,
+   "combined_match": true,
+   "phase1_units": 145,
+   "topup_units": 255,
+   "N_h_in_csv": [
+    2778
+   ],
+   "N_h_frame_units": 2778,
+   "N_h_expected": 2778,
+   "N_h_match": true,
+   "e3_n_h": 50,
+   "e3_unit_ids": [
+    "U943d257add",
+    "U2ce649219b",
+    "U969670fc3e",
+    "U6c3efdbf2e",
+    "U1ea41768fe",
+    "U0892473a90",
+    "U8b1a7eec19",
+    "U49fabc3007",
+    "U08b5b13668",
+    "U7e9f5f4896",
+    "U1cc5dbeadd",
+    "U7565aa1dde",
+    "U1977f3fa01",
+    "Ua4ab3e8dda",
+    "U13b19e2523",
+    "U017cec8a7c",
+    "U25cf6c824b",
+    "U0de935cd2d",
+    "U0e9dfcaf53",
+    "U2cf5aa1858",
+    "U13cfc2044b",
+    "Uf3b8f2acc3",
+    "U3513ab1048",
+    "U6c92c58d45",
+    "U0009200d77",
+    "Uf5a018a8a5",
+    "Ud655376a3a",
+    "U771360a53f",
+    "Uae58f5e359",
+    "U5de4e9f48a",
+    "U4b1db91258",
+    "U6a2eadce9b",
+    "Ufa23cdbc4e",
+    "Uf68de6452b",
+    "U7f8b0df278",
+    "Uadef259b2f",
+    "U39dc854f82",
+    "U198618c8d8",
+    "U4545d10fec",
+    "Ucad4f43b52",
+    "U5c113e7d74",
+    "U0f9e81a7d7",
+    "U8975536c7d",
+    "Uc376b72819",
+    "U401e781d52",
+    "U3b5144e769",
+    "Ueffb1e5a10",
+    "U89f0d2fca9",
+    "U3acdf6c271",
+    "U1c0d0962ea"
+   ],
+   "e3_phase_counts": {
+    "1": 21,
+    "T": 29
+   },
+   "e3_ref_declared_counts": {
+    "N": 50
+   },
+   "e3_v162_counts": {
+    "L2-only": 48,
+    "deletion-safe": 1,
+    "absence-firing": 1
+   },
+   "csv_expr_differs_from_corpus": [
+    "U969670fc3e",
+    "U7565aa1dde",
+    "U0de935cd2d",
+    "Uf5a018a8a5",
+    "Uf68de6452b"
+   ]
+  },
+  "S5_unsupported": {
+   "combined_units": 170,
+   "combined_expected": 170,
+   "combined_match": true,
+   "phase1_units": 20,
+   "topup_units": 150,
+   "N_h_in_csv": [
+    170
+   ],
+   "N_h_frame_units": 170,
+   "N_h_expected": 170,
+   "N_h_match": true,
+   "e3_n_h": 25,
+   "e3_unit_ids": [
+    "Ucd26d3e385",
+    "U71975544dc",
+    "Ue1393db76c",
+    "U5042b689bf",
+    "U2b48598e9f",
+    "U192fdf6f56",
+    "U6ee7178746",
+    "U244f1435cb",
+    "U72f9080d46",
+    "U0b60fe47f4",
+    "U51e13a07b7",
+    "U453d7c342d",
+    "Ubdd63e90e1",
+    "U93246df4d6",
+    "Uf82afa6b4d",
+    "U7109a2d307",
+    "U2eca80e2a9",
+    "U8e34e08790",
+    "U257813cc64",
+    "Ufea5c2e768",
+    "Ua15d2f6381",
+    "U674e536d4e",
+    "U10f781b423",
+    "U0b62538c0c",
+    "U08d130e7f9"
+   ],
+   "e3_phase_counts": {
+    "1": 6,
+    "T": 19
+   },
+   "e3_ref_declared_counts": {
+    "H": 5,
+    "N": 6,
+    "OOM": 14
+   },
+   "e3_v162_counts": {
+    "unsupported": 25
+   },
+   "csv_expr_differs_from_corpus": [
+    "Ue1393db76c",
+    "U5042b689bf",
+    "U2b48598e9f",
+    "U6ee7178746",
+    "U244f1435cb",
+    "U72f9080d46",
+    "U453d7c342d",
+    "Ubdd63e90e1",
+    "U93246df4d6",
+    "Uf82afa6b4d",
+    "U2eca80e2a9",
+    "U8e34e08790",
+    "Ua15d2f6381",
+    "U10f781b423",
+    "U08d130e7f9"
+   ]
+  }
+ },
+ "e3_units": 150,
+ "e3_unique_rule_ids": 150,
+ "seed_format": "e3-oom-20261124:{stratum}",
+ "ok": true
+}

@@ -1,0 +1,57 @@
+# C1 mechanical_v2 witness for rule k01_ratio, contract original (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1'], 'event': 'removal', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=2 bad=['e1'] split=[]
+# replay: promtool test rules k01_ratio_original.yml
+rule_files:
+- k01_ratio_original.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j"}
+    values: 0+30x154
+  - series: err_total{instance="e2",job="j"}
+    values: 0+0.0049999999950000006x154
+  - series: req_total{instance="e2",job="j"}
+    values: 0+30x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j"}
+    values: 0+30x119 stale
+  - series: err_total{instance="e2",job="j"}
+    values: 0+0.0049999999950000006x154
+  - series: req_total{instance="e2",job="j"}
+    values: 0+30x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

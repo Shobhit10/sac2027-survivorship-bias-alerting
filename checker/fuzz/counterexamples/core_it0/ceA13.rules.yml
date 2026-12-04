@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by (job) (rate(req_total{code="500"}[5m]) / on(instance) group_left() histogram_quantile(0.5, rate(lat_bucket[2m])))

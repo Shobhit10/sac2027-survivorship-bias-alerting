@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: clamp_max(clamp(rate(lat_bucket[5m] offset 1m), 1, 100), scalar(rate(err_total[5m]))) > 0.9

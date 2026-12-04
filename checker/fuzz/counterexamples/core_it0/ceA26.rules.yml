@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (g and on(job) increase(x_total{job="api"}[5m])) or vector(1)) < 3.01

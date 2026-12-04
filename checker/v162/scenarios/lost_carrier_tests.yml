@@ -1,0 +1,32 @@
+rule_files: [lost_carrier_rules.yml]
+evaluation_interval: 1m
+tests:
+  # XL1 (E3b minimised): `sum without (instance, pod) (x + on(job) group_left() round(sum by (job) (x), 1)) < 16.5`,
+  # identity {instance, pod, container}, container non-pinning. Target i1 (container app) is lost at 20m (gap);
+  # i2 (container other, same job) still reports and still supplies the partner `sum by (job) (x)`. The pooled
+  # group {container="app", job="api"} loses all its carriers while its value-path partner survives: M-vanish (H3).
+  - name: lost_carrier_control
+    interval: 1m
+    input_series:
+      - series: 'x{instance="i1",pod="p1",container="app",job="api"}'
+        values: '1x90'
+      - series: 'x{instance="i2",pod="p2",container="other",job="api"}'
+        values: '2x90'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: LostCarrier, exp_alerts: [{exp_labels: {container: app, job: api}}, {exp_labels: {container: other, job: api}}]}
+      - {eval_time: 60m, alertname: LostCarrier, exp_alerts: [{exp_labels: {container: app, job: api}}, {exp_labels: {container: other, job: api}}]}
+  - name: lost_carrier_loss
+    interval: 1m
+    input_series:
+      - series: 'x{instance="i1",pod="p1",container="app",job="api"}'
+        values: '1x20 _x70'
+      - series: 'x{instance="i2",pod="p2",container="other",job="api"}'
+        values: '2x90'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: LostCarrier, exp_alerts: [{exp_labels: {container: app, job: api}}, {exp_labels: {container: other, job: api}}]}
+      # post-drain: the key {container="app", job="api"} is gone; i2 still reports and supplies the partner
+      - {eval_time: 60m, alertname: LostCarrier, exp_alerts: [{exp_labels: {container: other, job: api}}]}
+    promql_expr_test:
+      - expr: round(sum by (job) (x), 1)
+        eval_time: 60m
+        exp_samples: [{labels: '{job="api"}', value: 2}]

@@ -1,0 +1,6 @@
+groups:
+- name: gmech2
+  interval: 30s
+  rules:
+  - alert: A
+    expr: sum(rate(err_total[5m])) > 1 and on() count(up == 1) >= 3

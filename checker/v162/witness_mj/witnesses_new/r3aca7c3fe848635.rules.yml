@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr3aca7c3fe848635
+    expr: (node_filesystem_avail_bytes * 100) / node_filesystem_size_bytes < 4 and ON (instance, device, mountpoint) node_filesystem_readonly == 0
+    for: 10m

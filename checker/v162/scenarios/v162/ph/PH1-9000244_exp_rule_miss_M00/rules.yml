@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 1m
+  rules:
+  - alert: C2
+    expr: ((min by (team) (app_y) or vector(0)) >= 10)

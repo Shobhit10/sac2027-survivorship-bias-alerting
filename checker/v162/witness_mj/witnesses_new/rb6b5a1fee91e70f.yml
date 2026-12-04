@@ -1,0 +1,193 @@
+rule_files:
+- rb6b5a1fee91e70f.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 0.12x38
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="b",label="g",nodename="g",sensor="g"}
+    values: '0x38'
+  - series: node_hwmon_sensor_label{chip="g",instance="shared:80",job="b",label="Tctl",nodename="g",sensor="g"}
+    values: 3.066666666x38
+  - series: node_uname_info{chip="g",cluster="k8s-prod",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 276x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 25m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 26m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 27m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 28m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 29m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 36m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 37m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 38m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 0.12x38
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="b",label="g",nodename="g",sensor="g"}
+    values: 0x29 stale _x7
+  - series: node_hwmon_sensor_label{chip="g",instance="shared:80",job="b",label="Tctl",nodename="g",sensor="g"}
+    values: 3.066666666x29 stale _x7
+  - series: node_uname_info{chip="g",cluster="k8s-prod",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 276x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 25m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 26m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 27m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 28m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 29m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Tctl
+        nodename: g
+        sensor: g
+  - eval_time: 36m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrb6b5a1fee91e70f
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_hwmon_sensor_label|node_hwmon_temp_celsius|node_uname_info", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 2

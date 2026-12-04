@@ -1,0 +1,10 @@
+2026-10-13T08:15:41.727Z [sdremove] EVENT run_start {"mode": "sdremove", "detail": "service-discovery removal: the faulty pods vanish from file_sd (no up series at all)"}
+2026-10-13T08:16:07.345Z [sdremove] postgres up: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+2026-10-13T08:16:17.980Z [sdremove] EVENT stack_started {"postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit"}
+2026-10-13T08:18:36.567Z [sdremove] wait 'baseline evidence sufficient' satisfied after 139 s
+2026-10-13T08:18:36.572Z [sdremove] EVENT baseline_sufficient 
+2026-10-13T08:19:36.580Z [sdremove] EVENT fault_start {"pods": ["catalogue-7c9f8d6b5-a1b2c", "catalogue-7c9f8d6b5-k8s9x"], "note": "p99 400-900 ms on 2 of 4 pods; serving continues"}
+2026-10-13T08:22:06.733Z [sdremove] wait 'all five incidents open' satisfied after 150 s
+2026-10-13T08:22:06.745Z [sdremove] EVENT all_incidents_open 
+2026-10-13T08:22:12.130Z [sdremove] EVENT operator_ack {"result": {"paperS_H3q_dest": 200, "paperS_H2_gate": 200, "paperS_kff5m": 200, "paperS_latch": 200, "paperS_latch_hold": 200}}
+2026-10-13T08:23:08.166Z [sdremove] EVENT run_stop {"poll_gaps_over_6s": []}

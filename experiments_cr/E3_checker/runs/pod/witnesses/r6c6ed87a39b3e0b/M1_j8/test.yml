@@ -1,0 +1,354 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s8_control"
+    interval: "30s"
+    input_series:
+      - series: "kafka_burrow_partition_current_offset{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.1+0x19 0+0x120"
+      - series: "kafka_burrow_partition_current_offset{cluster=\"cluster-b\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-1\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.1+0x140"
+      - series: "kafka_burrow_topic_partition_offset{cluster=\"cluster-b\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.001+0x19 0.9+0x120"
+      - series: "kafka_burrow_topic_partition_offset{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-1\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.001+0x140"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x140"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x140"
+    alert_rule_test:
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2730s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2760s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2790s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2820s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2850s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2880s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2910s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2940s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2970s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3030s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3060s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3090s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3120s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3150s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3180s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3210s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3240s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3270s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3330s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3360s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3390s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3420s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3450s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3480s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3510s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3540s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3570s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3630s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3660s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3690s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3720s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3750s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3780s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3810s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3840s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3870s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3930s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3960s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3990s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4020s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4050s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4080s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4110s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4140s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4170s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+  - name: "s8_loss"
+    interval: "30s"
+    input_series:
+      - series: "kafka_burrow_partition_current_offset{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.1+0x19 0+0x69 stale"
+      - series: "kafka_burrow_partition_current_offset{cluster=\"cluster-b\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-1\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.1+0x140"
+      - series: "kafka_burrow_topic_partition_offset{cluster=\"cluster-b\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.001+0x19 0.9+0x69 stale"
+      - series: "kafka_burrow_topic_partition_offset{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-1\", service=\"app\", topic=\"topic-a\"}"
+        values: "0.001+0x140"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x89 0+0x50"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x140"
+    alert_rule_test:
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2730s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2760s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2790s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2820s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2850s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2880s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2910s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2940s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2970s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3030s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3060s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3090s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3120s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3150s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3180s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3210s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3240s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3270s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3330s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3360s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3390s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3420s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3450s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3480s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3510s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3540s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3570s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3630s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3660s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3690s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3720s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3750s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3780s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3810s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3840s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3870s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3930s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3960s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3990s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4020s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4050s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4080s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4110s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4140s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4170s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "4200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

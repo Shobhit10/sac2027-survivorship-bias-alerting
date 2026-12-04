@@ -1,0 +1,79 @@
+# ceA60: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1047619 (generator seed 1047619, template bare)
+# loss: gap of ['e1'] at 1815s; post-drain after 2175s (W* = 360s)
+# resolved key {'instance': 'e2', 'le': '+Inf', 'job': 'db', 'pod': 'p2'} at 2220s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level absence-firing, Warn(r) = []
+# skeleton: (absent(UP{m}) or on() rate(B[w]))
+rule_files:
+- ceA60.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: lat_bucket{instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+30x172
+  - series: up{instance="e1",job="api",pod="p1"}
+    values: 1x172
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: lat_bucket{instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+30x172
+  - series: up{instance="e1",job="api",pod="p1"}
+    values: 1x120
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  promql_expr_test:
+  - expr: rate(lat_bucket[2m])
+    eval_time: 37m
+    exp_samples:
+    - labels: '{instance="e2",job="db",le="+Inf",pod="p2"}'
+      value: 1.9999999999999998
+  - expr: rate(lat_bucket[2m])
+    eval_time: 37m
+    exp_samples:
+    - labels: '{instance="e2",job="db",le="+Inf",pod="p2"}'
+      value: 1.9999999999999998

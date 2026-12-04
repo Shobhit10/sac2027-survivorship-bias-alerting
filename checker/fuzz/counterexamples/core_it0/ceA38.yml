@@ -1,0 +1,74 @@
+# ceA38: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3036676 (generator seed 3036676, template idiom:vector_thr)
+# loss: scrape_failure of ['e3'] at 1620s; post-drain after 2250s (W* = 630s)
+# resolved key {'container': 'side', 'instance': 'e4', 'pod': 'p4', 'version': 'v2', 'job': 'db'} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: ((I{m} or on() vector(c)) > on(job) group_left sum by(job)(rate(C{m}[w])))
+rule_files:
+- ceA38.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: info{container="side",instance="e4",job="db",pod="p4",version="v2"}
+    values: 1x81
+  - series: req_total{code="500",container="app",instance="e3",job="db",pod="p3"}
+    values: 0+15x81
+  alert_rule_test:
+  - eval_time: 1590s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+        version: v2
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+        version: v2
+  - eval_time: 2430s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+        version: v2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: info{container="side",instance="e4",job="db",pod="p4",version="v2"}
+    values: 1x81
+  - series: req_total{code="500",container="app",instance="e3",job="db",pod="p3"}
+    values: 0+15x53 stale
+  alert_rule_test:
+  - eval_time: 1590s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+        version: v2
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2430s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: info{version="v2"} offset 1m or on() vector(0)
+    eval_time: 38m
+    exp_samples:
+    - labels: info{container="side",instance="e4",job="db",pod="p4",version="v2"}
+      value: 1.0

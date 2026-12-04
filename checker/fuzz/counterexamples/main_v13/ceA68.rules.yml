@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (rate(err_total[5m]) * on(job) group_left() count by (job) (rate(lat_bucket[2m]))) < scalar(q offset 5m)

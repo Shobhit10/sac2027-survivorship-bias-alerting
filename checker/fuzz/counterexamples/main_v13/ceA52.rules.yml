@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: sum by (pod) (rate(y_total[5m])) > 10
+    labels:
+      pod: all
+  - alert: A
+    expr: fz:r1

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: day_of_week(sum by (le) (rate(lat_bucket[10m])) > 2.25)

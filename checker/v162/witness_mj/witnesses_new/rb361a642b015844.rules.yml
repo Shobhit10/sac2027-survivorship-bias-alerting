@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrb361a642b015844
+    expr: ((node_filesystem_size_bytes{mountpoint="/"} - node_filesystem_free_bytes{mountpoint="/"}) * 100 / node_filesystem_size_bytes{mountpoint="/"}) * ON(instance) GROUP_LEFT(node_name) node_meta > 85
+    for: 5m

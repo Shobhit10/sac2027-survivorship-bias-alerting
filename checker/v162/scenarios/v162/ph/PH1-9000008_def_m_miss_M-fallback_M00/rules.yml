@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 1m
+  rules:
+  - alert: C2
+    expr: ((sum by (team) (app_y) or vector(1)) >= 45.5)

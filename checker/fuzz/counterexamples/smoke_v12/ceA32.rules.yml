@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: sum without (instance, pod) (count_over_time(scrape_samples_scraped[2m] offset 1m)) < min by (job) (g)

@@ -1,0 +1,10 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "histogram_quantile(0.95,\n  sum(rate({__name__=~\".*_operation_duration_seconds_bucket\"}[5m])) by (le, job, layer)\n) > 2.0\n"
+        for: "180s"
+        labels:
+          component: "{{ $labels.layer }}"
+          service: "{{ $labels.job }}"
+          severity: "warning"

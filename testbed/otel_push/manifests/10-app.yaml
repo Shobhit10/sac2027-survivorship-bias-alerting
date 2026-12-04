@@ -1,0 +1,147 @@
+# C6 otel-stack: application (OpenTelemetry demo 3.0.0 images, pinned by digest).
+# shipping (Rust, opentelemetry-rust 0.32, actix-web RequestMetrics -> http.server.request.duration) x4 -> quote (PHP).
+# shipping needs flagd at start (FlagdProvider::new(..).expect); flagd serves the demo flag file reduced to the one
+# flag shipping reads (intlShippingSlowdown, off; /get-quote never evaluates it).
+# Placement (14 Oct 2026, 14:58 UTC, before the protocol lock): node node-08 only (node-06 reserved; sock-shop
+# catalogue / boutique productcatalogservice on node-00/002/004/009; node-05 at 88-89 % kubectl-top memory, 98 %
+# requested). History: 007/008/009 at 10:43, 005/008 at 12:17 (catalogue scaled onto 009).
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: flagd-config, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+data:
+  demo.flagd.json: |
+    {
+      "$schema": "https://flagd.dev/schema/v0/flags.json",
+      "flags": {
+        "intlShippingSlowdown": {
+          "defaultVariant": "off",
+          "description": "Delays international shipping responses to simulate overseas shipping delay",
+          "state": "ENABLED",
+          "variants": {"10sec": 10, "5sec": 5, "off": 0}
+        }
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: flagd, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: flagd}}
+  template:
+    metadata:
+      labels: {app: flagd, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      containers:
+      - name: flagd
+        image: ghcr.io/open-feature/flagd@sha256:32234e63c1d0634883aabd31cbd46802934aaaef0153dfd653b5d1017940bb4e  # v0.16.0
+        command: ["/flagd-build", "start", "--port", "8013", "--uri", "file:/etc/flagd/demo.flagd.json"]
+        env: [{name: GOMEMLIMIT, value: 48MiB}]
+        ports: [{containerPort: 8013, name: grpc}]
+        volumeMounts: [{name: cfg, mountPath: /etc/flagd}]
+        resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 200m, memory: 96Mi}}
+      volumes: [{name: cfg, configMap: {name: flagd-config}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: flagd, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  selector: {app: flagd}
+  ports: [{name: grpc, port: 8013, targetPort: 8013}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: quote, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: quote}}
+  template:
+    metadata:
+      labels: {app: quote, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      containers:
+      - name: quote
+        image: ghcr.io/open-telemetry/demo@sha256:6bc8f7f6809e1435241dc9ea404e602657d192cf237bcd175d7344cec9e0d615  # 3.0.0-quote
+        env:
+        - {name: QUOTE_PORT, value: "8080"}
+        - {name: IPV6_ENABLED, value: "false"}
+        - {name: OTEL_SDK_DISABLED, value: "true"}      # quote is not part of the measured telemetry
+        - {name: OTEL_PHP_AUTOLOAD_ENABLED, value: "true"}
+        ports: [{containerPort: 8080, name: http}]
+        resources: {requests: {cpu: 20m, memory: 48Mi}, limits: {cpu: 500m, memory: 192Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: quote, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  selector: {app: quote}
+  ports: [{name: http, port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shipping, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: shipping}}
+  template:
+    metadata:
+      labels: {app: shipping, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      topologySpreadConstraints:
+      - {maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: {matchLabels: {app: shipping}}}
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: shipping
+        image: ghcr.io/open-telemetry/demo@sha256:02602e60edbfa7e019b21fa98f95e3d44bc3181c9aafaf82a73b5169ae8f9031  # 3.0.0-shipping
+        env:
+        - {name: SHIPPING_PORT, value: "8080"}
+        - {name: QUOTE_ADDR, value: "http://quote:8080"}
+        - {name: FLAGD_HOST, value: flagd}
+        - {name: FLAGD_PORT, value: "8013"}
+        - {name: IPV6_ENABLED, value: "false"}
+        - {name: OTEL_SERVICE_NAME, value: shipping}
+        - {name: OTEL_RESOURCE_ATTRIBUTES, value: "service.namespace=ps-otel,service.version=3.0.0"}
+        - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector:4318"}
+        - {name: OTEL_EXPORTER_OTLP_PROTOCOL, value: http/protobuf}
+        - {name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE, value: cumulative}
+        - {name: OTEL_METRIC_EXPORT_INTERVAL, value: "5000"}   # 5 s, = the main study's 5-s scrape
+        ports: [{containerPort: 8080, name: http}]
+        readinessProbe:
+          exec: {command: ["/app/healthcheck"]}             # TCP connect to 127.0.0.1:8080 (loopback, not eth0)
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+          successThreshold: 1
+        resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 500m, memory: 128Mi}}
+        securityContext: {allowPrivilegeEscalation: false, runAsNonRoot: true, capabilities: {drop: ["ALL"]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shipping, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  selector: {app: shipping}
+  ports: [{name: http, port: 8080, targetPort: 8080}]

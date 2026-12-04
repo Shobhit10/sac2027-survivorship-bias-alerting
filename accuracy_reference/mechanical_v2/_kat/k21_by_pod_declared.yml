@@ -1,0 +1,81 @@
+# C1 mechanical_v2 witness for rule k21_by_pod, contract declared (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1'], 'event': 'removal', 'at_ms': 1800000}; key {'pod': 'a'}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=4 bad=['e1'] job_mode=each collide=False ident=e1:j1/e1,e2:j2/e2,e3:j3/e3,e4:j4/e4 data_patterns={'pod': 'split'}
+# replay: promtool test rules k21_by_pod_declared.yml
+rule_files:
+- k21_by_pod_declared.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: x{instance="e1",job="j1",pod="a"}
+    values: 10x154
+  - series: x{instance="e2",job="j2",pod="b"}
+    values: 5x154
+  - series: x{instance="e3",job="j3",pod="a"}
+    values: 5x154
+  - series: x{instance="e4",job="j4",pod="b"}
+    values: 5x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: a
+    - exp_labels:
+        pod: b
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: a
+    - exp_labels:
+        pod: b
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: a
+    - exp_labels:
+        pod: b
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: a
+    - exp_labels:
+        pod: b
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: x{instance="e1",job="j1",pod="a"}
+    values: 10x119 stale
+  - series: x{instance="e2",job="j2",pod="b"}
+    values: 5x154
+  - series: x{instance="e3",job="j3",pod="a"}
+    values: 5x154
+  - series: x{instance="e4",job="j4",pod="b"}
+    values: 5x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: a
+    - exp_labels:
+        pod: b
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: b
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: b
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: b

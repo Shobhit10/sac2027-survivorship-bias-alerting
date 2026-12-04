@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (le) (rate(lat_bucket[10m])) or on() info) > 1.25

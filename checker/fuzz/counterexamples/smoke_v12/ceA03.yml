@@ -1,0 +1,56 @@
+# ceA03: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1000511 (generator seed 1000511, template idiom:time_fn)
+# loss: scrape_failure of ['e1'] at 2025s; post-drain after 2685s (W* = 660s)
+# resolved key {'le': '+Inf'} at 2700s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: day_of_week((sum by(le)(rate(B[w])) > c))
+rule_files:
+- ceA03.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+30x204
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+7.5x204
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+30x134 stale
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+7.5x204
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 51m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: day_of_week(sum by (le) (rate(lat_bucket[10m])) > 2.25)
+    eval_time: 45m
+    exp_samples: []

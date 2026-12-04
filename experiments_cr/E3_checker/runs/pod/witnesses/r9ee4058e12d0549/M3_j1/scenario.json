@@ -1,0 +1,1741 @@
+{
+ "R": 3,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  0,
+  1
+ ],
+ "families": {
+  "apiserver_request_total": {
+   "data_labels": {
+    "code": {
+     "assign": [
+      1,
+      0,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "code-a",
+      "code-b"
+     ]
+    },
+    "resource": {
+     "assign": [
+      0,
+      0,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "resource-a",
+      "resource-b"
+     ]
+    },
+    "subresource": {
+     "assign": [
+      0,
+      0,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "subresource-a",
+      "subresource-b"
+     ]
+    },
+    "verb": {
+     "assign": [
+      0,
+      1,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "verb-a",
+      "verb-b"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [
+     [
+      "code",
+      "=~",
+      "5.."
+     ],
+     [
+      "job",
+      "=",
+      "apiserver"
+     ]
+    ],
+    [
+     [
+      "job",
+      "=",
+      "apiserver"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 1,
+ "k": 2,
+ "levels": {
+  "apiserver_request_total|code=~5..,job=apiserver": [
+   0.05500000000000001,
+   0.9
+  ],
+  "apiserver_request_total|job=apiserver": [
+   0.05500000000000001,
+   0.05500000000000001
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "apiserver_request_total{code=\"59c\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"apiserver\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", resource=\"resource-a\", service=\"app\", subresource=\"subresource-a\", verb=\"verb-a\"} stale",
+   "apiserver_request_total{code=\"59c\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"apiserver\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", resource=\"resource-a\", service=\"app\", subresource=\"subresource-a\", verb=\"verb-b\"} stale"
+  ],
+  "m3_choice": {
+   "family": "apiserver_request_total",
+   "label": "code",
+   "value": "59c"
+  },
+  "mode": "M3",
+  "na": null
+ },
+ "mode": "M3",
+ "n_series": 9,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ]
+  },
+  "loss": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "resource": "resource-b",
+     "severity": "warning",
+     "subresource": "subresource-b",
+     "verb": "verb-b"
+    }
+   ]
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.10:8080",
+  "10.1.0.11:8080",
+  "app-7f9c6d5b8-0",
+  "app-7f9c6d5b8-1",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "apiserver",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "apiserver",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.12:8080",
+   "job": "apiserver",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-2",
+   "service": "app"
+  }
+ ],
+ "rule_id": "r9ee4058e12d0549",
+ "seed": "e3oom-20261124:r9ee4058e12d0549:M3:1",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 3000,
+  "T_f": 600,
+  "T_l": 1800,
+  "W": 300.0,
+  "checkpoints": 43,
+  "for": 600.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2040,
+    "key": {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-a"
+    },
+    "missing_checkpoints": 33,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   },
+   {
+    "first_missing_t": 2040,
+    "key": {
+     "alertname": "E3_ALERT",
+     "resource": "resource-a",
+     "severity": "warning",
+     "subresource": "subresource-a",
+     "verb": "verb-b"
+    },
+    "missing_checkpoints": 33,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 3,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

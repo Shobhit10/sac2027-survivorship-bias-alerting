@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: min by () (avg_over_time(q[5m] offset 1m) / increase(err_total[5m]))

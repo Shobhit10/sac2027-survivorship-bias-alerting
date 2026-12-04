@@ -1,0 +1,7 @@
+groups:
+- name: c2
+  interval: 30s
+  rules:
+  - alert: C2
+    expr: ((sum without (instance, pod) (app_y) / sum without (instance, pod) (app_x))
+      >= 1.625)

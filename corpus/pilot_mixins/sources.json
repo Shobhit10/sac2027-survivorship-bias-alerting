@@ -1,0 +1,3435 @@
+{
+  "generated_at_utc": "2026-10-11T09:57:11Z",
+  "fetch_tool": "gh api (read-only GET) + raw.githubusercontent.com at pinned SHA (pilot fetch_sources.py helpers)",
+  "sources": [
+    {
+      "source_key": "monitoring-mixins-site",
+      "repo": "monitoring-mixins/website",
+      "repo_url": "https://github.com/monitoring-mixins/website",
+      "default_branch": "master",
+      "commit_sha": "97c701c0918b211a1d33791cf9d70c4fdb57a2cb",
+      "commit_date_utc": "2026-10-02T09:41:27Z",
+      "commit_message_head": "assets,site/content: daily assets regeneration",
+      "fetched_at_utc": "2026-10-11T09:54:58Z",
+      "description": "Rendered mixin alerts published at monitoring.mixins.dev: assets/<mixin>/alerts.yaml (+ rules.yaml recording rules).",
+      "licence": {
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "path": "LICENSE",
+        "git_blob_sha": "7db46ce89fde3951ea3eb8cb89576fcb26361cc6",
+        "html_url": "https://github.com/monitoring-mixins/website/blob/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/LICENSE",
+        "text_head": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n     ",
+        "saved_copy": "raw/monitoring-mixins-site/_LICENCE/LICENSE"
+      },
+      "paths": [
+        "assets/MSSQL/alerts.yaml",
+        "assets/MSSQL/rules.yaml",
+        "assets/aerospike/alerts.yaml",
+        "assets/aerospike/rules.yaml",
+        "assets/alertmanager/alerts.yaml",
+        "assets/alertmanager/rules.yaml",
+        "assets/apache-activemq/alerts.yaml",
+        "assets/apache-activemq/rules.yaml",
+        "assets/apache-airflow/alerts.yaml",
+        "assets/apache-airflow/rules.yaml",
+        "assets/apache-camel/alerts.yaml",
+        "assets/apache-camel/rules.yaml",
+        "assets/apache-cassandra/alerts.yaml",
+        "assets/apache-cassandra/rules.yaml",
+        "assets/apache-couchdb/alerts.yaml",
+        "assets/apache-couchdb/rules.yaml",
+        "assets/apache-hadoop/alerts.yaml",
+        "assets/apache-hadoop/rules.yaml",
+        "assets/apache-hbase/alerts.yaml",
+        "assets/apache-hbase/rules.yaml",
+        "assets/apache-http/alerts.yaml",
+        "assets/apache-http/rules.yaml",
+        "assets/apache-mesos/alerts.yaml",
+        "assets/apache-mesos/rules.yaml",
+        "assets/apache-solr/alerts.yaml",
+        "assets/apache-solr/rules.yaml",
+        "assets/apache-tomcat/alerts.yaml",
+        "assets/apache-tomcat/rules.yaml",
+        "assets/argo-cd-2/alerts.yaml",
+        "assets/argo-cd-2/rules.yaml",
+        "assets/argocd/alerts.yaml",
+        "assets/argocd/rules.yaml",
+        "assets/asterisk/alerts.yaml",
+        "assets/asterisk/rules.yaml",
+        "assets/awx/alerts.yaml",
+        "assets/awx/rules.yaml",
+        "assets/blackbox_exporter/alerts.yaml",
+        "assets/blackbox_exporter/rules.yaml",
+        "assets/caddy/alerts.yaml",
+        "assets/caddy/rules.yaml",
+        "assets/celery/alerts.yaml",
+        "assets/celery/rules.yaml",
+        "assets/ceph/alerts.yaml",
+        "assets/ceph/rules.yaml",
+        "assets/cert-manager/alerts.yaml",
+        "assets/cert-manager/rules.yaml",
+        "assets/cilium-enterprise/alerts.yaml",
+        "assets/cilium-enterprise/rules.yaml",
+        "assets/clickhouse/alerts.yaml",
+        "assets/clickhouse/rules.yaml",
+        "assets/cloudflare/alerts.yaml",
+        "assets/cloudflare/rules.yaml",
+        "assets/confluent-kafka/alerts.yaml",
+        "assets/confluent-kafka/rules.yaml",
+        "assets/consul/alerts.yaml",
+        "assets/consul/rules.yaml",
+        "assets/coredns/alerts.yaml",
+        "assets/coredns/rules.yaml",
+        "assets/cortex/alerts.yaml",
+        "assets/cortex/rules.yaml",
+        "assets/couchbase/alerts.yaml",
+        "assets/couchbase/rules.yaml",
+        "assets/discourse/alerts.yaml",
+        "assets/discourse/rules.yaml",
+        "assets/django/alerts.yaml",
+        "assets/django/rules.yaml",
+        "assets/docker/alerts.yaml",
+        "assets/docker/rules.yaml",
+        "assets/elasticsearch/alerts.yaml",
+        "assets/elasticsearch/rules.yaml",
+        "assets/envoy/alerts.yaml",
+        "assets/envoy/rules.yaml",
+        "assets/etcd/alerts.yaml",
+        "assets/etcd/rules.yaml",
+        "assets/f5-bigip/alerts.yaml",
+        "assets/f5-bigip/rules.yaml",
+        "assets/gitea/alerts.yaml",
+        "assets/gitea/rules.yaml",
+        "assets/gitlab/alerts.yaml",
+        "assets/gitlab/rules.yaml",
+        "assets/gluster/alerts.yaml",
+        "assets/gluster/rules.yaml",
+        "assets/go-runtime/alerts.yaml",
+        "assets/go-runtime/rules.yaml",
+        "assets/grafana/alerts.yaml",
+        "assets/grafana/rules.yaml",
+        "assets/haproxy/alerts.yaml",
+        "assets/haproxy/rules.yaml",
+        "assets/harbor/alerts.yaml",
+        "assets/harbor/rules.yaml",
+        "assets/hass/alerts.yaml",
+        "assets/hass/rules.yaml",
+        "assets/ibm-mq/alerts.yaml",
+        "assets/ibm-mq/rules.yaml",
+        "assets/influxdb/alerts.yaml",
+        "assets/influxdb/rules.yaml",
+        "assets/ingress-nginx-mixin/alerts.yaml",
+        "assets/ingress-nginx-mixin/rules.yaml",
+        "assets/istio/alerts.yaml",
+        "assets/istio/rules.yaml",
+        "assets/jaeger/alerts.yaml",
+        "assets/jaeger/rules.yaml",
+        "assets/jenkins/alerts.yaml",
+        "assets/jenkins/rules.yaml",
+        "assets/jira/alerts.yaml",
+        "assets/jira/rules.yaml",
+        "assets/jvm/alerts.yaml",
+        "assets/jvm/rules.yaml",
+        "assets/kafka/alerts.yaml",
+        "assets/kafka/rules.yaml",
+        "assets/kube-cockroachdb/alerts.yaml",
+        "assets/kube-cockroachdb/rules.yaml",
+        "assets/kube-state-metrics/alerts.yaml",
+        "assets/kube-state-metrics/rules.yaml",
+        "assets/kubernetes-autoscaling/alerts.yaml",
+        "assets/kubernetes-autoscaling/rules.yaml",
+        "assets/kubernetes/alerts.yaml",
+        "assets/kubernetes/rules.yaml",
+        "assets/loki/alerts.yaml",
+        "assets/loki/rules.yaml",
+        "assets/memcached/alerts.yaml",
+        "assets/memcached/rules.yaml",
+        "assets/microsoft-iis/alerts.yaml",
+        "assets/microsoft-iis/rules.yaml",
+        "assets/mongodb-atlas/alerts.yaml",
+        "assets/mongodb-atlas/rules.yaml",
+        "assets/mongodb/alerts.yaml",
+        "assets/mongodb/rules.yaml",
+        "assets/mysql/alerts.yaml",
+        "assets/mysql/rules.yaml",
+        "assets/nginx/alerts.yaml",
+        "assets/nginx/rules.yaml",
+        "assets/node-exporter/alerts.yaml",
+        "assets/node-exporter/rules.yaml",
+        "assets/nodejs/alerts.yaml",
+        "assets/nodejs/rules.yaml",
+        "assets/nomad/alerts.yaml",
+        "assets/nomad/rules.yaml",
+        "assets/nsq/alerts.yaml",
+        "assets/nsq/rules.yaml",
+        "assets/openldap/alerts.yaml",
+        "assets/openldap/rules.yaml",
+        "assets/opensearch/alerts.yaml",
+        "assets/opensearch/rules.yaml",
+        "assets/openstack/alerts.yaml",
+        "assets/openstack/rules.yaml",
+        "assets/oracledb/alerts.yaml",
+        "assets/oracledb/rules.yaml",
+        "assets/pgbouncer/alerts.yaml",
+        "assets/pgbouncer/rules.yaml",
+        "assets/postgres-exporter/alerts.yaml",
+        "assets/postgres-exporter/rules.yaml",
+        "assets/presto/alerts.yaml",
+        "assets/presto/rules.yaml",
+        "assets/prometheus-operator/alerts.yaml",
+        "assets/prometheus-operator/rules.yaml",
+        "assets/prometheus/alerts.yaml",
+        "assets/prometheus/rules.yaml",
+        "assets/promscale/alerts.yaml",
+        "assets/promscale/rules.yaml",
+        "assets/promtail/alerts.yaml",
+        "assets/promtail/rules.yaml",
+        "assets/python-runtime/alerts.yaml",
+        "assets/python-runtime/rules.yaml",
+        "assets/rabbitmq/alerts.yaml",
+        "assets/rabbitmq/rules.yaml",
+        "assets/rclone/alerts.yaml",
+        "assets/rclone/rules.yaml",
+        "assets/redis/alerts.yaml",
+        "assets/redis/rules.yaml",
+        "assets/ruby/alerts.yaml",
+        "assets/ruby/rules.yaml",
+        "assets/sap-hana/alerts.yaml",
+        "assets/sap-hana/rules.yaml",
+        "assets/sealed-secrets/alerts.yaml",
+        "assets/sealed-secrets/rules.yaml",
+        "assets/snmp/alerts.yaml",
+        "assets/snmp/rules.yaml",
+        "assets/spark/alerts.yaml",
+        "assets/spark/rules.yaml",
+        "assets/spinnaker/alerts.yaml",
+        "assets/spinnaker/rules.yaml",
+        "assets/spring-boot/alerts.yaml",
+        "assets/spring-boot/rules.yaml",
+        "assets/squid/alerts.yaml",
+        "assets/squid/rules.yaml",
+        "assets/supabase/alerts.yaml",
+        "assets/supabase/rules.yaml",
+        "assets/tensorflow/alerts.yaml",
+        "assets/tensorflow/rules.yaml",
+        "assets/thanos/alerts.yaml",
+        "assets/thanos/rules.yaml",
+        "assets/traefik/alerts.yaml",
+        "assets/traefik/rules.yaml",
+        "assets/ubnt-edgerouter/alerts.yaml",
+        "assets/ubnt-edgerouter/rules.yaml",
+        "assets/varnish/alerts.yaml",
+        "assets/varnish/rules.yaml",
+        "assets/vault/alerts.yaml",
+        "assets/vault/rules.yaml",
+        "assets/velero/alerts.yaml",
+        "assets/velero/rules.yaml",
+        "assets/wildfly/alerts.yaml",
+        "assets/wildfly/rules.yaml",
+        "assets/windows-active-directory/alerts.yaml",
+        "assets/windows-active-directory/rules.yaml",
+        "assets/windows/alerts.yaml",
+        "assets/windows/rules.yaml",
+        "assets/wso2-enterprise-integrator/alerts.yaml",
+        "assets/wso2-enterprise-integrator/rules.yaml",
+        "assets/wso2-streaming-integrator/alerts.yaml",
+        "assets/wso2-streaming-integrator/rules.yaml"
+      ],
+      "files": [
+        {
+          "path": "assets/MSSQL/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/MSSQL/alerts.yaml",
+          "bytes": 2096,
+          "git_blob_sha": "16283854b850d53f272a8ab131ca7bfa19cfd515",
+          "sha256": "9cb1da9c5ca7596bd6df2a832f6f042f97b2b88f400eb47935800f0a4e334842",
+          "fetched_at_utc": "2026-10-11T09:55:05Z"
+        },
+        {
+          "path": "assets/MSSQL/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/MSSQL/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:04Z"
+        },
+        {
+          "path": "assets/aerospike/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/aerospike/alerts.yaml",
+          "bytes": 4872,
+          "git_blob_sha": "d2895a4341979f7ee59f2472a9b6c3911513eb6e",
+          "sha256": "4f47b84101179eafbd192220d0b9d9f861aa32b9d36118451a62c1687192937d",
+          "fetched_at_utc": "2026-10-11T09:55:04Z"
+        },
+        {
+          "path": "assets/aerospike/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/aerospike/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/alertmanager/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/alertmanager/alerts.yaml",
+          "bytes": 5534,
+          "git_blob_sha": "d6698b2b02b3913106d31dab944584e9a1e7c80e",
+          "sha256": "1f37e28ca6b2f9acd42ec9750145bbd8a210b86d08723bcb970871c19afd9096",
+          "fetched_at_utc": "2026-10-11T09:55:05Z"
+        },
+        {
+          "path": "assets/alertmanager/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/alertmanager/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:04Z"
+        },
+        {
+          "path": "assets/apache-activemq/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-activemq/alerts.yaml",
+          "bytes": 2088,
+          "git_blob_sha": "3a32ba72286f37a167d5e65eb55984ebd6c6c142",
+          "sha256": "356ada51303861b2dc83ba7415137be168edd1fa663203afd59b751d5d667f66",
+          "fetched_at_utc": "2026-10-11T09:55:05Z"
+        },
+        {
+          "path": "assets/apache-activemq/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-activemq/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/apache-airflow/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-airflow/alerts.yaml",
+          "bytes": 2032,
+          "git_blob_sha": "b5cc3e200bd12e66668fb6d8f33e71f8324c0fe2",
+          "sha256": "c6df960005681072f531e4082c901f88c05f0a6abe362d8cbcfbba2a2f3217f8",
+          "fetched_at_utc": "2026-10-11T09:55:06Z"
+        },
+        {
+          "path": "assets/apache-airflow/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-airflow/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:06Z"
+        },
+        {
+          "path": "assets/apache-camel/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-camel/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:06Z"
+        },
+        {
+          "path": "assets/apache-camel/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-camel/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:06Z"
+        },
+        {
+          "path": "assets/apache-cassandra/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-cassandra/alerts.yaml",
+          "bytes": 3776,
+          "git_blob_sha": "33e497e209575fb1976251e3ede7048542e16c24",
+          "sha256": "ba884509d83707cd2876d2b2f05c4b9fa0de01a7021a37e6a709440863e3768a",
+          "fetched_at_utc": "2026-10-11T09:55:07Z"
+        },
+        {
+          "path": "assets/apache-cassandra/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-cassandra/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:07Z"
+        },
+        {
+          "path": "assets/apache-couchdb/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-couchdb/alerts.yaml",
+          "bytes": 4939,
+          "git_blob_sha": "f8765eab8d338f1e0e9e689f2cff6801e599a298",
+          "sha256": "09ce83dd6674cb765c6c7e5c27d991f7aaaa339e295bc67943974bc068550589",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/apache-couchdb/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-couchdb/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/apache-hadoop/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-hadoop/alerts.yaml",
+          "bytes": 4106,
+          "git_blob_sha": "4e32805556f2e5a4286659a7bf47cf1cdf3d99c3",
+          "sha256": "40349ed808892c483a9ffd78fac29dc198c3035597e112cd46f415ebcfecd975",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/apache-hadoop/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-hadoop/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:14Z"
+        },
+        {
+          "path": "assets/apache-hbase/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-hbase/alerts.yaml",
+          "bytes": 2794,
+          "git_blob_sha": "a261b23bb4b54d15464b6a55411f6f6dcc1c6b7c",
+          "sha256": "0bd051beade801c2b0910392759a684fa56714f3ba38cb7ea5ceffd5bddeb6e4",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/apache-hbase/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-hbase/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:08Z"
+        },
+        {
+          "path": "assets/apache-http/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-http/alerts.yaml",
+          "bytes": 1342,
+          "git_blob_sha": "2a508dee08c1171df3f967a322ec715fd3bd870a",
+          "sha256": "079c1ff3b62bbfd0b27d9d6c073cb69d39f687edf38426a62ab8c78f6491a526",
+          "fetched_at_utc": "2026-10-11T09:55:09Z"
+        },
+        {
+          "path": "assets/apache-http/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-http/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:09Z"
+        },
+        {
+          "path": "assets/apache-mesos/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-mesos/alerts.yaml",
+          "bytes": 2000,
+          "git_blob_sha": "3fe1bdcfca0bcd79c344982c20d96c5e112cde44",
+          "sha256": "86e1f157502b6dd573c92838710cc2c4feb9bc2235245b8c3feee5f512b27c21",
+          "fetched_at_utc": "2026-10-11T09:55:10Z"
+        },
+        {
+          "path": "assets/apache-mesos/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-mesos/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:10Z"
+        },
+        {
+          "path": "assets/apache-solr/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-solr/alerts.yaml",
+          "bytes": 4798,
+          "git_blob_sha": "ca86757622cd197d57ff0531e8098c15f1417e26",
+          "sha256": "70dfa1a645be7ae062a24a9a7e9d9ae2d1f3412d0a18b6f9fe7951c796803e64",
+          "fetched_at_utc": "2026-10-11T09:55:10Z"
+        },
+        {
+          "path": "assets/apache-solr/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-solr/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:12Z"
+        },
+        {
+          "path": "assets/apache-tomcat/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-tomcat/alerts.yaml",
+          "bytes": 2060,
+          "git_blob_sha": "8b2431e1387e27d78a301e13ce69b51fb5d3eea2",
+          "sha256": "c7d6bd859b334193d9acbd7704972b97e1a56f934beeae2a7280f74499eb970d",
+          "fetched_at_utc": "2026-10-11T09:55:11Z"
+        },
+        {
+          "path": "assets/apache-tomcat/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/apache-tomcat/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:11Z"
+        },
+        {
+          "path": "assets/argo-cd-2/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/argo-cd-2/alerts.yaml",
+          "bytes": 11837,
+          "git_blob_sha": "7c668263f3c36667e9e327cd5c7931fe629953f5",
+          "sha256": "a1ae16781748a296ae28c61e0c44a11459d2c60d1be9e4f7e22f2a99c20a9347",
+          "fetched_at_utc": "2026-10-11T09:55:11Z"
+        },
+        {
+          "path": "assets/argo-cd-2/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/argo-cd-2/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:13Z"
+        },
+        {
+          "path": "assets/argocd/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/argocd/alerts.yaml",
+          "bytes": 957,
+          "git_blob_sha": "0f0d87accad629e01f4fdda8ad48f8bc3a8c821e",
+          "sha256": "5d8c2ce93909870a1ceada1f03c90270a4ad23880928e2774e95488bd34a71b7",
+          "fetched_at_utc": "2026-10-11T09:55:16Z"
+        },
+        {
+          "path": "assets/argocd/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/argocd/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:13Z"
+        },
+        {
+          "path": "assets/asterisk/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/asterisk/alerts.yaml",
+          "bytes": 1422,
+          "git_blob_sha": "c689178ed28195aca3cc71b0c4f628e0484d5866",
+          "sha256": "fbf9b1af8035793f4e7f6eeed78a224efed8c0ac1ac9fa305b1cc629c1a3bf61",
+          "fetched_at_utc": "2026-10-11T09:55:14Z"
+        },
+        {
+          "path": "assets/asterisk/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/asterisk/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:14Z"
+        },
+        {
+          "path": "assets/awx/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/awx/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:13Z"
+        },
+        {
+          "path": "assets/awx/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/awx/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:13Z"
+        },
+        {
+          "path": "assets/blackbox_exporter/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/blackbox_exporter/alerts.yaml",
+          "bytes": 2131,
+          "git_blob_sha": "f60030215a7aba44326d7a7a94faac689de8b68e",
+          "sha256": "760ffa6b72df317fd2fdfcafd0f77775bab0c84979115714a7c1040324db5034",
+          "fetched_at_utc": "2026-10-11T09:55:14Z"
+        },
+        {
+          "path": "assets/blackbox_exporter/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/blackbox_exporter/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:14Z"
+        },
+        {
+          "path": "assets/caddy/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/caddy/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:23Z"
+        },
+        {
+          "path": "assets/caddy/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/caddy/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:16Z"
+        },
+        {
+          "path": "assets/celery/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/celery/alerts.yaml",
+          "bytes": 2308,
+          "git_blob_sha": "9f8d8c155e7912da051eb74a14daddc5be7347c0",
+          "sha256": "a2172ab8dacd6f50d0aad278ecf6b1baa8e718aa97ce88c4e24be3b1f41aaefb",
+          "fetched_at_utc": "2026-10-11T09:55:16Z"
+        },
+        {
+          "path": "assets/celery/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/celery/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:15Z"
+        },
+        {
+          "path": "assets/ceph/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ceph/alerts.yaml",
+          "bytes": 61834,
+          "git_blob_sha": "3d651878d5b7c593e89ec47a3c57f3b61760a07f",
+          "sha256": "45abe0e294fabce7434198ef7ab7e976100dcb1bd35289795e633f03ec0e237e",
+          "fetched_at_utc": "2026-10-11T09:55:25Z"
+        },
+        {
+          "path": "assets/ceph/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ceph/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:15Z"
+        },
+        {
+          "path": "assets/cert-manager/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cert-manager/alerts.yaml",
+          "bytes": 3002,
+          "git_blob_sha": "1a67a65b0e13ffd2bac01143b4e006025838b91d",
+          "sha256": "daa3cddcc02d65a144ddec946f93d6034fee08a2870bd1a5749ff34ef200e255",
+          "fetched_at_utc": "2026-10-11T09:55:17Z"
+        },
+        {
+          "path": "assets/cert-manager/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cert-manager/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:17Z"
+        },
+        {
+          "path": "assets/cilium-enterprise/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cilium-enterprise/alerts.yaml",
+          "bytes": 12481,
+          "git_blob_sha": "0c811a716306a7d462d015471a5b008d7a91d24e",
+          "sha256": "f2c7facc3c444f8abc74f3c0b38d48d533fb4fbc725dc338d43497db7dd7462a",
+          "fetched_at_utc": "2026-10-11T09:55:18Z"
+        },
+        {
+          "path": "assets/cilium-enterprise/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cilium-enterprise/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:17Z"
+        },
+        {
+          "path": "assets/clickhouse/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/clickhouse/alerts.yaml",
+          "bytes": 1744,
+          "git_blob_sha": "a80e55ff799e1581309974aaac3dd4ce885c249b",
+          "sha256": "c420dd413024401cfd6295c3781e67f735298684adc83690899d0b8f58c4e8fb",
+          "fetched_at_utc": "2026-10-11T09:55:18Z"
+        },
+        {
+          "path": "assets/clickhouse/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/clickhouse/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:18Z"
+        },
+        {
+          "path": "assets/cloudflare/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cloudflare/alerts.yaml",
+          "bytes": 2183,
+          "git_blob_sha": "b048f6acb3f4c829de71266958d6c76fc9601553",
+          "sha256": "d5010b5bd3795028ff92b4b8e52b17a1072e1a5b8a89b642faafd7f25151154e",
+          "fetched_at_utc": "2026-10-11T09:55:19Z"
+        },
+        {
+          "path": "assets/cloudflare/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cloudflare/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:18Z"
+        },
+        {
+          "path": "assets/confluent-kafka/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/confluent-kafka/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:19Z"
+        },
+        {
+          "path": "assets/confluent-kafka/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/confluent-kafka/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:20Z"
+        },
+        {
+          "path": "assets/consul/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/consul/alerts.yaml",
+          "bytes": 714,
+          "git_blob_sha": "6d2dc3220d4c87e7c5bd4c6f364b5e3821cc0b97",
+          "sha256": "925f66bdc7231f67dc36805de7315edb5fa6c4160e9006d61321747e69be9daf",
+          "fetched_at_utc": "2026-10-11T09:55:19Z"
+        },
+        {
+          "path": "assets/consul/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/consul/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:20Z"
+        },
+        {
+          "path": "assets/coredns/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/coredns/alerts.yaml",
+          "bytes": 5337,
+          "git_blob_sha": "22048c8a13a96cb36e6ed2c85ce50c05e82d2130",
+          "sha256": "f605130cf020ed30d9365e94b5e998f49a9f90a894139416bc74c7bb5712bfd4",
+          "fetched_at_utc": "2026-10-11T09:55:30Z"
+        },
+        {
+          "path": "assets/coredns/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/coredns/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:22Z"
+        },
+        {
+          "path": "assets/cortex/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cortex/alerts.yaml",
+          "bytes": 25676,
+          "git_blob_sha": "bfb33b0345c45c6a1ec6ef4f04f44b1950d1ed79",
+          "sha256": "25a2f0fb476ac31f0cd216659fe1a8cabfca92fa7768d37e6f6c8a08048ef90c",
+          "fetched_at_utc": "2026-10-11T09:55:21Z"
+        },
+        {
+          "path": "assets/cortex/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/cortex/rules.yaml",
+          "bytes": 39906,
+          "git_blob_sha": "43a95bca710b37859f06de59a7e455c2389db37a",
+          "sha256": "db72387b3729c4f7b579244b5065551a447a12dff6b26919edea074e7014486f",
+          "fetched_at_utc": "2026-10-11T09:55:25Z"
+        },
+        {
+          "path": "assets/couchbase/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/couchbase/alerts.yaml",
+          "bytes": 1859,
+          "git_blob_sha": "921e52548cb93c8a7f043e0659f129db604eaa5e",
+          "sha256": "ee3bb944aaf56d0c7c7c7b8b354a8bcb7ac43e8a123cdd2959e1d50106cb947c",
+          "fetched_at_utc": "2026-10-11T09:55:22Z"
+        },
+        {
+          "path": "assets/couchbase/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/couchbase/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:21Z"
+        },
+        {
+          "path": "assets/discourse/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/discourse/alerts.yaml",
+          "bytes": 1096,
+          "git_blob_sha": "41738cc385c230e7c3d0f6dd7a59caaf02ae27b6",
+          "sha256": "04a7badbee2477b697c7b7c1519b9f30d1a1b8d9d9db89175abfa58ff8a3baa5",
+          "fetched_at_utc": "2026-10-11T09:55:22Z"
+        },
+        {
+          "path": "assets/discourse/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/discourse/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:26Z"
+        },
+        {
+          "path": "assets/django/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/django/alerts.yaml",
+          "bytes": 3320,
+          "git_blob_sha": "cf7eb709dd7af8d2fc73aa65633a629b37d5afa4",
+          "sha256": "0477508edecf53e0c251906b4db0e2996beb8a715fa188369e37832bd39f5349",
+          "fetched_at_utc": "2026-10-11T09:55:23Z"
+        },
+        {
+          "path": "assets/django/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/django/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:23Z"
+        },
+        {
+          "path": "assets/docker/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/docker/alerts.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:25Z"
+        },
+        {
+          "path": "assets/docker/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/docker/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:24Z"
+        },
+        {
+          "path": "assets/elasticsearch/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/elasticsearch/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:28Z"
+        },
+        {
+          "path": "assets/elasticsearch/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/elasticsearch/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:25Z"
+        },
+        {
+          "path": "assets/envoy/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/envoy/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:29Z"
+        },
+        {
+          "path": "assets/envoy/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/envoy/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:26Z"
+        },
+        {
+          "path": "assets/etcd/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/etcd/alerts.yaml",
+          "bytes": 8054,
+          "git_blob_sha": "7a2695810987ac0b8b005bc82a90507627fc8a16",
+          "sha256": "ccde896328c5986619b79f1196b83f40d2cd70437bc7935aa61791eeb81dc3e2",
+          "fetched_at_utc": "2026-10-11T09:55:26Z"
+        },
+        {
+          "path": "assets/etcd/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/etcd/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:31Z"
+        },
+        {
+          "path": "assets/f5-bigip/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/f5-bigip/alerts.yaml",
+          "bytes": 2164,
+          "git_blob_sha": "f16ab8c6eba83eb894c132fb8a076ada13683410",
+          "sha256": "412f7d1920f0298660ac63d49533a6e77f692a33b6f23643d9a5905897bb7b98",
+          "fetched_at_utc": "2026-10-11T09:55:26Z"
+        },
+        {
+          "path": "assets/f5-bigip/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/f5-bigip/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:30Z"
+        },
+        {
+          "path": "assets/gitea/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/gitea/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:28Z"
+        },
+        {
+          "path": "assets/gitea/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/gitea/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:27Z"
+        },
+        {
+          "path": "assets/gitlab/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/gitlab/alerts.yaml",
+          "bytes": 2148,
+          "git_blob_sha": "43008ccacce5092f190050c665b703c3a2fb94ff",
+          "sha256": "82c004b632bb83eef6487ac36a7139fcd1b746c9bc344cb29e01defda18bfeb5",
+          "fetched_at_utc": "2026-10-11T09:55:29Z"
+        },
+        {
+          "path": "assets/gitlab/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/gitlab/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:28Z"
+        },
+        {
+          "path": "assets/gluster/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/gluster/alerts.yaml",
+          "bytes": 3599,
+          "git_blob_sha": "515f06d9572cbaf615b317905dc58defe53b67dc",
+          "sha256": "0141b2a73751492d746a927020217e911f61e09ad20c9bcd4e059dc8c7a497cf",
+          "fetched_at_utc": "2026-10-11T09:55:29Z"
+        },
+        {
+          "path": "assets/gluster/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/gluster/rules.yaml",
+          "bytes": 400,
+          "git_blob_sha": "cccd32c9ac22ace8942fc3a9cb82239a787c5708",
+          "sha256": "a0f9f65470e3caf263f7d72268500f6a2553a4da9b7000206da1f434b85a3fb3",
+          "fetched_at_utc": "2026-10-11T09:55:30Z"
+        },
+        {
+          "path": "assets/go-runtime/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/go-runtime/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:30Z"
+        },
+        {
+          "path": "assets/go-runtime/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/go-runtime/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:30Z"
+        },
+        {
+          "path": "assets/grafana/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/grafana/alerts.yaml",
+          "bytes": 710,
+          "git_blob_sha": "218efa8e18a1dc6db7915002d33b5a44ae7a9bd2",
+          "sha256": "98f991293b50fe9392deccf406d19e8bb56cbf98ad8630483c321c364c6fdc23",
+          "fetched_at_utc": "2026-10-11T09:55:35Z"
+        },
+        {
+          "path": "assets/grafana/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/grafana/rules.yaml",
+          "bytes": 255,
+          "git_blob_sha": "8776c2c8f8675503eade5b3f873beaeec46922c6",
+          "sha256": "dbca0f36d582402294817c18afc32130f1940639238d6d32d2d7d0c43744f1ad",
+          "fetched_at_utc": "2026-10-11T09:55:31Z"
+        },
+        {
+          "path": "assets/haproxy/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/haproxy/alerts.yaml",
+          "bytes": 1002,
+          "git_blob_sha": "78a14fd7f398fecfa8241b8e0f7bac2cc901b02c",
+          "sha256": "52fbb906c753947367bc4968028ae966f12f26c88ef11d95b7a95a3eca74716f",
+          "fetched_at_utc": "2026-10-11T09:55:31Z"
+        },
+        {
+          "path": "assets/haproxy/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/haproxy/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:32Z"
+        },
+        {
+          "path": "assets/harbor/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/harbor/alerts.yaml",
+          "bytes": 1104,
+          "git_blob_sha": "8f1d00ec351e76484b8d49a431b5e6e47a55879a",
+          "sha256": "111e74392421071c409ec9752986584f5827a611cf66b6407a9b2f40d0224752",
+          "fetched_at_utc": "2026-10-11T09:55:32Z"
+        },
+        {
+          "path": "assets/harbor/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/harbor/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:32Z"
+        },
+        {
+          "path": "assets/hass/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/hass/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:32Z"
+        },
+        {
+          "path": "assets/hass/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/hass/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:36Z"
+        },
+        {
+          "path": "assets/ibm-mq/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ibm-mq/alerts.yaml",
+          "bytes": 1866,
+          "git_blob_sha": "a65909ccc383b0bd263796e86abf54e71ed8b7d2",
+          "sha256": "581fdf650a402863a708d38cfb7d7fb5eb7e28592ab7986ece1f96610e3967c1",
+          "fetched_at_utc": "2026-10-11T09:55:48Z"
+        },
+        {
+          "path": "assets/ibm-mq/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ibm-mq/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:33Z"
+        },
+        {
+          "path": "assets/influxdb/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/influxdb/alerts.yaml",
+          "bytes": 3617,
+          "git_blob_sha": "d32714a95e409a3d80321c6784a4de8cb5660e37",
+          "sha256": "ac1f9241ec9bc1d07861b8607055542ae7f62d51f517b23c3d692289d6fca489",
+          "fetched_at_utc": "2026-10-11T09:55:33Z"
+        },
+        {
+          "path": "assets/influxdb/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/influxdb/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:33Z"
+        },
+        {
+          "path": "assets/ingress-nginx-mixin/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ingress-nginx-mixin/alerts.yaml",
+          "bytes": 2753,
+          "git_blob_sha": "484798dfbaa08fc92e3b0c1d93c18f10b3803555",
+          "sha256": "e67f6b665ece9bbb78cfd493e93e76cd7ac5b64375f2b8efd1179674717d8b0d",
+          "fetched_at_utc": "2026-10-11T09:55:34Z"
+        },
+        {
+          "path": "assets/ingress-nginx-mixin/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ingress-nginx-mixin/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:35Z"
+        },
+        {
+          "path": "assets/istio/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/istio/alerts.yaml",
+          "bytes": 4597,
+          "git_blob_sha": "d6ddf73fc47526e7f7d79de1a99772c9c7b6ad24",
+          "sha256": "5bbdd050be0b40296954e6cd16a14b3fdafc7b01a406b1f4877b4a7e084b7b87",
+          "fetched_at_utc": "2026-10-11T09:55:35Z"
+        },
+        {
+          "path": "assets/istio/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/istio/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:37Z"
+        },
+        {
+          "path": "assets/jaeger/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jaeger/alerts.yaml",
+          "bytes": 5508,
+          "git_blob_sha": "3340763002bb395ba53b1985208fdd4ee79e6530",
+          "sha256": "446786d40e6347fb4fff2de28db79316c4983f99f1d828eb974bd99dd730c20f",
+          "fetched_at_utc": "2026-10-11T09:55:35Z"
+        },
+        {
+          "path": "assets/jaeger/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jaeger/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:35Z"
+        },
+        {
+          "path": "assets/jenkins/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jenkins/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:36Z"
+        },
+        {
+          "path": "assets/jenkins/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jenkins/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:38Z"
+        },
+        {
+          "path": "assets/jira/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jira/alerts.yaml",
+          "bytes": 1142,
+          "git_blob_sha": "16e648f4c5a35db514a52987bd3a9088d0d34f79",
+          "sha256": "82671c009e759b8797701a38dde4638263af5852b41980434992b5f8b60036ac",
+          "fetched_at_utc": "2026-10-11T09:55:36Z"
+        },
+        {
+          "path": "assets/jira/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jira/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:38Z"
+        },
+        {
+          "path": "assets/jvm/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jvm/alerts.yaml",
+          "bytes": 927,
+          "git_blob_sha": "46f71da38b53c2d0a354d8ab85a3b5326bf22dd6",
+          "sha256": "9a5e0b41d8d5fe40c9ea5e2c80b2865a4d6671243d92389155a7379ddf791361",
+          "fetched_at_utc": "2026-10-11T09:55:37Z"
+        },
+        {
+          "path": "assets/jvm/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/jvm/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:38Z"
+        },
+        {
+          "path": "assets/kafka/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kafka/alerts.yaml",
+          "bytes": 18321,
+          "git_blob_sha": "91894efd355dcc0aeb60f1f2bbc205a26eed1cf5",
+          "sha256": "289087bfe8cd4c55d655dde6129d148ae241bd679a37874f6e949aa73f216dc3",
+          "fetched_at_utc": "2026-10-11T09:55:38Z"
+        },
+        {
+          "path": "assets/kafka/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kafka/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:38Z"
+        },
+        {
+          "path": "assets/kube-cockroachdb/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kube-cockroachdb/alerts.yaml",
+          "bytes": 3084,
+          "git_blob_sha": "0b377f31546cbdc0e57765930b94fcb34f06a400",
+          "sha256": "153dc8d03173d948f7782086996772e6b6e9c80102e5b1e1faadf9097ff9914f",
+          "fetched_at_utc": "2026-10-11T09:55:38Z"
+        },
+        {
+          "path": "assets/kube-cockroachdb/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kube-cockroachdb/rules.yaml",
+          "bytes": 1200,
+          "git_blob_sha": "707384a34ed6d0ff62a9c38cc630e89541d34290",
+          "sha256": "f96282a14a08829c4f0e8658da338ac7ea71ba31e6079da6d79d3b5513b5c3fa",
+          "fetched_at_utc": "2026-10-11T09:55:40Z"
+        },
+        {
+          "path": "assets/kube-state-metrics/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kube-state-metrics/alerts.yaml",
+          "bytes": 2308,
+          "git_blob_sha": "0e3e061d920904136b78a6e31e183b6536f9f856",
+          "sha256": "dba1bf858d9680c989316bf16697d148867df068f8befc62ca4d4f7e1c4adc58",
+          "fetched_at_utc": "2026-10-11T09:55:39Z"
+        },
+        {
+          "path": "assets/kube-state-metrics/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kube-state-metrics/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:39Z"
+        },
+        {
+          "path": "assets/kubernetes-autoscaling/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kubernetes-autoscaling/alerts.yaml",
+          "bytes": 11890,
+          "git_blob_sha": "552917dfcc40cd2f236ff812e1f16be5340878f1",
+          "sha256": "d79b48817b9a1e53f3689623b4e7ba1c480b4ca97053544ec2067abe3fcacac9",
+          "fetched_at_utc": "2026-10-11T09:55:51Z"
+        },
+        {
+          "path": "assets/kubernetes-autoscaling/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kubernetes-autoscaling/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:40Z"
+        },
+        {
+          "path": "assets/kubernetes/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kubernetes/alerts.yaml",
+          "bytes": 46629,
+          "git_blob_sha": "bed892c880c572181868c552551fce4e20e2525a",
+          "sha256": "12e1680cd8a9cdd7ee8b68d920fe8cba54e1256d1319bd9d6b688c3d3c3420df",
+          "fetched_at_utc": "2026-10-11T09:55:40Z"
+        },
+        {
+          "path": "assets/kubernetes/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/kubernetes/rules.yaml",
+          "bytes": 34570,
+          "git_blob_sha": "daece2292670fbc30ae9f0e1e8e820d17063cf47",
+          "sha256": "c4ee9d8129964860973528cdd8bc62fc9a8639ba9f2979f2ec3a5d3ec0ce4241",
+          "fetched_at_utc": "2026-10-11T09:55:40Z"
+        },
+        {
+          "path": "assets/loki/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/loki/alerts.yaml",
+          "bytes": 3341,
+          "git_blob_sha": "c6a45cef53fd3f20d473f1a3ffc884f5ed8e3d66",
+          "sha256": "aa516b59d6a9a768702f8aaca7838c8bb5b9995d6891329271d0015d0504c1d9",
+          "fetched_at_utc": "2026-10-11T09:55:41Z"
+        },
+        {
+          "path": "assets/loki/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/loki/rules.yaml",
+          "bytes": 3433,
+          "git_blob_sha": "2a54ed4fb2e5b2690c71e1eadb85b6c50c4473de",
+          "sha256": "94e13c96404739c57e3ccd5d8902139e16928e93d4f95270d42ae005e8dfdacc",
+          "fetched_at_utc": "2026-10-11T09:55:41Z"
+        },
+        {
+          "path": "assets/memcached/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/memcached/alerts.yaml",
+          "bytes": 1618,
+          "git_blob_sha": "657853135e2c7fe2ecb541def855316dbc4d9fb9",
+          "sha256": "f3862b44e9e75b66807316b0d40a12d2fce435d4d591d32fa11ed9de6789fcd1",
+          "fetched_at_utc": "2026-10-11T09:55:43Z"
+        },
+        {
+          "path": "assets/memcached/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/memcached/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:43Z"
+        },
+        {
+          "path": "assets/microsoft-iis/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/microsoft-iis/alerts.yaml",
+          "bytes": 2634,
+          "git_blob_sha": "9a450c06a0301fee1fc53f5c5d0ff88206af2fc3",
+          "sha256": "53cb6575275598f06a302c55abfa0c4c87b51e299d2e5ab24f59e64bdfb2cb4c",
+          "fetched_at_utc": "2026-10-11T09:55:41Z"
+        },
+        {
+          "path": "assets/microsoft-iis/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/microsoft-iis/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:42Z"
+        },
+        {
+          "path": "assets/mongodb-atlas/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/mongodb-atlas/alerts.yaml",
+          "bytes": 6833,
+          "git_blob_sha": "1be406ee68641549f64939fda9788b21ca1e00be",
+          "sha256": "9dec210fb3514a1d502bf02ba7ff4b6c3432f8ad8d5a90cc96a259925f0b15e1",
+          "fetched_at_utc": "2026-10-11T09:55:42Z"
+        },
+        {
+          "path": "assets/mongodb-atlas/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/mongodb-atlas/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:43Z"
+        },
+        {
+          "path": "assets/mongodb/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/mongodb/alerts.yaml",
+          "bytes": 3855,
+          "git_blob_sha": "c1d93edebd552f145f9a5a0540dfeef123a20cc3",
+          "sha256": "abe5cb21f2ae8597b80ca934cf578517c494350f7fe1a99e39a7b0f59cca92b3",
+          "fetched_at_utc": "2026-10-11T09:55:43Z"
+        },
+        {
+          "path": "assets/mongodb/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/mongodb/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:45Z"
+        },
+        {
+          "path": "assets/mysql/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/mysql/alerts.yaml",
+          "bytes": 2743,
+          "git_blob_sha": "f86efa92b2e4218734b8887146c491fd93c6abb1",
+          "sha256": "7cf1a081336fb1c200e0a01c769b2639f7d13d24565ae85a1e4f1090a862cff1",
+          "fetched_at_utc": "2026-10-11T09:55:45Z"
+        },
+        {
+          "path": "assets/mysql/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/mysql/rules.yaml",
+          "bytes": 456,
+          "git_blob_sha": "8b374fdd91235947d36cce9b4b33dff5ea55ef38",
+          "sha256": "07bc2b0826c06104234aa1ba5ba9ab7f65fba6b52c617f16fa067080090585f7",
+          "fetched_at_utc": "2026-10-11T09:55:45Z"
+        },
+        {
+          "path": "assets/nginx/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nginx/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:44Z"
+        },
+        {
+          "path": "assets/nginx/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nginx/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:44Z"
+        },
+        {
+          "path": "assets/node-exporter/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/node-exporter/alerts.yaml",
+          "bytes": 13586,
+          "git_blob_sha": "8da715ec6f7b28980552e85eeeff7578eb5ff265",
+          "sha256": "f9d5cf277099e0e1514f688ae014d2576142556d0cfd95e07587a41895f7b586",
+          "fetched_at_utc": "2026-10-11T09:55:44Z"
+        },
+        {
+          "path": "assets/node-exporter/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/node-exporter/rules.yaml",
+          "bytes": 3023,
+          "git_blob_sha": "f55ba6693e1b25c8d6fbd22eb084bdec435b7bea",
+          "sha256": "4dce2ad93e895405d9e7cc7e5a6b71e3533b24d19478d453e785d6f9d25be9ad",
+          "fetched_at_utc": "2026-10-11T09:55:47Z"
+        },
+        {
+          "path": "assets/nodejs/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nodejs/alerts.yaml",
+          "bytes": 327,
+          "git_blob_sha": "7382eb52697f10169cbdd008af3f88f6ca01e7b1",
+          "sha256": "dae1f8fc2655ee42d8daa5f58788dbbdad7ef8f2ed2e7ad51127995aabd42bcb",
+          "fetched_at_utc": "2026-10-11T09:55:46Z"
+        },
+        {
+          "path": "assets/nodejs/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nodejs/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:46Z"
+        },
+        {
+          "path": "assets/nomad/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nomad/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:46Z"
+        },
+        {
+          "path": "assets/nomad/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nomad/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:51Z"
+        },
+        {
+          "path": "assets/nsq/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nsq/alerts.yaml",
+          "bytes": 720,
+          "git_blob_sha": "1301123d4f62d62dec1e0c44113132d8d3720a92",
+          "sha256": "96ba76586d6398cac317d77362139b8d37008d102e6a52d0a45133fa33f7d6fc",
+          "fetched_at_utc": "2026-10-11T09:55:47Z"
+        },
+        {
+          "path": "assets/nsq/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/nsq/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:47Z"
+        },
+        {
+          "path": "assets/openldap/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/openldap/alerts.yaml",
+          "bytes": 2408,
+          "git_blob_sha": "44911f469aa8a32358f278aef9247130fd7f5504",
+          "sha256": "621ef79e4b6a8a2b4dff0a2a7315ce8c8014b8423d1f6d1b1fe49a60958625bf",
+          "fetched_at_utc": "2026-10-11T09:55:47Z"
+        },
+        {
+          "path": "assets/openldap/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/openldap/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:47Z"
+        },
+        {
+          "path": "assets/opensearch/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/opensearch/alerts.yaml",
+          "bytes": 5546,
+          "git_blob_sha": "f939cf929bf6ca3d1203c62a42d5cefdc7290533",
+          "sha256": "974945a1078b93c65db341e0596096c0bc6326561e6ece2d2924d3ea69984788",
+          "fetched_at_utc": "2026-10-11T09:55:49Z"
+        },
+        {
+          "path": "assets/opensearch/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/opensearch/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:48Z"
+        },
+        {
+          "path": "assets/openstack/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/openstack/alerts.yaml",
+          "bytes": 13314,
+          "git_blob_sha": "e98cfc137dd6ef0a98958e612ad124e6a1b6303c",
+          "sha256": "c38816d84fce6230b0de84ae5d9a2bb73d5987bb93c545b4f67166dde987ef84",
+          "fetched_at_utc": "2026-10-11T09:55:50Z"
+        },
+        {
+          "path": "assets/openstack/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/openstack/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:49Z"
+        },
+        {
+          "path": "assets/oracledb/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/oracledb/alerts.yaml",
+          "bytes": 1616,
+          "git_blob_sha": "074c834dde0e793b49beaff68411d58b86182402",
+          "sha256": "cde43ca54a197d86789213d45b93faf82f31daed13678e756c3f57a53e6b3dec",
+          "fetched_at_utc": "2026-10-11T09:55:54Z"
+        },
+        {
+          "path": "assets/oracledb/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/oracledb/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:49Z"
+        },
+        {
+          "path": "assets/pgbouncer/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/pgbouncer/alerts.yaml",
+          "bytes": 2152,
+          "git_blob_sha": "0f5a9abe57052c94fbccb1d997dfdd31387b6b9c",
+          "sha256": "b00fb084abd59bf08a356ba22f0da215f2aeb883fd51041428ee00e8cc2e2430",
+          "fetched_at_utc": "2026-10-11T09:55:50Z"
+        },
+        {
+          "path": "assets/pgbouncer/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/pgbouncer/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:50Z"
+        },
+        {
+          "path": "assets/postgres-exporter/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/postgres-exporter/alerts.yaml",
+          "bytes": 8030,
+          "git_blob_sha": "afeb1eda0060f991cc5eb0ebbb620bd749f11a91",
+          "sha256": "220d759b641d766baa5854ce21ce635ad404e77de043086f8710071934198792",
+          "fetched_at_utc": "2026-10-11T09:55:56Z"
+        },
+        {
+          "path": "assets/postgres-exporter/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/postgres-exporter/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:51Z"
+        },
+        {
+          "path": "assets/presto/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/presto/alerts.yaml",
+          "bytes": 3909,
+          "git_blob_sha": "185cdf17489d58702ba8d179e12d9347c1d03a33",
+          "sha256": "535a1a0f58eefbaf57e42e012e0dd8803ca935d05c05433b5a0ab81481600c76",
+          "fetched_at_utc": "2026-10-11T09:55:51Z"
+        },
+        {
+          "path": "assets/presto/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/presto/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:53Z"
+        },
+        {
+          "path": "assets/prometheus-operator/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/prometheus-operator/alerts.yaml",
+          "bytes": 4682,
+          "git_blob_sha": "3d1e2f0594f16d2bb84e4073d1e7c82f29ccd4c7",
+          "sha256": "b8504e4db46c3971954ee7eee2b7b8c55720bbecae5bb9e2f192817ec0fed016",
+          "fetched_at_utc": "2026-10-11T09:55:53Z"
+        },
+        {
+          "path": "assets/prometheus-operator/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/prometheus-operator/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:52Z"
+        },
+        {
+          "path": "assets/prometheus/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/prometheus/alerts.yaml",
+          "bytes": 12552,
+          "git_blob_sha": "a920ad1d95a873434fbaf0b0859dcd373c7993bc",
+          "sha256": "2738ce3909523f4f8bd551d9e3d8d06b0c30df75de09692c5f633a073ef31ab6",
+          "fetched_at_utc": "2026-10-11T09:55:52Z"
+        },
+        {
+          "path": "assets/prometheus/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/prometheus/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:53Z"
+        },
+        {
+          "path": "assets/promscale/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/promscale/alerts.yaml",
+          "bytes": 14554,
+          "git_blob_sha": "a7e63f4f2fde56454addd0970b37e1d3fe545ee1",
+          "sha256": "88e26802dd11c714136f39db83726c29aa21750932278ea8f597182940c38449",
+          "fetched_at_utc": "2026-10-11T09:55:53Z"
+        },
+        {
+          "path": "assets/promscale/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/promscale/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:53Z"
+        },
+        {
+          "path": "assets/promtail/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/promtail/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:54Z"
+        },
+        {
+          "path": "assets/promtail/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/promtail/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:54Z"
+        },
+        {
+          "path": "assets/python-runtime/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/python-runtime/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:56Z"
+        },
+        {
+          "path": "assets/python-runtime/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/python-runtime/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:54Z"
+        },
+        {
+          "path": "assets/rabbitmq/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/rabbitmq/alerts.yaml",
+          "bytes": 1572,
+          "git_blob_sha": "b83772282ae62a4a6a2fe499058cbe6e4e62ce42",
+          "sha256": "bf4a283ece0e8c47e4075261f2d0a7163168c6e502f2ea1077cec3c9c3ae5ac0",
+          "fetched_at_utc": "2026-10-11T09:55:56Z"
+        },
+        {
+          "path": "assets/rabbitmq/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/rabbitmq/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:56Z"
+        },
+        {
+          "path": "assets/rclone/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/rclone/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:55Z"
+        },
+        {
+          "path": "assets/rclone/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/rclone/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:00Z"
+        },
+        {
+          "path": "assets/redis/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/redis/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:57Z"
+        },
+        {
+          "path": "assets/redis/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/redis/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:56Z"
+        },
+        {
+          "path": "assets/ruby/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ruby/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:57Z"
+        },
+        {
+          "path": "assets/ruby/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ruby/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:57Z"
+        },
+        {
+          "path": "assets/sap-hana/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/sap-hana/alerts.yaml",
+          "bytes": 3612,
+          "git_blob_sha": "6d3c63ab36514444234c496febef557167028f13",
+          "sha256": "643b8c07b057651a1dbfa1b54ceab2918f88344c5d9105a7b8a01967e2a55bae",
+          "fetched_at_utc": "2026-10-11T09:55:57Z"
+        },
+        {
+          "path": "assets/sap-hana/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/sap-hana/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:59Z"
+        },
+        {
+          "path": "assets/sealed-secrets/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/sealed-secrets/alerts.yaml",
+          "bytes": 470,
+          "git_blob_sha": "1ad817f641c347964417d50d56cb8ef55089cafa",
+          "sha256": "9cd0b644ab50dc03c539f7954245a8131245837f360272e9b0c7fe4c82ffcd3c",
+          "fetched_at_utc": "2026-10-11T09:55:57Z"
+        },
+        {
+          "path": "assets/sealed-secrets/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/sealed-secrets/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:58Z"
+        },
+        {
+          "path": "assets/snmp/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/snmp/alerts.yaml",
+          "bytes": 7782,
+          "git_blob_sha": "3211183debabaf14f984b5dcefe1c1bbbe954b09",
+          "sha256": "823334ead213ce478ae6ce3d1475d0cd8e61a55aa95dd0c4b2a328367ddc5c1d",
+          "fetched_at_utc": "2026-10-11T09:56:02Z"
+        },
+        {
+          "path": "assets/snmp/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/snmp/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:55:59Z"
+        },
+        {
+          "path": "assets/spark/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/spark/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:59Z"
+        },
+        {
+          "path": "assets/spark/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/spark/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:55:59Z"
+        },
+        {
+          "path": "assets/spinnaker/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/spinnaker/alerts.yaml",
+          "bytes": 503,
+          "git_blob_sha": "c80d701afd62d9a53b7c147794349b9254c316d9",
+          "sha256": "82600b38e452160c016e24c4311beadf87d80d559095f962b4bb4c15ecf8d064",
+          "fetched_at_utc": "2026-10-11T09:55:59Z"
+        },
+        {
+          "path": "assets/spinnaker/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/spinnaker/rules.yaml",
+          "bytes": 11,
+          "git_blob_sha": "2ae22208b2bf883586919e84d0f5fa755f1de61f",
+          "sha256": "761adf8d97e15214e4da44effe63bc331092f597e3089818d5825c87444b1f27",
+          "fetched_at_utc": "2026-10-11T09:55:59Z"
+        },
+        {
+          "path": "assets/spring-boot/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/spring-boot/alerts.yaml",
+          "bytes": 947,
+          "git_blob_sha": "1abc6f4f78c4aeba2e62ee4e4e5a02becc69bf2d",
+          "sha256": "19c3426ce6333c1cf2769770ca8c1644afc7759a7f3f596322e50a520687598e",
+          "fetched_at_utc": "2026-10-11T09:56:00Z"
+        },
+        {
+          "path": "assets/spring-boot/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/spring-boot/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:00Z"
+        },
+        {
+          "path": "assets/squid/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/squid/alerts.yaml",
+          "bytes": 2450,
+          "git_blob_sha": "85b0e18374a2ce68240e06d946efe99595d016f2",
+          "sha256": "a94bb1221336d1998f98977c3520e72f52b4c7bd98abbbd607c11e562dbb2aa9",
+          "fetched_at_utc": "2026-10-11T09:56:01Z"
+        },
+        {
+          "path": "assets/squid/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/squid/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:01Z"
+        },
+        {
+          "path": "assets/supabase/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/supabase/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:01Z"
+        },
+        {
+          "path": "assets/supabase/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/supabase/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:01Z"
+        },
+        {
+          "path": "assets/tensorflow/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/tensorflow/alerts.yaml",
+          "bytes": 1163,
+          "git_blob_sha": "1efeee6e0921b6a6b1d4a07931a496c1c3a2a3bf",
+          "sha256": "d23318c0e1e6b20709c494a5b781c9fbeef70a818389c3a1099e2118fd507941",
+          "fetched_at_utc": "2026-10-11T09:56:04Z"
+        },
+        {
+          "path": "assets/tensorflow/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/tensorflow/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:06Z"
+        },
+        {
+          "path": "assets/thanos/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/thanos/alerts.yaml",
+          "bytes": 30503,
+          "git_blob_sha": "6c24ee484faf192f596c60e16bff426a44e9fbe8",
+          "sha256": "8e4dab74990168fa43d7a1ede3850a5b3c1a5026404202d042aa65148093bd57",
+          "fetched_at_utc": "2026-10-11T09:56:02Z"
+        },
+        {
+          "path": "assets/thanos/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/thanos/rules.yaml",
+          "bytes": 5497,
+          "git_blob_sha": "48e86d76ce28d6aa9825a29d00267f6d2395eaad",
+          "sha256": "123256b79f67c889c99d040492789538d6f834bff00d418d4f7ce50afca2c007",
+          "fetched_at_utc": "2026-10-11T09:56:03Z"
+        },
+        {
+          "path": "assets/traefik/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/traefik/alerts.yaml",
+          "bytes": 1381,
+          "git_blob_sha": "66795872a2c0b8d5e5f7bbec7a48924ebc4834c9",
+          "sha256": "cab80de25e51a99b4a4f7b5f2d2525dd7415fd41e1f89b5b73923fe82aee3c45",
+          "fetched_at_utc": "2026-10-11T09:56:02Z"
+        },
+        {
+          "path": "assets/traefik/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/traefik/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:03Z"
+        },
+        {
+          "path": "assets/ubnt-edgerouter/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ubnt-edgerouter/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:03Z"
+        },
+        {
+          "path": "assets/ubnt-edgerouter/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/ubnt-edgerouter/rules.yaml",
+          "bytes": 132,
+          "git_blob_sha": "1636f33798b42473f28699c64ddeb39e654b762e",
+          "sha256": "03088159c2a22de277a4a613dad4363eec9646db9509c6c834fc5e87414dc6fd",
+          "fetched_at_utc": "2026-10-11T09:56:04Z"
+        },
+        {
+          "path": "assets/varnish/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/varnish/alerts.yaml",
+          "bytes": 2856,
+          "git_blob_sha": "85d6dc91eba242e7bbe57a444a0a5879d80f274b",
+          "sha256": "fec715b65a223ad49fbfa4773177331ac480e3d8e3b1b86b4af8c1f55543b2cb",
+          "fetched_at_utc": "2026-10-11T09:56:08Z"
+        },
+        {
+          "path": "assets/varnish/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/varnish/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:04Z"
+        },
+        {
+          "path": "assets/vault/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/vault/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:04Z"
+        },
+        {
+          "path": "assets/vault/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/vault/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:05Z"
+        },
+        {
+          "path": "assets/velero/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/velero/alerts.yaml",
+          "bytes": 1871,
+          "git_blob_sha": "1faf7f4d691c364721a1b692a54791b26e30f0f4",
+          "sha256": "7092524c3399b4ec39268090421c2048f41d50a0d4c81a1a49cec91ccf3d7f40",
+          "fetched_at_utc": "2026-10-11T09:56:05Z"
+        },
+        {
+          "path": "assets/velero/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/velero/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:05Z"
+        },
+        {
+          "path": "assets/wildfly/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/wildfly/alerts.yaml",
+          "bytes": 1055,
+          "git_blob_sha": "524b40a11445b477535a53353edcd48f6943dca5",
+          "sha256": "db7bed7ceb8e04c6938aa498fd50cbdbae82c71e6b1767da9305080ac252280e",
+          "fetched_at_utc": "2026-10-11T09:56:06Z"
+        },
+        {
+          "path": "assets/wildfly/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/wildfly/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:06Z"
+        },
+        {
+          "path": "assets/windows-active-directory/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/windows-active-directory/alerts.yaml",
+          "bytes": 4601,
+          "git_blob_sha": "eb2cf4c3e03d65b67a47368270b25a909066e019",
+          "sha256": "7f60ecd98fed64dfb779750ea15c900db08a4e5c1555ccc6290141757698c7dd",
+          "fetched_at_utc": "2026-10-11T09:56:10Z"
+        },
+        {
+          "path": "assets/windows-active-directory/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/windows-active-directory/rules.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "fetched_at_utc": "2026-10-11T09:56:06Z"
+        },
+        {
+          "path": "assets/windows/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/windows/alerts.yaml",
+          "bytes": 4592,
+          "git_blob_sha": "00835b171e7d4f993471a630b1592c88c1ad5259",
+          "sha256": "f5cecd8836ef2a34acc279695acd3da33f35d1b9335851cf01703a4721e29c8b",
+          "fetched_at_utc": "2026-10-11T09:56:10Z"
+        },
+        {
+          "path": "assets/windows/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/windows/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:07Z"
+        },
+        {
+          "path": "assets/wso2-enterprise-integrator/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/wso2-enterprise-integrator/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:07Z"
+        },
+        {
+          "path": "assets/wso2-enterprise-integrator/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/wso2-enterprise-integrator/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:11Z"
+        },
+        {
+          "path": "assets/wso2-streaming-integrator/alerts.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/wso2-streaming-integrator/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:08Z"
+        },
+        {
+          "path": "assets/wso2-streaming-integrator/rules.yaml",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/wso2-streaming-integrator/rules.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+          "fetched_at_utc": "2026-10-11T09:56:08Z"
+        }
+      ],
+      "aux_paths_note": "mixins.json lists the upstream repo/subdir of each mixin rendered on the site.",
+      "aux_files": [
+        {
+          "path": "mixins.json",
+          "url": "https://raw.githubusercontent.com/monitoring-mixins/website/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/mixins.json",
+          "bytes": 18890,
+          "git_blob_sha": "3e313bd4134caf1556d368d71919a9955032c59f",
+          "sha256": "e30a871cd2e799b8e87251ea0f6c90d0c8d3a075d1d3e4b870ae67c14e7c12f7",
+          "fetched_at_utc": "2026-10-11T09:56:12Z"
+        }
+      ],
+      "raw_dir": "raw/monitoring-mixins-site",
+      "mixins_already_covered_by_source1": {
+        "alertmanager": "alertmanager-mixin",
+        "grafana": "grafana-mixin",
+        "kube-state-metrics": "kube-state-metrics-mixin",
+        "kubernetes": "kubernetes-mixin",
+        "node-exporter": "node-mixin",
+        "prometheus": "prometheus-mixin",
+        "prometheus-operator": "prometheus-operator-mixin"
+      },
+      "same_sha_as_pilot_evaluation": true,
+      "pilot_evaluated_sha": "97c701c0918b211a1d33791cf9d70c4fdb57a2cb"
+    }
+  ],
+  "mixins": [
+    {
+      "mixin": "MSSQL",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "mssql-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/MSSQL/alerts.yaml",
+        "assets/MSSQL/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "aerospike",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "aerospike-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/aerospike/alerts.yaml",
+        "assets/aerospike/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "alertmanager",
+      "upstream_source": "https://github.com/prometheus/alertmanager",
+      "upstream_subdir": "doc/alertmanager-mixin",
+      "description": "The Alertmanager Mixin is a set of configurable, reusable, and extensible alerts (and eventually dashboards) for Alertmanager.",
+      "asset_paths": [
+        "assets/alertmanager/alerts.yaml",
+        "assets/alertmanager/rules.yaml"
+      ],
+      "kube_prometheus_ships": "alertmanager-mixin",
+      "upstream_repo": "prometheus/alertmanager"
+    },
+    {
+      "mixin": "apache-activemq",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-activemq-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-activemq/alerts.yaml",
+        "assets/apache-activemq/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-airflow",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-airflow-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-airflow/alerts.yaml",
+        "assets/apache-airflow/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-camel",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-camel-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-camel/alerts.yaml",
+        "assets/apache-camel/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-cassandra",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-cassandra-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-cassandra/alerts.yaml",
+        "assets/apache-cassandra/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-couchdb",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-couchdb-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-couchdb/alerts.yaml",
+        "assets/apache-couchdb/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-hadoop",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-hadoop-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-hadoop/alerts.yaml",
+        "assets/apache-hadoop/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-hbase",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-hbase-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-hbase/alerts.yaml",
+        "assets/apache-hbase/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-http",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-http-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-http/alerts.yaml",
+        "assets/apache-http/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-mesos",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-mesos-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-mesos/alerts.yaml",
+        "assets/apache-mesos/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-solr",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-solr-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-solr/alerts.yaml",
+        "assets/apache-solr/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "apache-tomcat",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "apache-tomcat-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/apache-tomcat/alerts.yaml",
+        "assets/apache-tomcat/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "argo-cd-2",
+      "upstream_source": "https://github.com/adinhodovic/argo-cd-mixin",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/argo-cd-2/alerts.yaml",
+        "assets/argo-cd-2/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "adinhodovic/argo-cd-mixin"
+    },
+    {
+      "mixin": "argocd",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "argocd-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/argocd/alerts.yaml",
+        "assets/argocd/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "asterisk",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "asterisk-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/asterisk/alerts.yaml",
+        "assets/asterisk/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "awx",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "awx-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/awx/alerts.yaml",
+        "assets/awx/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "blackbox_exporter",
+      "upstream_source": "https://github.com/adinhodovic/blackbox-exporter-mixin/",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/blackbox_exporter/alerts.yaml",
+        "assets/blackbox_exporter/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "adinhodovic/blackbox-exporter-mixin"
+    },
+    {
+      "mixin": "caddy",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "caddy-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/caddy/alerts.yaml",
+        "assets/caddy/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "celery",
+      "upstream_source": "https://github.com/danihodovic/celery-exporter",
+      "upstream_subdir": "celery-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/celery/alerts.yaml",
+        "assets/celery/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "danihodovic/celery-exporter"
+    },
+    {
+      "mixin": "ceph",
+      "upstream_source": "https://github.com/ceph/ceph",
+      "upstream_subdir": "monitoring/ceph-mixin",
+      "description": "A set of Prometheus alerts for Ceph.\n\nThe scope of this project is to provide Ceph specific Prometheus rule files using Prometheus Mixins.\n",
+      "asset_paths": [
+        "assets/ceph/alerts.yaml",
+        "assets/ceph/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "ceph/ceph"
+    },
+    {
+      "mixin": "cert-manager",
+      "upstream_source": "https://github.com/imusmanmalik/cert-manager-mixin.git",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/cert-manager/alerts.yaml",
+        "assets/cert-manager/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "imusmanmalik/cert-manager-mixin"
+    },
+    {
+      "mixin": "cilium-enterprise",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "cilium-enterprise-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/cilium-enterprise/alerts.yaml",
+        "assets/cilium-enterprise/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "clickhouse",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "clickhouse-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/clickhouse/alerts.yaml",
+        "assets/clickhouse/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "cloudflare",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "cloudflare-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/cloudflare/alerts.yaml",
+        "assets/cloudflare/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "confluent-kafka",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "confluent-kafka-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/confluent-kafka/alerts.yaml",
+        "assets/confluent-kafka/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "consul",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "consul-mixin",
+      "description": "Grafana dashboards and Prometheus alerts for operating Consul, in the form of a monitoring mixin.",
+      "asset_paths": [
+        "assets/consul/alerts.yaml",
+        "assets/consul/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "coredns",
+      "upstream_source": "https://github.com/povilasv/coredns-mixin",
+      "upstream_subdir": "",
+      "description": "CoreDNS mixin provides Grafana dashboard and Prometheus Alerts to monitor CoreDNS. The mixin was introduced in [Kubernetes Node Local DNS Cache blogpost](https://povilasv.me/kubernetes-node-local-dns-cache/) to better help users monitor CoreDNS in Kubernetes. Mixin can also be used to monitor standa",
+      "asset_paths": [
+        "assets/coredns/alerts.yaml",
+        "assets/coredns/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "povilasv/coredns-mixin"
+    },
+    {
+      "mixin": "cortex",
+      "upstream_source": "https://github.com/cortexproject/cortex-jsonnet",
+      "upstream_subdir": "cortex-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/cortex/alerts.yaml",
+        "assets/cortex/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "cortexproject/cortex-jsonnet"
+    },
+    {
+      "mixin": "couchbase",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "couchbase-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/couchbase/alerts.yaml",
+        "assets/couchbase/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "discourse",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "discourse-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/discourse/alerts.yaml",
+        "assets/discourse/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "django",
+      "upstream_source": "https://github.com/adinhodovic/django-mixin",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/django/alerts.yaml",
+        "assets/django/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "adinhodovic/django-mixin"
+    },
+    {
+      "mixin": "docker",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "docker-mixin",
+      "description": "A set of Grafana dashboards for Docker (based on cadvisor).",
+      "asset_paths": [
+        "assets/docker/alerts.yaml",
+        "assets/docker/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "elasticsearch",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "dockelasticsearcher-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/elasticsearch/alerts.yaml",
+        "assets/elasticsearch/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "envoy",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "envoy-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/envoy/alerts.yaml",
+        "assets/envoy/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "etcd",
+      "upstream_source": "https://github.com/etcd-io/etcd",
+      "upstream_subdir": "contrib/mixin",
+      "description": "A set of customisable Prometheus alerts for etcd.",
+      "asset_paths": [
+        "assets/etcd/alerts.yaml",
+        "assets/etcd/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "etcd-io/etcd"
+    },
+    {
+      "mixin": "f5-bigip",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "f5-bigip-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/f5-bigip/alerts.yaml",
+        "assets/f5-bigip/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "gitea",
+      "upstream_source": "https://github.com/go-gitea/gitea",
+      "upstream_subdir": "contrib/gitea-monitoring-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/gitea/alerts.yaml",
+        "assets/gitea/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "go-gitea/gitea"
+    },
+    {
+      "mixin": "gitlab",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "gitlab-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/gitlab/alerts.yaml",
+        "assets/gitlab/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "gluster",
+      "upstream_source": "https://github.com/gluster/gluster-mixins",
+      "upstream_subdir": "",
+      "description": "A set of Grafana dashboards and Prometheus alerts for Gluster.\n\nThe scope of this project is to provide Gluster specific Grafana dashboard configs and Prometheus rule files using Prometheus Mixins.\n",
+      "asset_paths": [
+        "assets/gluster/alerts.yaml",
+        "assets/gluster/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "gluster/gluster-mixins"
+    },
+    {
+      "mixin": "go-runtime",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "go-runtime-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/go-runtime/alerts.yaml",
+        "assets/go-runtime/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "grafana",
+      "upstream_source": "https://github.com/grafana/grafana",
+      "upstream_subdir": "grafana-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/grafana/alerts.yaml",
+        "assets/grafana/rules.yaml"
+      ],
+      "kube_prometheus_ships": "grafana-mixin",
+      "upstream_repo": "grafana/grafana"
+    },
+    {
+      "mixin": "haproxy",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "haproxy-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/haproxy/alerts.yaml",
+        "assets/haproxy/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "harbor",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "harbor-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/harbor/alerts.yaml",
+        "assets/harbor/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "hass",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "hass-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/hass/alerts.yaml",
+        "assets/hass/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "ibm-mq",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "ibm-mq-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/ibm-mq/alerts.yaml",
+        "assets/ibm-mq/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "influxdb",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "influxdb-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/influxdb/alerts.yaml",
+        "assets/influxdb/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "ingress-nginx-mixin",
+      "upstream_source": "https://github.com/adinhodovic/ingress-nginx-mixin",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/ingress-nginx-mixin/alerts.yaml",
+        "assets/ingress-nginx-mixin/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "adinhodovic/ingress-nginx-mixin"
+    },
+    {
+      "mixin": "istio",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "istio-2-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/istio/alerts.yaml",
+        "assets/istio/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "jaeger",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "jaeger-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/jaeger/alerts.yaml",
+        "assets/jaeger/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "jenkins",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "jenkins-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/jenkins/alerts.yaml",
+        "assets/jenkins/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "jira",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "jira-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/jira/alerts.yaml",
+        "assets/jira/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "jvm",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "jvm-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/jvm/alerts.yaml",
+        "assets/jvm/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "kafka",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "kafka-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/kafka/alerts.yaml",
+        "assets/kafka/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "kube-cockroachdb",
+      "upstream_source": "https://github.com/metalmatze/kube-cockroachdb",
+      "upstream_subdir": "monitoring",
+      "description": "",
+      "asset_paths": [
+        "assets/kube-cockroachdb/alerts.yaml",
+        "assets/kube-cockroachdb/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "metalmatze/kube-cockroachdb"
+    },
+    {
+      "mixin": "kube-state-metrics",
+      "upstream_source": "https://github.com/kubernetes/kube-state-metrics",
+      "upstream_subdir": "jsonnet/kube-state-metrics-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/kube-state-metrics/alerts.yaml",
+        "assets/kube-state-metrics/rules.yaml"
+      ],
+      "kube_prometheus_ships": "kube-state-metrics-mixin",
+      "upstream_repo": "kubernetes/kube-state-metrics"
+    },
+    {
+      "mixin": "kubernetes",
+      "upstream_source": "https://github.com/kubernetes-monitoring/kubernetes-mixin",
+      "upstream_subdir": "",
+      "description": "A set of Grafana dashboards and Prometheus alerts for Kubernetes.",
+      "asset_paths": [
+        "assets/kubernetes/alerts.yaml",
+        "assets/kubernetes/rules.yaml"
+      ],
+      "kube_prometheus_ships": "kubernetes-mixin",
+      "upstream_repo": "kubernetes-monitoring/kubernetes-mixin"
+    },
+    {
+      "mixin": "kubernetes-autoscaling",
+      "upstream_source": "https://github.com/adinhodovic/kubernetes-autoscaling-mixin",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/kubernetes-autoscaling/alerts.yaml",
+        "assets/kubernetes-autoscaling/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "adinhodovic/kubernetes-autoscaling-mixin"
+    },
+    {
+      "mixin": "loki",
+      "upstream_source": "https://github.com/grafana/loki",
+      "upstream_subdir": "production/loki-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/loki/alerts.yaml",
+        "assets/loki/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/loki"
+    },
+    {
+      "mixin": "memcached",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "memcached-mixin",
+      "description": "Grafana dashboard for operating Memcached, in the form of a monitoring mixin.",
+      "asset_paths": [
+        "assets/memcached/alerts.yaml",
+        "assets/memcached/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "microsoft-iis",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "microsoft-iis-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/microsoft-iis/alerts.yaml",
+        "assets/microsoft-iis/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "mongodb",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "mongodb-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/mongodb/alerts.yaml",
+        "assets/mongodb/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "mongodb-atlas",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "mongodb-atlas-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/mongodb-atlas/alerts.yaml",
+        "assets/mongodb-atlas/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "mysql",
+      "upstream_source": "https://github.com/prometheus/mysqld_exporter",
+      "upstream_subdir": "mysqld-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/mysql/alerts.yaml",
+        "assets/mysql/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "prometheus/mysqld_exporter"
+    },
+    {
+      "mixin": "nginx",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "nginx-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/nginx/alerts.yaml",
+        "assets/nginx/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "node-exporter",
+      "upstream_source": "https://github.com/prometheus/node_exporter",
+      "upstream_subdir": "docs/node-mixin",
+      "description": "The Node Mixin is a set of configurable, reusable, and extensible alerts and dashboards based on the metrics exported by the Node Exporter. The mixin creates recording and alerting rules for Prometheus and suitable dashboard descriptions for Grafana.",
+      "asset_paths": [
+        "assets/node-exporter/alerts.yaml",
+        "assets/node-exporter/rules.yaml"
+      ],
+      "kube_prometheus_ships": "node-mixin",
+      "upstream_repo": "prometheus/node_exporter"
+    },
+    {
+      "mixin": "nodejs",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "nodejs-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/nodejs/alerts.yaml",
+        "assets/nodejs/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "nomad",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "nomad-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/nomad/alerts.yaml",
+        "assets/nomad/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "nsq",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "nsq-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/nsq/alerts.yaml",
+        "assets/nsq/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "openldap",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "openldap-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/openldap/alerts.yaml",
+        "assets/openldap/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "opensearch",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "opensearch-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/opensearch/alerts.yaml",
+        "assets/opensearch/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "openstack",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "openstack-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/openstack/alerts.yaml",
+        "assets/openstack/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "oracledb",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "oracledb-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/oracledb/alerts.yaml",
+        "assets/oracledb/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "pgbouncer",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "pgbouncer-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/pgbouncer/alerts.yaml",
+        "assets/pgbouncer/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "postgres-exporter",
+      "upstream_source": "https://github.com/prometheus-community/postgres_exporter",
+      "upstream_subdir": "postgres_mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/postgres-exporter/alerts.yaml",
+        "assets/postgres-exporter/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "prometheus-community/postgres_exporter"
+    },
+    {
+      "mixin": "presto",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "presto-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/presto/alerts.yaml",
+        "assets/presto/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "prometheus",
+      "upstream_source": "https://github.com/prometheus/prometheus",
+      "upstream_subdir": "documentation/prometheus-mixin",
+      "description": "The Prometheus Mixin is a set of configurable, reusable, and extensible alerts and dashboards for Prometheus.",
+      "asset_paths": [
+        "assets/prometheus/alerts.yaml",
+        "assets/prometheus/rules.yaml"
+      ],
+      "kube_prometheus_ships": "prometheus-mixin",
+      "upstream_repo": "prometheus/prometheus"
+    },
+    {
+      "mixin": "prometheus-operator",
+      "upstream_source": "https://github.com/prometheus-operator/prometheus-operator",
+      "upstream_subdir": "jsonnet/mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/prometheus-operator/alerts.yaml",
+        "assets/prometheus-operator/rules.yaml"
+      ],
+      "kube_prometheus_ships": "prometheus-operator-mixin",
+      "upstream_repo": "prometheus-operator/prometheus-operator"
+    },
+    {
+      "mixin": "promscale",
+      "upstream_source": "https://github.com/timescale/promscale",
+      "upstream_subdir": "docs/mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/promscale/alerts.yaml",
+        "assets/promscale/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "timescale/promscale"
+    },
+    {
+      "mixin": "promtail",
+      "upstream_source": "https://github.com/grafana/loki",
+      "upstream_subdir": "production/promtail-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/promtail/alerts.yaml",
+        "assets/promtail/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/loki"
+    },
+    {
+      "mixin": "python-runtime",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "python-runtime-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/python-runtime/alerts.yaml",
+        "assets/python-runtime/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "rabbitmq",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "rabbitmq-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/rabbitmq/alerts.yaml",
+        "assets/rabbitmq/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "rclone",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "rclone-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/rclone/alerts.yaml",
+        "assets/rclone/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "redis",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "redis-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/redis/alerts.yaml",
+        "assets/redis/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "ruby",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "ruby-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/ruby/alerts.yaml",
+        "assets/ruby/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "sap-hana",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "sap-hana-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/sap-hana/alerts.yaml",
+        "assets/sap-hana/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "sealed-secrets",
+      "upstream_source": "https://github.com/bitnami-labs/sealed-secrets",
+      "upstream_subdir": "contrib/prometheus-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/sealed-secrets/alerts.yaml",
+        "assets/sealed-secrets/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "bitnami-labs/sealed-secrets"
+    },
+    {
+      "mixin": "snmp",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "snmp-observ-lib",
+      "description": "",
+      "asset_paths": [
+        "assets/snmp/alerts.yaml",
+        "assets/snmp/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "spark",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "spark-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/spark/alerts.yaml",
+        "assets/spark/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "spinnaker",
+      "upstream_source": "https://github.com/uneeq-oss/spinnaker-mixin.git",
+      "upstream_subdir": "",
+      "description": "",
+      "asset_paths": [
+        "assets/spinnaker/alerts.yaml",
+        "assets/spinnaker/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "uneeq-oss/spinnaker-mixin"
+    },
+    {
+      "mixin": "spring-boot",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "spring-boot-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/spring-boot/alerts.yaml",
+        "assets/spring-boot/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "squid",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "squid-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/squid/alerts.yaml",
+        "assets/squid/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "supabase",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "supabase-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/supabase/alerts.yaml",
+        "assets/supabase/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "tensorflow",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "tensorflow-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/tensorflow/alerts.yaml",
+        "assets/tensorflow/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "thanos",
+      "upstream_source": "https://github.com/thanos-io/thanos",
+      "upstream_subdir": "mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/thanos/alerts.yaml",
+        "assets/thanos/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "thanos-io/thanos"
+    },
+    {
+      "mixin": "traefik",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "traefik-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/traefik/alerts.yaml",
+        "assets/traefik/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "ubnt-edgerouter",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "ubnt-edgerouter-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/ubnt-edgerouter/alerts.yaml",
+        "assets/ubnt-edgerouter/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "varnish",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "varnish-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/varnish/alerts.yaml",
+        "assets/varnish/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "vault",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "vault-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/vault/alerts.yaml",
+        "assets/vault/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "velero",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "velero-2-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/velero/alerts.yaml",
+        "assets/velero/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "wildfly",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "wildfly-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/wildfly/alerts.yaml",
+        "assets/wildfly/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "windows",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "windows-mixin",
+      "description": "Windows mixins based on flexible windows-observ-lib.",
+      "asset_paths": [
+        "assets/windows/alerts.yaml",
+        "assets/windows/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "windows-active-directory",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "windows-active-directory-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/windows-active-directory/alerts.yaml",
+        "assets/windows-active-directory/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "wso2-enterprise-integrator",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "wso2-enterprise-integrator-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/wso2-enterprise-integrator/alerts.yaml",
+        "assets/wso2-enterprise-integrator/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    },
+    {
+      "mixin": "wso2-streaming-integrator",
+      "upstream_source": "https://github.com/grafana/jsonnet-libs",
+      "upstream_subdir": "wso2-streaming-integrator-mixin",
+      "description": "",
+      "asset_paths": [
+        "assets/wso2-streaming-integrator/alerts.yaml",
+        "assets/wso2-streaming-integrator/rules.yaml"
+      ],
+      "kube_prometheus_ships": null,
+      "upstream_repo": "grafana/jsonnet-libs"
+    }
+  ],
+  "mixins_in_assets_but_not_in_mixins_json": [],
+  "upstream_repo_licences": {
+    "adinhodovic/argo-cd-mixin": {
+      "spdx_id": null,
+      "error": "no licence file detected by GitHub (HTTP 404)"
+    },
+    "adinhodovic/blackbox-exporter-mixin": {
+      "spdx_id": "MIT",
+      "name": "MIT License",
+      "path": "LICENSE",
+      "git_blob_sha": "810bd7a9f33557bbe614901e0a83ccebb78762cb",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "adinhodovic/django-mixin": {
+      "spdx_id": null,
+      "error": "no licence file detected by GitHub (HTTP 404)"
+    },
+    "adinhodovic/ingress-nginx-mixin": {
+      "spdx_id": "MIT",
+      "name": "MIT License",
+      "path": "LICENSE",
+      "git_blob_sha": "4ed210d4722aff4f54d17a1a58c651ef58f2a960",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "adinhodovic/kubernetes-autoscaling-mixin": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "bitnami-labs/sealed-secrets": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "ceph/ceph": {
+      "spdx_id": "NOASSERTION",
+      "name": "Other",
+      "path": "COPYING",
+      "git_blob_sha": "52394f5bcb57bb5ae5bf80f047862cc89dd8b50a",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "cortexproject/cortex-jsonnet": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "danihodovic/celery-exporter": {
+      "spdx_id": "MIT",
+      "name": "MIT License",
+      "path": "LICENSE.md",
+      "git_blob_sha": "b8e699b988c3bb562d9d3ebda788107f22449876",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "etcd-io/etcd": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "7a3ae1d408fa4825b3a0836d923e2a474eaf24ff",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "gluster/gluster-mixins": {
+      "spdx_id": "LGPL-2.1",
+      "name": "GNU Lesser General Public License v2.1",
+      "path": "LICENSE",
+      "git_blob_sha": "19e307187ac8b9abc086be686dc81b0f09523ef1",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "go-gitea/gitea": {
+      "spdx_id": "MIT",
+      "name": "MIT License",
+      "path": "LICENSE",
+      "git_blob_sha": "a8d4b49dd073a4a38a7e58385eeff7cc52568697",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "grafana/grafana": {
+      "spdx_id": "AGPL-3.0",
+      "name": "GNU Affero General Public License v3.0",
+      "path": "LICENSE",
+      "git_blob_sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "grafana/jsonnet-libs": {
+      "spdx_id": "NOASSERTION",
+      "name": "Other",
+      "path": "LICENSE",
+      "git_blob_sha": "8e1f341ba73eb8b60a4655a1e2c0274dd61617ae",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "grafana/loki": {
+      "spdx_id": "AGPL-3.0",
+      "name": "GNU Affero General Public License v3.0",
+      "path": "LICENSE",
+      "git_blob_sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "imusmanmalik/cert-manager-mixin": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "fd4ec1a70bafae6725e8de10009c51f77864abb7",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "kubernetes-monitoring/kubernetes-mixin": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "kubernetes/kube-state-metrics": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "metalmatze/kube-cockroachdb": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "povilasv/coredns-mixin": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "prometheus-community/postgres_exporter": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "prometheus-operator/prometheus-operator": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "74e6ec6963979ae506d5a6b1d59adb7f3bdaf045",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "prometheus/alertmanager": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "prometheus/mysqld_exporter": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "prometheus/node_exporter": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "prometheus/prometheus": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "thanos-io/thanos": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "timescale/promscale": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    },
+    "uneeq-oss/spinnaker-mixin": {
+      "spdx_id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "path": "LICENSE",
+      "git_blob_sha": "ff858fe6fd873ad24905a9daadb723a291bd24e4",
+      "note": "default branch at fetch time (the exact upstream commit rendered by the site is not recorded)"
+    }
+  }
+}

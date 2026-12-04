@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: avg_over_time(info{version="v2"}[2m]) / on(pod) group_right() sum by (pod) (g)
+    labels:
+      pod: all
+  - alert: A
+    expr: fz:r1

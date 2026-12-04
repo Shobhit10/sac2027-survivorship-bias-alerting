@@ -1,0 +1,15 @@
+groups:
+  - name: "e3"
+    rules:
+      - record: "lms:slo_errors:rate5m"
+        expr: "sum by (slo) (\n  label_replace(rate(lms_http_requests_total{method=\"POST\",route=\"/api/v1/auth/login\",status_code=~\"5..\"}[5m]), \"slo\", \"login\", \"\", \"\")\nor label_replace(rate(lms_http_requests_total{method=\"GET\",route=~\"/api/v1/(courses|lessons|assignments|progress|assessments)(/.*)?\",status_code=~\"5..\"}[5m]), \"slo\", \"learner_read\", \"\", \"\")\nor label_replace(rate(lms_http_requests_total{method=\"POST\",route=\"/api/v1/assessments/:id/attempts\",status_code=~\"5..\"}[5m]), \"slo\", \"assessment_submit\", \"\", \"\")\n)\n"
+      - record: "lms:slo_requests:rate5m"
+        expr: "sum by (slo) (\n  label_replace(rate(lms_http_requests_total{method=\"POST\",route=\"/api/v1/auth/login\"}[5m]), \"slo\", \"login\", \"\", \"\")\nor label_replace(rate(lms_http_requests_total{method=\"GET\",route=~\"/api/v1/(courses|lessons|assignments|progress|assessments)(/.*)?\"}[5m]), \"slo\", \"learner_read\", \"\", \"\")\nor label_replace(rate(lms_http_requests_total{method=\"POST\",route=\"/api/v1/assessments/:id/attempts\"}[5m]), \"slo\", \"assessment_submit\", \"\", \"\")\n)\n"
+      - record: "lms:slo_error_ratio:rate5m"
+        expr: "lms:slo_errors:rate5m / lms:slo_requests:rate5m"
+      - alert: "E3_ALERT"
+        expr: "(\n  (lms:slo_error_ratio:rate5m{slo=~\"login|learner_read\"} > 14.4 * 0.001)\nor (lms:slo_error_ratio:rate5m{slo=\"assessment_submit\"} > 14.4 * 0.005)\n)\nand on (slo)\n(\n  (sum by (slo) (lms:slo_errors:rate5m) / sum by (slo) (lms:slo_requests:rate5m)) > 0\n)\n"
+        for: "300s"
+        labels:
+          owner: "platform"
+          severity: "critical"

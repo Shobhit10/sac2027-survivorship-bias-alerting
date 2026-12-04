@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "min(gateway_breaker_state) == 2"
+        for: "60s"
+        labels:
+          severity: "page"

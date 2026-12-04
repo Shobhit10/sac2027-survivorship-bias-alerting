@@ -1,0 +1,84 @@
+{
+ "campaign": "core_it4",
+ "checker": {
+  "spec": "v1.4-it4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4-it4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 2,
+ "coarse_groups": 2,
+ "shrunk": 2,
+ "distinct": 2,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "((histogram_quantile(0.9, sum by (le) (rate(lat_bucket[2m]))) or vector(0)) or vector(1)) > 0.9",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1650000
+   },
+   "key": {},
+   "level": "L1",
+   "class": "H3",
+   "m": "M-fallback",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "(((histogram_quantile(c,sum by(le)(rate(B[w]))) or vector(c)) or vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s4040224"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 1,
+   "file": "ceA01.yml"
+  },
+  {
+   "name": "ceA02",
+   "expr": "min without (pod) (sum by (pod) (increase(lat_count[2m]) > 60) or on() vector(0)) >= 108",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1605000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "(min without(pod)((sum by(pod)((increase(C[w]) > c)) or on() vector(c))) >= c)",
+   "n_merged": 1,
+   "sources": [
+    "s4110126"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA02.yml"
+  }
+ ]
+}

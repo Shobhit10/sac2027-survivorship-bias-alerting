@@ -1,0 +1,70 @@
+# ceA21: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1005580 (generator seed 1005580, template idiom:scalar_thr)
+# loss: scrape_failure of ['e2'] at 1845s; post-drain after 2205s (W* = 360s)
+# resolved key {'job': 'api', 'pod': 'p1', 'instance': 'e1', 'code': '500'} at 2220s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (rate(C{m}[w]) < (scalar(rate(B[w])) + c))
+rule_files:
+- ceA21.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+3x172
+  - series: lat_bucket{instance="e2",job="api",le="+Inf",pod="p2"}
+    values: 0+30x172
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e1
+        job: api
+        pod: p1
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+3x172
+  - series: lat_bucket{instance="e2",job="api",le="+Inf",pod="p2"}
+    values: 0+30x122 stale
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(req_total{code=~"5.."}[5m])
+    eval_time: 37m
+    exp_samples:
+    - labels: '{code="500",instance="e1",job="api",pod="p1"}'
+      value: 0.19999999999999998

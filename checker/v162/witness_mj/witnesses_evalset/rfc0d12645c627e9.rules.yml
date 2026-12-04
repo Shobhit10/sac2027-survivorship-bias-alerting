@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrfc0d12645c627e9
+    expr: 100 - (avg by (instance) (rate(windows_cpu_time_total{mode="idle"}[2m])) * 100) > 80
+    for: 0m

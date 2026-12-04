@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 30s
+  rules:
+  - alert: C2
+    expr: (app_y * on(job) group_left() app_z)

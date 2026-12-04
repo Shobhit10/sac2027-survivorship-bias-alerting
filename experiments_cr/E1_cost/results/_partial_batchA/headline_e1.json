@@ -1,0 +1,152 @@
+{
+ "budget_counts": {
+  "C": {
+   "cells": 7,
+   "within_budget": 0,
+   "R1_met": 0,
+   "R2_met": 2,
+   "L1_met": 7,
+   "U_ok": 0,
+   "median_dcpu_rel": 3.5205861828332163,
+   "median_drss_rel": 0.8679877838756344
+  },
+  "Od": {
+   "cells": 7,
+   "within_budget": 0,
+   "R1_met": 0,
+   "R2_met": 2,
+   "L1_met": 7,
+   "U_ok": 0,
+   "median_dcpu_rel": 2.9888346127006273,
+   "median_drss_rel": 0.912696043537165
+  },
+  "Ob": {
+   "cells": 7,
+   "within_budget": 1,
+   "R1_met": 1,
+   "R2_met": 7,
+   "L1_met": 7,
+   "U_ok": 1,
+   "median_dcpu_rel": 0.8890439637124912,
+   "median_drss_rel": 0.24452915107120715
+  },
+  "Oc": {
+   "cells": 7,
+   "within_budget": 1,
+   "R1_met": 1,
+   "R2_met": 1,
+   "L1_met": 7,
+   "U_ok": 0,
+   "median_dcpu_rel": 0.8967201674808093,
+   "median_drss_rel": 0.7782038623160118
+  },
+  "Obc": {
+   "cells": 7,
+   "within_budget": 7,
+   "R1_met": 7,
+   "R2_met": 7,
+   "L1_met": 7,
+   "U_ok": 1,
+   "median_dcpu_rel": 0.20908004778972505,
+   "median_drss_rel": 0.11802796849525822
+  }
+ },
+ "safety": {
+  "episodes": 0,
+  "by_kind": {
+   "SW": 0,
+   "SP": 0
+  },
+  "plain_false_resolution": 0,
+  "C_latch": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "C_hold": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Od_latch": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Od_hold": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Ob_latch": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Ob_hold": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Oc_latch": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Oc_hold": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Obc_latch": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  },
+  "Obc_hold": {
+   "n_fired_before_loss": 0,
+   "false_releases": 0,
+   "false_releases_SW": 0,
+   "false_releases_SP": 0,
+   "n_firing_at_E": 0,
+   "release_delay_median_s": null,
+   "stuck": 0
+  }
+ }
+}

@@ -1,0 +1,80 @@
+# ceA13: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1000430 (generator seed 1000430, template idiom:share)
+# loss: removal of ['e1'] at 1680s; post-drain after 2040s (W* = 360s)
+# resolved key {'job': 'api', 'code': '500'} at 2100s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (sum by(job,code)(rate(C[w])) / on(job) group_left sum by(job)(rate(C[w])))
+rule_files:
+- ceA13.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+0.75x160
+  - series: req_total{code="200",instance="e3",job="api",pod="p3"}
+    values: 0+30x160
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+        job: api
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 35m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+        job: api
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+        job: api
+    - exp_labels:
+        code: '500'
+        job: api
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+0.75x111 stale
+  - series: req_total{code="200",instance="e3",job="api",pod="p3"}
+    values: 0+30x160
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+        job: api
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 35m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+        job: api
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '200'
+        job: api
+  promql_expr_test:
+  - expr: sum by (job, code) (rate(req_total[5m])) / on(job) group_left() sum by (job) (rate(req_total[5m]))
+    eval_time: 35m
+    exp_samples:
+    - labels: '{code="200",job="api"}'
+      value: 1.0

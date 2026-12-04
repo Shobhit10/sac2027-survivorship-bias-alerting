@@ -1,0 +1,64 @@
+# ceA50: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1011504 (generator seed 1011504, template idiom:clamp_param)
+# loss: removal of ['e1'] at 1950s; post-drain after 2610s (W* = 660s)
+# resolved key {'instance': 'e2', 'job': 'db', 'pod': 'p2', 'code': '500'} at 2640s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (round(increase(C{m}[w]),scalar(G)) < c)
+rule_files:
+- ceA50.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 100x100
+  - series: req_total{code="500",instance="e2",job="db",pod="p2"}
+    values: 0+6x100
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 50m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e2
+        job: db
+        pod: p2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 100x64 stale
+  - series: req_total{code="500",instance="e2",job="db",pod="p2"}
+    values: 0+6x100
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: A
+    exp_alerts: []

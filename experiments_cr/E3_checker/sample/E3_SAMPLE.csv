@@ -1,0 +1,396 @@
+unit_id,stratum,N_h,n_h,weight,key,corpus,rule_id,ref_declared,v162_exp,expr,phase,e3_rank
+U36b091e89d,S1_flagged_witnessed,937,30,31.233333333333334,github/rbad3bdffc3eee2b,github,rbad3bdffc3eee2b,H,L3,"histogram_quantile(0.95, sum(rate(ui_request_latency_seconds_bucket[5m])) by (le)) > 0.05",1,0
+U0c132af28b,S1_flagged_witnessed,937,30,31.233333333333334,github/r36fea1f49c3ed33,github,r36fea1f49c3ed33,H,L3,"sum(rate(tikv_thread_cpu_seconds_total{name=""apply_worker""}[1m])) by (job) > 0.9",1,1
+Ua7945d29f8,S1_flagged_witnessed,937,30,31.233333333333334,github/rb53f69b6d1cdf36,github,rb53f69b6d1cdf36,H,L3,"histogram_quantile(0.99, sum by (le) (rate(gg_gateway_overhead_seconds_bucket{phase=""pre_upstream""}[5m]))) > 0.1
+",1,2
+U3626e5f9cc,S1_flagged_witnessed,937,30,31.233333333333334,github/rcea4aefbaa014ad,github,rcea4aefbaa014ad,H,L3,"sum(rate(llm_governance_violations_total[1h])) > 10
+",1,3
+Ue6f8298c7a,S1_flagged_witnessed,937,30,31.233333333333334,github/r23085367d41dcc3,github,r23085367d41dcc3,H,L3,"(100 - (avg by (instance) (irate(node_cpu_seconds_total{mode=""idle""}[5m])) * 100)) > 80",1,4
+Ube90f2d45f,S1_flagged_witnessed,937,30,31.233333333333334,pilot/r5f3b15320e3dc56,pilot,r5f3b15320e3dc56,H,L3,(sum by (proxy) (rate(haproxy_backend_connection_errors_total[1m]))) > 100,1,5
+U4150f7541b,S1_flagged_witnessed,937,30,31.233333333333334,github/r77d19e31b52ef7a,github,r77d19e31b52ef7a,H,L3,"sum(rate(fluxline_publish_failed_total[5m])) by (stream)
+/
+clamp_min(sum(rate(fluxline_publish_started_total[5m])) by (stream), 1)
+> 0.05
+",1,6
+U6356eaf697,S1_flagged_witnessed,937,30,31.233333333333334,github/ra30558fe2bbeede,github,ra30558fe2bbeede,H,L3,"(sum(rate(request_predict_seconds_count{code!~""2..""}[5m])) by (model_name)) / (sum(rate(request_predict_seconds_count[5m])) by (model_name)) > 0.05
+",1,7
+Ue403aec773,S1_flagged_witnessed,937,30,31.233333333333334,pilot/rd03c17fb42aae87,pilot,rd03c17fb42aae87,H,L3,"sum without (pod, instance, rcode) (rate(coredns_forward_responses_total{rcode=""SERVFAIL""}[5m])) / sum without (pod, instance, rcode) (rate(coredns_forward_responses_total[5m])) > 0.01",1,8
+U2bb6fa988f,S1_flagged_witnessed,937,30,31.233333333333334,github/r08491d0a688f4e2,github,r08491d0a688f4e2,H,L3,max(ledger_integrity_mismatches) > 0,1,9
+Uaa70be3278,S1_flagged_witnessed,937,30,31.233333333333334,github/ra18c7d2c91d19cb,github,ra18c7d2c91d19cb,H,L3,"(
+  1 - (
+    sum(rate(http_server_requests_seconds_count{status=~""5..""}[1h])) 
+    / 
+    sum(rate(http_server_requests_seconds_count[1h]))
+  )
+) * 100 < 99.5
+",1,10
+U6a09615fd1,S1_flagged_witnessed,937,30,31.233333333333334,github/rd664bbedf2fb789,github,rd664bbedf2fb789,H,L3,"sum by (application) (outbox_pending_events_count{namespace=""shop-system""}) > 1000",1,11
+Uf783fa4dd3,S1_flagged_witnessed,937,30,31.233333333333334,github/rd82d74238a128bc,github,rd82d74238a128bc,H,L3,"histogram_quantile(0.99, sum(rate(loki_canary_response_latency_seconds_bucket[5m])) by (le, namespace, job)) > 5
+",1,12
+U263ce4ac31,S1_flagged_witnessed,937,30,31.233333333333334,github/rbe3a405c5dee8ac,github,rbe3a405c5dee8ac,H,L3,"histogram_quantile(
+  0.95,
+  sum by (runtime, le) (rate(ea_chat_first_token_duration_seconds_bucket[10m]))
+) > 20
+and sum by (runtime) (rate(ea_chat_first_token_duration_seconds_count[10m])) > 0.01
+",1,13
+U8953185e94,S1_flagged_witnessed,937,30,31.233333333333334,github/r37297d34fcc8006,github,r37297d34fcc8006,H,L3,"max(rate(container_cpu_usage_seconds_total{id=~""/docker/.+"",cpu=""total""}[1m]) * 100) > 80",1,14
+Ubad250698e,S1_flagged_witnessed,937,30,31.233333333333334,github/r2b8220bfb1b75fb,github,r2b8220bfb1b75fb,H,L3,"histogram_quantile(
+  0.95,
+  sum by (le) (rate(ea_http_request_duration_seconds_bucket[10m]))
+) > 5
+and sum(rate(ea_http_request_duration_seconds_count[10m])) > 0.05
+",1,15
+Ud959e8f995,S1_flagged_witnessed,937,30,31.233333333333334,github/r3e75d18f5202933,github,r3e75d18f5202933,N,L3,"(count by (region) (up{job=""validator-nodes""} == 0) / count by (region) (up{job=""validator-nodes""})) * 100 > 10",1,16
+U59b98b04e0,S1_flagged_witnessed,937,30,31.233333333333334,github/r9ee4058e12d0549,github,r9ee4058e12d0549,H,L3,"sum(rate(apiserver_request_total{job=""apiserver"",code=~""5..""}[5m])) by (resource,subresource,verb)
+  /
+sum(rate(apiserver_request_total{job=""apiserver""}[5m])) by (resource,subresource,verb) > 0.05
+",1,17
+Ud01fa0d131,S1_flagged_witnessed,937,30,31.233333333333334,github/rdfa510b5b9c20f9,github,rdfa510b5b9c20f9,H,L3,"(
+  sum(rate(uatp_mobile_sync_failed_total[5m]))
+  /
+  sum(rate(uatp_mobile_sync_requests_total[5m]))
+) > 0.05
+",1,18
+Ud3769c9031,S1_flagged_witnessed,937,30,31.233333333333334,github/rfb17d3412372271,github,rfb17d3412372271,H,L3,"sum by (receiver) (rate(otelcol_receiver_refused_log_records{job=""otel-collector""}[5m])) > 0 or sum by (receiver) (rate(otelcol_receiver_refused_spans{job=""otel-collector""}[5m])) > 0",1,19
+U21e6996eea,S1_flagged_witnessed,937,30,31.233333333333334,github/r4e462a4a1be19a5,github,r4e462a4a1be19a5,H,L3,"100 * (
+  (
+    max(container_memory_working_set_bytes{container_label_com_docker_compose_service=""tmpfs-lab""})
+    or
+    max(container_memory_working_set_bytes{name=~"".*tmpfs-lab.*""})
+  ) / (
+    max(container_spec_memory_limit_bytes{container_label_com_docker_compose_service=""tmpfs-lab""})
+    or
+    max(container_spec_memory_limit_bytes{name=~"".*tmpfs-lab.*""})
+  )
+) > 95",1,20
+Udfd5c69a06,S1_flagged_witnessed,937,30,31.233333333333334,pilot/rec45c497c3dcd1a,pilot,rec45c497c3dcd1a,H,L3,"avg by (datname) (pg_stat_activity_max_tx_duration{datname!~""template.*|postgres""}) > 2 * 60",1,21
+Ubfbf9aa660,S1_flagged_witnessed,937,30,31.233333333333334,github/r4c9d03893ce792b,github,r4c9d03893ce792b,H,L3,"100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=""idle""}[2m])) * 100) >= 80 and 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=""idle""}[2m])) * 100) < 90",1,22
+Ua742bd450e,S1_flagged_witnessed,937,30,31.233333333333334,github/re6a546f4f658961,github,re6a546f4f658961,H,L3,"histogram_quantile(0.95, sum(rate(bitcrm_search_query_duration_seconds_bucket[5m])) by (le)) > 1
+",1,23
+U5295a20bd3,S1_flagged_witnessed,937,30,31.233333333333334,github/r6262531b2a70ce8,github,r6262531b2a70ce8,H,L3,"(
+  sum by(job) (rate(http_requests_total{status=""5xx""}[5m]))
+  /
+  (sum by(job) (rate(http_requests_total[5m])) > 0)
+) * 100 > 5
+",1,24
+U441b6dffa1,S1_flagged_witnessed,937,30,31.233333333333334,pilot/r87d5115f7191f2b,pilot,r87d5115f7191f2b,H,L3,"sum(rate(traefik_backend_requests_total{code=~""5.*""}[3m])) by (backend) / sum(rate(traefik_backend_requests_total[3m])) by (backend) * 100 > 5 and sum(rate(traefik_backend_requests_total[3m])) by (backend) > 0",1,25
+Uf100c98825,S1_flagged_witnessed,937,30,31.233333333333334,github/ra3a6e2590f9fe04,github,ra3a6e2590f9fe04,H,L3,"count( (sum(tikv_store_size_bytes{type=""available""}) by (job) / sum(tikv_store_size_bytes{type=""capacity""}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=""applying""}) by (job) > 0 ) ) > 0",1,26
+U44d5f2c586,S1_flagged_witnessed,937,30,31.233333333333334,pilot/rc93b13ba92b4178,pilot,rc93b13ba92b4178,H,L3,"count without (instance, job) (redis_connected_slaves) - sum without (instance, job) (redis_connected_slaves) - 1 > 0",1,27
+U2ccb2596b0,S1_flagged_witnessed,937,30,31.233333333333334,github/r3b142bbb7b8dcfb,github,r3b142bbb7b8dcfb,H,L3,"100 * sum(rate(fraud_decisions_total{decision=""BLOCK""}[10m]))
+    / sum(rate(fraud_decisions_total[10m])) > 15
+",1,28
+U18f59d17a0,S1_flagged_witnessed,937,30,31.233333333333334,github/r8ff5cc3c70e3302,github,r8ff5cc3c70e3302,H,L3,"sum(rate(tron_api_calls_total{status=""error""}[5m]))
+/ sum(rate(tron_api_calls_total[5m]))
+> 0.2
+",1,29
+U1c3f08e7de,S2_flagged_unconfirmed,226,25,9.04,github/r691ede567b327b4,github,r691ede567b327b4,H,L3,"(1 - (sum(increase(nexthire_http_requests_total{route=~""/api/.*"",status=~""5..""}[30d]))
+/ clamp_min(sum(increase(nexthire_http_requests_total{route=~""/api/.*""}[30d])), 1))) < 0.995
+and sum(increase(nexthire_http_requests_total{route=~""/api/.*""}[30d])) >= 1000
+",1,0
+U96ef919806,S2_flagged_unconfirmed,226,25,9.04,github/rac9bee40955ebdd,github,rac9bee40955ebdd,H,L3,"(sum(rate(container_cpu_usage_seconds_total{id=~""/docker/.*|.*/docker-.*\\.scope""}[5m])) by (id) 
+/ sum(container_spec_cpu_quota{id=~""/docker/.*|.*/docker-.*\\.scope""}/container_spec_cpu_period{id=~""/docker/.*|.*/docker-.*\\.scope""}) by (id) * 100) > 95
+",1,1
+Ubd8f0e49c8,S2_flagged_unconfirmed,226,25,9.04,github/r8e2cb8c949fd48e,github,r8e2cb8c949fd48e,N,L3,"sum by (datname) (pg_stat_activity_count{datname!~""template.*|postgres""}) > pg_settings_max_connections * 0.9",1,2
+U1c08c2898e,S2_flagged_unconfirmed,226,25,9.04,github/rc859b0dd09ae636,github,rc859b0dd09ae636,H,L3,"histogram_quantile(0.95, 
+  sum(rate(thorbis_http_request_duration_seconds_bucket{job=""thorbis-api""}[5m])) by (le)
+) * 1000 > 1000
+",1,3
+U0d6b4a54ef,S2_flagged_unconfirmed,226,25,9.04,pilot_mixins/r2706aa382aad857,pilot_mixins,r2706aa382aad857,H,L3,"(sum by (instance) (apache_workers{state=""busy""}) / sum by (instance) (apache_scoreboard) ) * 100 > 80
+",1,4
+U9da0e4cc96,S2_flagged_unconfirmed,226,25,9.04,pilot/r1fc594fb734d40a,pilot,r1fc594fb734d40a,H,L3,sum by (realm) (rate(keycloak_logins_total[15m])) == 0 and (sum by (realm) (rate(keycloak_logins_total[15m])) + sum by (realm) (rate(keycloak_failed_login_attempts_total[15m]))) > 0,1,5
+U5e4d7b6c5d,S2_flagged_unconfirmed,226,25,9.04,pilot/r127e86eef05cab4,pilot,r127e86eef05cab4,H,L3,"max without(job,name)(100*hadoop_resourcemanager_allocatedvcores/clamp_min(hadoop_resourcemanager_availablevcores+hadoop_resourcemanager_allocatedvcores,1)) > 80",1,6
+U3f9f86b8a6,S2_flagged_unconfirmed,226,25,9.04,pilot/r6a34ae02295c0ae,pilot,r6a34ae02295c0ae,H,L3,"sum by (instance, iface) (rate(sip_exporter_socket_packets_dropped_total[5m])) / sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0.01 and on (instance, iface) sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0",1,7
+U132046309e,S2_flagged_unconfirmed,226,25,9.04,github/rd82cc8a9671166d,github,rd82cc8a9671166d,H,L3,"(time() - hermes_api_last_success_timestamp_seconds) > 21600 and on (provider, model) sum by (provider, model) (increase(hermes_api_calls_total[6h])) > 0",1,8
+Uc930e16cea,S2_flagged_unconfirmed,226,25,9.04,pilot_mixins/ra4bbc50ecf0fd23,pilot_mixins,ra4bbc50ecf0fd23,N,L3,"harbor_project_quota_usage_byte > harbor_project_quota_byte and on(harbor_project_quota_usage_byte) harbor_project_quota_byte != -1
+",1,9
+U2399491798,S2_flagged_unconfirmed,226,25,9.04,github/r03b681d6df11e48,github,r03b681d6df11e48,N,L3,"aitra_j_per_token
+> on(namespace, model, hardware)
+(avg_over_time(aitra_j_per_token[1h]) * 1.20)
+",1,10
+Udb43b07f5a,S2_flagged_unconfirmed,226,25,9.04,github/r0a3a741ff71482d,github,r0a3a741ff71482d,H,L3,min(gateway_breaker_state) == 2,1,11
+U1c057dd761,S2_flagged_unconfirmed,226,25,9.04,pilot/rf1160ce33dfe681,pilot,rf1160ce33dfe681,H,L3,"max_over_time(smartctl_device_temperature{temperature_type=""current""} [10m]) >= on(device, instance) (smartctl_device_temperature{temperature_type=""drive_trip""} * .80)",1,12
+U714f57f811,S2_flagged_unconfirmed,226,25,9.04,pilot_mixins/ra3492f45b01b82c,pilot_mixins,ra3492f45b01b82c,OOM,L3,"min by (job, integration) (
+  rate(alertmanager_notifications_failed_total{job=""alertmanager"", integration!~`.*`}[15m])
+/
+  ignoring (reason) group_left rate(alertmanager_notifications_total{job=""alertmanager"", integration!~`.*`}[15m]) > 0
+)
+> 0.01
+",1,13
+Ub3143aba95,S2_flagged_unconfirmed,226,25,9.04,github/r8383c5308bb4d60,github,r8383c5308bb4d60,H,L3,"(
+  sum(rate(http_requests_total{status!~""5..""}[5m]))
+  /
+  sum(rate(http_requests_total[5m]))
+) < 0.99
+",1,14
+Ue8c64fccae,S2_flagged_unconfirmed,226,25,9.04,github/r3e7282e429ec765,github,r3e7282e429ec765,H,L3,"100 - (avg by (container)
+  (rate(container_cpu_usage_seconds_total{container=~""synara.*""}[5m]))
+* 100) > 80
+",1,15
+U12eea2e2b2,S2_flagged_unconfirmed,226,25,9.04,pilot/r6c6ed87a39b3e0b,pilot,r6c6ed87a39b3e0b,H,L3,"kafka_burrow_topic_partition_offset - on(partition, cluster, topic) group_right() kafka_burrow_partition_current_offset >= (kafka_burrow_topic_partition_offset offset 15m - on(partition, cluster, topic) group_right() kafka_burrow_partition_current_offset offset 15m) AND kafka_burrow_topic_partition_offset - on(partition, cluster, topic) group_right() kafka_burrow_partition_current_offset > 0",1,16
+U86a1ae1395,S2_flagged_unconfirmed,226,25,9.04,github/r1284a6c9a831ace,github,r1284a6c9a831ace,H,L3,"(sum by (instance) (increase(support_agent_review_retries_total{outcome=""recovered""}[6h])) / clamp_min(sum by (instance) (increase(support_agent_review_retries_total{outcome=""retried""}[6h])), 1) < 0.8) and on (instance) (sum by (instance) (increase(support_agent_review_retries_total{outcome=""retried""}[6h])) > 3)",1,17
+U6a8e55bc1b,S2_flagged_unconfirmed,226,25,9.04,pilot/r4c5171f5bcba2fc,pilot,r4c5171f5bcba2fc,H,L3,"sum by (cluster, instance, node) (opensearch_process_cpu_percent) > 90",1,18
+U7eb5e05281,S2_flagged_unconfirmed,226,25,9.04,github/r9b141855b8c0880,github,r9b141855b8c0880,H,L3,"max by (name) (resilience4j_circuitbreaker_state{state=""open""}) == 1",1,19
+U6386f50d71,S2_flagged_unconfirmed,226,25,9.04,github/r6ad49fee1911c64,github,r6ad49fee1911c64,N,L3,"windows_node_cpu_load{instance=~""(gbt|gbp|canon)-(tbl|logi)-(01|02).ec2-east1.glassbeam.com:9182""} > 80 <90",1,20
+U473523048e,S2_flagged_unconfirmed,226,25,9.04,pilot/r08d95ae8109e556,pilot,r08d95ae8109e556,H,L3,sum by (instance)(rate(jvm_gc_collection_seconds_sum[5m])) > 0.05,1,21
+U21b32658ba,S2_flagged_unconfirmed,226,25,9.04,github/rb844a6b8bb5b668,github,rb844a6b8bb5b668,N,L3,"histogram_quantile(0.99,
+  sum by (route) (rate(http_request_duration_seconds_bucket[5m]))
+) > 2
+",1,22
+U009b27db0d,S2_flagged_unconfirmed,226,25,9.04,pilot_mixins/read8fc60c08e9d9,pilot_mixins,read8fc60c08e9d9,H,L3,"min without(job, name) (100 * hadoop_namenode_capacityremaining / clamp_min(hadoop_namenode_capacitytotal, 1)) < 20
+",1,23
+Ubc0dc1519b,S2_flagged_unconfirmed,226,25,9.04,github/r50dd455d914d08a,github,r50dd455d914d08a,H,L3,request_duration_p99 > 1000,1,24
+Uda74024dd7,S3_conditional,145,20,7.25,github/rc9b340015e4b726,github,rc9b340015e4b726,N,L2-only,"(sum(rate(rest_client_requests_total{code=~""5..""}[5m])) by (instance, job)
+  /
+sum(rate(rest_client_requests_total[5m])) by (instance, job))
+> 0.01
+",T,0
+Ud6288047ef,S3_conditional,145,20,7.25,github/r7a2a6cc26599402,github,r7a2a6cc26599402,N,L2-only,"100 - (avg by (instance) (
+  rate(node_cpu_seconds_total{mode=""idle"", job=""node-exporter-app""}[5m])
+) * 100) > 90
+",T,1
+U80a38b7017,S3_conditional,145,20,7.25,pilot_mixins/r3aaea62c8b8ec72,pilot_mixins,r3aaea62c8b8ec72,N,L2-only,"sum by (job,cluster,instance) (increase(tomcat_processingtime_total{}[5m]) / increase(tomcat_requestcount_total{}[5m])) > 300
+",T,2
+Udd69986f9b,S3_conditional,145,20,7.25,github/r37fc99757fdc582,github,r37fc99757fdc582,N,L2-only,slo:api_latency_p95_ratio > 1,T,3
+U5554459450,S3_conditional,145,20,7.25,pilot_mixins/r4dfe151905a30fc,pilot_mixins,r4dfe151905a30fc,N,L2-only,"100 * sum(rate(jaeger_query_requests_total{result=""err""}[1m])) by (instance, job, namespace) / sum(rate(jaeger_query_requests_total[1m])) by (instance, job, namespace)> 1",T,4
+U5e21d8c11a,S3_conditional,145,20,7.25,pilot_mixins/r5daa24858e2dd7a,pilot_mixins,r5daa24858e2dd7a,N,L2-only,"sum by(job, instance) (rate(couchdb_request_time_seconds_sum{}[5m]) / rate(couchdb_request_time_seconds_count{}[5m])) * 1000 > 1000
+",T,5
+U277376830a,S3_conditional,145,20,7.25,github/r4bd4ac5e48fe7c6,github,r4bd4ac5e48fe7c6,N,L2-only,"histogram_quantile(0.99, sum(rate(tikv_raftstore_apply_log_duration_seconds_bucket[1m])) by (le, instance, job)) > 1",T,6
+U128e15fabf,S3_conditional,145,20,7.25,pilot/r1158f4447380519,pilot,r1158f4447380519,N,L2-only,"(sum by (job, instance) (rate(thanos_rule_alertmanagers_dns_failures_total[5m])) / sum by (job, instance) (rate(thanos_rule_alertmanagers_dns_lookups_total[5m])) * 100 > 1) and sum by (job, instance) (rate(thanos_rule_alertmanagers_dns_lookups_total[5m])) > 0",1,7
+Ub609632950,S3_conditional,145,20,7.25,github/rb4e218ba42bd187,github,rb4e218ba42bd187,N,L2-only,"(
+  sli:container_availability:ratio_rate6h < (1 - 1 * 0.001)
+  and
+  sli:container_availability:ratio_rate3d < (1 - 1 * 0.001)
+)
+",T,8
+Ubbf644a771,S3_conditional,145,20,7.25,pilot_mixins/rad5785520d0ee15,pilot_mixins,rad5785520d0ee15,N,L2-only,"(
+  sum by (job, instance, namespace, type) (
+    rate(promscale_ingest_requests_total{code=~""5..""}[5m])
+  )
+/
+  sum by (job, instance, namespace, type) (
+    rate(promscale_ingest_requests_total[5m])
+  )
+) > 0.1
+",T,9
+Ua409e2c8b2,S3_conditional,145,20,7.25,github/rd883c0eb170271e,github,rd883c0eb170271e,N,L2-only,"node_free_percent_E_Drive{instance=~""(gbt|gbp|canon)-(tbl|logi)-(01|02).ec2-east1.glassbeam.com:9182""} >= 80 <90",T,10
+U01d810a520,S3_conditional,145,20,7.25,github/r02905167872f800,github,r02905167872f800,N,L2-only,"sum by (instance, job, server) (pg_stat_activity_count) > min by (instance, job, server) (pg_settings_max_connections * 0.8)",1,11
+U4e081891af,S3_conditional,145,20,7.25,github/r491f76d8ae5605e,github,r491f76d8ae5605e,N,L2-only,"histogram_quantile(0.99, sum(rate(tikv_scheduler_latch_wait_duration_seconds_bucket[1m])) by (le, instance, job,type))  > 1",T,12
+U8717e3b620,S3_conditional,145,20,7.25,pilot_mixins/r4b6d0423643735e,pilot_mixins,r4b6d0423643735e,N,L2-only,"(
+  sum by (job, instance, namespace, type) (
+    rate(promscale_query_requests_total{code=~""5.."",err!=""canceled""}[5m])
+  )
+/
+  sum by (job, instance, namespace, type) (
+    rate(promscale_query_requests_total[5m])
+  )
+) > 0.1
+",T,13
+U1257783fd1,S3_conditional,145,20,7.25,github/r73d34ff9211321a,github,r73d34ff9211321a,N,L2-only,"sum(node_load1) by (instance,job) / (count(node_cpu_seconds_total{mode=""idle""}) by (instance,job) * 2) * 100 > 80",T,14
+U1626ec600d,S3_conditional,145,20,7.25,pilot_mixins/r40339db73aafa09,pilot_mixins,r40339db73aafa09,N,L2-only,"sum by(job, instance) (increase(couchdb_couch_replicator_jobs_crashes_total{}[5m])) > 0
+",T,15
+U311ef0cd36,S3_conditional,145,20,7.25,pilot/r13800ca696d3b70,pilot,r13800ca696d3b70,N,L2-only,"(ifOperStatus{job=~""snmp.*""} == 2) and on(instance, job, ifIndex) (ifAdminStatus{job=~""snmp.*""} == 1)",T,16
+U2ea95bd290,S3_conditional,145,20,7.25,pilot/r53b3020e4010f0a,pilot,r53b3020e4010f0a,N,L2-only,"100 * sum(rate(jaeger_cassandra_read_errors_total[1m])) by (instance, job, namespace) / sum(rate(jaeger_cassandra_read_attempts_total[1m])) by (instance, job, namespace) > 1 and sum(rate(jaeger_cassandra_read_attempts_total[1m])) by (instance, job, namespace) > 0",1,17
+U728a05c656,S3_conditional,145,20,7.25,github/r0c9d3c3745b9164,github,r0c9d3c3745b9164,N,L2-only,"round(max(rate(node_disk_written_bytes_total[1m])) by (instance,job) / 1024 /1024 / 30 * 100) > 60",T,18
+Ude9ddb4af4,S3_conditional,145,20,7.25,pilot_mixins/r6248dd91ad9673a,pilot_mixins,r6248dd91ad9673a,N,L2-only,"100 * sum(rate(jaeger_collector_spans_dropped_total[1m])) by (instance, job, namespace) / sum(rate(jaeger_collector_spans_received_total[1m])) by (instance, job, namespace)> 1",T,19
+U943d257add,S4_not_flagged,2778,50,55.56,pilot/r3d7461166494d4a,pilot,r3d7461166494d4a,N,L2-only,increase(ClickHouseErrorMetric_TOO_FEW_LIVE_REPLICAS[5m]) > 0,1,0
+U2ce649219b,S4_not_flagged,2778,50,55.56,github/rb8ffe487f094321,github,rb8ffe487f094321,N,L2-only,mainstay_exporter_up == 0,1,1
+U969670fc3e,S4_not_flagged,2778,50,55.56,github/rb0f414ff5565de1,github,rb0f414ff5565de1,N,L2-only,"container_memory_working_set_bytes{namespace=""outline"",container=""outline""}
+/ container_spec_memory_limit_bytes{namespace=""outline"",container=""outline""} > 0.85
+",T,2
+U6c3efdbf2e,S4_not_flagged,2778,50,55.56,github/r0ee6571c804cb52,github,r0ee6571c804cb52,N,L2-only,trading_strategies_active == 0,1,3
+U1ea41768fe,S4_not_flagged,2778,50,55.56,github/r6dd247ee432f2a3,github,r6dd247ee432f2a3,N,L2-only,dreamforge_simulation_duration_seconds_avg > 240,T,4
+U0892473a90,S4_not_flagged,2778,50,55.56,pilot/r5c355ce23da080f,pilot,r5c355ce23da080f,N,L2-only,minio_cluster_capacity_usable_free_bytes / minio_cluster_capacity_usable_total_bytes * 100 < 10 and minio_cluster_capacity_usable_total_bytes > 0,T,5
+U8b1a7eec19,S4_not_flagged,2778,50,55.56,github/r930f796c6a7605b,github,r930f796c6a7605b,N,L2-only,"rate(hermes_http_requests_total{status=~""5..""}[5m]) > 0.1",T,6
+U49fabc3007,S4_not_flagged,2778,50,55.56,github/rbda5a9acf870db9,github,rbda5a9acf870db9,N,L2-only,pg_up == 0,T,7
+U08b5b13668,S4_not_flagged,2778,50,55.56,github/r47b2fefd071e1e1,github,r47b2fefd071e1e1,N,L2-only,"engine_daemon_container_states_containers{state=""stopped""} > 0",1,8
+U7e9f5f4896,S4_not_flagged,2778,50,55.56,pilot_mixins/re60f7a84f848333,pilot_mixins,re60f7a84f848333,N,L2-only,"sum without (database_name) (hanadb_cpu_busy_percent{}) > 80
+",1,9
+U1cc5dbeadd,S4_not_flagged,2778,50,55.56,github/r201d877d3e26104,github,r201d877d3e26104,N,L2-only,"increase(http_requests_total{status=~""4..|5..""}[3m]) >= 10",T,10
+U7565aa1dde,S4_not_flagged,2778,50,55.56,pilot_mixins/r016c60e408f8dab,pilot_mixins,r016c60e408f8dab,N,L2-only,"avg_over_time(prometheus_engine_queries{job=""prometheus""}[5m]) / max_over_time(prometheus_engine_queries_concurrent_max{job=""prometheus""}[5m]) > 0.8
+",T,11
+U1977f3fa01,S4_not_flagged,2778,50,55.56,github/rd6999260fbf3357,github,rd6999260fbf3357,N,L2-only,(time() - hermes_analytics_snapshot_timestamp_seconds) > 900,1,12
+Ua4ab3e8dda,S4_not_flagged,2778,50,55.56,github/r7908fa993fc975c,github,r7908fa993fc975c,N,L2-only,increase(rollback_triggered_total[1m]) > 0,1,13
+U13b19e2523,S4_not_flagged,2778,50,55.56,github/r3d32c8626a919d6,github,r3d32c8626a919d6,N,deletion-safe,"sum(rate(geoai_decision_requests_total[5m])) == 0
+",1,14
+U017cec8a7c,S4_not_flagged,2778,50,55.56,github/r3f8f83f83b2d115,github,r3f8f83f83b2d115,N,L2-only,derms_control_cycle_inflight == 0 and absent_over_time(derms_control_cycle_duration_seconds_count[10m]),T,15
+U25cf6c824b,S4_not_flagged,2778,50,55.56,github/r784e4d667405a33,github,r784e4d667405a33,N,L2-only,rate(oxirs_rdf_store_triples_total[5m]) > 10000,1,16
+U0de935cd2d,S4_not_flagged,2778,50,55.56,github/r20ad85092dd468b,github,r20ad85092dd468b,N,L2-only,"pg_stat_activity_count / pg_settings_max_connections > 0.8
+",T,17
+U0e9dfcaf53,S4_not_flagged,2778,50,55.56,github/r56461a45f432df6,github,r56461a45f432df6,N,L2-only,gpu_power_watts > 350,1,18
+U2cf5aa1858,S4_not_flagged,2778,50,55.56,github/ref3028d936ae770,github,ref3028d936ae770,N,L2-only,"pg_stat_activity_count{state=""active""} > 80",T,19
+U13cfc2044b,S4_not_flagged,2778,50,55.56,github/rfdf6f6809c9ce83,github,rfdf6f6809c9ce83,N,L2-only,increase(testp_fencing_reject_total[1m]) > 0,T,20
+Uf3b8f2acc3,S4_not_flagged,2778,50,55.56,pilot/rfda8e5baac9b14f,pilot,rfda8e5baac9b14f,N,L2-only,rabbitmq_up == 0,T,21
+U3513ab1048,S4_not_flagged,2778,50,55.56,github/r2b6e7e3ce8ea27a,github,r2b6e7e3ce8ea27a,N,L2-only,"increase(cerniq_secrets_reload_total{service=""api"",status=""failed""}[15m]) >= 3",1,22
+U6c92c58d45,S4_not_flagged,2778,50,55.56,pilot/r950d773929fc77b,pilot,r950d773929fc77b,N,L2-only,elasticsearch_filesystem_data_available_bytes / elasticsearch_filesystem_data_size_bytes * 100 < 10 and elasticsearch_filesystem_data_size_bytes > 0,T,23
+U0009200d77,S4_not_flagged,2778,50,55.56,github/r50d4b16ed5d58ed,github,r50d4b16ed5d58ed,N,L2-only,"jvm_memory_used_bytes{job=""keycloak"", area=""heap""}
+/
+jvm_memory_max_bytes{job=""keycloak"", area=""heap""}
+> 0.9
+",1,24
+Uf5a018a8a5,S4_not_flagged,2778,50,55.56,github/r3d6d354874b5a4e,github,r3d6d354874b5a4e,N,L2-only,"(
+  rate(rest_api_errors_total[5m]) /
+  (rate(rest_api_errors_total[5m]) + rate(rest_api_latency_milliseconds_count[5m]))
+) > 0.1
+",T,25
+Ud655376a3a,S4_not_flagged,2778,50,55.56,pilot/rae48133157831ce,pilot,rae48133157831ce,N,L2-only,rate(otelcol_receiver_refused_log_records[5m]) > 0.05,1,26
+U771360a53f,S4_not_flagged,2778,50,55.56,pilot_mixins/r922c125dc066a20,pilot_mixins,r922c125dc066a20,N,L2-only,"sum without(context) (increase(opensearch_index_indexing_index_time_seconds{context=""total"", }[5m]) / clamp_min(increase(opensearch_index_indexing_index_count{context=""total""}[5m]), 1)) > 500 / 1000
+",1,27
+Uae58f5e359,S4_not_flagged,2778,50,55.56,pilot/r7c4ba781615f7b2,pilot,r7c4ba781615f7b2,N,L2-only,node_textfile_scrape_error == 1,T,28
+U5de4e9f48a,S4_not_flagged,2778,50,55.56,github/r8f23cda799791a5,github,r8f23cda799791a5,N,L2-only,gpu_orchestrator_worker_pools_total > 20,T,29
+U4b1db91258,S4_not_flagged,2778,50,55.56,github/r4f6393a223066e3,github,r4f6393a223066e3,N,L2-only,((max_over_time(novax_equity_usd[24h]) - novax_equity_usd) / max_over_time(novax_equity_usd[24h])) > 0.05,T,30
+U6a2eadce9b,S4_not_flagged,2778,50,55.56,github/rf327bef9a4c10d1,github,rf327bef9a4c10d1,N,L2-only,memory_usage_bytes > 1073741824,1,31
+Ufa23cdbc4e,S4_not_flagged,2778,50,55.56,github/rd00175baf21a2fc,github,rd00175baf21a2fc,N,L2-only,trading_bot_active_position_duration_seconds > 86400,1,32
+Uf68de6452b,S4_not_flagged,2778,50,55.56,github/r0d32fe299ddda5a,github,r0d32fe299ddda5a,N,L2-only,"(1 - node_filesystem_avail_bytes{fstype!=""tmpfs""} / node_filesystem_size_bytes{fstype!=""tmpfs""}) * 100 > 85
+",T,33
+U7f8b0df278,S4_not_flagged,2778,50,55.56,github/rdcc8f364f295d67,github,rdcc8f364f295d67,N,L2-only,frr_bgp_peer_state != 2,1,34
+Uadef259b2f,S4_not_flagged,2778,50,55.56,github/rfe61f50c91f14d5,github,rfe61f50c91f14d5,N,L2-only,rate(hermes_runner_tasks_failed_total[5m]) > 0,1,35
+U39dc854f82,S4_not_flagged,2778,50,55.56,github/r584376e04c8afb9,github,r584376e04c8afb9,N,L2-only,connector_circuit_breaker_failures >= 4,T,36
+U198618c8d8,S4_not_flagged,2778,50,55.56,pilot/r5188a84b26998f2,pilot,r5188a84b26998f2,N,L2-only,amazonClientProvider_rateLimitDelayMil > 1000,T,37
+U4545d10fec,S4_not_flagged,2778,50,55.56,github/rc2ef5dd962a67fc,github,rc2ef5dd962a67fc,N,L2-only,increase(user_auth_failure_total[2m]) > 50,T,38
+Ucad4f43b52,S4_not_flagged,2778,50,55.56,pilot/r13cca77e4bdd5f8,pilot,r13cca77e4bdd5f8,N,L2-only,openstack_nova_limits_vcpus_used / openstack_nova_limits_vcpus_max > 0.9 and openstack_nova_limits_vcpus_max > 0,T,39
+U5c113e7d74,S4_not_flagged,2778,50,55.56,github/rdb0b248183ecb43,github,rdb0b248183ecb43,N,L2-only,bitnet_crossval_test_failures_total > 0,T,40
+U0f9e81a7d7,S4_not_flagged,2778,50,55.56,pilot/r3ea3636288693d1,pilot,r3ea3636288693d1,N,L2-only,puma_queued_connections > 5,T,41
+U8975536c7d,S4_not_flagged,2778,50,55.56,github/red67389d2de6710,github,red67389d2de6710,N,L2-only,llm_queue_depth >= 16,T,42
+Uc376b72819,S4_not_flagged,2778,50,55.56,pilot/re890b7281b17ea9,pilot,re890b7281b17ea9,N,L2-only,"((node_md_disks_required - ignoring(state) node_md_disks{state=""active""}) > 0)",T,43
+U401e781d52,S4_not_flagged,2778,50,55.56,pilot/rc607efd989624fd,pilot,rc607efd989624fd,N,L2-only,ceph_pg_total - ceph_pg_active > 0,1,44
+U3b5144e769,S4_not_flagged,2778,50,55.56,github/r598481b1017b180,github,r598481b1017b180,N,L2-only,bambulab_printer_connected == 0,1,45
+Ueffb1e5a10,S4_not_flagged,2778,50,55.56,github/rec32b517b8673c5,github,rec32b517b8673c5,N,absence-firing,"absent(probe_success{job=""dns-cluster""})",T,46
+U89f0d2fca9,S4_not_flagged,2778,50,55.56,pilot_mixins/r89d7dc5a9832a26,pilot_mixins,r89d7dc5a9832a26,N,L2-only,jira_all_users_gauge/jira_allowed_users_gauge == 1,T,47
+U3acdf6c271,S4_not_flagged,2778,50,55.56,github/rffd46a9fd1f9151,github,rffd46a9fd1f9151,N,L2-only,"(rate(node_network_receive_bytes_total{device!~""^tap.*""}[1m]) + rate(node_network_transmit_bytes_total{device!~""^tap.*""}[1m])) / node_network_speed_bytes{device!~""^tap.*""} > 0.8",T,48
+U1c0d0962ea,S4_not_flagged,2778,50,55.56,pilot/rf6046c1f5ecf05d,pilot,rf6046c1f5ecf05d,N,L2-only,"cassandra_stats{name=""org:apache:cassandra:metrics:clientrequest:write:failures:oneminuterate""} > 0.05",1,49
+Ucd26d3e385,S5_unsupported,170,25,6.8,github/ra84104dbf9a4fa5,github,ra84104dbf9a4fa5,H,unsupported,"rate(sm_requests_total{component=""odds""}[5m]) == 0
+and on() (sm_matches_open_total > 0)
+",1,0
+U71975544dc,S5_unsupported,170,25,6.8,github/r07b3404150a38d5,github,r07b3404150a38d5,N,unsupported,"(
+  sum(increase(http_requests_total{handler=""/webhooks/jambonz/call-status"",method=""POST""}[2h])) == 0
+  or
+  absent_over_time(http_requests_total{handler=""/webhooks/jambonz/call-status"",method=""POST""}[2h])
+) and on() (carameli_business_hours_utc == 1)",1,1
+Ue1393db76c,S5_unsupported,170,25,6.8,github/r1974992811d52f0,github,r1974992811d52f0,OOM,unsupported,"histogram_quantile(0.95,
+  sum(rate({__name__=~"".*_operation_duration_seconds_bucket""}[5m])) by (le, job, layer)
+) > 2.0
+",T,2
+U5042b689bf,S5_unsupported,170,25,6.8,github/r8493875e541fd62,github,r8493875e541fd62,OOM,unsupported,"time() - tlast_over_time(
+  # summarize without instance and other labels that could change by service discovery & service scaling
+  count by (job, host, environment, application) (
+    up{job!=""netdata""}
+  )[7d]
+) > 60*5
+",T,3
+U2b48598e9f,S5_unsupported,170,25,6.8,github/r64f56b03f3365f5,github,r64f56b03f3365f5,OOM,unsupported,"job:http_error_ratio:rate1h > 0.0144
+and
+job:http_error_ratio:rate5m > 0.0144
+",T,4
+U192fdf6f56,S5_unsupported,170,25,6.8,github/r3dbbe15f07e30c7,github,r3dbbe15f07e30c7,OOM,unsupported,"job:request_latency_seconds:mean5m{job=""api-metrics""} > 0.5",T,5
+U6ee7178746,S5_unsupported,170,25,6.8,github/r106f9c63398c14e,github,r106f9c63398c14e,N,unsupported,"(
+  kubelet_volume_stats_available_bytes{job=""kubelet"", metrics_path=""/metrics""}
+    /
+  kubelet_volume_stats_capacity_bytes{job=""kubelet"", metrics_path=""/metrics""}
+) < 0.15
+and
+kubelet_volume_stats_used_bytes{job=""kubelet"", metrics_path=""/metrics""} > 0
+and
+predict_linear(kubelet_volume_stats_available_bytes{job=""kubelet"", metrics_path=""/metrics""}[6h], 4 * 24 * 3600) < 0
+unless on(namespace, persistentvolumeclaim)
+kube_persistentvolumeclaim_access_mode{ access_mode=""ReadOnlyMany""} == 1
+unless on(namespace, persistentvolumeclaim)
+kube_persistentvolumeclaim_labels{label_excluded_from_alerts=""true""} == 1
+",T,6
+U244f1435cb,S5_unsupported,170,25,6.8,github/rf7c73345f29f37e,github,rf7c73345f29f37e,N,unsupported,"(time() - max(calls_total{service_name=""request-sender""}) > 300) or absent(calls_total{service_name=""request-sender""})
+",T,7
+U72f9080d46,S5_unsupported,170,25,6.8,pilot_mixins/rb66ae18123407cb,pilot_mixins,rb66ae18123407cb,OOM,unsupported,"increase(:tensorflow:serving:batching_session:queuing_latency_sum[2m]) / increase(:tensorflow:serving:batching_session:queuing_latency_count[2m]) > 5000000
+",T,8
+U0b60fe47f4,S5_unsupported,170,25,6.8,github/rb81fd9e543574a8,github,rb81fd9e543574a8,H,unsupported,"increase(thorbis_schema_changes_total[5m]) > 0 and
+on() thorbis_maintenance_mode == 0
+",1,9
+U51e13a07b7,S5_unsupported,170,25,6.8,pilot/rd22e99ac2e9fcfa,pilot,rd22e99ac2e9fcfa,N,unsupported,max without (revision) (kube_statefulset_status_current_revision unless kube_statefulset_status_update_revision) * (kube_statefulset_replicas != kube_statefulset_status_replicas_updated),T,10
+U453d7c342d,S5_unsupported,170,25,6.8,github/rd0da3e5ec92b7a2,github,rd0da3e5ec92b7a2,H,unsupported,"(node_hwmon_temp_alarm != 0)
+* on (instance) group_left (nodename) node_uname_info{cluster=""k8s-prod""}
+",T,11
+Ubdd63e90e1,S5_unsupported,170,25,6.8,github/re1fd73791137a81,github,re1fd73791137a81,OOM,unsupported,"(
+  max(sum(rate({__name__=~"".*_operation_duration_seconds_sum""}[5m])) by (layer)) -
+  min(sum(rate({__name__=~"".*_operation_duration_seconds_sum""}[5m])) by (layer))
+) /
+avg(sum(rate({__name__=~"".*_operation_duration_seconds_sum""}[5m])) by (layer)) > 3.0
+",T,12
+U93246df4d6,S5_unsupported,170,25,6.8,github/r4a4ec3ed567affb,github,r4a4ec3ed567affb,N,unsupported,"(
+  max without (revision) (
+    kube_statefulset_status_current_revision{job=""kube-state-metrics""}
+      unless
+    kube_statefulset_status_update_revision{job=""kube-state-metrics""}
+  )
+    *
+  (
+    kube_statefulset_replicas{job=""kube-state-metrics""}
+      !=
+    kube_statefulset_status_replicas_updated{job=""kube-state-metrics""}
+  )
+)  and (
+  changes(kube_statefulset_status_replicas_updated{job=""kube-state-metrics""}[5m])
+    ==
+  0
+)
+",T,13
+Uf82afa6b4d,S5_unsupported,170,25,6.8,github/r04d22088029a42c,github,r04d22088029a42c,OOM,unsupported,"(
+  cluster:apiserver_request_duration_seconds:mean5m{job=""apiserver""}
+  >
+  on (verb) group_left()
+  (
+    avg by (verb) (cluster:apiserver_request_duration_seconds:mean5m{job=""apiserver""} >= 0)
+    +
+    2*stddev by (verb) (cluster:apiserver_request_duration_seconds:mean5m{job=""apiserver""} >= 0)
+  )
+) > on (verb) group_left()
+1.2 * avg by (verb) (cluster:apiserver_request_duration_seconds:mean5m{job=""apiserver""} >= 0)
+and on (verb,resource)
+cluster_quantile:apiserver_request_duration_seconds:histogram_quantile{job=""apiserver"",quantile=""0.99""}
+>
+1
+",T,14
+U7109a2d307,S5_unsupported,170,25,6.8,github/re19dc4fc585af09,github,re19dc4fc585af09,N,unsupported,"(
+  absent(qbitel_explanations_generated_total) or
+  rate(qbitel_explanations_generated_total[1h]) == 0
+)
+",1,15
+U2eca80e2a9,S5_unsupported,170,25,6.8,pilot_mixins/r872644d575ca3b7,pilot_mixins,r872644d575ca3b7,OOM,unsupported,"count by(cluster) (count_values by(tag, cluster) (""version"", cockroachdb_build_timestamp{job=""cockroachdb-public""})) > 1
+",T,16
+U8e34e08790,S5_unsupported,170,25,6.8,github/rc68098660fc6e0d,github,rc68098660fc6e0d,OOM,unsupported,"(
+  (lms:slo_error_ratio:rate5m{slo=~""login|learner_read""} > 14.4 * 0.001)
+or (lms:slo_error_ratio:rate5m{slo=""assessment_submit""} > 14.4 * 0.005)
+)
+and on (slo)
+(
+  (sum by (slo) (lms:slo_errors:rate5m) / sum by (slo) (lms:slo_requests:rate5m)) > 0
+)
+",T,17
+U257813cc64,S5_unsupported,170,25,6.8,github/r47cb52397e45bcc,github,r47cb52397e45bcc,OOM,unsupported,edge:rq_429_ratio:rate5m > 0.05,1,18
+Ufea5c2e768,S5_unsupported,170,25,6.8,github/r4a9e59f606439e5,github,r4a9e59f606439e5,H,unsupported,"redis_up == 0 and on() (time() - process_start_time_seconds{job=""prometheus""} > 120)",T,19
+Ua15d2f6381,S5_unsupported,170,25,6.8,github/rbc8055e1410bd89,github,rbc8055e1410bd89,OOM,unsupported,"(
+  label_replace(
+    node_network_speed_bytes{device=""eno1""} * 8 / 1e6 < 1000,
+    ""expected_mbps"", ""1000"", """", "".*""
+  )
+  or
+  label_replace(
+    node_network_speed_bytes{device=""enp6s0""} * 8 / 1e6 < 2500,
+    ""expected_mbps"", ""2500"", """", "".*""
+  )
+)
+* on (instance) group_left (nodename) node_uname_info{cluster=""k8s-prod""}
+",T,20
+U674e536d4e,S5_unsupported,170,25,6.8,github/r44b6fef371054ef,github,r44b6fef371054ef,OOM,unsupported,"sum(count_over_time({job=""systemd-journal"", host=""rpi5""}
+    |~ `(?i)(EXT4-fs.*(error|remounting filesystem read-only)|Remounting filesystem read-only)` [5m])) > 0
+",1,21
+U10f781b423,S5_unsupported,170,25,6.8,github/r33b14e86435975b,github,r33b14e86435975b,H,unsupported,"(
+  sum by (job) (rate(http_server_requests_seconds_count{status=~""5..""}[5m]))
+    / sum by (job) (rate(http_server_requests_seconds_count[5m]))
+) > 0.05
+or
+(
+  sum(rate(http_errors_total[5m])) / sum(rate(http_requests_total[5m]))
+) > 0.05
+",T,22
+U0b62538c0c,S5_unsupported,170,25,6.8,github/r3384483072c0d5d,github,r3384483072c0d5d,OOM,unsupported,instance:node_filesystem_usage:ratio > 0.85,T,23
+U08d130e7f9,S5_unsupported,170,25,6.8,github/rfd763714c36ba21,github,rfd763714c36ba21,OOM,unsupported,"increase(thorbis_ai_cost_usd_total[1h]) > 
+avg_over_time(increase(thorbis_ai_cost_usd_total[1h])[24h:1h]) * 5
+",T,24

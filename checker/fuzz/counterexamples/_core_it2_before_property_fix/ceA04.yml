@@ -1,0 +1,66 @@
+# ceA04: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it2)
+# source case s3532886 (generator seed 3532886, template idiom:fallback)
+# loss: removal of ['e1'] at 1560s; post-drain after 1950s (W* = 390s)
+# resolved key {} at 1980s: level L3, class ?, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist'), ('H3', 'M-vanish')]
+# skeleton: ((sum by(job)((max without(job)(last_over_time(G[w])) + on(pod) group_left (I / on(job) group_left irate(C{m}[w])))) or vector(c)) > c)
+rule_files:
+- ceA04.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 0.5x71
+  - series: g{instance="e3",job="api",pod="p3"}
+    values: '0x71'
+  - series: info{instance="e1",job="api",pod="p1",version="v2"}
+    values: 1x71
+  - series: info{instance="e3",job="api",pod="p3",version="v1"}
+    values: 1x71
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+1.5x71
+  alert_rule_test:
+  - eval_time: 1530s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2130s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 0.5x51 stale
+  - series: g{instance="e3",job="api",pod="p3"}
+    values: '0x71'
+  - series: info{instance="e1",job="api",pod="p1",version="v2"}
+    values: 1x51 stale
+  - series: info{instance="e3",job="api",pod="p3",version="v1"}
+    values: 1x71
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+1.5x51 stale
+  alert_rule_test:
+  - eval_time: 1530s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 33m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2130s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (job) (max without (job) (last_over_time(g[5m] offset 1m)) + on(pod) group_left() (info / on(job) group_left() irate(req_total{code=~"5.."}[5m]))) or vector(0)
+    eval_time: 33m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

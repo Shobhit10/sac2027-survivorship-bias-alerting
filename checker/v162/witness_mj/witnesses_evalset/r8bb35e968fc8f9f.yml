@@ -1,0 +1,110 @@
+rule_files:
+- r8bb35e968fc8f9f.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: tempodb_compaction_outstanding_blocks{instance="shared:80",job="a"}
+    values: 50.25x380
+  - series: tempodb_compaction_outstanding_blocks{instance="shared:80",job="b"}
+    values: 50.25x380
+  alert_rule_test:
+  - eval_time: 366m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 367m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 368m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 369m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 370m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 371m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 378m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 379m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 380m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: tempodb_compaction_outstanding_blocks{instance="shared:80",job="a"}
+    values: 50.25x371 stale _x7
+  - series: tempodb_compaction_outstanding_blocks{instance="shared:80",job="b"}
+    values: 50.25x380
+  alert_rule_test:
+  - eval_time: 366m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 367m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 368m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 369m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 370m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 371m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 378m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts: []
+  - eval_time: 379m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts: []
+  - eval_time: 380m
+    alertname: Wr8bb35e968fc8f9f
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"tempodb_compaction_outstanding_blocks", instance="shared:80", job=~"b"})
+    eval_time: 378m
+    exp_samples:
+    - labels: '{}'
+      value: 1

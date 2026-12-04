@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(req_total{code=~"5.."}[5m]) < (scalar(rate(lat_bucket[2m])) + 0.5)

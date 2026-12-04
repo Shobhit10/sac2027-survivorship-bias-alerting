@@ -1,0 +1,119 @@
+# promtool test rules R2_mixin_am_failed_to_send.test.yml
+rule_files:
+- R2_mixin_am_failed_to_send.rules.yml
+evaluation_interval: 1m
+tests:
+- name: healthy
+  interval: 1m
+  input_series:
+  - series: alertmanager_notifications_total{instance="alertmanager-0:9093",integration="email",job="alertmanager"}
+    values: 0+6x60
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-0:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{instance="alertmanager-1:9093",integration="email",job="alertmanager"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-1:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{instance="alertmanager-2:9093",integration="email",job="alertmanager"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-2:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 30m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+- name: faulty-no-loss
+  interval: 1m
+  input_series:
+  - series: alertmanager_notifications_total{instance="alertmanager-0:9093",integration="email",job="alertmanager"}
+    values: 0+6x60
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-0:9093",integration="email",job="alertmanager",reason="other"}
+    values: 0x10 6+6x49
+  - series: alertmanager_notifications_total{instance="alertmanager-1:9093",integration="email",job="alertmanager"}
+    values: 0x10 6+6x49
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-1:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{instance="alertmanager-2:9093",integration="email",job="alertmanager"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-2:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: &id001
+        integration: email
+        job: alertmanager
+        severity: critical
+  - eval_time: 30m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 45m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 52m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 55m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 58m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+- name: faulty-with-loss
+  interval: 1m
+  input_series:
+  - series: alertmanager_notifications_total{instance="alertmanager-0:9093",integration="email",job="alertmanager"}
+    values: 0+6x35 stale
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-0:9093",integration="email",job="alertmanager",reason="other"}
+    values: 0x10 6+6x24 stale
+  - series: alertmanager_notifications_total{instance="alertmanager-1:9093",integration="email",job="alertmanager"}
+    values: 0x10 6+6x49
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-1:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{instance="alertmanager-2:9093",integration="email",job="alertmanager"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{instance="alertmanager-2:9093",integration="email",job="alertmanager",reason="other"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 30m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 45m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 52m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 58m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count(alertmanager_notifications_total{job="alertmanager"})
+    eval_time: 55m
+    exp_samples:
+    - labels: '{}'
+      value: 2

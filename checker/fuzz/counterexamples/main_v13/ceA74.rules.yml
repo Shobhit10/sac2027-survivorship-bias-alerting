@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: scrape_samples_scraped and (rate(y_total[5m] offset 1m) / on(job) group_left() rate(req_total[5m]))

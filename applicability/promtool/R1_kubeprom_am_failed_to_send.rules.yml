@@ -1,0 +1,11 @@
+# Reconstruction R1_kubeprom_am_failed_to_send: AlertmanagerClusterFailedToSendAlerts as shipped at https://github.com/prometheus-operator/kube-prometheus/blob/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/alertmanager-prometheusRule.yaml (3 replicas: https://github.com/prometheus-operator/kube-prometheus/blob/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/alertmanager-alertmanager.yaml#L24)
+# Rule text: Apache-2.0 (Prometheus Alertmanager mixin authors / kube-prometheus); copied unchanged.
+groups:
+- name: R1_kubeprom_am_failed_to_send
+  rules:
+  - alert: AlertmanagerClusterFailedToSendAlerts
+    expr: "min by (namespace,service, integration) (\n  rate(alertmanager_notifications_failed_total{job=\"alertmanager-main\",container=\"alertmanager\",namespace=\"monitoring\", integration=~`.*`}[15m])\n\
+      /\n  ignoring (reason) group_left rate(alertmanager_notifications_total{job=\"alertmanager-main\",container=\"alertmanager\",namespace=\"monitoring\", integration=~`.*`}[15m]) > 0\n)\n> 0.01\n"
+    for: 5m
+    labels:
+      severity: critical

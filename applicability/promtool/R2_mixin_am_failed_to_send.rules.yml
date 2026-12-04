@@ -1,0 +1,11 @@
+# Reconstruction R2_mixin_am_failed_to_send: AlertmanagerClusterFailedToSendAlerts as shipped at https://github.com/monitoring-mixins/website/blob/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/alertmanager/alerts.yaml (static targets, one job per cluster)
+# Rule text: Apache-2.0 (Prometheus Alertmanager mixin authors / kube-prometheus); copied unchanged.
+groups:
+- name: R2_mixin_am_failed_to_send
+  rules:
+  - alert: AlertmanagerClusterFailedToSendAlerts
+    expr: "min by (job, integration) (\n  rate(alertmanager_notifications_failed_total{job=\"alertmanager\", integration=~`.*`}[15m])\n/\n  ignoring (reason) group_left rate(alertmanager_notifications_total{job=\"\
+      alertmanager\", integration=~`.*`}[15m]) > 0\n)\n> 0.01\n"
+    for: 5m
+    labels:
+      severity: critical

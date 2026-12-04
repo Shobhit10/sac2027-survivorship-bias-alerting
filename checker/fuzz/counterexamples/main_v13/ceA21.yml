@@ -1,0 +1,70 @@
+# ceA21: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2065246 (generator seed 2065246, template cond)
+# loss: scrape_failure of ['e3'] at 1890s; post-drain after 2550s (W* = 660s)
+# resolved key {'container': 'side'} at 2580s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-fallback'), ('H3', 'M-persist')]
+# skeleton: ((sum by(container)(I{m}) or on() rate(B[w])) > c)
+rule_files:
+- ceA21.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: info{container="side",instance="e3",job="db",pod="p3",version="v1"}
+    values: 1x98
+  - series: lat_bucket{container="app",instance="e4",job="db",le="+Inf",pod="p4"}
+    values: 0+30x98
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: info{container="side",instance="e3",job="db",pod="p3",version="v1"}
+    values: 1x62 stale
+  - series: lat_bucket{container="app",instance="e4",job="db",le="+Inf",pod="p4"}
+    values: 0+30x98
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e4
+        job: db
+        le: +Inf
+        pod: p4
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e4
+        job: db
+        le: +Inf
+        pod: p4
+  promql_expr_test:
+  - expr: sum by (container) (info{version="v1"}) or on() rate(lat_bucket[10m])
+    eval_time: 43m
+    exp_samples:
+    - labels: '{container="app",instance="e4",job="db",le="+Inf",pod="p4"}'
+      value: 0.9999999999999999

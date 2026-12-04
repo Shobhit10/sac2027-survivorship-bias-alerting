@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: min (rate(err_total{job="db"}[2m]) * max_over_time(q[5m] offset 1m))

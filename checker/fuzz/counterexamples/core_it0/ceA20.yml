@@ -1,0 +1,60 @@
+# ceA20: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3023777 (generator seed 3023777, template bare)
+# loss: gap of ['e3'] at 1680s; post-drain after 2040s (W* = 360s)
+# resolved key {'job': 'api'} at 2100s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: min by(job)((increase(C[w]) / on(instance,job,pod) group_left G{m}))
+rule_files:
+- ceA20.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 0.5x160
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: '0x160'
+  - series: req_total{code="500",instance="e3",job="api",pod="p3"}
+    values: 0+30x160
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 35m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 0.5x111
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: '0x160'
+  - series: req_total{code="500",instance="e3",job="api",pod="p3"}
+    values: 0+30x111
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 35m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min by (job) (increase(req_total[1m]) / on(instance, job, pod) group_left() q{job="api"})
+    eval_time: 35m
+    exp_samples: []

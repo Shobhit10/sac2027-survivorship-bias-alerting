@@ -1,0 +1,94 @@
+# C6 otel-stack: load generator (official OTel Python SDK; client-side evidence) and independent SLI prober.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: loadgen, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: loadgen}}
+  template:
+    metadata:
+      labels: {app: loadgen, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      containers:
+      - name: loadgen
+        image: python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          set -e
+          if [ ! -f /site/.done ]; then
+            pip install --no-cache-dir --disable-pip-version-check -q --require-hashes --no-deps --only-binary=:all: \
+              --target /site -r /app/loadgen-requirements.txt
+            touch /site/.done
+          fi
+          PYTHONPATH=/site python3 -m pip list --path /site 2>/dev/null | sed 's/^/PIPLIST /'
+          exec env PYTHONPATH=/site python3 -u /app/loadgen.py
+        env:
+        - {name: HOME, value: /tmp}
+        - {name: TARGET_URL, value: "http://shipping:8080/get-quote"}
+        - {name: THREADS, value: "10"}
+        - {name: PERIOD_S, value: "0.5"}
+        - {name: OTEL_SERVICE_NAME, value: loadgen}
+        - {name: OTEL_RESOURCE_ATTRIBUTES, value: "service.namespace=ps-otel"}
+        - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector:4318"}
+        - {name: OTEL_EXPORTER_OTLP_PROTOCOL, value: http/protobuf}
+        - {name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE, value: cumulative}
+        - {name: OTEL_METRIC_EXPORT_INTERVAL, value: "5000"}
+        - {name: OTEL_SEMCONV_STABILITY_OPT_IN, value: http}
+        volumeMounts: [{name: app, mountPath: /app}, {name: site, mountPath: /site}]
+        resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: "1", memory: 256Mi}}
+        securityContext: {allowPrivilegeEscalation: false, runAsNonRoot: true, runAsUser: 1000, capabilities: {drop: ["ALL"]}}
+      volumes: [{name: app, configMap: {name: loadgen-script}}, {name: site, emptyDir: {sizeLimit: 256Mi}}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: paper-s-prober
+  namespace: ps-otel
+  labels: {app: paper-s-prober, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+spec:
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 2
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/hostname
+            operator: In
+            values: [node-08]
+  containers:
+  - name: prober
+    image: curlimages/curl:8.11.1@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69   # = main study
+    imagePullPolicy: IfNotPresent
+    command: ["/bin/sh", "-c"]
+    args:
+    - |
+      URL="http://shipping.ps-otel.svc.cluster.local:8080/get-quote"
+      echo "{\"start\":$(date +%s),\"url\":\"$URL\"}"
+      while true; do
+        s=$(date +%s)
+        r=$(curl -s -o /dev/null -m 10 -X POST -H 'Content-Type: application/json' \
+             -d '{"items":[{"productId":"OLJCESPC7Z","quantity":2}]}' \
+             -w '%{http_code} %{time_total} %{time_starttransfer}' "$URL")
+        [ -z "$r" ] && r="000 -1 -1"
+        set -- $r
+        echo "{\"ts\":$s,\"code\":\"$1\",\"t\":$2,\"ttfb\":$3}"
+        sleep 1
+      done
+    resources:
+      requests: {cpu: 10m, memory: 16Mi}
+      limits: {cpu: 200m, memory: 64Mi}
+    securityContext:
+      allowPrivilegeEscalation: false
+      runAsNonRoot: true
+      runAsUser: 100
+      capabilities: {drop: ["ALL"]}

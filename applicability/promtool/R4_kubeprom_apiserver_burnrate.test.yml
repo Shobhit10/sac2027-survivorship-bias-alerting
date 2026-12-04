@@ -1,0 +1,155 @@
+# promtool test rules R4_kubeprom_apiserver_burnrate.test.yml
+rule_files:
+- R4_kubeprom_apiserver_burnrate.rules.yml
+evaluation_interval: 1m
+tests:
+- name: healthy
+  interval: 1m
+  input_series:
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.11:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.12:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.13:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 30m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+- name: faulty-no-loss
+  interval: 1m
+  input_series:
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x10 6000x49
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0x10 600+600x49
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.11:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.12:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.13:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: &id001
+        long: 1h
+        severity: critical
+        short: 5m
+  - eval_time: 30m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 34m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 45m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 50m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 55m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+- name: faulty-with-loss
+  interval: 1m
+  input_series:
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x10 6000x24 stale
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0x10 600+600x24 stale
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.11:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x35 stale
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.11:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x35 stale
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.12:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.12:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="201",endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_total{code="500",endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: '0x60'
+  - series: apiserver_request_sli_duration_seconds_count{endpoint="https",instance="192.0.2.13:6443",job="apiserver",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  - series: apiserver_request_sli_duration_seconds_bucket{endpoint="https",instance="192.0.2.13:6443",job="apiserver",le="1",namespace="default",resource="pods",scope="namespace",service="kubernetes",verb="POST"}
+    values: 0+600x60
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 30m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 34m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 45m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count(count by (instance) (apiserver_request_total{job="apiserver"}))
+    eval_time: 50m
+    exp_samples:
+    - labels: '{}'
+      value: 2

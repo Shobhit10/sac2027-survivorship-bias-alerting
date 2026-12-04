@@ -1,0 +1,48 @@
+# ceA66: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2201814 (generator seed 2201814, template idiom:clamp_param)
+# loss: removal of ['e3'] at 1560s; post-drain after 1980s (W* = 420s)
+# resolved key {} at 2040s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (clamp_max(count(rate(B[w])),scalar(G)) > c)
+rule_files:
+- ceA66.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: q{instance="e3",job="db",pod="p3"}
+    values: 10x39
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+6x39
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: q{instance="e3",job="db",pod="p3"}
+    values: 10x25 stale
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+6x39
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []

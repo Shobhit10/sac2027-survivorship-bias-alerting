@@ -1,0 +1,54 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s1_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", tag=\"tag-a\"}"
+        values: "1.1+0x19 50+0x170"
+      - series: "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", tag=\"tag-a\"}"
+        values: "1.1+0x19 50+0x170"
+      - series: "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\", tag=\"tag-a\"}"
+        values: "1.1+0x190"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x190"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x190"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x190"
+    alert_rule_test:
+      - eval_time: "4530s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              cluster: "cluster-a"
+              severity: "warning"
+      - eval_time: "5700s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              cluster: "cluster-a"
+              severity: "warning"
+  - name: "s1_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", tag=\"tag-a\"}"
+        values: "1.1+0x19 50+0x129 stale"
+      - series: "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", tag=\"tag-a\"}"
+        values: "1.1+0x19 50+0x129 stale"
+      - series: "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\", tag=\"tag-a\"}"
+        values: "1.1+0x190"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x149 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x149 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x190"
+    alert_rule_test:
+      - eval_time: "4530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "5700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

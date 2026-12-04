@@ -1,0 +1,56 @@
+# ceA24: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3031042 (generator seed 3031042, template idiom:rec_static)
+# loss: removal of ['e1'] at 1785s; post-drain after 2445s (W* = 660s)
+# resolved key {'team': 't1'} at 2460s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: min by(team)(rec[(G{m} / G),static])
+rule_files:
+- ceA24.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 50x176
+  - series: g{instance="e3",job="db",pod="p3"}
+    values: 20x176
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+  - eval_time: 41m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 50x118 stale
+  - series: g{instance="e3",job="db",pod="p3"}
+    values: 20x176
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+  - eval_time: 41m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min by (team) (fz:r1)
+    eval_time: 41m
+    exp_samples: []

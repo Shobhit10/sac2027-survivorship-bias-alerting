@@ -1,0 +1,115 @@
+# C6 otel-stack: OpenTelemetry Collector (gateway, 1 replica) -> Prometheus OTLP receiver.
+# Component names follow collector-contrib 0.156.0 (as in the otel-demo 3.0.0 config: k8s_attributes, otlp_http).
+# Pipeline (metrics): otlp -> memory_limiter -> k8s_attributes -> resource -> filter/policy -> otlp_http/prometheus
+#  - k8s_attributes (namespace-scoped informer, Role in ps-otel): k8s.pod.name / uid / node from the connection IP,
+#    and the pod label `paper-s-telemetry` as resource attribute `paper_s.telemetry`.
+#  - resource: service.instance.id := k8s.pod.uid (exactly the otel-demo 3.0.0 collector rule) -> Prometheus `instance`.
+#  - filter/policy: drops every metric of a resource whose pod carries label paper-s-telemetry=drop
+#    (configuration-path loss mechanism T-b; a label-selected telemetry opt-out in the collector).
+# traces/logs (shipping always exports them) are accepted and discarded (nop).
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: otel-collector-config, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+data:
+  config.yaml: |
+    receivers:
+      otlp:
+        protocols:
+          http: {endpoint: "0.0.0.0:4318"}
+          grpc: {endpoint: "0.0.0.0:4317"}
+    processors:
+      memory_limiter:
+        check_interval: 5s
+        limit_mib: 400
+        spike_limit_mib: 80
+      k8s_attributes:
+        auth_type: serviceAccount
+        passthrough: false
+        filter:
+          namespace: ps-otel
+        extract:
+          metadata: [k8s.namespace.name, k8s.pod.name, k8s.pod.uid, k8s.node.name]
+          labels:
+          - tag_name: paper_s.telemetry
+            key: paper-s-telemetry
+            from: pod
+        pod_association:
+        - sources:
+          - from: connection
+      resource:
+        attributes:
+        - {action: insert, from_attribute: k8s.pod.uid, key: service.instance.id}
+      filter/policy:
+        error_mode: ignore
+        metrics:
+          metric:
+          - 'resource.attributes["paper_s.telemetry"] == "drop"'
+    exporters:
+      otlp_http/prometheus:
+        endpoint: http://prometheus:9090/api/v1/otlp
+        tls: {insecure: true}
+      nop: {}
+    service:
+      telemetry:
+        logs: {level: info}
+        metrics:
+          level: detailed
+          readers:
+          - pull:
+              exporter:
+                prometheus: {host: "0.0.0.0", port: 8888}
+      pipelines:
+        metrics:
+          receivers: [otlp]
+          processors: [memory_limiter, k8s_attributes, resource, filter/policy]
+          exporters: [otlp_http/prometheus]
+        traces:
+          receivers: [otlp]
+          processors: []
+          exporters: [nop]
+        logs:
+          receivers: [otlp]
+          processors: []
+          exporters: [nop]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: otel-collector, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: otel-collector}}
+  template:
+    metadata:
+      labels: {app: otel-collector, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      serviceAccountName: otel-collector
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      containers:
+      - name: otelcol
+        image: docker.io/otel/opentelemetry-collector-contrib@sha256:125bdbeb7590cc1952c5b3430ecf14063568980c2c93d5b38676cc0446ed8108  # 0.156.0
+        args: ["--config=/conf/config.yaml"]
+        env: [{name: GOMEMLIMIT, value: 380MiB}]
+        ports:
+        - {containerPort: 4318, name: otlp-http}
+        - {containerPort: 4317, name: otlp-grpc}
+        - {containerPort: 8888, name: metrics}
+        volumeMounts: [{name: conf, mountPath: /conf}]
+        resources: {requests: {cpu: 50m, memory: 224Mi}, limits: {cpu: "1", memory: 512Mi}}
+      volumes: [{name: conf, configMap: {name: otel-collector-config}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: otel-collector, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  selector: {app: otel-collector}
+  ports:
+  - {name: otlp-http, port: 4318, targetPort: 4318}
+  - {name: otlp-grpc, port: 4317, targetPort: 4317}
+  - {name: metrics, port: 8888, targetPort: 8888}

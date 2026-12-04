@@ -1,0 +1,49 @@
+# E5 confirmations (promtool 3.15.0). Each scenario has a control world (no loss) and a loss world (gap: the lost
+# target's samples stop, H-event "gap"); the loss is at 20m; evaluations at 60m are post-drain (W* < 40m here).
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  # (c) x * on(namespace) y > 1: key {namespace="n1"} has no pinning label (A34 does not apply); losing x's target T1
+  # removes the key while y (target T2, on the value path) still reports: L3 by A28, walk end point "own".
+  - name: one_to_one_own_control
+    interval: 1m
+    input_series:
+      - series: 'x{instance="i1",pod="p1",job="a",namespace="n1"}'
+        values: '2x90'
+      - series: 'y{instance="i2",pod="p2",job="b",namespace="n1"}'
+        values: '1x90'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: OneToOneOwn, exp_alerts: [{exp_labels: {namespace: n1}}]}
+      - {eval_time: 60m, alertname: OneToOneOwn, exp_alerts: [{exp_labels: {namespace: n1}}]}
+  - name: one_to_one_own_loss
+    interval: 1m
+    input_series:
+      - series: 'x{instance="i1",pod="p1",job="a",namespace="n1"}'
+        values: '2x20 _x70'
+      - series: 'y{instance="i2",pod="p2",job="b",namespace="n1"}'
+        values: '1x90'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: OneToOneOwn, exp_alerts: [{exp_labels: {namespace: n1}}]}
+      - {eval_time: 60m, alertname: OneToOneOwn, exp_alerts: []}
+  # (b) gate below a top-level `bool` comparison: losing y_total's target T2 closes the `and on(job)` gate; the
+  # output element of err_total (target T1, survives) vanishes: (H2, M-vanish).
+  - name: bool_gate_control
+    interval: 1m
+    input_series:
+      - series: 'err_total{instance="i1",pod="p1",job="j"}'
+        values: '0+60x90'
+      - series: 'y_total{instance="i2",pod="p2",job="j"}'
+        values: '0+60x90'
+    alert_rule_test:
+      - {eval_time: 15m, alertname: BoolGate, exp_alerts: [{exp_labels: {instance: i1, pod: p1, job: j}}]}
+      - {eval_time: 60m, alertname: BoolGate, exp_alerts: [{exp_labels: {instance: i1, pod: p1, job: j}}]}
+  - name: bool_gate_loss
+    interval: 1m
+    input_series:
+      - series: 'err_total{instance="i1",pod="p1",job="j"}'
+        values: '0+60x90'
+      - series: 'y_total{instance="i2",pod="p2",job="j"}'
+        values: '0+60x20 _x70'
+    alert_rule_test:
+      - {eval_time: 15m, alertname: BoolGate, exp_alerts: [{exp_labels: {instance: i1, pod: p1, job: j}}]}
+      - {eval_time: 60m, alertname: BoolGate, exp_alerts: []}

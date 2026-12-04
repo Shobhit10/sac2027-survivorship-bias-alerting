@@ -1,0 +1,489 @@
+{
+ "N_frame": 1771,
+ "n": 100,
+ "N_h": {
+  "S1-N2": 149,
+  "S2-github": 1196,
+  "S3-apa": 229,
+  "S4-mixins": 168,
+  "S5-kube-prometheus": 29
+ },
+ "n_h": {
+  "S1-N2": 24,
+  "S2-github": 46,
+  "S3-apa": 12,
+  "S4-mixins": 12,
+  "S5-kube-prometheus": 6
+ },
+ "distinct_repos": 61,
+ "distinct_clusters": 82,
+ "largest_cluster": [
+  "opnfv/vswitchperf",
+  3
+ ],
+ "counts": {
+  "contradicted": 67,
+  "unknown": 24,
+  "supported": 9
+ },
+ "counts_by_stratum": {
+  "S1-N2": {
+   "contradicted": 18,
+   "unknown": 6
+  },
+  "S2-github": {
+   "unknown": 10,
+   "contradicted": 31,
+   "supported": 5
+  },
+  "S3-apa": {
+   "contradicted": 8,
+   "unknown": 4
+  },
+  "S4-mixins": {
+   "unknown": 4,
+   "supported": 2,
+   "contradicted": 6
+  },
+  "S5-kube-prometheus": {
+   "contradicted": 4,
+   "supported": 2
+  }
+ },
+ "inspected_by_stratum": {
+  "S1-N2": 24,
+  "S2-github": 46,
+  "S3-apa": 12,
+  "S4-mixins": 12,
+  "S5-kube-prometheus": 6
+ },
+ "by_tier": {
+  "B1": {
+   "contradicted": 48,
+   "unknown": 13,
+   "supported": 5
+  },
+  "B2": {
+   "contradicted": 16,
+   "unknown": 5,
+   "supported": 4
+  },
+  "B3": {
+   "contradicted": 3,
+   "unknown": 3
+  },
+  "none": {
+   "unknown": 3
+  }
+ },
+ "weighted": {
+  "supported": {
+   "share": 0.09467344249952946,
+   "strat_boot95": [
+    0.03594955768868813,
+    0.16403162055335968
+   ],
+   "cluster_boot95": [
+    0.03341577148898412,
+    0.1670726788739211
+   ]
+  },
+  "contradicted": {
+   "share": 0.6627611518915866,
+   "strat_boot95": [
+    0.5574769433465084,
+    0.762892904197252
+   ],
+   "cluster_boot95": [
+    0.5458502261259419,
+    0.7651442760138414
+   ]
+  },
+  "unknown": {
+   "share": 0.2425654056088839,
+   "strat_boot95": [
+    0.15447957839262189,
+    0.33815640880858266
+   ],
+   "cluster_boot95": [
+    0.15482079405004306,
+    0.34660831921701485
+   ]
+  }
+ },
+ "others_weighted": {
+  "supported": {
+   "share": 0.10337032470201397,
+   "strat_boot95": [
+    0.039251952322235925,
+    0.17930538429921905
+   ]
+  },
+  "contradicted": {
+   "share": 0.654747225647349,
+   "strat_boot95": [
+    0.5424373201808468,
+    0.7638203863542951
+   ]
+  },
+  "unknown": {
+   "share": 0.24188244965063707,
+   "strat_boot95": [
+    0.14436909165639128,
+    0.3424270448006576
+   ]
+  }
+ },
+ "N2": {
+  "n": 24,
+  "N": 149,
+  "inspected": 24,
+  "supported": {
+   "k": 0,
+   "share": 0.0,
+   "cp95": [
+    0.0,
+    0.14247359772252566
+   ],
+   "cluster_boot95": [
+    0.0,
+    0.0
+   ]
+  },
+  "contradicted": {
+   "k": 18,
+   "share": 0.75,
+   "cp95": [
+    0.5328871975773324,
+    0.902269590525467
+   ],
+   "cluster_boot95": [
+    0.5217391304347826,
+    0.9259259259259259
+   ]
+  },
+  "unknown": {
+   "k": 6,
+   "share": 0.25,
+   "cp95": [
+    0.09773040947453276,
+    0.4671128024226694
+   ],
+   "cluster_boot95": [
+    0.07407407407407407,
+    0.4782608695652174
+   ]
+  },
+  "by_witness": {
+   "v1.6.1-mj-W-diff": {
+    "contradicted": 16,
+    "unknown": 2
+   },
+   "v1.6.1-mj-W-dup": {
+    "unknown": 4,
+    "contradicted": 2
+   }
+  }
+ },
+ "option_supported_sensitivity": 0.15636175418784115,
+ "supported_excluding_cluster_dependent": 0.07726331639375118,
+ "by_stratum_cp95": {
+  "S1-N2": {
+   "supported": {
+    "k": 0,
+    "n": 24,
+    "cp95": [
+     0.0,
+     0.14247359772252566
+    ]
+   },
+   "contradicted": {
+    "k": 18,
+    "n": 24,
+    "cp95": [
+     0.5328871975773324,
+     0.902269590525467
+    ]
+   },
+   "unknown": {
+    "k": 6,
+    "n": 24,
+    "cp95": [
+     0.09773040947453276,
+     0.4671128024226694
+    ]
+   }
+  },
+  "S2-github": {
+   "supported": {
+    "k": 5,
+    "n": 46,
+    "cp95": [
+     0.03624837189102463,
+     0.23569670071747373
+    ]
+   },
+   "contradicted": {
+    "k": 31,
+    "n": 46,
+    "cp95": [
+     0.5198279593624802,
+     0.8046745633261059
+    ]
+   },
+   "unknown": {
+    "k": 10,
+    "n": 46,
+    "cp95": [
+     0.10948170016882874,
+     0.3636243586153971
+    ]
+   }
+  },
+  "S3-apa": {
+   "supported": {
+    "k": 0,
+    "n": 12,
+    "cp95": [
+     0.0,
+     0.2646484693970512
+    ]
+   },
+   "contradicted": {
+    "k": 8,
+    "n": 12,
+    "cp95": [
+     0.34887550641881204,
+     0.9007539088504166
+    ]
+   },
+   "unknown": {
+    "k": 4,
+    "n": 12,
+    "cp95": [
+     0.09924609114958272,
+     0.651124493581186
+    ]
+   }
+  },
+  "S4-mixins": {
+   "supported": {
+    "k": 2,
+    "n": 12,
+    "cp95": [
+     0.020862525460092193,
+     0.48413774868596715
+    ]
+   },
+   "contradicted": {
+    "k": 6,
+    "n": 12,
+    "cp95": [
+     0.21094463823929693,
+     0.789055361760703
+    ]
+   },
+   "unknown": {
+    "k": 4,
+    "n": 12,
+    "cp95": [
+     0.09924609114958272,
+     0.651124493581186
+    ]
+   }
+  },
+  "S5-kube-prometheus": {
+   "supported": {
+    "k": 2,
+    "n": 6,
+    "cp95": [
+     0.043271868292741725,
+     0.7772219044964881
+    ]
+   },
+   "contradicted": {
+    "k": 4,
+    "n": 6,
+    "cp95": [
+     0.22277809550351435,
+     0.9567281317072585
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 6,
+    "cp95": [
+     0.0,
+     0.4592581264399005
+    ]
+   }
+  }
+ },
+ "curated_S4_S5_fully_inspected": {
+  "N": 197,
+  "n": 18,
+  "supported": {
+   "share": 0.19120135363790186,
+   "strat_boot95": [
+    0.024534686971235193,
+    0.3824027072758037
+   ],
+   "cluster_boot95": [
+    0.0,
+    0.4538071065989848
+   ]
+  },
+  "contradicted": {
+   "share": 0.5245346869712352,
+   "strat_boot95": [
+    0.2868020304568528,
+    0.7622673434856176
+   ],
+   "cluster_boot95": [
+    0.2914628518689433,
+    0.7842639593908629
+   ]
+  },
+  "unknown": {
+   "share": 0.28426395939086296,
+   "strat_boot95": [
+    0.07106598984771574,
+    0.49746192893401014
+   ],
+   "cluster_boot95": [
+    0.07106598984771574,
+    0.5116751269035533
+   ]
+  }
+ },
+ "inspected_only_descriptive": {
+  "n": 100,
+  "counts": {
+   "contradicted": 67,
+   "unknown": 24,
+   "supported": 9
+  },
+  "by_stratum": {
+   "S1-N2": {
+    "contradicted": 18,
+    "unknown": 6
+   },
+   "S2-github": {
+    "unknown": 10,
+    "contradicted": 31,
+    "supported": 5
+   },
+   "S3-apa": {
+    "contradicted": 8,
+    "unknown": 4
+   },
+   "S4-mixins": {
+    "unknown": 4,
+    "supported": 2,
+    "contradicted": 6
+   },
+   "S5-kube-prometheus": {
+    "contradicted": 4,
+    "supported": 2
+   }
+  },
+  "note": "after amendment A2 every unit was inspected with the procedure (tree listing + up to 3-4 reads); units without a located configuration stay unknown"
+ },
+ "supported_units": [
+  "S2-05",
+  "S2-20",
+  "S2-21",
+  "S2-23",
+  "S2-29",
+  "S4-02",
+  "S4-06",
+  "S5-02",
+  "S5-04"
+ ],
+ "supported_with_caveat": {
+  "S2-20": "the rule's application=\"demo-devops-app\" matcher presumes the Spring metrics tag; not verified within the read cap",
+  "S2-23": "scrape job outside the chart (annotation-based scraping convention)",
+  "S2-29": "scrape job outside the repository (NAIS platform convention, documented)"
+ },
+ "supported_strict_sensitivity": {
+  "definition": "supported excluding units with a caveat (scrape job outside the repository, unverified label) or a cluster-size dependence",
+  "share": 0.033220402785620176,
+  "units": [
+   "S2-21",
+   "S4-02",
+   "S4-06",
+   "S5-02"
+  ]
+ },
+ "contradicted_reasons": {
+  "multiplicity/identity (c)": 46,
+  "producer (e): singleton / cluster or API view / shard owner / shared-state view": 21
+ },
+ "unknown_reasons": {
+  "configuration located but multiplicity, identity or loss path not fixed": 16,
+  "no configuration for the rule's families in the repository": 3,
+  "docs/code only; multiplicity user-defined or undocumented": 3,
+  "leader-elected producer, standby emission not established": 2
+ },
+ "by_phase": {
+  "pre-A1-web": {
+   "unknown": 4,
+   "supported": 4,
+   "contradicted": 10
+  },
+  "A1-offline+A2-recheck": {
+   "contradicted": 14
+  },
+  "A2-web": {
+   "contradicted": 43,
+   "unknown": 20,
+   "supported": 5
+  }
+ },
+ "contradicted_reasons_by_phase": {
+  "pre-A1-web": {
+   "producer (e)": 8,
+   "multiplicity/identity (c)": 2
+  },
+  "A1-offline+A2-recheck": {
+   "multiplicity/identity (c)": 4,
+   "producer (e)": 10
+  },
+  "A2-web": {
+   "multiplicity/identity (c)": 40,
+   "producer (e)": 3
+  }
+ },
+ "transitions_from_A1_state": {
+  "contradicted -> contradicted": 24,
+  "supported -> supported": 4,
+  "unknown -> unknown": 4,
+  "unknown-not-inspected -> contradicted": 43,
+  "unknown-not-inspected -> supported": 5,
+  "unknown-not-inspected -> unknown": 20
+ },
+ "A1_offline_recheck": {
+  "n": 14,
+  "class_changed": 0,
+  "concrete_deployment_evidence_added": 7,
+  "already_concrete_configuration": 6,
+  "no_deployment_in_repository": 1,
+  "classes": {
+   "contradicted": 14
+  }
+ },
+ "others_weighted_cluster_boot95": {
+  "supported": [
+   0.037092254231588385,
+   0.18270373276538504
+  ],
+  "contradicted": [
+   0.5272689018065096,
+   0.7654485670515263
+  ],
+  "unknown": [
+   0.14658472549964535,
+   0.35640856004030946
+  ]
+ }
+}

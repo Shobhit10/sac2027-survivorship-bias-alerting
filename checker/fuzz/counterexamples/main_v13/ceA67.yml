@@ -1,0 +1,58 @@
+# ceA67: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2205874 (generator seed 2205874, template cond_or_cond)
+# loss: gap of ['e3'] at 1920s; post-drain after 2580s (W* = 660s)
+# resolved key {} at 2640s: level L3, class ?, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist'), ('H3', 'M-persist')]
+# skeleton: ((histogram_quantile(c,sum by(le)(rate(B[w]))) or vector(c)) < on() group_left (UP / on(job) group_left histogram_quantile(c,rate(B[w]))))
+rule_files:
+- ceA67.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: lat_bucket{instance="e3",job="api",le="1",pod="p3"}
+    values: 0+30x49
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+30x49
+  - series: up{instance="e2",job="api",pod="p2"}
+    values: 1x49
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: lat_bucket{instance="e3",job="api",le="1",pod="p3"}
+    values: 0+30x31
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+30x31
+  - series: up{instance="e2",job="api",pod="p2"}
+    values: 1x49
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 49m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: histogram_quantile(0.9, sum by (le) (rate(lat_bucket[10m]))) or vector(0)
+    eval_time: 44m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

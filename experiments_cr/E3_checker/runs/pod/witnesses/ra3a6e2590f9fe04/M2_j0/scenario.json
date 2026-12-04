@@ -1,0 +1,583 @@
+{
+ "R": 2,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  1
+ ],
+ "families": {
+  "tikv_raftstore_snapshot_traffic_total": {
+   "data_labels": {
+    "type": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "available"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [
+     [
+      "type",
+      "=",
+      "applying"
+     ]
+    ]
+   ]
+  },
+  "tikv_store_size_bytes": {
+   "data_labels": {
+    "type": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "applying"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    [
+     [
+      "type",
+      "=",
+      "available"
+     ]
+    ],
+    [
+     [
+      "type",
+      "=",
+      "capacity"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 0,
+ "k": 1,
+ "levels": {
+  "tikv_raftstore_snapshot_traffic_total|type=applying": [
+   100.0,
+   50.0
+  ],
+  "tikv_store_size_bytes|type=available": [
+   0.0,
+   0.1
+  ],
+  "tikv_store_size_bytes|type=capacity": [
+   0.0,
+   1.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "tikv_raftstore_snapshot_traffic_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", type=\"applying\"} stale",
+   "tikv_store_size_bytes{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", type=\"available\"} stale",
+   "tikv_store_size_bytes{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", type=\"capacity\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} stale"
+  ],
+  "m3_choice": null,
+  "mode": "M2",
+  "na": null
+ },
+ "mode": "M2",
+ "n_series": 8,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1020": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1050": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1080": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1110": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1140": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1170": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1200": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1230": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1260": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1290": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1320": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1350": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1380": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1410": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1680": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1710": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "900": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "930": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "960": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "990": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ]
+  },
+  "loss": {
+   "1020": [],
+   "1050": [],
+   "1080": [],
+   "1110": [],
+   "1140": [],
+   "1170": [],
+   "1200": [],
+   "1230": [],
+   "1260": [],
+   "1290": [],
+   "1320": [],
+   "1350": [],
+   "1380": [],
+   "1410": [],
+   "1440": [],
+   "1470": [],
+   "1500": [],
+   "1530": [],
+   "1560": [],
+   "1590": [],
+   "1620": [],
+   "1650": [],
+   "1680": [],
+   "1710": [],
+   "1740": [],
+   "1770": [],
+   "1800": [],
+   "1830": [],
+   "1860": [],
+   "1890": [],
+   "1920": [],
+   "1950": [],
+   "1980": [],
+   "2010": [],
+   "2040": [],
+   "2070": [],
+   "2100": [],
+   "2130": [],
+   "2160": [],
+   "900": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "930": [
+    {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    }
+   ],
+   "960": [],
+   "990": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.11:8080",
+  "app-7f9c6d5b8-1",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  }
+ ],
+ "rule_id": "ra3a6e2590f9fe04",
+ "seed": "e3oom-20261124:ra3a6e2590f9fe04:M2:0",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 2160,
+  "T_f": 600,
+  "T_l": 960,
+  "W": 0.0,
+  "checkpoints": 43,
+  "for": 60.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 990,
+    "key": {
+     "alertname": "E3_ALERT",
+     "env": "test-cluster",
+     "expr": "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0",
+     "level": "warning"
+    },
+    "missing_checkpoints": 40,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

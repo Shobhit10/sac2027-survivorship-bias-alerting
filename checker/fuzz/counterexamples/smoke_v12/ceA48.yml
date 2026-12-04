@@ -1,0 +1,75 @@
+# ceA48: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1048968 (generator seed 1048968, template idiom:fallback)
+# loss: scrape_failure of ['e4'] at 1560s; post-drain after 2220s (W* = 660s)
+# resolved key {'job': 'api', 'le': '+Inf', 'instance': 'e3', 'pod': 'p3'} at 2280s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (rate(B[w]) and on(job) (sum by(job)(G) or vector(c)))
+rule_files:
+- ceA48.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e4",job="api",pod="p4"}
+    values: 100x86
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+30x86
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        le: +Inf
+        pod: p3
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        le: +Inf
+        pod: p3
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        le: +Inf
+        pod: p3
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e4",job="api",pod="p4"}
+    values: 100x51 stale
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+30x86
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        le: +Inf
+        pod: p3
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(lat_bucket[10m])
+    eval_time: 38m
+    exp_samples:
+    - labels: '{instance="e3",job="api",le="+Inf",pod="p3"}'
+      value: 0.9999999999999999
+  - expr: rate(lat_bucket[10m])
+    eval_time: 38m
+    exp_samples:
+    - labels: '{instance="e3",job="api",le="+Inf",pod="p3"}'
+      value: 0.9999999999999999

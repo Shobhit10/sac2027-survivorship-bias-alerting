@@ -1,0 +1,130 @@
+# C6 otel-stack rules (gen_rules_otel.py): THRESH=0.15 s, D=30s, M=3, for=2m, kff=5m, coverage N=22 of 24 samples per 2m window (5-s OTLP export), freshness F=15s
+groups:
+- name: paper-s-otel
+  interval: 30s
+  rules:
+  - record: paperSO:eval_tick
+    expr: vector(1)
+  - record: paperSO:shipping_p99_srv_s
+    expr: histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote"}[2m])))
+  - record: paperSO:shipping_p99_cli_s
+    expr: histogram_quantile(0.99, sum by (le) (rate(http_client_request_duration_seconds_bucket{job="ps-otel/loadgen",server_address="shipping"}[2m])))
+  - record: paperSO:shipping_gate_count
+    expr: count(target_info{job="ps-otel/shipping"}) or on() vector(0)
+  - record: paperSO:shipping_present_count
+    expr: count(count by (k8s_pod_name) (http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"})) or on() vector(0)
+  - record: paperSO:shipping_rate_count
+    expr: count(count by (k8s_pod_name) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}[2m]))) or on() vector(0)
+  - record: paperSO:shipping_expected_count
+    expr: count(kube_pod_status_ready{namespace="ps-otel",pod=~"shipping-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) or on() vector(0)
+  - record: paperSO:shipping_coverage_min
+    expr: min by (k8s_pod_name) (count_over_time(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+  - record: paperSO:shipping_age_max_s
+    expr: max by (k8s_pod_name) (time() - timestamp(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}))
+  - record: paperSO:shipping_missing_count
+    expr: |-
+      count((kube_pod_status_ready{namespace="ps-otel",pod=~"shipping-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) unless on(pod) (
+          label_replace(
+            (max by (k8s_pod_name) (time() - timestamp(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"})) <= 15)
+            and on(k8s_pod_name) group by (k8s_pod_name) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+            and on(k8s_pod_name) (min by (k8s_pod_name) (count_over_time(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}[2m])) >= 22),
+            "pod", "$1", "k8s_pod_name", "(.+)")
+      )) or on() vector(0)
+  - record: paperSO:shipping_suff
+    expr: |-
+      (
+        absent(
+          (kube_pod_status_ready{namespace="ps-otel",pod=~"shipping-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1)
+          unless on(pod) (
+          label_replace(
+            (max by (k8s_pod_name) (time() - timestamp(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"})) <= 15)
+            and on(k8s_pod_name) group by (k8s_pod_name) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+            and on(k8s_pod_name) (min by (k8s_pod_name) (count_over_time(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote",k8s_pod_name=~"shipping-[0-9a-z]+-[0-9a-z]{5}"}[2m])) >= 22),
+            "pod", "$1", "k8s_pod_name", "(.+)")
+          )
+        )
+        and on() (count(kube_pod_status_ready{namespace="ps-otel",pod=~"shipping-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) >= 1)
+        and on() (count(up{job="kube-state-metrics"} == 1) >= 1)
+      )
+      or on() vector(0)
+  - record: paperSO:shipping_ok_suff
+    expr: |-
+      ((paperSO:shipping_suff == 1) and on() (paperSO:shipping_p99_srv_s <= 0.15))
+      or on() (0 * paperSO:shipping_suff)
+  - alert: paperSO_H3q_srv
+    expr: histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote"}[2m]))) > 0.15
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-H3q-srv
+  - alert: paperSO_H3q_cli
+    expr: histogram_quantile(0.99, sum by (le) (rate(http_client_request_duration_seconds_bucket{job="ps-otel/loadgen",server_address="shipping"}[2m]))) > 0.15
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-H3q-cli
+  - alert: paperSO_H2_gate
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote"}[2m]))) > 0.15)
+      and on() (count(target_info{job="ps-otel/shipping"}) >= 3)
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-H2
+  - alert: paperSO_kff5m
+    expr: histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote"}[2m]))) > 0.15
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      severity: none
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-kff
+  - alert: paperSO_latch
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote"}[2m]))) > 0.15)
+      or on() (
+        max(ALERTS{alertname="paperSO_latch",alertstate="firing"})
+        unless on() (paperSO:shipping_suff == 1)
+      )
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-latch
+  - alert: paperSO_latch_hold
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job="ps-otel/shipping",http_route="/get-quote"}[2m]))) > 0.15)
+      or on() (
+        max(ALERTS{alertname="paperSO_latch_hold",alertstate="firing"})
+        unless on() (count_over_time(paperSO:shipping_ok_suff[90s]) == 3 and on() min_over_time(paperSO:shipping_ok_suff[90s]) == 1)
+      )
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-hold
+  - alert: paperSO_unknown
+    expr: |-
+      max(ALERTS{alertname="paperSO_latch",alertstate="firing"})
+      unless on() (paperSO:shipping_suff == 1)
+    labels:
+      severity: info
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-unk
+  - alert: paperSO_insufficient
+    expr: paperSO:shipping_suff == 0
+    labels:
+      severity: info
+      experiment: paper-s-otel
+      app: otel-shipping
+      rule_id: R-insuff

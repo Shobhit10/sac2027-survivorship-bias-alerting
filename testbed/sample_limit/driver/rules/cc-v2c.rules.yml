@@ -1,0 +1,137 @@
+# G-guard v2c (v2b + offset-invariance obligation X; v2c\make_v2c_rules.py) derived from the locked RQ4 v1.1 rules for ps-cc (gen_rules.py): THRESH=150 ms, D=30s, M=3, for=2m, kff=5m, coverage N=22 of 24 samples per 2m window
+groups:
+- name: paper-s-rq4-v2c
+  interval: 30s
+  rules:
+  - record: paperSv2c:eval_tick
+    expr: vector(1)
+  - record: paperSv2c:catalogue_p99_dest_ms
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m])))
+  - record: paperSv2c:catalogue_p99_src_ms
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="source"}[2m])))
+  - record: paperSv2c:catalogue_up_count
+    expr: count(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"} == 1) or on() vector(0)
+  - record: paperSv2c:catalogue_expected_count
+    expr: count(kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) or on() vector(0)
+  - record: paperSv2c:catalogue_coverage_min
+    expr: min by (pod) (count_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+  - record: paperSv2c:catalogue_missing_count
+    expr: |-
+      count((kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) unless on(pod) (
+          (up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"} == 1)
+          and on(pod) group by (pod) (istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"})
+          and on(pod) group by (pod) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+          and on(pod) (min by (pod) (count_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m])) >= 22)
+      )) or on() vector(0)
+  - record: paperSv2c:catalogue_slots_seen
+    expr: |-
+      ((1 + 0 * istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}) and on(pod) (kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1))
+      or
+      (paperSv2c:catalogue_slots_seen and on(pod) (kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1))
+  - record: paperSv2c:catalogue_suff
+    expr: |-
+      (
+        absent(
+          (kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1)
+          unless on(pod) (
+            ((up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}) == 1)
+            and on(pod) ((time() - timestamp(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"})) <= 10)
+            and on(pod) (min_over_time(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]) == 1)
+            and on(pod) (count_over_time(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[15s] offset 2m) >= 1)
+            and on(pod) group by (pod) (istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"})
+            and on(pod) group by (pod) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+            and on(pod) (min by (pod) (count without (le) (istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"})) >= 13)
+            unless on(pod) (count_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]) != on(pod) group_left() count_over_time(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]))
+            unless on(pod) (resets(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m15s]) > 0)
+            unless on(pod) (paperSv2c:catalogue_slots_seen unless istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"})
+          )
+        )
+        and on() absent(((max_over_time(kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"}[2m]) == 1) unless on(pod) (kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1)) and on(pod) ((min_over_time(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]) < 1) or (count_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]) != on(pod) group_left() count_over_time(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m]))))
+        and on() (count(kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) >= 1)
+        and on() (count(up{job="kube-state-metrics"} == 1) >= 1)
+        and on() (max(time() - timestamp(up{job="kube-state-metrics"})) <= 45)
+        and on() absent(group by (pod) (istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}) unless on(pod) (kube_pod_status_ready{namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1))
+        and on() absent((min_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]) * (count_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]) - 1)) < (1.1000001 * (max_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]) - min_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]))))
+      )
+      or on() vector(0)
+  - record: paperSv2c:catalogue_ok_suff
+    expr: |-
+      ((paperSv2c:catalogue_suff == 1) and on() (paperSv2c:catalogue_p99_dest_ms <= 150))
+      or on() (0 * paperSv2c:catalogue_suff)
+  - alert: paperSv2c_H3q_dest
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]))) > 150
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-H3q-dest
+  - alert: paperSv2c_H3q_src
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="source"}[2m]))) > 150
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-H3q-src
+  - alert: paperSv2c_H2_gate
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]))) > 150)
+      and on() (count(up{job="istio-pods-by-annotation",namespace="ps-cc",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"} == 1) >= 3)
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-H2
+  - alert: paperSv2c_kff5m
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]))) > 150
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-kff
+  - alert: paperSv2c_latch
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]))) > 150)
+      or on() (
+        max(ALERTS{alertname="paperSv2c_latch",alertstate="firing"})
+        unless on() (paperSv2c:catalogue_suff == 1)
+      )
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-latch
+  - alert: paperSv2c_latch_hold
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="ps-cc",reporter="destination"}[2m]))) > 150)
+      or on() (
+        max(ALERTS{alertname="paperSv2c_latch_hold",alertstate="firing"})
+        unless on() (count_over_time(paperSv2c:catalogue_ok_suff[90s]) == 3 and on() min_over_time(paperSv2c:catalogue_ok_suff[90s]) == 1)
+      )
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-hold
+  - alert: paperSv2c_unknown
+    expr: |-
+      max(ALERTS{alertname="paperSv2c_latch",alertstate="firing"})
+      unless on() (paperSv2c:catalogue_suff == 1)
+    labels:
+      severity: info
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-unk
+  - alert: paperSv2c_insufficient
+    expr: paperSv2c:catalogue_suff == 0
+    labels:
+      severity: info
+      experiment: paper-s-rq4
+      app: ps-cc
+      rule_id: R-insuff

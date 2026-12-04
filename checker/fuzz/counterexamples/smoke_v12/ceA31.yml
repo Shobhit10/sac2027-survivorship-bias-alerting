@@ -1,0 +1,54 @@
+# ceA31: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1011468 (generator seed 1011468, template cond)
+# loss: gap of ['e2'] at 1605s; post-drain after 2265s (W* = 660s)
+# resolved key {} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: (min(last_over_time(G[w])) > on() group_left sum by()(rate(C{m}[w])))
+rule_files:
+- ceA31.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 50x176
+  - series: lat_count{instance="e2",job="db",pod="p2"}
+    values: 0+150x176
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 50x176
+  - series: lat_count{instance="e2",job="db",pod="p2"}
+    values: 0+150x106
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min (last_over_time(q[10m]))
+    eval_time: 38m
+    exp_samples:
+    - labels: '{}'
+      value: 50.0

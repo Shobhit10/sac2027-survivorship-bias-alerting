@@ -1,0 +1,64 @@
+# ceA75: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2285410 (generator seed 2285410, template bare)
+# loss: gap of ['e3'] at 1890s; post-drain after 2550s (W* = 660s)
+# resolved key {'job': 'api', 'code': '500'} at 2580s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: avg without(instance,pod)((increase(C{m}[w]) - on(job,pod) group_left rate(C[w])))
+rule_files:
+- ceA75.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+30x98
+  - series: err_total{instance="e3",job="api",pod="p3"}
+    values: 0+300x98
+  - series: req_total{code="500",instance="e3",job="api",pod="p3"}
+    values: 0+30x98
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+30x98
+  - series: err_total{instance="e3",job="api",pod="p3"}
+    values: 0+300x62
+  - series: req_total{code="500",instance="e3",job="api",pod="p3"}
+    values: 0+30x62
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 49m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg without (instance, pod) (increase(req_total{code="500"}[5m]) - on(job, pod) group_left() rate(err_total[5m] offset 5m))
+    eval_time: 43m
+    exp_samples: []

@@ -1,0 +1,9 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "(\n  sum(rate(uatp_mobile_sync_failed_total[5m]))\n  /\n  sum(rate(uatp_mobile_sync_requests_total[5m]))\n) > 0.05\n"
+        for: "600s"
+        labels:
+          component: "mobile_api"
+          severity: "warning"

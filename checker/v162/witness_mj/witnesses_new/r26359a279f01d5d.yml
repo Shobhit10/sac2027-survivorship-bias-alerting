@@ -1,0 +1,129 @@
+rule_files:
+- r26359a279f01d5d.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_cpu_seconds_total{instance="shared:80",job="a",mode="iowait",node_name="g"}
+    values: 0+243000x43
+  - series: node_cpu_seconds_total{instance="shared:80",job="b",mode="iowait",node_name="g"}
+    values: 0+162000x43
+  - series: node_meta{instance="shared:80",job="a",node_name="g"}
+    values: 2250x43
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 25m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 26m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 27m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 28m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 29m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 41m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 42m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 43m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_cpu_seconds_total{instance="shared:80",job="a",mode="iowait",node_name="g"}
+    values: 0+243000x29 stale _x12
+  - series: node_cpu_seconds_total{instance="shared:80",job="b",mode="iowait",node_name="g"}
+    values: 0+162000x43
+  - series: node_meta{instance="shared:80",job="a",node_name="g"}
+    values: 2250x29 stale _x12
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 25m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 26m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 27m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 28m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 29m
+    alertname: Wr26359a279f01d5d
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        node_name: g
+  - eval_time: 41m
+    alertname: Wr26359a279f01d5d
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: Wr26359a279f01d5d
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: Wr26359a279f01d5d
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_cpu_seconds_total|node_meta", instance="shared:80", job=~"b"})
+    eval_time: 41m
+    exp_samples:
+    - labels: '{}'
+      value: 1

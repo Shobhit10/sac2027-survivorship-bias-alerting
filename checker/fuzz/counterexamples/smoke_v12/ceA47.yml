@@ -1,0 +1,75 @@
+# ceA47: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1038139 (generator seed 1038139, template idiom:fallback)
+# loss: gap of ['e2'] at 1980s; post-drain after 2640s (W* = 660s)
+# resolved key {'job': 'db', 'container': 'side', 'instance': 'e4', 'pod': 'p4'} at 2700s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (G and on(job) (max by(job)(irate(C[w])) or vector(c)))
+rule_files:
+- ceA47.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{container="side",instance="e4",job="db",pod="p4"}
+    values: 100x200
+  - series: req_total{code="200",container="side",instance="e2",job="db",pod="p2"}
+    values: 0+15x200
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+  - eval_time: 50m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{container="side",instance="e4",job="db",pod="p4"}
+    values: 100x200
+  - series: req_total{code="200",container="side",instance="e2",job="db",pod="p2"}
+    values: 0+15x131
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e4
+        job: db
+        pod: p4
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: q
+    eval_time: 45m
+    exp_samples:
+    - labels: q{container="side",instance="e4",job="db",pod="p4"}
+      value: 100.0
+  - expr: q
+    eval_time: 45m
+    exp_samples:
+    - labels: q{container="side",instance="e4",job="db",pod="p4"}
+      value: 100.0

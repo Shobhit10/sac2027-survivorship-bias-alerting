@@ -1,0 +1,5 @@
+# Prometheus 3.15.0 config for the local empty server used by pint's config-only online checks.
+# Global values are the Prometheus defaults, written out explicitly. No scrape targets.
+global:
+  scrape_interval: 1m
+  evaluation_interval: 1m

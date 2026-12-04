@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(req_total{code="500"}[5m]) / on(instance, job, pod) rate(x_total[5m])
+    labels:
+      instance: agg
+  - alert: A
+    expr: count by (job, instance) (fz:r1)

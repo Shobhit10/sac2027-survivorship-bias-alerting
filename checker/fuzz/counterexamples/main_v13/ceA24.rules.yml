@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: irate(y_total[1m]) / increase(x_total[10m] offset 1m)
+    labels:
+      pod: all
+  - alert: A
+    expr: count by (job) (fz:r1)

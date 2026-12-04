@@ -1,0 +1,70 @@
+2026-10-13T09:18:18.571Z [consumer_check] postgres up: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+{
+ "alerta_manifest": {
+  "build": "DEV",
+  "date": "2026-10-13T09:18:24Z",
+  "release": "9.1.0",
+  "revision": "HEAD"
+ },
+ "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit",
+ "steps": [
+  {
+   "step": "AM firing",
+   "http": 201,
+   "status": "open",
+   "severity": "critical"
+  },
+  {
+   "step": "operator ack",
+   "http": 200,
+   "status": "ack",
+   "severity": "critical"
+  },
+  {
+   "step": "AM resolved",
+   "http": 201,
+   "status": "closed",
+   "severity": "normal"
+  },
+  {
+   "step": "AM firing again",
+   "http": 201,
+   "status": "open",
+   "severity": "critical"
+  }
+ ],
+ "history": [
+  {
+   "updateTime": "2026-10-13T09:18:26.839Z",
+   "type": "new",
+   "status": "open",
+   "severity": "critical",
+   "text": "consumer check: synthetic page"
+  },
+  {
+   "updateTime": "2026-10-13T09:18:27.097Z",
+   "type": "ack",
+   "status": "ack",
+   "severity": "critical",
+   "text": "on-call"
+  },
+  {
+   "updateTime": "2026-10-13T09:18:28.204Z",
+   "type": "severity",
+   "status": "closed",
+   "severity": "normal",
+   "text": "consumer check: synthetic page"
+  },
+  {
+   "updateTime": "2026-10-13T09:18:29.360Z",
+   "type": "severity",
+   "status": "open",
+   "severity": "critical",
+   "text": "consumer check: synthetic page"
+  }
+ ]
+}
+2026-10-13T09:19:00.977Z [block] EVENT run_start {"mode": "block", "detail": "scrape blocked: the faulty pods' metrics port silently drops scrapes (up = 0, series stale)"}
+2026-10-13T09:20:49.926Z [block] postgres up: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+2026-10-13T09:22:02.277Z [block] EVENT run_stop {"poll_gaps_over_6s": []}
+http://127.0.0.1:19120/-/ready not ready after 60 s

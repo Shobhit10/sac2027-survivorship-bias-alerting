@@ -1,0 +1,559 @@
+{
+ "R": 3,
+ "archetype": "hosts",
+ "collisions": 0,
+ "degraded_replicas": [
+  2
+ ],
+ "families": {
+  "ea_http_request_duration_seconds_bucket": {
+   "data_labels": {},
+   "kind": "histogram",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "ea_http_request_duration_seconds_count": {
+   "data_labels": {
+    "le": {
+     "assign": [
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "le-a"
+     ]
+    }
+   },
+   "kind": "hist_count",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {
+  "ea_http_request_duration_seconds": {
+   "layout": [
+    "0.005",
+    "0.01",
+    "0.025",
+    "0.05",
+    "0.1",
+    "0.25",
+    "0.5",
+    "1",
+    "2.5",
+    "5",
+    "10",
+    "+Inf"
+   ],
+   "median": [
+    0.25,
+    10.0
+   ],
+   "rate": [
+    1.045,
+    1000.0
+   ],
+   "sigma": 0.5
+  }
+ },
+ "j": 12,
+ "k": 1,
+ "levels": {},
+ "loss": {
+  "lost_series": [
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.005\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.01\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.025\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.05\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.1\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.25\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.5\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"1\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"2.5\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"5\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"10\"} stale",
+   "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"+Inf\"} stale",
+   "ea_http_request_duration_seconds_count{instance=\"host-2:9100\", job=\"node\", le=\"le-a\"} stale",
+   "up{instance=\"host-2:9100\", job=\"node\"} stale"
+  ],
+  "m3_choice": null,
+  "mode": "M2",
+  "na": null
+ },
+ "mode": "M2",
+ "n_series": 42,
+ "notes": [],
+ "observed": {
+  "control": {
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3030": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3060": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3090": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3120": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3150": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3180": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3210": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3240": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3270": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "3300": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ]
+  },
+  "loss": {
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    }
+   ],
+   "2640": [],
+   "2670": [],
+   "2700": [],
+   "2730": [],
+   "2760": [],
+   "2790": [],
+   "2820": [],
+   "2850": [],
+   "2880": [],
+   "2910": [],
+   "2940": [],
+   "2970": [],
+   "3000": [],
+   "3030": [],
+   "3060": [],
+   "3090": [],
+   "3120": [],
+   "3150": [],
+   "3180": [],
+   "3210": [],
+   "3240": [],
+   "3270": [],
+   "3300": []
+  }
+ },
+ "owned_values_lost_only": [
+  "host-2:9100"
+ ],
+ "replica_target_values": [
+  {
+   "instance": "host-0:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-1:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-2:9100",
+   "job": "node"
+  }
+ ],
+ "rule_id": "r2b8220bfb1b75fb",
+ "seed": "e3oom-20261124:r2b8220bfb1b75fb:M2:12",
+ "target_labels": [
+  "job",
+  "instance"
+ ],
+ "timeline": {
+  "T_end": 3300,
+  "T_f": 600,
+  "T_l": 2100,
+  "W": 600.0,
+  "checkpoints": 43,
+  "for": 600.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2640,
+    "key": {
+     "alertname": "E3_ALERT",
+     "severity": "warning"
+    },
+    "missing_checkpoints": 23,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr5ab3a33fd513255
+    expr: (node_load5 * ON(instance) GROUP_LEFT(node_name) node_meta) / ON(instance) GROUP_LEFT() count(node_cpu_seconds_total{mode="idle"}) BY (instance) > 2
+    for: 10m

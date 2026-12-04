@@ -1,0 +1,50 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s4_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "http_requests_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+0.03x19 0.6+150x60"
+      - series: "http_requests_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+0.03x80"
+      - series: "http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+1.5x19 30+1.5x60"
+      - series: "http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+1.5x80"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x80"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x80"
+    alert_rule_test:
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - {}
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - {}
+  - name: "s4_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "http_requests_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+0.03x19 0.6+150x19 stale"
+      - series: "http_requests_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+0.03x80"
+      - series: "http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+1.5x19 30+1.5x19 stale"
+      - series: "http_requests_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+1.5x80"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x39 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x80"
+    alert_rule_test:
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

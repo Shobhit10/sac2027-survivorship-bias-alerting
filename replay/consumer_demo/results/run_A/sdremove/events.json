@@ -1,0 +1,129 @@
+[
+ {
+  "t": 1791879837.458497,
+  "utc": "2026-10-13T08:23:57.458Z",
+  "event": "run_start",
+  "mode": "sdremove",
+  "detail": "service-discovery removal: the faulty pods vanish from file_sd (no up series at all)"
+ },
+ {
+  "t": 1791879893.1393135,
+  "utc": "2026-10-13T08:24:53.139Z",
+  "event": "stack_started",
+  "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit"
+ },
+ {
+  "t": 1791880025.0071027,
+  "utc": "2026-10-13T08:27:05.007Z",
+  "event": "baseline_sufficient"
+ },
+ {
+  "t": 1791880085.018536,
+  "utc": "2026-10-13T08:28:05.018Z",
+  "event": "fault_start",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ],
+  "note": "p99 400-900 ms on 2 of 4 pods; serving continues"
+ },
+ {
+  "t": 1791880235.2219942,
+  "utc": "2026-10-13T08:30:35.221Z",
+  "event": "all_incidents_open"
+ },
+ {
+  "t": 1791880240.9521992,
+  "utc": "2026-10-13T08:30:40.952Z",
+  "event": "operator_ack",
+  "result": {
+   "paperS_H3q_dest": 200,
+   "paperS_H2_gate": 200,
+   "paperS_kff5m": 200,
+   "paperS_latch": 200,
+   "paperS_latch_hold": 200
+  }
+ },
+ {
+  "t": 1791880296.013443,
+  "utc": "2026-10-13T08:31:36.013Z",
+  "event": "telemetry_loss",
+  "mode": "sdremove",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ],
+  "detail": "service-discovery removal: the faulty pods vanish from file_sd (no up series at all)"
+ },
+ {
+  "t": 1791880745.3574145,
+  "utc": "2026-10-13T08:39:05.357Z",
+  "event": "non_latched_incidents_closed",
+  "statuses": {
+   "paperS_H3q_dest": "closed",
+   "paperS_H2_gate": "closed",
+   "paperS_kff5m": "closed",
+   "paperS_latch": "ack",
+   "paperS_latch_hold": "ack",
+   "paperS_unknown": "open",
+   "paperS_insufficient": "open"
+  }
+ },
+ {
+  "t": 1791880865.6186025,
+  "utc": "2026-10-13T08:41:05.618Z",
+  "event": "telemetry_restored",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ]
+ },
+ {
+  "t": 1791881016.687974,
+  "utc": "2026-10-13T08:43:36.687Z",
+  "event": "plain_incident_reopened",
+  "statuses": {
+   "paperS_H3q_dest": "open",
+   "paperS_H2_gate": "open",
+   "paperS_kff5m": "open",
+   "paperS_latch": "ack",
+   "paperS_latch_hold": "ack",
+   "paperS_unknown": "closed",
+   "paperS_insufficient": "closed"
+  }
+ },
+ {
+  "t": 1791881046.74402,
+  "utc": "2026-10-13T08:44:06.744Z",
+  "event": "fault_repaired",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ]
+ },
+ {
+  "t": 1791881495.5435896,
+  "utc": "2026-10-13T08:51:35.543Z",
+  "event": "all_incidents_closed",
+  "statuses": {
+   "paperS_H3q_dest": "closed",
+   "paperS_H2_gate": "closed",
+   "paperS_kff5m": null,
+   "paperS_latch": "closed",
+   "paperS_latch_hold": "closed",
+   "paperS_unknown": "closed",
+   "paperS_insufficient": "closed"
+  }
+ },
+ {
+  "t": 1791881525.554462,
+  "utc": "2026-10-13T08:52:05.554Z",
+  "event": "end"
+ },
+ {
+  "t": 1791881528.3814821,
+  "utc": "2026-10-13T08:52:08.381Z",
+  "event": "run_stop",
+  "poll_gaps_over_6s": []
+ }
+]

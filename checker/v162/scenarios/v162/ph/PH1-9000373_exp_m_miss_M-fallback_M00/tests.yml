@@ -1,0 +1,31 @@
+rule_files:
+- rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: app_x{instance="h2:9100",job="b",namespace="ns2"}
+    values: 150+0x360
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: C2
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: C2
+    exp_alerts:
+    - exp_labels: {}
+- name: loss
+  interval: 15s
+  input_series:
+  - series: app_x{instance="h2:9100",job="b",namespace="ns2"}
+    values: 150+0x119 stale
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: C2
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: C2
+    exp_alerts: []

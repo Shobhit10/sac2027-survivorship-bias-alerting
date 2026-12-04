@@ -1,0 +1,70 @@
+# ceA22: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1008324 (generator seed 1008324, template idiom:scalar_thr)
+# loss: removal of ['e1'] at 1875s; post-drain after 2235s (W* = 360s)
+# resolved key {'job': 'db', 'container': 'side', 'instance': 'e3', 'pod': 'p3'} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (G > (scalar(rate(C[w])) + c))
+rule_files:
+- ceA22.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{container="side",instance="e3",job="db",pod="p3"}
+    values: 100x176
+  - series: lat_count{container="side",instance="e1",job="api",pod="p1"}
+    values: 0+15x176
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: db
+        pod: p3
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: db
+        pod: p3
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: db
+        pod: p3
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{container="side",instance="e3",job="db",pod="p3"}
+    values: 100x176
+  - series: lat_count{container="side",instance="e1",job="api",pod="p1"}
+    values: 0+15x124 stale
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: db
+        pod: p3
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: g
+    eval_time: 38m
+    exp_samples:
+    - labels: g{container="side",instance="e3",job="db",pod="p3"}
+      value: 100.0

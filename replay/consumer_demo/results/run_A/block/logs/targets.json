@@ -1,0 +1,38 @@
+[
+ {
+  "targets": [
+   "127.0.0.1:19124"
+  ],
+  "labels": {
+   "namespace": "sock-shop",
+   "pod": "catalogue-7c9f8d6b5-a1b2c"
+  }
+ },
+ {
+  "targets": [
+   "127.0.0.1:19125"
+  ],
+  "labels": {
+   "namespace": "sock-shop",
+   "pod": "catalogue-7c9f8d6b5-k8s9x"
+  }
+ },
+ {
+  "targets": [
+   "127.0.0.1:19126"
+  ],
+  "labels": {
+   "namespace": "sock-shop",
+   "pod": "catalogue-7c9f8d6b5-m4n7p"
+  }
+ },
+ {
+  "targets": [
+   "127.0.0.1:19127"
+  ],
+  "labels": {
+   "namespace": "sock-shop",
+   "pod": "catalogue-7c9f8d6b5-q2w5z"
+  }
+ }
+]

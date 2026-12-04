@@ -1,0 +1,8 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - record: fz:r1
+    expr: g{job!="db"}
+  - alert: A
+    expr: sum without (instance, pod, container) (max_over_time(fz:r1[2m]) or on() vector(1)) > 55.5

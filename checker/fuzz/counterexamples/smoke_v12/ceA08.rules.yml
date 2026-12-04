@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(err_total[5m] offset 5m)
+    labels:
+      instance: agg
+  - alert: A
+    expr: count by (instance) (fz:r1) > 4.5

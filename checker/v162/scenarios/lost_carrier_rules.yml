@@ -1,0 +1,6 @@
+groups:
+  - name: v16
+    interval: 1m
+    rules:
+      - alert: LostCarrier
+        expr: sum without (instance, pod) (x + on(job) group_left() round(sum by (job) (x), 1)) < 16.5

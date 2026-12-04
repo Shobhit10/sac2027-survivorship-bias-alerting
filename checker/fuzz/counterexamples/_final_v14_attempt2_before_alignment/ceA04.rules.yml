@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (count (rate(lat_bucket[10m])) and rate(y_total[5m])) or sum (deriv(q[5m]))

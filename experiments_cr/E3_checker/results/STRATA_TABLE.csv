@@ -1,0 +1,14 @@
+stratum,corpus_rules,frame_rules,frame_units_N_h,n_phase1,n_topup,n_combined,weight_combined,inmodel_H,inmodel_N,inmodel_OOM,e3_n_h,e3_weight
+S1_flagged_witnessed,1802,1112,937,100,0,100,9.37,98,2,0,30,31.2333
+S2_flagged_unconfirmed,440,260,226,60,0,60,3.7667,37,21,2,25,9.04
+S3_conditional,197,158,145,25,120,145,1.0,0,145,0,20,7.25
+S4_not_flagged,5186,3493,2778,145,255,400,6.945,0,400,0,50,55.56
+S5_unsupported,686,198,170,20,150,170,1.0,25,40,105,25,6.8
+total,8311,5221,4256,350,525,875,,160,608,107,150,
+
+step,removed,remaining_rules
+union rules (lineage-deduplicated),,8311
+(a) original evaluation rules,200,8111
+(b) repository-disjointness,2491,5620
+(c) F1 family-disjointness,399,5221
+frame,,5221 rules; 4256 units; 781 repository units

@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wre3f9ec4a6d298fe
+    expr: 100-(avg(irate(node_cpu_seconds_total{mode="idle"}[5m])) by(instance)* 100) > 80
+    for: 3m

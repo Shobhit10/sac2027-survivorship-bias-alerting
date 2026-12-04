@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: stddev without (instance, pod, container) (q{job=~"api|db"} or vector(0)) > 17.7

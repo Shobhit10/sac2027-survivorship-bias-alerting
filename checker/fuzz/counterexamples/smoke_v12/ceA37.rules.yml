@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(x_total[5m]) > (scalar(last_over_time(g[5m])) + 0.1)

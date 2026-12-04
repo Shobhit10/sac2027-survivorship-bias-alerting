@@ -1,0 +1,60 @@
+# ceA12: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2041424 (generator seed 2041424, template idiom:rec_static)
+# loss: gap of ['e1'] at 1560s; post-drain after 2580s (W* = 1020s)
+# resolved key {'team': 't1'} at 2640s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: sum by(team)(rec[(rate(C[w]) / rate(C[w])),static])
+rule_files:
+- ceA12.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.6x49
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+0.6x49
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+3000x49
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.6x25
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+0.6x49
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+3000x25
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        team: t1
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 49m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (team) (fz:r1)
+    eval_time: 44m
+    exp_samples: []

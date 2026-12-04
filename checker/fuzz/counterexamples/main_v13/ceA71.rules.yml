@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(lat_bucket[5m]) unless on() (scrape_samples_scraped unless on(instance, pod) rate(y_total[5m]))

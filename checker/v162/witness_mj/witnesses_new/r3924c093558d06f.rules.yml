@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr3924c093558d06f
+    expr: 500-(avg(irate(node_disk_io_time_seconds_total[1m])) by(instance)* 100) < 60
+    for: 1m

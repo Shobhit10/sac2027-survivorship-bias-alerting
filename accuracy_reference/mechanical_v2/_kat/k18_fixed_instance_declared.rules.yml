@@ -1,0 +1,6 @@
+groups:
+- name: gmech2
+  interval: 30s
+  rules:
+  - alert: A
+    expr: avg(x{instance="h:9101"}) < 1

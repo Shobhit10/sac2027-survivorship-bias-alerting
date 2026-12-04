@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by (job) (g offset 5m) < on(job) group_left() min by (job) (rate(req_total{code=~"5.."}[10m]))

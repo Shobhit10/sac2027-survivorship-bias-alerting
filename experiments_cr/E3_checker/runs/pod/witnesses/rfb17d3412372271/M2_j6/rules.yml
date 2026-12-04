@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "sum by (receiver) (rate(otelcol_receiver_refused_log_records{job=\"otel-collector\"}[5m])) > 0 or sum by (receiver) (rate(otelcol_receiver_refused_spans{job=\"otel-collector\"}[5m])) > 0"
+        for: "300s"
+        labels:
+          severity: "warning"

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: count without (instance, pod) (increase(x_total[1m]) * sum_over_time(q{job="api"}[10m]))

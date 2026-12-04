@@ -1,0 +1,53 @@
+[
+ {
+  "t": 1791879341.7244956,
+  "utc": "2026-10-13T08:15:41.724Z",
+  "event": "run_start",
+  "mode": "sdremove",
+  "detail": "service-discovery removal: the faulty pods vanish from file_sd (no up series at all)"
+ },
+ {
+  "t": 1791879377.9774196,
+  "utc": "2026-10-13T08:16:17.977Z",
+  "event": "stack_started",
+  "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit"
+ },
+ {
+  "t": 1791879516.5672228,
+  "utc": "2026-10-13T08:18:36.567Z",
+  "event": "baseline_sufficient"
+ },
+ {
+  "t": 1791879576.5769641,
+  "utc": "2026-10-13T08:19:36.576Z",
+  "event": "fault_start",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ],
+  "note": "p99 400-900 ms on 2 of 4 pods; serving continues"
+ },
+ {
+  "t": 1791879726.734047,
+  "utc": "2026-10-13T08:22:06.734Z",
+  "event": "all_incidents_open"
+ },
+ {
+  "t": 1791879732.1277711,
+  "utc": "2026-10-13T08:22:12.127Z",
+  "event": "operator_ack",
+  "result": {
+   "paperS_H3q_dest": 200,
+   "paperS_H2_gate": 200,
+   "paperS_kff5m": 200,
+   "paperS_latch": 200,
+   "paperS_latch_hold": 200
+  }
+ },
+ {
+  "t": 1791879788.1612728,
+  "utc": "2026-10-13T08:23:08.161Z",
+  "event": "run_stop",
+  "poll_gaps_over_6s": []
+ }
+]

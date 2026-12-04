@@ -1,0 +1,2198 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: d4_p1
+  folder: D4
+  interval: 10s
+  rules:
+  - uid: d4-g-p99-a-p1
+    title: G_P99_a_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: P99
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-p99-b-p1
+    title: G_P99_b_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: P99
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-empty-a-p1
+    title: G_Empty_a_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: Empty
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-empty-b-p1
+    title: G_Empty_b_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: Empty
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-gateq-a-p1
+    title: G_GateQ_a_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: GateQ
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-gateq-b-p1
+    title: G_GateQ_b_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: GateQ
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-fallback-a-p1
+    title: G_Fallback_a_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: Fallback
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-fallback-b-p1
+    title: G_Fallback_b_P1
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p1
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P1
+      d4_shape: Fallback
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+- orgId: 1
+  name: d4_p2
+  folder: D4
+  interval: 10s
+  rules:
+  - uid: d4-g-p99-a-p2
+    title: G_P99_a_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: P99
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-p99-b-p2
+    title: G_P99_b_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: P99
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-empty-a-p2
+    title: G_Empty_a_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: Empty
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-empty-b-p2
+    title: G_Empty_b_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: Empty
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-gateq-a-p2
+    title: G_GateQ_a_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: GateQ
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-gateq-b-p2
+    title: G_GateQ_b_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: GateQ
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-fallback-a-p2
+    title: G_Fallback_a_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: Fallback
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-fallback-b-p2
+    title: G_Fallback_b_P2
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p2
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p2
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P2
+      d4_shape: Fallback
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+- orgId: 1
+  name: d4_p3
+  folder: D4
+  interval: 10s
+  rules:
+  - uid: d4-g-p99-a-p3
+    title: G_P99_a_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: P99
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-p99-b-p3
+    title: G_P99_b_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: P99
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-empty-a-p3
+    title: G_Empty_a_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: Empty
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-empty-b-p3
+    title: G_Empty_b_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: Empty
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-gateq-a-p3
+    title: G_GateQ_a_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: GateQ
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-gateq-b-p3
+    title: G_GateQ_b_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: GateQ
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-fallback-a-p3
+    title: G_Fallback_a_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: Fallback
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-fallback-b-p3
+    title: G_Fallback_b_P3
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p3
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p3
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P3
+      d4_shape: Fallback
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+- orgId: 1
+  name: d4_p4
+  folder: D4
+  interval: 10s
+  rules:
+  - uid: d4-g-p99-a-p4
+    title: G_P99_a_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: P99
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-p99-b-p4
+    title: G_P99_b_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 150
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: P99
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-empty-a-p4
+    title: G_Empty_a_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: Empty
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-empty-b-p4
+    title: G_Empty_b_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: Empty
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-gateq-a-p4
+    title: G_GateQ_a_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: GateQ
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-gateq-b-p4
+    title: G_GateQ_b_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) and on() (count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}) >= 4)'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: GateQ
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: d4-g-fallback-a-p4
+    title: G_Fallback_a_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: Fallback
+      d4_cfg: a
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: d4-g-fallback-b-p4
+    title: G_Fallback_b_P4
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-p4
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-p4
+        expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 30s
+    labels:
+      d4_lane: P4
+      d4_shape: Fallback
+      d4_cfg: b
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting

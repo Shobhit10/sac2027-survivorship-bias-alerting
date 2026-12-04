@@ -1,0 +1,48 @@
+# ceA47: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2173020 (generator seed 2173020, template idiom:clamp_param)
+# loss: gap of ['e2'] at 1995s; post-drain after 2385s (W* = 390s)
+# resolved key {} at 2400s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (clamp_max(group(max_over_time(G[w])),scalar(G)) > c)
+rule_files:
+- ceA47.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: '0x172'
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 10x172
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: '0x172'
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 10x132
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []

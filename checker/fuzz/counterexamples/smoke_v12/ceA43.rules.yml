@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: avg by (job) (g * on(instance) group_left() rate(x_total[5m]))

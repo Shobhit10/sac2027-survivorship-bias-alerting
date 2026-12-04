@@ -1,0 +1,54 @@
+{
+ "campaign": "final_v14_attempt1_shrink",
+ "checker": {
+  "spec": "v1.4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 2,
+ "coarse_groups": 2,
+ "shrunk": 1,
+ "distinct": 1,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "rate(y_total[1m] offset 5m) < on(pod) group_left() min by (pod) (rate(req_total{code=~\"5..\"}[5m]) and on(job) last_over_time(q{job=~\"api|db\"}[2m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1830000
+   },
+   "key": {
+    "pod": "p2",
+    "instance": "e2",
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "(rate(C[w]) < on(pod) group_left min by(pod)((rate(C{m}[w]) and on(job) last_over_time(G{m}[w]))))",
+   "n_merged": 1,
+   "sources": [
+    "s5527768"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA01.yml"
+  }
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "app": "boutique",
+ "seed": 20262014,
+ "n": 41,
+ "counts": {
+  "R2": 3,
+  "B": 3,
+  "Ap": 6,
+  "C": 3,
+  "D": 3,
+  "A": 6,
+  "R1": 3,
+  "V": 2,
+  "O1": 2,
+  "K": 2,
+  "O2": 2,
+  "J": 2,
+  "O3": 2,
+  "S": 2
+ },
+ "order_rule": "no condition twice in a row",
+ "rank_use": {
+  "0": 20,
+  "1": 20,
+  "2": 20,
+  "3": 22
+ },
+ "trials": [
+  {
+   "id": "B01-R2",
+   "cond": "R2",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B02-B",
+   "cond": "B",
+   "pair": [
+    2,
+    3
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B03-Ap",
+   "cond": "Ap",
+   "pair": [
+    2,
+    3
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B04-C",
+   "cond": "C",
+   "pair": [
+    0,
+    1
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B05-D",
+   "cond": "D",
+   "pair": [
+    2,
+    3
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B06-A",
+   "cond": "A",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B07-R1",
+   "cond": "R1",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B08-A",
+   "cond": "A",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B09-Ap",
+   "cond": "Ap",
+   "pair": [
+    0,
+    2
+   ],
+   "block": 1,
+   "block_kind": "M"
+  },
+  {
+   "id": "B10-V",
+   "cond": "V",
+   "pair": [
+    0,
+    2
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B11-O1",
+   "cond": "O1",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B12-K",
+   "cond": "K",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B13-O2",
+   "cond": "O2",
+   "pair": [
+    0,
+    2
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B14-J",
+   "cond": "J",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B15-O3",
+   "cond": "O3",
+   "pair": [
+    2,
+    3
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B16-S",
+   "cond": "S",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 2,
+   "block_kind": "S"
+  },
+  {
+   "id": "B17-R2",
+   "cond": "R2",
+   "pair": [
+    0,
+    2
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B18-Ap",
+   "cond": "Ap",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B19-B",
+   "cond": "B",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B20-A",
+   "cond": "A",
+   "pair": [
+    0,
+    1
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B21-R1",
+   "cond": "R1",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B22-C",
+   "cond": "C",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B23-D",
+   "cond": "D",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B24-A",
+   "cond": "A",
+   "pair": [
+    0,
+    2
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B25-Ap",
+   "cond": "Ap",
+   "pair": [
+    0,
+    1
+   ],
+   "block": 3,
+   "block_kind": "M"
+  },
+  {
+   "id": "B26-J",
+   "cond": "J",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B27-O2",
+   "cond": "O2",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B28-K",
+   "cond": "K",
+   "pair": [
+    0,
+    1
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B29-O1",
+   "cond": "O1",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B30-S",
+   "cond": "S",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B31-O3",
+   "cond": "O3",
+   "pair": [
+    0,
+    1
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B32-V",
+   "cond": "V",
+   "pair": [
+    2,
+    3
+   ],
+   "block": 4,
+   "block_kind": "S"
+  },
+  {
+   "id": "B33-R2",
+   "cond": "R2",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B34-A",
+   "cond": "A",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B35-D",
+   "cond": "D",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B36-A",
+   "cond": "A",
+   "pair": [
+    2,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B37-Ap",
+   "cond": "Ap",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B38-B",
+   "cond": "B",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B39-Ap",
+   "cond": "Ap",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B40-C",
+   "cond": "C",
+   "pair": [
+    1,
+    3
+   ],
+   "block": 5,
+   "block_kind": "M"
+  },
+  {
+   "id": "B41-R1",
+   "cond": "R1",
+   "pair": [
+    0,
+    2
+   ],
+   "block": 5,
+   "block_kind": "M"
+  }
+ ]
+}

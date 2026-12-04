@@ -1,0 +1,242 @@
+rule_files:
+- rb361a642b015844.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_filesystem_size_bytes{instance="shared:80",job="a",mountpoint="/",node_name="g"}
+    values: 0.75x38
+  - series: node_filesystem_size_bytes{instance="shared:80",job="b",mountpoint="/",node_name="g"}
+    values: 0.5x38
+  - series: node_filesystem_free_bytes{instance="shared:80",job="a",mountpoint="/",node_name="g"}
+    values: 0.01x38
+  - series: node_filesystem_free_bytes{instance="shared:80",job="b",mountpoint="/",node_name="g"}
+    values: 0.03x38
+  - series: node_meta{instance="shared:80",job="b",node_name="g"}
+    values: 1500x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 25m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 26m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 27m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 28m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 29m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 36m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 37m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 38m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_filesystem_size_bytes{instance="shared:80",job="a",mountpoint="/",node_name="g"}
+    values: 0.75x38
+  - series: node_filesystem_size_bytes{instance="shared:80",job="b",mountpoint="/",node_name="g"}
+    values: 0.5x29 stale _x7
+  - series: node_filesystem_free_bytes{instance="shared:80",job="a",mountpoint="/",node_name="g"}
+    values: 0.01x38
+  - series: node_filesystem_free_bytes{instance="shared:80",job="b",mountpoint="/",node_name="g"}
+    values: 0.03x29 stale _x7
+  - series: node_meta{instance="shared:80",job="b",node_name="g"}
+    values: 1500x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 25m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 26m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 27m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 28m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 29m
+    alertname: Wrb361a642b015844
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        mountpoint: /
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        mountpoint: /
+        node_name: g
+  - eval_time: 36m
+    alertname: Wrb361a642b015844
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrb361a642b015844
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrb361a642b015844
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_filesystem_free_bytes|node_filesystem_size_bytes|node_meta", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 2

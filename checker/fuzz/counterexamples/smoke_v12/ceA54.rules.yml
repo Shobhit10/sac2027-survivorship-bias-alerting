@@ -1,0 +1,12 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: q
+  - record: fz:r2
+    expr: 0.5 == avg by (job, instance) (fz:r1)
+    labels:
+      instance: agg
+  - alert: A
+    expr: fz:r2

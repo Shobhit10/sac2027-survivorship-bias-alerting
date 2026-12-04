@@ -1,0 +1,2607 @@
+{
+ "campaign": "main_v13",
+ "checker": {
+  "spec": "v1.3",
+  "path": "checker\\fuzz\\_snapshots\\v1.3",
+  "version": "0.1.3",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 201,
+ "coarse_groups": 40,
+ "shrunk": 75,
+ "distinct": 75,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "max (g + rate(x_total[1m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1920000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "max((G + rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2017543"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA01.yml"
+  },
+  {
+   "name": "ceA02",
+   "expr": "sum (g / on(job, pod) group_right() min_over_time(info{version=\"v1\"}[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 2025000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum((G / on(job,pod) group_right min_over_time(I{m}[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2059806"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA02.yml"
+  },
+  {
+   "name": "ceA03",
+   "expr": "sum (rate(req_total{code=\"500\"}[2m]) * on(instance) increase(err_total[2m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1860000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum((rate(C{m}[w]) * on(instance) increase(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2092596"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA03.yml"
+  },
+  {
+   "name": "ceA04",
+   "expr": "sum by (version) (info or on(container, instance, job, pod) rate(lat_bucket[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1890000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum by(version)((I or on(container,instance,job,pod) rate(B[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2018820"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA04.yml"
+  },
+  {
+   "name": "ceA05",
+   "expr": "avg (changes(lat_count[5m]) + max_over_time(q[5m] offset 1m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1875000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "avg((changes(C[w]) + max_over_time(G[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2051270"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA05.yml"
+  },
+  {
+   "name": "ceA06",
+   "expr": "sum (increase(req_total{code=\"500\"}[5m] offset 5m) + on(container, instance, job, pod) group_left() g)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1695000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum((increase(C{m}[w]) + on(container,instance,job,pod) group_left G))",
+   "n_merged": 1,
+   "sources": [
+    "s2060175"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA06.yml"
+  },
+  {
+   "name": "ceA07",
+   "expr": "count by (job) (avg_over_time(g[10m] offset 5m) * rate(y_total{job=\"api\"}[2m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1875000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "count by(job)((avg_over_time(G[w]) * rate(C{m}[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2022718"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA07.yml"
+  },
+  {
+   "name": "ceA08",
+   "expr": "count without (instance, pod) (increase(x_total[1m]) * sum_over_time(q{job=\"api\"}[10m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1830000
+   },
+   "key": {
+    "job": "api",
+    "container": "side"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "count without(instance,pod)((increase(C[w]) * sum_over_time(G{m}[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2046661"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA08.yml"
+  },
+  {
+   "name": "ceA09",
+   "expr": "count (count_over_time(q[5m]) / on(instance, job, pod) avg_over_time(g[2m] offset 5m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "gap",
+    "at_ms": 1860000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "count((count_over_time(G[w]) / on(instance,job,pod) avg_over_time(G[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2057046"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA09.yml"
+  },
+  {
+   "name": "ceA10",
+   "expr": "max by (instance) (fz:r1)",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "rate(x_total[10m]) * rate(err_total[5m])",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1965000
+   },
+   "key": {
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "max by(instance)(rec[(rate(C[w]) * rate(C[w])),static])",
+   "n_merged": 1,
+   "sources": [
+    "s2024343"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA10.yml"
+  },
+  {
+   "name": "ceA11",
+   "expr": "count by (job) (fz:r1)",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "rate(x_total[5m]) / g",
+     "labels": {
+      "pod": "all"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1905000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "count by(job)(rec[(rate(C[w]) / G),static])",
+   "n_merged": 1,
+   "sources": [
+    "s2038711"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA11.yml"
+  },
+  {
+   "name": "ceA12",
+   "expr": "sum by (team) (fz:r1)",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "rate(y_total[5m]) / rate(err_total[5m] offset 5m)",
+     "labels": {
+      "team": "t1"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "gap",
+    "at_ms": 1560000
+   },
+   "key": {
+    "team": "t1"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum by(team)(rec[(rate(C[w]) / rate(C[w])),static])",
+   "n_merged": 1,
+   "sources": [
+    "s2041424"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA12.yml"
+  },
+  {
+   "name": "ceA13",
+   "expr": "(sum by (job) (rate(lat_count[5m]) > 0.3) or vector(0)) > 0.9",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1",
+     "e2"
+    ],
+    "event": "gap",
+    "at_ms": 1980000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)((rate(C[w]) > c)) or vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2054510"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 3,
+   "file": "ceA13.yml"
+  },
+  {
+   "name": "ceA14",
+   "expr": "(sum by (job) (rate(x_total[5m]) >= 0.05) or vector(1)) > 3.5",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "gap",
+    "at_ms": 2010000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)((rate(C[w]) >= c)) or vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2061915"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA14.yml"
+  },
+  {
+   "name": "ceA15",
+   "expr": "(sum by (job) (up{job=\"api\"} / on() group_left() rate(req_total{code!=\"500\"}[1m] offset 5m)) or vector(0)) > 0",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1590000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)((UP{m} / on() group_left rate(C{m}[w]))) or vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2080632"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA15.yml"
+  },
+  {
+   "name": "ceA16",
+   "expr": "max by (job) (g * q offset 1m)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1800000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "max by(job)((G * G))",
+   "n_merged": 1,
+   "sources": [
+    "s2008814"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA16.yml"
+  },
+  {
+   "name": "ceA17",
+   "expr": "max by () (q * rate(x_total[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1560000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "max by()((G * rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2017328"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA17.yml"
+  },
+  {
+   "name": "ceA18",
+   "expr": "avg by () (count_over_time(g[5m]) + max_over_time(q{job=\"api\"}[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1560000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "avg by()((count_over_time(G[w]) + max_over_time(G{m}[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2052207"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA18.yml"
+  },
+  {
+   "name": "ceA19",
+   "expr": "((sum (g) < 10) or sum without (job) (histogram_quantile(0.9, sum by (le, job) (rate(lat_bucket[10m] offset 1m))))) > 0.9",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "gap",
+    "at_ms": 1980000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(((sum(G) < c) or sum without(job)(histogram_quantile(c,sum by(le,job)(rate(B[w]))))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2056378"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA19.yml"
+  },
+  {
+   "name": "ceA20",
+   "expr": "(avg by () (rate(y_total{job=\"api\"}[5m] offset 1m)) or on() g) < 5.51",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1740000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((avg by()(rate(C{m}[w])) or on() G) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2061061"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA20.yml"
+  },
+  {
+   "name": "ceA21",
+   "expr": "(sum by (container) (info{version=\"v1\"}) or on() rate(lat_bucket[10m])) > 0.75",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1890000
+   },
+   "key": {
+    "container": "side"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(container)(I{m}) or on() rate(B[w])) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2065246"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA21.yml"
+  },
+  {
+   "name": "ceA22",
+   "expr": "avg by (job, instance) (fz:r1)",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "sum by (pod) (up{job=\"api\"} / q)",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1650000
+   },
+   "key": {
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "avg by(job,instance)(rec[sum by(pod)((UP{m} / G)),static])",
+   "n_merged": 1,
+   "sources": [
+    "s2003256"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA22.yml"
+  },
+  {
+   "name": "ceA23",
+   "expr": "min by (job) (fz:r1)",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "max without (job) (max_over_time(q[5m]) / sum_over_time(up{job=\"api\"}[1m]))",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "gap",
+    "at_ms": 1890000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "min by(job)(rec[max without(job)((max_over_time(G[w]) / sum_over_time(UP{m}[w]))),static])",
+   "n_merged": 1,
+   "sources": [
+    "s2088376"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA23.yml"
+  },
+  {
+   "name": "ceA24",
+   "expr": "count by (job) (fz:r1)",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "irate(y_total[1m]) / increase(x_total[10m] offset 1m)",
+     "labels": {
+      "pod": "all"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1740000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "count by(job)(rec[(irate(C[w]) / increase(C[w])),static])",
+   "n_merged": 1,
+   "sources": [
+    "s2153570"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA24.yml"
+  },
+  {
+   "name": "ceA25",
+   "expr": "(sum by (job) (g * on() group_left() q offset 1m) or vector(1)) < 1.26",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1860000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "absence-firing",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)((G * on() group_left G)) or vector(c)) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2011647"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA25.yml"
+  },
+  {
+   "name": "ceA26",
+   "expr": "(sum by (job) ((rate(x_total[5m]) / 100) >= 0.09) or vector(0)) < 0.3",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1695000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "absence-firing",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)(((rate(C[w]) / c) >= c)) or vector(c)) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2042873"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA26.yml"
+  },
+  {
+   "name": "ceA27",
+   "expr": "group by (job) (q or on() g offset 1m)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1740000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "group by(job)((G or on() G))",
+   "n_merged": 1,
+   "sources": [
+    "s2046954"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA27.yml"
+  },
+  {
+   "name": "ceA28",
+   "expr": "clamp_max(clamp(rate(lat_bucket[5m] offset 1m), 1, 100), scalar(rate(err_total[5m]))) > 0.9",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1800000
+   },
+   "key": {
+    "job": "api",
+    "le": "+Inf",
+    "instance": "e4",
+    "pod": "p4"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max(clamp(rate(B[w]),c,c),scalar(rate(C[w]))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2013915"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA28.yml"
+  },
+  {
+   "name": "ceA29",
+   "expr": "clamp_max(sum_over_time(scrape_samples_scraped[5m]) + 100, scalar(g)) > 0.375",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "gap",
+    "at_ms": 1800000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e2",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max((sum_over_time(SS[w]) + c),scalar(G)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2029759"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA29.yml"
+  },
+  {
+   "name": "ceA30",
+   "expr": "clamp_max(clamp_min(g, 2), scalar(sum (info))) > 1",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1620000
+   },
+   "key": {
+    "job": "db",
+    "instance": "e2",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max(clamp_min(G,c),scalar(sum(I))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2045046"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA30.yml"
+  },
+  {
+   "name": "ceA31",
+   "expr": "sum by (le) (rate(lat_bucket[5m])) < on() group_left() min by () (rate(err_total[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1740000
+   },
+   "key": {
+    "le": "+Inf"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(sum by(le)(rate(B[w])) < on() group_left min by()(rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2001095"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA31.yml"
+  },
+  {
+   "name": "ceA32",
+   "expr": "sum by () (min_over_time(g[5m])) < on() group_left() min by () (increase(y_total[5m] offset 5m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1635000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(sum by()(min_over_time(G[w])) < on() group_left min by()(increase(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2076621"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA32.yml"
+  },
+  {
+   "name": "ceA33",
+   "expr": "(rate(req_total[10m]) / on() group_left() max by () (irate(err_total[5m] offset 5m))) >= on(job) group_left() max by (job) (rate(x_total[10m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1890000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e3",
+    "code": "200",
+    "pod": "p3"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((rate(C[w]) / on() group_left max by()(irate(C[w]))) >= on(job) group_left max by(job)(rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2131654"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA33.yml"
+  },
+  {
+   "name": "ceA34",
+   "expr": "(sum by (job) (g and rate(lat_count[1m] offset 5m)) or vector(1)) > 0.5",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "removal",
+    "at_ms": 1845000
+   },
+   "key": {
+    "job": "db"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)((G and rate(C[w]))) or vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2015069"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA34.yml"
+  },
+  {
+   "name": "ceA35",
+   "expr": "sum by (job) (delta(scrape_samples_scraped[5m]) + on(pod) group_left() rate(req_total[2m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1950000
+   },
+   "key": {
+    "job": "db"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum by(job)((delta(SS[w]) + on(pod) group_left rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2062728"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA35.yml"
+  },
+  {
+   "name": "ceA36",
+   "expr": "(sum by (job) ((g / 100) / on() group_left() (histogram_quantile(0.9, rate(lat_bucket[2m])) + on() group_left() rate(err_total[5m]))) or vector(0)) < 0.0104",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1800000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "absence-firing",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(job)(((G / c) / on() group_left (histogram_quantile(c,rate(B[w])) + on() group_left rate(C[w])))) or vector(c)) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2077545"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 4,
+   "targets": 2,
+   "file": "ceA36.yml"
+  },
+  {
+   "name": "ceA37",
+   "expr": "(rate(lat_bucket[10m]) or on() vector(0)) > on(job) group_left() max by (job) (rate(y_total[5m]) / 60)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1575000
+   },
+   "key": {
+    "le": "+Inf",
+    "instance": "e2",
+    "pod": "p2",
+    "container": "app",
+    "job": "db"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((rate(B[w]) or on() vector(c)) > on(job) group_left max by(job)((rate(C[w]) / c)))",
+   "n_merged": 1,
+   "sources": [
+    "s2020006"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA37.yml"
+  },
+  {
+   "name": "ceA38",
+   "expr": "sum by (job) (g offset 5m) < on(job) group_left() min by (job) (rate(req_total{code=~\"5..\"}[10m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "gap",
+    "at_ms": 2010000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(sum by(job)(G) < on(job) group_left min by(job)(rate(C{m}[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2055754"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA38.yml"
+  },
+  {
+   "name": "ceA39",
+   "expr": "max by (job) (rate(y_total[5m])) < on(job) group_left() min by (job) (q)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1620000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(max by(job)(rate(C[w])) < on(job) group_left min by(job)(G))",
+   "n_merged": 1,
+   "sources": [
+    "s2123443"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA39.yml"
+  },
+  {
+   "name": "ceA40",
+   "expr": "fz:r1",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "rate(y_total[5m] offset 5m) >= on(instance, job) g",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1860000
+   },
+   "key": {
+    "job": "api",
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "rec[(rate(C[w]) >= on(instance,job) G),static]",
+   "n_merged": 1,
+   "sources": [
+    "s2017319"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA40.yml"
+  },
+  {
+   "name": "ceA41",
+   "expr": "fz:r2",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "changes(y_total[2m])",
+     "labels": {}
+    },
+    {
+     "record": "fz:r2",
+     "expr": "fz:r1 > on(instance) rate(y_total[5m])",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1920000
+   },
+   "key": {
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "rec[(rec[changes(C[w])] > on(instance) rate(C[w])),static]",
+   "n_merged": 1,
+   "sources": [
+    "s2108246"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA41.yml"
+  },
+  {
+   "name": "ceA42",
+   "expr": "fz:r1",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "avg_over_time(info{version=\"v2\"}[2m]) / on(pod) group_right() sum by (pod) (g)",
+     "labels": {
+      "pod": "all"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1740000
+   },
+   "key": {
+    "pod": "all"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "rec[(avg_over_time(I{m}[w]) / on(pod) group_right sum by(pod)(G)),static]",
+   "n_merged": 1,
+   "sources": [
+    "s2267806"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA42.yml"
+  },
+  {
+   "name": "ceA43",
+   "expr": "count without (instance, pod, container) (q offset 5m or on() vector(0)) >= 1.5",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1560000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(count without(instance,pod,container)((G or on() vector(c))) >= c)",
+   "n_merged": 1,
+   "sources": [
+    "s2062662"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA43.yml"
+  },
+  {
+   "name": "ceA44",
+   "expr": "stddev without (instance, pod, container) (q{job=~\"api|db\"} or vector(0)) > 17.7",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1755000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(stddev without(instance,pod,container)((G{m} or vector(c))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2122705"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA44.yml"
+  },
+  {
+   "name": "ceA45",
+   "expr": "(count without (instance, pod) (g or vector(0)) * 5) > 10",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1605000
+   },
+   "key": {
+    "job": "db"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "((count without(instance,pod)((G or vector(c))) * c) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2269171"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 3,
+   "file": "ceA45.yml"
+  },
+  {
+   "name": "ceA46",
+   "expr": "round(count without (instance) (rate(req_total[10m])), scalar(clamp_min(rate(x_total[10m] offset 5m), 0.1))) > 0.75",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1650000
+   },
+   "key": {
+    "job": "db",
+    "code": "500",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(round(count without(instance)(rate(C[w])),scalar(clamp_min(rate(C[w]),c))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2028908"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA46.yml"
+  },
+  {
+   "name": "ceA47",
+   "expr": "clamp_max(group (max_over_time(g[5m])), scalar(q offset 1m)) > 0.75",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "gap",
+    "at_ms": 1995000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max(group(max_over_time(G[w])),scalar(G)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2173020"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA47.yml"
+  },
+  {
+   "name": "ceA48",
+   "expr": "clamp_min(count by (job) (up{job=\"api\"}), scalar(rate(req_total{code!=\"500\"}[5m]))) > 0.5",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1845000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_min(count by(job)(UP{m}),scalar(rate(C{m}[w]))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2227577"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA48.yml"
+  },
+  {
+   "name": "ceA49",
+   "expr": "count by (job) (q or on() scrape_samples_scraped) < 1.1",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1890000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(count by(job)((G or on() SS)) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2074198"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA49.yml"
+  },
+  {
+   "name": "ceA50",
+   "expr": "clamp_max(count (q{job!=\"api\"}), scalar(count (rate(y_total{job=\"api\"}[1m])))) > 0.9",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1920000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max(count(G{m}),scalar(count(rate(C{m}[w])))) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2137006"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA50.yml"
+  },
+  {
+   "name": "ceA51",
+   "expr": "clamp_max(up + 10, scalar(q offset 5m)) > 5.5",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1680000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e2",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max((UP + c),scalar(G)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2229051"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA51.yml"
+  },
+  {
+   "name": "ceA52",
+   "expr": "fz:r1",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "sum by (pod) (rate(y_total[5m])) > 10",
+     "labels": {
+      "pod": "all"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1995000
+   },
+   "key": {
+    "pod": "all"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "rec[(sum by(pod)(rate(C[w])) > c),static]",
+   "n_merged": 1,
+   "sources": [
+    "s2082777"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA52.yml"
+  },
+  {
+   "name": "ceA53",
+   "expr": "fz:r1",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "avg by (pod) (rate(req_total{code!=\"500\"}[2m])) > 9",
+     "labels": {
+      "pod": "all"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1575000
+   },
+   "key": {
+    "pod": "all"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "rec[(avg by(pod)(rate(C{m}[w])) > c),static]",
+   "n_merged": 1,
+   "sources": [
+    "s2170532"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA53.yml"
+  },
+  {
+   "name": "ceA54",
+   "expr": "fz:r1",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "sum without (pod) (last_over_time(g[10m])) < 0.5",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "removal",
+    "at_ms": 1920000
+   },
+   "key": {
+    "job": "api",
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "rec[(sum without(pod)(last_over_time(G[w])) < c),static]",
+   "n_merged": 1,
+   "sources": [
+    "s2000356"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA54.yml"
+  },
+  {
+   "name": "ceA55",
+   "expr": "max by () (rate(x_total[5m]) atan2 irate(y_total[2m] offset 5m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1950000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "max by()((rate(C[w]) atan2 irate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2024283"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA55.yml"
+  },
+  {
+   "name": "ceA56",
+   "expr": "sum (rate(x_total[5m]) * rate(lat_count[10m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1950000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum((rate(C[w]) * rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2027751"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA56.yml"
+  },
+  {
+   "name": "ceA57",
+   "expr": "sum by () (rate(x_total{job=\"db\"}[5m] offset 5m) + changes(err_total[5m] offset 1m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1635000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "sum by()((rate(C{m}[w]) + changes(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2031828"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA57.yml"
+  },
+  {
+   "name": "ceA58",
+   "expr": "((sum by () (rate(x_total[5m])) or vector(0)) / (sum by () (rate(y_total[5m])) or vector(1))) < 0.012",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "removal",
+    "at_ms": 1860000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-fallback",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(((sum by()(rate(C[w])) or vector(c)) / (sum by()(rate(C[w])) or vector(c))) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2064523"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA58.yml"
+  },
+  {
+   "name": "ceA59",
+   "expr": "(sum by (le, job) (rate(lat_bucket[5m] offset 5m)) or on() g) < 1.26",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "gap",
+    "at_ms": 1560000
+   },
+   "key": {
+    "le": "0.1",
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(le,job)(rate(B[w])) or on() G) < c)",
+   "n_merged": 1,
+   "sources": [
+    "s2072325"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA59.yml"
+  },
+  {
+   "name": "ceA60",
+   "expr": "(sum by (le) (rate(lat_bucket[10m])) or on() info) > 1.25",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "removal",
+    "at_ms": 1710000
+   },
+   "key": {
+    "le": "+Inf"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(le)(rate(B[w])) or on() I) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2073596"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA60.yml"
+  },
+  {
+   "name": "ceA61",
+   "expr": "avg_over_time(fz:r1[2m])",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "min by () (rate(err_total[10m] offset 1m) * on(instance, job, pod) group_right() irate(lat_count[5m]))",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "gap",
+    "at_ms": 1800000
+   },
+   "key": {
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "avg_over_time(rec[min by()((rate(C[w]) * on(instance,job,pod) group_right irate(C[w]))),static][w])",
+   "n_merged": 1,
+   "sources": [
+    "s2111608"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA61.yml"
+  },
+  {
+   "name": "ceA62",
+   "expr": "predict_linear(g[5m], 300) and on() (min by (job) (g / 60) > 0.167)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1560000
+   },
+   "key": {
+    "job": "db",
+    "instance": "e2",
+    "container": "app",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "H2",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(predict_linear(G[w],c) and on() (min by(job)((G / c)) > c))",
+   "n_merged": 1,
+   "sources": [
+    "s2126353"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA62.yml"
+  },
+  {
+   "name": "ceA63",
+   "expr": "count by (job) (irate(err_total[1m] offset 5m) or on() q{job!=\"api\"} offset 5m)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1920000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "count by(job)((irate(C[w]) or on() G{m}))",
+   "n_merged": 1,
+   "sources": [
+    "s2148748"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA63.yml"
+  },
+  {
+   "name": "ceA64",
+   "expr": "((histogram_quantile(0.5, sum by (le) (rate(lat_bucket[5m]))) / on() group_left() count by () (rate(err_total[5m]))) or vector(0)) < on() group_left() rate(err_total[5m] offset 5m)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1710000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-fallback",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ],
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "(((histogram_quantile(c,sum by(le)(rate(B[w]))) / on() group_left count by()(rate(C[w]))) or vector(c)) < on() group_left rate(C[w]))",
+   "n_merged": 1,
+   "sources": [
+    "s2172294"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA64.yml"
+  },
+  {
+   "name": "ceA65",
+   "expr": "(sum by (le, job) (rate(lat_bucket[5m])) or on(job) q) > 0.627",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "gap",
+    "at_ms": 1755000
+   },
+   "key": {
+    "le": "+Inf",
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-fallback"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((sum by(le,job)(rate(B[w])) or on(job) G) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2180093"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA65.yml"
+  },
+  {
+   "name": "ceA66",
+   "expr": "clamp_max(count (rate(lat_bucket[5m] offset 1m)), scalar(q)) > 0.09",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "removal",
+    "at_ms": 1560000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(clamp_max(count(rate(B[w])),scalar(G)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2201814"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA66.yml"
+  },
+  {
+   "name": "ceA67",
+   "expr": "(histogram_quantile(0.9, sum by (le) (rate(lat_bucket[10m]))) or vector(0)) < on() group_left() (up / on(job) group_left() histogram_quantile(0.99, rate(lat_bucket[5m] offset 1m)))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "gap",
+    "at_ms": 1920000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-fallback",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ],
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((histogram_quantile(c,sum by(le)(rate(B[w]))) or vector(c)) < on() group_left (UP / on(job) group_left histogram_quantile(c,rate(B[w]))))",
+   "n_merged": 1,
+   "sources": [
+    "s2205874"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA67.yml"
+  },
+  {
+   "name": "ceA68",
+   "expr": "(rate(err_total[5m]) * on(job) group_left() count by (job) (rate(lat_bucket[2m]))) < scalar(q offset 5m)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1860000
+   },
+   "key": {
+    "job": "db",
+    "instance": "e2",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((rate(C[w]) * on(job) group_left count by(job)(rate(B[w]))) < scalar(G))",
+   "n_merged": 1,
+   "sources": [
+    "s2211488"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA68.yml"
+  },
+  {
+   "name": "ceA69",
+   "expr": "sum by (job, instance) (fz:r1) > 0.09",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "clamp_max(rate(x_total[5m] offset 5m) + 2, 0.05)",
+     "labels": {
+      "instance": "agg"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "removal",
+    "at_ms": 1560000
+   },
+   "key": {
+    "job": "api",
+    "instance": "agg"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(sum by(job,instance)(rec[clamp_max((rate(C[w]) + c),c),static]) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s2223938"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA69.yml"
+  },
+  {
+   "name": "ceA70",
+   "expr": "(g + on(job) group_left() count by (job) (min_over_time(info[10m] offset 5m))) < scalar(avg_over_time(q[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1980000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e4",
+    "pod": "p4"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.3",
+   "skeleton": "((G + on(job) group_left count by(job)(min_over_time(I[w]))) < scalar(avg_over_time(G[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2232493"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA70.yml"
+  },
+  {
+   "name": "ceA71",
+   "expr": "rate(lat_bucket[5m]) unless on() (scrape_samples_scraped unless on(instance, pod) rate(y_total[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1800000
+   },
+   "key": {
+    "le": "+Inf",
+    "job": "api",
+    "pod": "p5",
+    "instance": "e5"
+   },
+   "level": "L3",
+   "class": "H2",
+   "m": "M-persist",
+   "warn_level": "absence-firing",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(rate(B[w]) unless on() (SS unless on(instance,pod) rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2243522"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA71.yml"
+  },
+  {
+   "name": "ceA72",
+   "expr": "min by (container) (rate(y_total[2m]) or on(instance) increase(err_total[1m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e5"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1590000
+   },
+   "key": {
+    "container": "app"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "min by(container)((rate(C[w]) or on(instance) increase(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2253991"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA72.yml"
+  },
+  {
+   "name": "ceA73",
+   "expr": "(rate(x_total[5m]) or ignoring(version) info{version=\"v2\"}) > scalar(rate(x_total[1m]) * on(instance, job) group_right() info{version=\"v2\"})",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "removal",
+    "at_ms": 1830000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e2",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "((rate(C[w]) or ignoring(version) I{m}) > scalar((rate(C[w]) * on(instance,job) group_right I{m})))",
+   "n_merged": 1,
+   "sources": [
+    "s2257402"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA73.yml"
+  },
+  {
+   "name": "ceA74",
+   "expr": "scrape_samples_scraped and (rate(y_total[5m] offset 1m) / on(job) group_left() rate(req_total[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1710000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e2",
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "H2",
+   "m": "M-persist",
+   "warn_level": "L2-only",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "(SS and (rate(C[w]) / on(job) group_left rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2265462"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA74.yml"
+  },
+  {
+   "name": "ceA75",
+   "expr": "avg without (instance, pod) (increase(req_total{code=\"500\"}[5m]) - on(job, pod) group_left() rate(err_total[5m] offset 5m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "gap",
+    "at_ms": 1890000
+   },
+   "key": {
+    "job": "api",
+    "code": "500"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.3",
+   "skeleton": "avg without(instance,pod)((increase(C{m}[w]) - on(job,pod) group_left rate(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s2285410"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA75.yml"
+  }
+ ]
+}

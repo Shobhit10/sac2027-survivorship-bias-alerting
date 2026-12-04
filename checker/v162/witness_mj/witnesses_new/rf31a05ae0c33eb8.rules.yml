@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrf31a05ae0c33eb8
+    expr: (sum(container_memory_working_set_bytes{name!=""}) BY (instance, name) / sum(container_spec_memory_limit_bytes{name!=""} > 0) BY (instance, name) * 100) > 90
+    for: 5m

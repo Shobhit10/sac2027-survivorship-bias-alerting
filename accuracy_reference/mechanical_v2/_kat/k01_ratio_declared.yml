@@ -1,0 +1,85 @@
+# C1 mechanical_v2 witness for rule k01_ratio, contract declared (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2'], 'event': 'scrape_failure', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=5 bad=['e1', 'e2'] job_mode=each collide=True ident=e1:j1/e1,e2:j2/e1,e3:j3/e1,e4:j4/e1,e5:j5/e5 data_patterns={}
+# replay: promtool test rules k01_ratio_declared.yml
+rule_files:
+- k01_ratio_declared.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j1"}
+    values: 0+30x154
+  - series: err_total{instance="e1",job="j2"}
+    values: 0+30x154
+  - series: err_total{instance="e1",job="j3"}
+    values: 0+150x154
+  - series: err_total{instance="e1",job="j4"}
+    values: 0+150x154
+  - series: err_total{instance="e5",job="j5"}
+    values: 0+150x154
+  - series: req_total{instance="e1",job="j1"}
+    values: 1000+150x154
+  - series: req_total{instance="e1",job="j2"}
+    values: 1000+150x154
+  - series: req_total{instance="e1",job="j3"}
+    values: 0+1500x154
+  - series: req_total{instance="e1",job="j4"}
+    values: 0+1500x154
+  - series: req_total{instance="e5",job="j5"}
+    values: 0+1500x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j1"}
+    values: 0+30x119 stale
+  - series: err_total{instance="e1",job="j2"}
+    values: 0+30x119 stale
+  - series: err_total{instance="e1",job="j3"}
+    values: 0+150x154
+  - series: err_total{instance="e1",job="j4"}
+    values: 0+150x154
+  - series: err_total{instance="e5",job="j5"}
+    values: 0+150x154
+  - series: req_total{instance="e1",job="j1"}
+    values: 1000+150x119 stale
+  - series: req_total{instance="e1",job="j2"}
+    values: 1000+150x119 stale
+  - series: req_total{instance="e1",job="j3"}
+    values: 0+1500x154
+  - series: req_total{instance="e1",job="j4"}
+    values: 0+1500x154
+  - series: req_total{instance="e5",job="j5"}
+    values: 0+1500x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

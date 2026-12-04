@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(y_total[1m] offset 5m) < on(pod) group_left() min by (pod) (rate(req_total{code=~"5.."}[5m]) and on(job) last_over_time(q{job=~"api|db"}[2m]))

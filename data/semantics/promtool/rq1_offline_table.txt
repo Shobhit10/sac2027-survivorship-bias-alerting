@@ -1,0 +1,128 @@
+assertions not firing: 2614 label mismatches: 0 | promtool log head: ['FAILED:']
+family  variant       rule              first trans   25 28 30 33 40 45 50 55
+health  control       Gate              13    on@13                     F  F  F  F  F  F  F  F
+health  control       Fraction          13    on@13                     F  F  F  F  F  F  F  F
+health  stale_k1      Gate              13    on@13                     F  F  F  F  F  F  F  F
+health  stale_k1      Fraction          13    on@13                     F  F  F  F  F  F  F  F
+health  stale_half    Gate              13    on@13 off@26              F  .  .  .  .  .  .  .
+health  stale_half    Fraction          13    on@13 off@26              F  .  .  .  .  .  .  .
+health  stale_mixed   Gate              13    on@13 off@26              F  .  .  .  .  .  .  .
+health  stale_mixed   Fraction          13    on@13                     F  F  F  F  F  F  F  F
+health  stale_n-1     Gate              13    on@13 off@26              F  .  .  .  .  .  .  .
+health  stale_n-1     Fraction          13    on@13 off@26              F  .  .  .  .  .  .  .
+health  gap_half      Gate              13    on@13 off@30              F  F  .  .  .  .  .  .
+health  gap_half      Fraction          13    on@13 off@30              F  F  .  .  .  .  .  .
+health  stale_all     Gate              13    on@13 off@26              F  .  .  .  .  .  .  .
+health  stale_all     Fraction          13    on@13 off@26              F  .  .  .  .  .  .  .
+health  gap_all       Gate              13    on@13 off@30              F  F  .  .  .  .  .  .
+health  gap_all       Fraction          13    on@13 off@30              F  F  .  .  .  .  .  .
+health  recover_half  Gate              13    on@13 off@26              F  .  .  .  .  .  .  .
+health  recover_half  Fraction          13    on@13 off@26              F  .  .  .  .  .  .  .
+hist    control       HistQ             13    on@13                     F  F  F  F  F  F  F  F
+hist    stale_k1      HistQ             13    on@13                     F  F  F  F  F  F  F  F
+hist    stale_half    HistQ             13    on@13 off@29              F  F  .  .  .  .  .  .
+hist    stale_mixed   HistQ             13    on@13                     F  F  F  F  F  F  F  F
+hist    stale_n-1     HistQ             13    on@13 off@29              F  F  .  .  .  .  .  .
+hist    gap_half      HistQ             13    on@13 off@29              F  F  .  .  .  .  .  .
+hist    stale_all     HistQ             13    on@13 off@29              F  F  .  .  .  .  .  .
+hist    gap_all       HistQ             13    on@13 off@29              F  F  .  .  .  .  .  .
+hist    recover_half  HistQ             13    on@13 off@29              F  F  .  .  .  .  .  .
+http    control       ErrRatio          13    on@13                     F  F  F  F  F  F  F  F
+http    control       ErrRatio_kff5     13    on@13                     F  F  F  F  F  F  F  F
+http    control       ErrRatio_kff15    13    on@13                     F  F  F  F  F  F  F  F
+http    control       ErrSum            14    on@14                     F  F  F  F  F  F  F  F
+http    control       ErrRatioFallback  13    on@13                     F  F  F  F  F  F  F  F
+http    control       AbsentReq         None  -                         .  .  .  .  .  .  .  .
+http    stale_k1      ErrRatio          13    on@13                     F  F  F  F  F  F  F  F
+http    stale_k1      ErrRatio_kff5     13    on@13                     F  F  F  F  F  F  F  F
+http    stale_k1      ErrRatio_kff15    13    on@13                     F  F  F  F  F  F  F  F
+http    stale_k1      ErrSum            14    on@14                     F  F  F  F  F  F  F  F
+http    stale_k1      ErrRatioFallback  13    on@13                     F  F  F  F  F  F  F  F
+http    stale_k1      AbsentReq         None  -                         .  .  .  .  .  .  .  .
+http    stale_half    ErrRatio          13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_half    ErrRatio_kff5     13    on@13 off@34              F  F  F  F  .  .  .  .
+http    stale_half    ErrRatio_kff15    13    on@13 off@44              F  F  F  F  F  .  .  .
+http    stale_half    ErrSum            14    on@14 off@29              F  F  .  .  .  .  .  .
+http    stale_half    ErrRatioFallback  13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_half    AbsentReq         None  -                         .  .  .  .  .  .  .  .
+http    stale_mixed   ErrRatio          13    on@13                     F  F  F  F  F  F  F  F
+http    stale_mixed   ErrRatio_kff5     13    on@13                     F  F  F  F  F  F  F  F
+http    stale_mixed   ErrRatio_kff15    13    on@13                     F  F  F  F  F  F  F  F
+http    stale_mixed   ErrSum            14    on@14                     F  F  F  F  F  F  F  F
+http    stale_mixed   ErrRatioFallback  13    on@13                     F  F  F  F  F  F  F  F
+http    stale_mixed   AbsentReq         None  -                         .  .  .  .  .  .  .  .
+http    stale_n-1     ErrRatio          13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_n-1     ErrRatio_kff5     13    on@13 off@34              F  F  F  F  .  .  .  .
+http    stale_n-1     ErrRatio_kff15    13    on@13 off@44              F  F  F  F  F  .  .  .
+http    stale_n-1     ErrSum            13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_n-1     ErrRatioFallback  13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_n-1     AbsentReq         None  -                         .  .  .  .  .  .  .  .
+http    gap_half      ErrRatio          13    on@13 off@29              F  F  .  .  .  .  .  .
+http    gap_half      ErrRatio_kff5     13    on@13 off@34              F  F  F  F  .  .  .  .
+http    gap_half      ErrRatio_kff15    13    on@13 off@44              F  F  F  F  F  .  .  .
+http    gap_half      ErrSum            14    on@14 off@29              F  F  .  .  .  .  .  .
+http    gap_half      ErrRatioFallback  13    on@13 off@29              F  F  .  .  .  .  .  .
+http    gap_half      AbsentReq         None  -                         .  .  .  .  .  .  .  .
+http    stale_all     ErrRatio          13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_all     ErrRatio_kff5     13    on@13 off@34              F  F  F  F  .  .  .  .
+http    stale_all     ErrRatio_kff15    13    on@13 off@44              F  F  F  F  F  .  .  .
+http    stale_all     ErrSum            14    on@14 off@29              F  F  .  .  .  .  .  .
+http    stale_all     ErrRatioFallback  13    on@13 off@29              F  F  .  .  .  .  .  .
+http    stale_all     AbsentReq         27    on@27                     .  F  F  F  F  F  F  F
+http    gap_all       ErrRatio          13    on@13 off@29              F  F  .  .  .  .  .  .
+http    gap_all       ErrRatio_kff5     13    on@13 off@34              F  F  F  F  .  .  .  .
+http    gap_all       ErrRatio_kff15    13    on@13 off@44              F  F  F  F  F  .  .  .
+http    gap_all       ErrSum            14    on@14 off@29              F  F  .  .  .  .  .  .
+http    gap_all       ErrRatioFallback  13    on@13 off@29              F  F  .  .  .  .  .  .
+http    gap_all       AbsentReq         31    on@31                     .  .  .  F  F  F  F  F
+http    recover_half  ErrRatio          13    on@13 off@29              F  F  .  .  .  .  .  .
+http    recover_half  ErrRatio_kff5     13    on@13 off@34              F  F  F  F  .  .  .  .
+http    recover_half  ErrRatio_kff15    13    on@13 off@44              F  F  F  F  F  .  .  .
+http    recover_half  ErrSum            14    on@14 off@29              F  F  .  .  .  .  .  .
+http    recover_half  ErrRatioFallback  13    on@13 off@29              F  F  .  .  .  .  .  .
+http    recover_half  AbsentReq         None  -                         .  .  .  .  .  .  .  .
+lat     control       MaxLat            13    on@13                     F  F  F  F  F  F  F  F
+lat     control       AvgLat            13    on@13                     F  F  F  F  F  F  F  F
+lat     control       AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat     stale_k1      MaxLat            13    on@13                     F  F  F  F  F  F  F  F
+lat     stale_k1      AvgLat            13    on@13                     F  F  F  F  F  F  F  F
+lat     stale_k1      AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat     stale_half    MaxLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     stale_half    AvgLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     stale_half    AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat     stale_mixed   MaxLat            13    on@13                     F  F  F  F  F  F  F  F
+lat     stale_mixed   AvgLat            13    on@13                     F  F  F  F  F  F  F  F
+lat     stale_mixed   AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat     stale_n-1     MaxLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     stale_n-1     AvgLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     stale_n-1     AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat     gap_half      MaxLat            13    on@13 off@30              F  F  .  .  .  .  .  .
+lat     gap_half      AvgLat            13    on@13 off@30              F  F  .  .  .  .  .  .
+lat     gap_half      AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat     stale_all     MaxLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     stale_all     AvgLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     stale_all     AbsentLat         27    on@27                     .  F  F  F  F  F  F  F
+lat     gap_all       MaxLat            13    on@13 off@30              F  F  .  .  .  .  .  .
+lat     gap_all       AvgLat            13    on@13 off@30              F  F  .  .  .  .  .  .
+lat     gap_all       AbsentLat         31    on@31                     .  .  .  F  F  F  F  F
+lat     recover_half  MaxLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     recover_half  AvgLat            13    on@13 off@26              F  .  .  .  .  .  .  .
+lat     recover_half  AbsentLat         None  -                         .  .  .  .  .  .  .  .
+lat_all control       MinLat_safe       13    on@13                     F  F  F  F  F  F  F  F
+lat_all stale_k1      MinLat_safe       13    on@13                     F  F  F  F  F  F  F  F
+lat_all stale_half    MinLat_safe       13    on@13                     F  F  F  F  F  F  F  F
+lat_all stale_mixed   MinLat_safe       13    on@13                     F  F  F  F  F  F  F  F
+lat_all stale_n-1     MinLat_safe       13    on@13                     F  F  F  F  F  F  F  F
+lat_all gap_half      MinLat_safe       13    on@13                     F  F  F  F  F  F  F  F
+lat_all stale_all     MinLat_safe       13    on@13 off@26              F  .  .  .  .  .  .  .
+lat_all gap_all       MinLat_safe       13    on@13 off@30              F  F  .  .  .  .  .  .
+lat_all recover_half  MinLat_safe       13    on@13 off@40              F  F  F  F  .  .  .  .
+up      control       TargetDownStock   13    on@13                     F  F  F  F  F  F  F  F
+up      stale_k1      TargetDownStock   13    on@13                     F  F  F  F  F  F  F  F
+up      stale_half    TargetDownStock   13    on@13 off@26              F  .  .  .  .  .  .  .
+up      stale_mixed   TargetDownStock   13    on@13                     F  F  F  F  F  F  F  F
+up      stale_n-1     TargetDownStock   13    on@13 off@26              F  .  .  .  .  .  .  .
+up      gap_half      TargetDownStock   13    on@13 off@30              F  F  .  .  .  .  .  .
+up      stale_all     TargetDownStock   13    on@13 off@26              F  .  .  .  .  .  .  .
+up      gap_all       TargetDownStock   13    on@13 off@30              F  F  .  .  .  .  .  .
+up      recover_half  TargetDownStock   13    on@13 off@26              F  .  .  .  .  .  .  .

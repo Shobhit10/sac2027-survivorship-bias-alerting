@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr5cd09933eae5044
+    expr: (node_filefd_allocated / node_filefd_maximum * 100) * ON(instance) GROUP_LEFT(node_name) node_meta > 80
+    for: 5m

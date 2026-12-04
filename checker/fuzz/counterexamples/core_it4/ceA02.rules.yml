@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: min without (pod) (sum by (pod) (increase(lat_count[2m]) > 60) or on() vector(0)) >= 108

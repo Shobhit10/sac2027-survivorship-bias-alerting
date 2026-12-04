@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by (version) (info or on(container, instance, job, pod) rate(lat_bucket[5m]))

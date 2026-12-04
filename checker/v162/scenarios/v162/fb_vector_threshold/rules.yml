@@ -1,0 +1,10 @@
+groups:
+  - name: fb_vector_threshold
+    interval: 1m
+    rules:
+      # D3 (B4 rules 71011518, 71017357): a fallback-held operand compared with a vector threshold
+      - alert: FbVecThr
+        expr: (sum(x) or vector(0)) < sum(y)
+      # the same with `<=`: the fallback 0 never violates `0 <= y` (y >= 0); not a fallback resolution
+      - alert: FbVecThrLe
+        expr: (sum(x) or vector(0)) <= sum(y)

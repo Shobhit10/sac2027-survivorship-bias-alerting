@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: rate(y_total[5m]) and on(job) (sum by (job) (deriv(q{job=~"api"}[1m])) or vector(1))

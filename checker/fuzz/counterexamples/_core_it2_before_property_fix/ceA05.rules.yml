@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: ((sum (g offset 1m) or on() vector(1)) < 16.5) and histogram_quantile(0.99, sum by (le) (rate(lat_bucket[5m])))

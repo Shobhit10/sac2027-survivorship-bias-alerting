@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: min (last_over_time(q[10m])) > on() group_left() sum by () (rate(lat_count{job="db"}[2m]))

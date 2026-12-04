@@ -1,0 +1,125 @@
+rule_files:
+- rc2a637a8b9b3efd.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_hwmon_temp_celsius{chip="nvme",instance="shared:80",job="b",nodename="g"}
+    values: 9x38
+  - series: node_uname_info{cluster="k8s-prod",instance="shared:80",job="a",nodename="g"}
+    values: 1000x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 25m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 26m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 27m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 28m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 29m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 36m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 37m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 38m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_hwmon_temp_celsius{chip="nvme",instance="shared:80",job="b",nodename="g"}
+    values: 9x29 stale _x7
+  - series: node_uname_info{cluster="k8s-prod",instance="shared:80",job="a",nodename="g"}
+    values: 1000x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 25m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 26m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 27m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 28m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 29m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        nodename: g
+  - eval_time: 36m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrc2a637a8b9b3efd
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_hwmon_temp_celsius|node_uname_info", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

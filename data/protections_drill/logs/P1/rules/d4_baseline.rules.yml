@@ -1,0 +1,181 @@
+# Drill 4 baseline rules (make_rules.py). Not part of the shipped guard.
+groups:
+- name: d4-baseline
+  interval: 30s
+  rules:
+  - record: d4:eval_tick
+    expr: vector(1)
+  - record: d4:agg_P99
+    expr: 'histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))'
+  - record: d4:agg_Unh
+    expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+  - record: d4:agg_UnhFB
+    expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+  - record: d4:agg_Slow
+    expr: 'count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))'
+  - record: d4:agg_SlowFB
+    expr: '(count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) or on() vector(0)) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))'
+  - record: d4:inputs_bucket_series
+    expr: 'count(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"})'
+  - record: d4:inputs_health_series
+    expr: 'count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+  - alert: D4_P99_kff0
+    expr: '(histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))) > 150'
+    for: 2m
+    labels:
+      d4_shape: P99
+      d4_kff: '0'
+  - alert: D4_P99_kff1m
+    expr: '(histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))) > 150'
+    for: 2m
+    keep_firing_for: 1m
+    labels:
+      d4_shape: P99
+      d4_kff: '1m'
+  - alert: D4_P99_kff5m
+    expr: '(histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))) > 150'
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      d4_shape: P99
+      d4_kff: '5m'
+  - alert: D4_P99_kff15m
+    expr: '(histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])))) > 150'
+    for: 2m
+    keep_firing_for: 15m
+    labels:
+      d4_shape: P99
+      d4_kff: '15m'
+  - alert: D4_Unh_kff0
+    expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    labels:
+      d4_shape: Unh
+      d4_kff: '0'
+  - alert: D4_Unh_kff1m
+    expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    keep_firing_for: 1m
+    labels:
+      d4_shape: Unh
+      d4_kff: '1m'
+  - alert: D4_Unh_kff5m
+    expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      d4_shape: Unh
+      d4_kff: '5m'
+  - alert: D4_Unh_kff15m
+    expr: '(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    keep_firing_for: 15m
+    labels:
+      d4_shape: Unh
+      d4_kff: '15m'
+  - alert: D4_UnhFB_kff0
+    expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    labels:
+      d4_shape: UnhFB
+      d4_kff: '0'
+  - alert: D4_UnhFB_kff1m
+    expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    keep_firing_for: 1m
+    labels:
+      d4_shape: UnhFB
+      d4_kff: '1m'
+  - alert: D4_UnhFB_kff5m
+    expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      d4_shape: UnhFB
+      d4_kff: '5m'
+  - alert: D4_UnhFB_kff15m
+    expr: '((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})) > 0.25'
+    for: 2m
+    keep_firing_for: 15m
+    labels:
+      d4_shape: UnhFB
+      d4_kff: '15m'
+  - alert: D4_Slow_kff0
+    expr: '(count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    labels:
+      d4_shape: Slow
+      d4_kff: '0'
+  - alert: D4_Slow_kff1m
+    expr: '(count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    keep_firing_for: 1m
+    labels:
+      d4_shape: Slow
+      d4_kff: '1m'
+  - alert: D4_Slow_kff5m
+    expr: '(count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      d4_shape: Slow
+      d4_kff: '5m'
+  - alert: D4_Slow_kff15m
+    expr: '(count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    keep_firing_for: 15m
+    labels:
+      d4_shape: Slow
+      d4_kff: '15m'
+  - alert: D4_SlowFB_kff0
+    expr: '((count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) or on() vector(0)) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    labels:
+      d4_shape: SlowFB
+      d4_kff: '0'
+  - alert: D4_SlowFB_kff1m
+    expr: '((count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) or on() vector(0)) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    keep_firing_for: 1m
+    labels:
+      d4_shape: SlowFB
+      d4_kff: '1m'
+  - alert: D4_SlowFB_kff5m
+    expr: '((count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) or on() vector(0)) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      d4_shape: SlowFB
+      d4_kff: '5m'
+  - alert: D4_SlowFB_kff15m
+    expr: '((count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 400) or on() vector(0)) / count(histogram_quantile(0.99, sum by (pod, le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))) > 0.25'
+    for: 2m
+    keep_firing_for: 15m
+    labels:
+      d4_shape: SlowFB
+      d4_kff: '15m'
+  - alert: D4_AbsentIn_Bucket
+    expr: 'absent(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"})'
+    for: 1m
+    labels:
+      d4_shape: absent
+  - alert: D4_AbsentIn_Health
+    expr: 'absent(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"})'
+    for: 1m
+    labels:
+      d4_shape: absent
+  - alert: D4_AbsentOut_P99
+    expr: 'absent(histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))))'
+    for: 1m
+    labels:
+      d4_shape: absent
+  - alert: D4_AbsentOut_Unh
+    expr: 'absent(count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}))'
+    for: 1m
+    labels:
+      d4_shape: absent
+  - alert: D4_AbsentOut_UnhFB
+    expr: 'absent((count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"} == 0) or on() vector(0)) / count(instance_healthy{job="istio-pods-by-annotation",namespace="sock-shop"}))'
+    for: 1m
+    labels:
+      d4_shape: absent

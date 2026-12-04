@@ -1,0 +1,65 @@
+# ceA54: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2000356 (generator seed 2000356, template rec_cond)
+# loss: removal of ['e4'] at 1920s; post-drain after 2940s (W* = 1020s)
+# resolved key {'job': 'api', 'instance': 'agg'} at 3000s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: rec[(sum without(pod)(last_over_time(G[w])) < c),static]
+rule_files:
+- ceA54.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 1x55
+  - series: g{instance="e4",job="api",pod="p4"}
+    values: 100x4 0x50
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: api
+  - eval_time: 50m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: api
+  - eval_time: 55m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: api
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 1x55
+  - series: g{instance="e4",job="api",pod="p4"}
+    values: 100x4 0x26 stale
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: api
+  - eval_time: 50m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum without (pod) (last_over_time(g[10m]))
+    eval_time: 50m
+    exp_samples:
+    - labels: '{instance="e1",job="api"}'
+      value: 1.0
+  - expr: sum without (pod) (last_over_time(g[10m])) < 0.5
+    eval_time: 50m
+    exp_samples: []

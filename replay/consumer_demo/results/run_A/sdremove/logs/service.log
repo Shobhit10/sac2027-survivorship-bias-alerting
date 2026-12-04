@@ -1,0 +1,10 @@
+2026-10-13T08:24:47Z service starting pid=42420 state_file=<demo>\run\sdremove\control.json
+2026-10-13T08:24:47Z catalogue-7c9f8d6b5-a1b2c: listening on 127.0.0.1:19124
+2026-10-13T08:24:48Z catalogue-7c9f8d6b5-k8s9x: listening on 127.0.0.1:19125
+2026-10-13T08:24:48Z catalogue-7c9f8d6b5-m4n7p: listening on 127.0.0.1:19126
+2026-10-13T08:24:48Z catalogue-7c9f8d6b5-q2w5z: listening on 127.0.0.1:19127
+2026-10-13T08:24:48Z oracle: listening on 127.0.0.1:19128
+2026-10-13T08:28:05Z catalogue-7c9f8d6b5-a1b2c: {'fault': False, 'telemetry': 'ok'} -> {'fault': True, 'telemetry': 'ok'}
+2026-10-13T08:28:05Z catalogue-7c9f8d6b5-k8s9x: {'fault': False, 'telemetry': 'ok'} -> {'fault': True, 'telemetry': 'ok'}
+2026-10-13T08:44:07Z catalogue-7c9f8d6b5-a1b2c: {'fault': True, 'telemetry': 'ok'} -> {'fault': False, 'telemetry': 'ok'}
+2026-10-13T08:44:07Z catalogue-7c9f8d6b5-k8s9x: {'fault': True, 'telemetry': 'ok'} -> {'fault': False, 'telemetry': 'ok'}

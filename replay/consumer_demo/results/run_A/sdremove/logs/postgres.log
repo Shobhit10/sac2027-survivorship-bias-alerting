@@ -1,0 +1,21 @@
+2026-10-13 08:24:41.764 GMT [52244] LOG:  starting PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+2026-10-13 08:24:41.767 GMT [52244] LOG:  listening on IPv4 address "127.0.0.1", port 19123
+2026-10-13 08:24:41.872 GMT [49688] LOG:  database system was shut down at 2026-10-13 08:24:12 GMT
+2026-10-13 08:24:41.928 GMT [52244] LOG:  database system is ready to accept connections
+2026-10-13 08:29:41.847 GMT [26580] LOG:  checkpoint starting: time
+2026-10-13 08:31:26.735 GMT [26580] LOG:  checkpoint complete: wrote 949 buffers (5.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=104.582 s, sync=0.266 s, total=104.888 s; sync files=365, longest=0.005 s, average=0.001 s; distance=4486 kB, estimate=4486 kB; lsn=0/18F24F8, redo lsn=0/18E3C98
+2026-10-13 08:34:41.761 GMT [26580] LOG:  checkpoint starting: time
+2026-10-13 08:34:44.487 GMT [26580] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.680 s, sync=0.022 s, total=2.727 s; sync files=14, longest=0.006 s, average=0.002 s; distance=135 kB, estimate=4051 kB; lsn=0/1905F20, redo lsn=0/1905950
+2026-10-13 08:39:41.513 GMT [26580] LOG:  checkpoint starting: time
+2026-10-13 08:39:42.963 GMT [26580] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.386 s, sync=0.007 s, total=1.451 s; sync files=9, longest=0.002 s, average=0.001 s; distance=59 kB, estimate=3652 kB; lsn=0/1915D58, redo lsn=0/1914760
+2026-10-13 08:44:41.986 GMT [26580] LOG:  checkpoint starting: time
+2026-10-13 08:44:44.674 GMT [26580] LOG:  checkpoint complete: wrote 19 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.554 s, sync=0.010 s, total=2.689 s; sync files=12, longest=0.003 s, average=0.001 s; distance=100 kB, estimate=3297 kB; lsn=0/192E638, redo lsn=0/192D910
+2026-10-13 08:49:41.694 GMT [26580] LOG:  checkpoint starting: time
+2026-10-13 08:49:44.895 GMT [26580] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.168 s, sync=0.019 s, total=3.201 s; sync files=15, longest=0.005 s, average=0.002 s; distance=122 kB, estimate=2979 kB; lsn=0/194DED0, redo lsn=0/194C1D0
+2026-10-13 08:52:12.418 GMT [52244] LOG:  received fast shutdown request
+2026-10-13 08:52:12.419 GMT [52244] LOG:  aborting any active transactions
+2026-10-13 08:52:12.432 GMT [52244] LOG:  background worker "logical replication launcher" (PID 62312) exited with exit code 1
+2026-10-13 08:52:12.433 GMT [26580] LOG:  shutting down
+2026-10-13 08:52:12.446 GMT [26580] LOG:  checkpoint starting: shutdown immediate
+2026-10-13 08:52:12.488 GMT [26580] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.006 s, total=0.056 s; sync files=7, longest=0.003 s, average=0.001 s; distance=43 kB, estimate=2686 kB; lsn=0/1957140, redo lsn=0/1957140
+2026-10-13 08:52:12.521 GMT [52244] LOG:  database system is shut down

@@ -1,0 +1,125 @@
+rule_files:
+- r2a75002fa4d6123.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_md_disks_required{device="g",instance="shared:80",job="b"}
+    values: 0.99x38
+  - series: node_md_disks{device="g",instance="shared:80",job="a",state="active"}
+    values: '0x38'
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 36m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 37m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 38m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_md_disks_required{device="g",instance="shared:80",job="b"}
+    values: 0.99x38
+  - series: node_md_disks{device="g",instance="shared:80",job="a",state="active"}
+    values: 0x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+  - eval_time: 36m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wr2a75002fa4d6123
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_md_disks|node_md_disks_required", instance="shared:80", job=~"b"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

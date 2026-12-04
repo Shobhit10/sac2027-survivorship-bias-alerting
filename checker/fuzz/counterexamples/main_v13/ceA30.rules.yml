@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: clamp_max(clamp_min(g, 2), scalar(sum (info))) > 1

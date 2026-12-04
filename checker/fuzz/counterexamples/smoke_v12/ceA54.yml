@@ -1,0 +1,65 @@
+# ceA54: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1028283 (generator seed 1028283, template rec_cond)
+# loss: removal of ['e3'] at 1665s; post-drain after 2745s (W* = 1080s)
+# resolved key {'job': 'db', 'instance': 'agg'} at 2760s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: rec[(c == avg by(job,instance)(rec[G])),static]
+rule_files:
+- ceA54.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e3",job="db",pod="p3"}
+    values: 2x31 0.5x176
+  - series: q{instance="e4",job="db",pod="p4"}
+    values: 8x208
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: db
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: db
+  - eval_time: 52m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: db
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e3",job="db",pod="p3"}
+    values: 2x31 0.5x78 stale
+  - series: q{instance="e4",job="db",pod="p4"}
+    values: 8x208
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+        job: db
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 52m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg by (job, instance) (fz:r1)
+    eval_time: 46m
+    exp_samples:
+    - labels: '{instance="e4",job="db"}'
+      value: 8.0
+  - expr: 0.5 == avg by (job, instance) (fz:r1)
+    eval_time: 46m
+    exp_samples: []

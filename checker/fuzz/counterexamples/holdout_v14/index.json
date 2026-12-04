@@ -1,0 +1,103 @@
+{
+ "campaign": "holdout_v14",
+ "checker": {
+  "spec": "v1.4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "items": [
+  {
+   "name": "ceH01",
+   "source": "s20419816",
+   "seed": 20419816,
+   "expr_original": "sum without (instance) (histogram_quantile(0.99, sum by (le, instance) (rate(lat_bucket[2m] offset 1m))) + on(instance) group_left(container) histogram_quantile(0.5, rate(lat_bucket[5m]))) > 1.75",
+   "expr": "sum without (instance) (histogram_quantile(0.99, sum by (le, instance) (rate(lat_bucket[2m] offset 1m))) + on(instance) group_left(container) histogram_quantile(0.5, rate(lat_bucket[5m])))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1710000
+   },
+   "identity": {
+    "identity": [
+     "instance",
+     "pod",
+     "container"
+    ],
+    "nonpinning": [
+     "container"
+    ]
+   },
+   "key": {
+    "container": "side"
+   },
+   "level": "L3",
+   "class": "H3",
+   "class_steps": [
+    "H3:pooled group vanished@sum without (instance) (histogram_quantile(0.99, sum by (le, instance) (rate(lat_bucket[2m] offset 1m))) + on(instance) "
+   ],
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.4",
+   "skeleton": "sum without(instance)((histogram_quantile(c,sum by(le,instance)(rate(B[w]))) + on(instance) group_left histogram_quantile(c,rate(B[w]))))",
+   "series": 4,
+   "targets": 2,
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "file": "ceH01.yml"
+  },
+  {
+   "name": "ceH02",
+   "source": "s20963009",
+   "seed": 20963009,
+   "expr_original": "(sum by (pod) ((increase(req_total[5m]) / on(job) group_left() count by (job) (irate(x_total[5m]))) and on(job) (min_over_time(up{job=\"db\"}[1m]) / on(job) group_left() histogram_quantile(0.5, sum by (le, job) (rate(lat_bucket[10m] offset 1m))))) or vector(1)) > 1350",
+   "expr": "sum by (pod) ((increase(req_total[5m]) / on(job) group_left() count by (job) (irate(x_total[5m]))) and on(job) rate(lat_bucket[10m] offset 1m))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "removal",
+    "at_ms": 1665000
+   },
+   "identity": {
+    "identity": [
+     "instance",
+     "pod"
+    ],
+    "nonpinning": []
+   },
+   "key": {
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "H2",
+   "class_steps": [
+    "H2:and conjunct@(increase(req_total[5m]) / on(job) group_left() count by (job) (irate(x_total[5m]))) and on(job) rate(lat_bucket[10m] of"
+   ],
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ],
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "sum by(pod)(((increase(C[w]) / on(job) group_left count by(job)(irate(C[w]))) and on(job) rate(B[w])))",
+   "series": 3,
+   "targets": 2,
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "file": "ceH02.yml"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "campaign": "final_v14_attempt5",
+ "checker": {
+  "spec": "v1.4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 2,
+ "coarse_groups": 2,
+ "shrunk": 2,
+ "distinct": 2,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "rate(x_total[2m]) unless on(job) (stddev_over_time(up{job=\"api\"}[10m]) unless on(instance) changes(req_total[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e5"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1575000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e1",
+    "pod": "p1"
+   },
+   "level": "L3",
+   "class": "H2",
+   "m": "M-persist",
+   "warn_level": "absence-firing",
+   "warn_pairs": [],
+   "checker_version": "0.1.4",
+   "skeleton": "(rate(C[w]) unless on(job) (stddev_over_time(UP{m}[w]) unless on(instance) changes(C[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s9507276"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA01.yml"
+  },
+  {
+   "name": "ceA02",
+   "expr": "min by (container) (max_over_time(g[2m]) / on(job) group_left() count by (job) (g))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1695000
+   },
+   "key": {
+    "container": "side"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "deletion-safe",
+   "warn_pairs": [],
+   "checker_version": "0.1.4",
+   "skeleton": "min by(container)((max_over_time(G[w]) / on(job) group_left count by(job)(G)))",
+   "n_merged": 1,
+   "sources": [
+    "s9587696"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA02.yml"
+  }
+ ]
+}

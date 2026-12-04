@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below. The paper is accepted at ACM SAC 2027 (to appear)."
+title: "Survivorship Bias in Cloud Alerting: When Missing Telemetry Makes Failing Services Look Healthy"
+type: software
+version: "v1.0.0"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.24842391"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24842391"
+    description: "Archived version v1.0.0 of this repository (Zenodo version DOI)"
+  - type: doi
+    value: "10.1145/3863959.3873476"
+    description: "The paper (ACM SAC 2027)"
+repository-code: "https://github.com/Shobhit10/sac2027-survivorship-bias-alerting"
+authors:
+  - family-names: Gupta
+    given-names: Shobhit
+    affiliation: "Shiv Nadar Institution of Eminence"
+    orcid: "https://orcid.org/0009-0007-9856-4902"
+  - family-names: Kumari
+    given-names: Suchi
+    affiliation: "Shiv Nadar Institution of Eminence"
+    orcid: "https://orcid.org/0000-0002-6748-5028"
+license: MIT
+keywords:
+  - survivorship bias
+  - cloud alerting
+  - partial telemetry loss
+  - false alert resolution
+  - observability
+  - Prometheus
+  - static analysis
+  - dependability
+preferred-citation:
+  type: conference-paper
+  status: in-press
+  doi: "10.1145/3863959.3873476"
+  title: "Survivorship Bias in Cloud Alerting: When Missing Telemetry Makes Failing Services Look Healthy"
+  authors:
+    - family-names: Gupta
+      given-names: Shobhit
+      affiliation: "Shiv Nadar Institution of Eminence"
+      orcid: "https://orcid.org/0009-0007-9856-4902"
+    - family-names: Kumari
+      given-names: Suchi
+      affiliation: "Shiv Nadar Institution of Eminence"
+      orcid: "https://orcid.org/0000-0002-6748-5028"
+  collection-title: "Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
+  conference:
+    name: "ACM SAC 2027 (Dependable, Adaptive, and Secure Distributed Systems track)"
+    city: "Gwangju"
+    country: "KR"
+  year: 2027
+  notes: "Accepted, to appear."

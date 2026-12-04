@@ -1,0 +1,85 @@
+# ceA42: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1038284 (generator seed 1038284, template idiom:rec_static)
+# loss: gap of ['e2'] at 2010s; post-drain after 3030s (W* = 1020s)
+# resolved key {'job': 'db', 'pod': 'all'} at 3060s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: rec[(sum by(job)(G) + on() group_left sum by()(G)),static]
+rule_files:
+- ceA42.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 10x228
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 10x228
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        pod: all
+    - exp_labels:
+        job: db
+        pod: all
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        pod: all
+    - exp_labels:
+        job: db
+        pod: all
+  - eval_time: 57m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        pod: all
+    - exp_labels:
+        job: db
+        pod: all
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 10x133
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 10x228
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        pod: all
+    - exp_labels:
+        job: db
+        pod: all
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        pod: all
+  - eval_time: 57m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        pod: all
+  promql_expr_test:
+  - expr: sum by (job) (q) + on() group_left() sum by () (q offset 5m)
+    eval_time: 51m
+    exp_samples:
+    - labels: '{job="api"}'
+      value: 20.0
+  - expr: sum by (job) (q) + on() group_left() sum by () (q offset 5m)
+    eval_time: 51m
+    exp_samples:
+    - labels: '{job="api"}'
+      value: 20.0

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (rate(req_total[10m]) / on() group_left() max by () (irate(err_total[5m] offset 5m))) >= on(job) group_left() max by (job) (rate(x_total[10m]))

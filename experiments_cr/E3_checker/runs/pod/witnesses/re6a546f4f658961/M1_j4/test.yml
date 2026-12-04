@@ -1,0 +1,374 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s4_control"
+    interval: "30s"
+    input_series:
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.005\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+75x19 1500+0x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.01\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+137.57572214974522x19 2751.514442994904+0.0000000000766053887x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.025\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.9034793480629x19 2998.0695869612578+0.00003119394909045781x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.05\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.9996909034906x19 2999.993818069812+0.06181930187920681x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.1\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.99999984403024x19 2999.999996880605+19.30413038741696x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.25\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.99999999999963x19 2999.9999999999927+2484.8555700509555x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.5\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+15000x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"1\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+27515.144429949043x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"2.5\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+29980.69586961258x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"5\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+29999.938180698122x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"10\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+29999.999968806052x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"+Inf\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+30000x70"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.005\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+75x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.01\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+137.57572214974522x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.025\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.9034793480629x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.05\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.9996909034906x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.1\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.99999984403024x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.25\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.99999999999963x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.5\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"1\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"2.5\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"5\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"10\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"+Inf\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x90"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x90"
+    alert_rule_test:
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1470s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1560s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1590s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1620s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1650s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1680s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1710s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1740s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1770s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1830s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1860s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1890s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1920s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1950s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1980s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2010s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2130s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2160s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2190s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2250s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2280s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2310s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2370s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2430s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2490s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2520s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2550s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2580s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2610s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+  - name: "s4_loss"
+    interval: "30s"
+    input_series:
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.005\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+75x19 1500+0x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.01\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+137.57572214974522x19 2751.514442994904+0.0000000000766053887x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.025\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.9034793480629x19 2998.0695869612578+0.00003119394909045781x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.05\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.9996909034906x19 2999.993818069812+0.06181930187920681x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.1\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.99999984403024x19 2999.999996880605+19.30413038741696x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.25\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+149.99999999999963x19 2999.9999999999927+2484.8555700509555x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"0.5\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+15000x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"1\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+27515.144429949043x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"2.5\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+29980.69586961258x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"5\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+29999.938180698122x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"10\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+29999.999968806052x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", le=\"+Inf\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0+150x19 3000+30000x29 stale"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.005\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+75x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.01\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+137.57572214974522x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.025\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.9034793480629x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.05\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.9996909034906x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.1\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.99999984403024x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.25\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+149.99999999999963x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"0.5\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"1\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"2.5\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"5\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"10\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "bitcrm_search_query_duration_seconds_bucket{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", le=\"+Inf\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0+150x90"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x49 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x90"
+    alert_rule_test:
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1470s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1560s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1590s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1620s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1650s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1680s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1710s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1740s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1770s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1830s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1860s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1890s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1920s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1950s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1980s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2010s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2130s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2160s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2190s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2250s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2280s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2310s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2370s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2430s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2490s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2520s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2550s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2580s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2610s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

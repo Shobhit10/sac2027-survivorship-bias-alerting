@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: max by (job) (rate(y_total[5m])) < on(job) group_left() min by (job) (q)

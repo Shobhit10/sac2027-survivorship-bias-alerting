@@ -1,0 +1,294 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s13_control"
+    interval: "30s"
+    input_series:
+      - series: "ledger_integrity_mismatches{instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+0x19 100+0x50"
+      - series: "ledger_integrity_mismatches{instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "ledger_integrity_mismatches{instance=\"host-2:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x70"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x70"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x70"
+    alert_rule_test:
+      - eval_time: "840s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "870s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "930s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "960s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "990s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1020s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1050s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1080s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1110s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1140s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1170s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1230s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1260s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1290s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1320s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1350s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1380s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1410s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1470s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1560s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1590s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1620s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1650s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1680s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1710s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1740s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1770s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1830s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1860s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1890s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1920s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1950s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1980s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2010s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+  - name: "s13_loss"
+    interval: "30s"
+    input_series:
+      - series: "ledger_integrity_mismatches{instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+0x19 100+0x9 stale"
+      - series: "ledger_integrity_mismatches{instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "ledger_integrity_mismatches{instance=\"host-2:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x29 stale"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x70"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x70"
+    alert_rule_test:
+      - eval_time: "840s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "870s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "930s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "960s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "990s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1020s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1050s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1080s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1110s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1140s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1170s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1230s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1260s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1290s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1320s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1350s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1380s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1410s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1440s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1470s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1530s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1560s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1590s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1620s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1650s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1680s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1710s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1740s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1770s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1830s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1860s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1890s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1920s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1950s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "1980s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2010s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

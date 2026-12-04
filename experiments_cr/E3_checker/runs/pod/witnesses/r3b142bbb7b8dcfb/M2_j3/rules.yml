@@ -1,0 +1,9 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "100 * sum(rate(fraud_decisions_total{decision=\"BLOCK\"}[10m]))\n    / sum(rate(fraud_decisions_total[10m])) > 15\n"
+        for: "300s"
+        labels:
+          service: "fraud-detection"
+          severity: "warning"

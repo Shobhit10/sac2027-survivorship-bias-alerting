@@ -1,0 +1,65 @@
+# C1 mechanical_v2 witness for rule k10_by_node, contract declared (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2'], 'event': 'removal', 'at_ms': 1800000}; key {'node': 'a'}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=4 bad=['e1', 'e2'] job_mode=each collide=True ident=e1:j1/e1,e2:j2/e1,e3:j3/e1,e4:j4/e1 data_patterns={}
+# replay: promtool test rules k10_by_node_declared.yml
+rule_files:
+- k10_by_node_declared.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: x{instance="e1",job="j1",node="a"}
+    values: 50x154
+  - series: x{instance="e1",job="j2",node="a"}
+    values: 50x154
+  - series: x{instance="e1",job="j3",node="a"}
+    values: 2.5x154
+  - series: x{instance="e1",job="j4",node="a"}
+    values: 2.5x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        node: a
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        node: a
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        node: a
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        node: a
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: x{instance="e1",job="j1",node="a"}
+    values: 50x119 stale
+  - series: x{instance="e1",job="j2",node="a"}
+    values: 50x119 stale
+  - series: x{instance="e1",job="j3",node="a"}
+    values: 2.5x154
+  - series: x{instance="e1",job="j4",node="a"}
+    values: 2.5x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        node: a
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

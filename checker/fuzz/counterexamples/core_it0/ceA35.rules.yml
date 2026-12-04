@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (25.5 > g) or vector(0)) > 0.5

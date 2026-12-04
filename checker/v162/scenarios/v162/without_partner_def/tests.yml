@@ -1,0 +1,30 @@
+# Removal of target e2 (the only target of job a that exposes g) at 20m; 60m is post-drain.
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - name: control
+    interval: 1m
+    input_series:
+      - {series: 'x{instance="e1",pod="p1",job="a"}', values: '2x90'}
+      - {series: 'g{instance="e2",pod="p2",job="a"}', values: '1x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: WithoutPartner, exp_alerts: [{exp_labels: {instance: e1, pod: p1, job: a}}]}
+      - {eval_time: 60m, alertname: WithoutPartner, exp_alerts: [{exp_labels: {instance: e1, pod: p1, job: a}}]}
+  - name: loss_of_e2
+    interval: 1m
+    input_series:
+      - {series: 'x{instance="e1",pod="p1",job="a"}', values: '2x90'}
+      - {series: 'g{instance="e2",pod="p2",job="a"}', values: '1x20 _x70'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: WithoutPartner, exp_alerts: [{exp_labels: {instance: e1, pod: p1, job: a}}]}
+      - {eval_time: 60m, alertname: WithoutPartner, exp_alerts: []}
+      - {eval_time: 60m, alertname: ByPartner, exp_alerts: []}
+    promql_expr_test:
+      # the alert key's own target e1 still reports; the element vanished with another target's (e2's) series
+      - expr: x
+        eval_time: 60m
+        exp_samples:
+          - {labels: 'x{instance="e1",pod="p1",job="a"}', value: 2}
+      - expr: max without (instance, pod) (g)
+        eval_time: 60m
+        exp_samples: []

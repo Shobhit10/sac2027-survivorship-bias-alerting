@@ -1,0 +1,12 @@
+# Reconstruction R3_mixin_am_members_inconsistent: AlertmanagerMembersInconsistent as rendered by the Alertmanager mixin (https://github.com/monitoring-mixins/website/blob/97c701c0918b211a1d33791cf9d70c4fdb57a2cb/assets/alertmanager/alerts.yaml)
+# Rule text: Apache-2.0 (Prometheus Alertmanager mixin authors); copied unchanged.
+# Configuration shape: one job for all instances of the cluster (mixin README L6-L12), static targets.
+groups:
+- name: R3_mixin_am_members_inconsistent
+  rules:
+  - alert: AlertmanagerMembersInconsistent
+    expr: "# Without max_over_time, failed scrapes could create false negatives, see\n# https://www.robustperception.io/alerting-on-gauges-in-prometheus-2-0 for details.\n  max_over_time(alertmanager_cluster_members{job=\"\
+      alertmanager\"}[5m])\n< on (job) group_left\n  count by (job) (max_over_time(alertmanager_cluster_members{job=\"alertmanager\"}[5m]))\n"
+    for: 15m
+    labels:
+      severity: critical

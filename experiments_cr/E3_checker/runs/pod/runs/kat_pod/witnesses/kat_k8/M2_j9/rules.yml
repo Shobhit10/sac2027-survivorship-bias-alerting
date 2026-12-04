@@ -1,0 +1,5 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "sum by (node) (container_restarts_total) > 5"

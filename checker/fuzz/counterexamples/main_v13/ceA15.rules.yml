@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (up{job="api"} / on() group_left() rate(req_total{code!="500"}[1m] offset 5m)) or vector(0)) > 0

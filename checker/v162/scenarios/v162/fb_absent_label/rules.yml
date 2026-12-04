@@ -1,0 +1,18 @@
+groups:
+  - name: fb_absent_label
+    interval: 1m
+    rules:
+      # D1: constant fallback after grouping by a label that is not guaranteed on every series (N20 residual)
+      - alert: FbAbsentLabel
+        expr: (sum by (team) (q) or vector(0)) > 1
+      # D1, rule-level: v1.6.1 classifies this rule deletion-safe (no warning) under both contracts
+      - alert: FbAbsentLabelGroup
+        expr: (group by (team) (q) or vector(0)) > 0.5
+      # controls without the grouping: v1.6.1 warns (H3, M-fallback) for both
+      - alert: FbNoGrouping
+        expr: (sum(q) or vector(0)) > 1
+      - alert: FbNoGroupingGroup
+        expr: (group(q) or vector(0)) > 0.5
+      # D1, gate variant (R5 shape with a grouping): v1.6.1 misses (H2, M-fallback)
+      - alert: FbAbsentLabelGate
+        expr: (sum by (team) (x) or vector(0)) < 5 and sum(y) > 5

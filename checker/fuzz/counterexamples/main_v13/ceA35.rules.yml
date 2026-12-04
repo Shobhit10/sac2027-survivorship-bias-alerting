@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by (job) (delta(scrape_samples_scraped[5m]) + on(pod) group_left() rate(req_total[2m]))

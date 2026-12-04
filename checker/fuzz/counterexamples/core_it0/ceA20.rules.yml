@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: min by (job) (increase(req_total[1m]) / on(instance, job, pod) group_left() q{job="api"})

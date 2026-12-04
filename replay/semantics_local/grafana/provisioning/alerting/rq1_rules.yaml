@@ -1,0 +1,1456 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: rq1_live
+  folder: RQ1
+  interval: 10s
+  rules:
+  - uid: rq1-errratio-a
+    title: G_ErrRatio_a
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum(rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a
+      rq1_shape: ErrRatio
+    annotations:
+      summary: 'ErrRatio / config a: UI defaults (NoData->NoData, Error->Error, missing series evals to resolve unset = 2)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-maxp99-a
+    title: G_MaxP99_a
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: max(p99_latency_seconds{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a
+      rq1_shape: MaxP99
+    annotations:
+      summary: 'MaxP99 / config a: UI defaults (NoData->NoData, Error->Error, missing series evals to resolve unset = 2)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-unhealthygate-a
+    title: G_UnhealthyGate_a
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: ((count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})) and on() (count(instance_healthy{job="svc"}) >= 4)
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.5
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a
+      rq1_shape: UnhealthyGate
+    annotations:
+      summary: 'UnhealthyGate / config a: UI defaults (NoData->NoData, Error->Error, missing series evals to resolve unset = 2)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-unhealthygatemath-a
+    title: G_UnhealthyGateMath_a
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: (count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: B
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: RA
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RA
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: RB
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RB
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: B
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: math
+        expression: $RA > 0.5 && $RB >= 4
+    for: 15s
+    labels:
+      rq1_cfg: a
+      rq1_shape: UnhealthyGateMath
+    annotations:
+      summary: 'UnhealthyGateMath / config a: UI defaults (NoData->NoData, Error->Error, missing series evals to resolve unset = 2)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-errratiobypod-a
+    title: G_ErrRatioByPod_a
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum by (pod) (rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum by (pod) (rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a
+      rq1_shape: ErrRatioByPod
+    annotations:
+      summary: 'ErrRatioByPod / config a: UI defaults (NoData->NoData, Error->Error, missing series evals to resolve unset = 2)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-errratio-b
+    title: G_ErrRatio_b
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum(rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: b
+      rq1_shape: ErrRatio
+    annotations:
+      summary: 'ErrRatio / config b: noDataState=Alerting, execErrState=Alerting'
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: rq1-maxp99-b
+    title: G_MaxP99_b
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: max(p99_latency_seconds{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: b
+      rq1_shape: MaxP99
+    annotations:
+      summary: 'MaxP99 / config b: noDataState=Alerting, execErrState=Alerting'
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: rq1-unhealthygate-b
+    title: G_UnhealthyGate_b
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: ((count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})) and on() (count(instance_healthy{job="svc"}) >= 4)
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.5
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: b
+      rq1_shape: UnhealthyGate
+    annotations:
+      summary: 'UnhealthyGate / config b: noDataState=Alerting, execErrState=Alerting'
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: rq1-unhealthygatemath-b
+    title: G_UnhealthyGateMath_b
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: (count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: B
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: RA
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RA
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: RB
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RB
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: B
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: math
+        expression: $RA > 0.5 && $RB >= 4
+    for: 15s
+    labels:
+      rq1_cfg: b
+      rq1_shape: UnhealthyGateMath
+    annotations:
+      summary: 'UnhealthyGateMath / config b: noDataState=Alerting, execErrState=Alerting'
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: rq1-errratiobypod-b
+    title: G_ErrRatioByPod_b
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum by (pod) (rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum by (pod) (rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: b
+      rq1_shape: ErrRatioByPod
+    annotations:
+      summary: 'ErrRatioByPod / config b: noDataState=Alerting, execErrState=Alerting'
+    isPaused: false
+    noDataState: Alerting
+    execErrState: Alerting
+  - uid: rq1-errratio-c
+    title: G_ErrRatio_c
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum(rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: c
+      rq1_shape: ErrRatio
+    annotations:
+      summary: 'ErrRatio / config c: UI defaults + missing_series_evals_to_resolve=6'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+    missing_series_evals_to_resolve: 6
+  - uid: rq1-maxp99-c
+    title: G_MaxP99_c
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: max(p99_latency_seconds{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: c
+      rq1_shape: MaxP99
+    annotations:
+      summary: 'MaxP99 / config c: UI defaults + missing_series_evals_to_resolve=6'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+    missing_series_evals_to_resolve: 6
+  - uid: rq1-unhealthygate-c
+    title: G_UnhealthyGate_c
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: ((count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})) and on() (count(instance_healthy{job="svc"}) >= 4)
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.5
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: c
+      rq1_shape: UnhealthyGate
+    annotations:
+      summary: 'UnhealthyGate / config c: UI defaults + missing_series_evals_to_resolve=6'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+    missing_series_evals_to_resolve: 6
+  - uid: rq1-unhealthygatemath-c
+    title: G_UnhealthyGateMath_c
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: (count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: B
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: RA
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RA
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: RB
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RB
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: B
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: math
+        expression: $RA > 0.5 && $RB >= 4
+    for: 15s
+    labels:
+      rq1_cfg: c
+      rq1_shape: UnhealthyGateMath
+    annotations:
+      summary: 'UnhealthyGateMath / config c: UI defaults + missing_series_evals_to_resolve=6'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+    missing_series_evals_to_resolve: 6
+  - uid: rq1-errratiobypod-c
+    title: G_ErrRatioByPod_c
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum by (pod) (rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum by (pod) (rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: c
+      rq1_shape: ErrRatioByPod
+    annotations:
+      summary: 'ErrRatioByPod / config c: UI defaults + missing_series_evals_to_resolve=6'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+    missing_series_evals_to_resolve: 6
+  - uid: rq1-errratio-arange
+    title: G_ErrRatio_a_range
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum(rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: false
+        range: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a_range
+      rq1_shape: ErrRatio
+    annotations:
+      summary: 'ErrRatio / config a_range: as (a) but RANGE query over 300s instead of instant (supplementary)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-maxp99-arange
+    title: G_MaxP99_a_range
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: max(p99_latency_seconds{job="svc"})
+        editorMode: code
+        instant: false
+        range: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a_range
+      rq1_shape: MaxP99
+    annotations:
+      summary: 'MaxP99 / config a_range: as (a) but RANGE query over 300s instead of instant (supplementary)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-unhealthygate-arange
+    title: G_UnhealthyGate_a_range
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: ((count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})) and on() (count(instance_healthy{job="svc"}) >= 4)
+        editorMode: code
+        instant: false
+        range: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.5
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a_range
+      rq1_shape: UnhealthyGate
+    annotations:
+      summary: 'UnhealthyGate / config a_range: as (a) but RANGE query over 300s instead of instant (supplementary)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-unhealthygatemath-arange
+    title: G_UnhealthyGateMath_a_range
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: (count(instance_healthy{job="svc"} == 0) or on() vector(0)) / count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: false
+        range: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: B
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: count(instance_healthy{job="svc"})
+        editorMode: code
+        instant: false
+        range: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: RA
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RA
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: RB
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: RB
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: B
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: math
+        expression: $RA > 0.5 && $RB >= 4
+    for: 15s
+    labels:
+      rq1_cfg: a_range
+      rq1_shape: UnhealthyGateMath
+    annotations:
+      summary: 'UnhealthyGateMath / config a_range: as (a) but RANGE query over 300s instead of instant (supplementary)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error
+  - uid: rq1-errratiobypod-arange
+    title: G_ErrRatioByPod_a_range
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: prom-rq1
+      model:
+        refId: A
+        datasource:
+          type: prometheus
+          uid: prom-rq1
+        expr: sum by (pod) (rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum by (pod) (rate(http_requests_total{job="svc"}[1m]))
+        editorMode: code
+        instant: false
+        range: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        legendFormat: __auto
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+    for: 15s
+    labels:
+      rq1_cfg: a_range
+      rq1_shape: ErrRatioByPod
+    annotations:
+      summary: 'ErrRatioByPod / config a_range: as (a) but RANGE query over 300s instead of instant (supplementary)'
+    isPaused: false
+    noDataState: NoData
+    execErrState: Error

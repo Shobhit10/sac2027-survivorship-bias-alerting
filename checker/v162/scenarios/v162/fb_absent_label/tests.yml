@@ -1,0 +1,94 @@
+# Removal at 20m; 60m is post-drain (5 min lookback). q carries no `team` label on target i1.
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - name: mixed_control
+    interval: 1m
+    input_series:
+      - {series: 'q{instance="i1",job="a"}', values: '5x90'}
+      - {series: 'q{instance="i2",job="a",team="t"}', values: '0.5x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbAbsentLabel, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabel, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 10m, alertname: FbAbsentLabelGroup, exp_alerts: [{exp_labels: {}}, {exp_labels: {team: t}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabelGroup, exp_alerts: [{exp_labels: {}}, {exp_labels: {team: t}}]}
+  - name: mixed_loss_of_i1
+    interval: 1m
+    input_series:
+      - {series: 'q{instance="i1",job="a"}', values: '5x20 _x70'}
+      - {series: 'q{instance="i2",job="a",team="t"}', values: '0.5x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbAbsentLabel, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabel, exp_alerts: []}
+      - {eval_time: 10m, alertname: FbAbsentLabelGroup, exp_alerts: [{exp_labels: {}}, {exp_labels: {team: t}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabelGroup, exp_alerts: [{exp_labels: {team: t}}]}
+    promql_expr_test:
+      # the key {} persists only through the constant fallback (value 0): M-fallback; i2's series still reports
+      - expr: sum by (team) (q) or vector(0)
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{}', value: 0}
+          - {labels: '{team="t"}', value: 0.5}
+      - expr: sum by (team) (q)
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{team="t"}', value: 0.5}
+      - expr: group by (team) (q) or vector(0)
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{}', value: 0}
+          - {labels: '{team="t"}', value: 1}
+      - expr: q
+        eval_time: 60m
+        exp_samples:
+          - {labels: 'q{instance="i2",job="a",team="t"}', value: 0.5}
+  - name: no_team_label_anywhere_loss_of_all
+    interval: 1m
+    input_series:
+      - {series: 'q{instance="i1",job="a"}', values: '5x20 _x70'}
+      - {series: 'q{instance="i2",job="a"}', values: '1x20 _x70'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbAbsentLabel, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabel, exp_alerts: []}
+      - {eval_time: 10m, alertname: FbNoGrouping, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbNoGrouping, exp_alerts: []}
+      - {eval_time: 10m, alertname: FbAbsentLabelGroup, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabelGroup, exp_alerts: []}
+      - {eval_time: 10m, alertname: FbNoGroupingGroup, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbNoGroupingGroup, exp_alerts: []}
+    promql_expr_test:
+      - expr: sum by (team) (q) or vector(0)
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{}', value: 0}
+  - name: gate_control
+    interval: 1m
+    input_series:
+      - {series: 'x{instance="i1",job="a"}', values: '1x90'}
+      - {series: 'x{instance="i2",job="a"}', values: '1x90'}
+      - {series: 'y{instance="i1",job="a"}', values: '1x90'}
+      - {series: 'y{instance="i2",job="a"}', values: '1x90'}
+      - {series: 'y{instance="i3",job="b"}', values: '4x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbAbsentLabelGate, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabelGate, exp_alerts: [{exp_labels: {}}]}
+  - name: gate_loss_of_i1_i2
+    interval: 1m
+    input_series:
+      - {series: 'x{instance="i1",job="a"}', values: '1x20 _x70'}
+      - {series: 'x{instance="i2",job="a"}', values: '1x20 _x70'}
+      - {series: 'y{instance="i1",job="a"}', values: '1x20 _x70'}
+      - {series: 'y{instance="i2",job="a"}', values: '1x20 _x70'}
+      - {series: 'y{instance="i3",job="b"}', values: '4x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbAbsentLabelGate, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbAbsentLabelGate, exp_alerts: []}
+    promql_expr_test:
+      - expr: (sum by (team) (x) or vector(0)) < 5
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{}', value: 0}
+      - expr: sum(y)
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{}', value: 4}

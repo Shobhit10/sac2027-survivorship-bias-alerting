@@ -1,0 +1,396 @@
+
+=== (a) P2 directionality ===
+[PASS   ] P2-sum>-FR                         sat     (expect sat  )    0.007s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1/2; v0 = 1/2; v1 = 1/2
+[PASS   ] P2-sum>-FF                         unsat   (expect unsat)    0.023s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-sum>=-FR                        sat     (expect sat  )    0.002s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; theta = 1/2; v0 = 1/4; v1 = 1/4
+[PASS   ] P2-sum>=-FF                        unsat   (expect unsat)    0.027s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-sum<-FR                         unsat   (expect unsat)    0.033s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-sum<-FF                         sat     (expect sat  )    0.002s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; theta = 1/2; v0 = 1/4; v1 = 1/4
+[PASS   ] P2-sum<=-FR                        unsat   (expect unsat)    0.027s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-sum<=-FF                        sat     (expect sat  )    0.002s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1/2; v0 = 1/2; v1 = 1/2
+[PASS   ] P2-count>-FR                       sat     (expect sat  )    0.002s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1; v0 = 0; v1 = 0
+[PASS   ] P2-count>-FF                       unsat   (expect unsat)    0.043s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-count>=-FR                      sat     (expect sat  )    0.004s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; theta = 3/2; v0 = 0; v1 = 0
+[PASS   ] P2-count>=-FF                      unsat   (expect unsat)    0.056s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-count<-FR                       unsat   (expect unsat)    0.119s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-count<-FF                       sat     (expect sat  )    0.005s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; theta = 3/2; v0 = 0; v1 = 0
+[PASS   ] P2-count<=-FR                      unsat   (expect unsat)    0.048s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-count<=-FF                      sat     (expect sat  )    0.003s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; theta = 1; v0 = 0; v1 = 0
+[PASS   ] P2-max>-FR                         sat     (expect sat  )    0.001s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; max_all = 1; max_kept = 0; theta = 0; v0 = 1; v1 = 0
+[PASS   ] P2-max>-FF                         unsat   (expect unsat)    0.033s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-max>=-FR                        sat     (expect sat  )    0.001s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; max_all = 1; max_kept = 0; theta = 1; v0 = 1; v1 = 0
+[PASS   ] P2-max>=-FF                        unsat   (expect unsat)    0.025s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-max<-FR                         unsat   (expect unsat)    0.015s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-max<-FF                         sat     (expect sat  )    0.002s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; max_all = 1; max_kept = 0; theta = 1; v0 = 1; v1 = 0
+[PASS   ] P2-max<=-FR                        unsat   (expect unsat)    0.033s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-max<=-FF                        sat     (expect sat  )    0.005s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; max_all = 1; max_kept = 0; theta = 0; v0 = 1; v1 = 0
+[PASS   ] P2-min>-FR                         unsat   (expect unsat)    0.020s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-min>-FF                         sat     (expect sat  )    0.001s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; min_all = 0; min_kept = 2; theta = 1; v0 = 0; v1 = 2
+[PASS   ] P2-min>=-FR                        unsat   (expect unsat)    0.020s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-min>=-FF                        sat     (expect sat  )    0.001s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; min_all = 0; min_kept = 2; theta = 2; v0 = 0; v1 = 2
+[PASS   ] P2-min<-FR                         sat     (expect sat  )    0.001s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; min_all = 0; min_kept = 2; theta = 2; v0 = 0; v1 = 2
+[PASS   ] P2-min<-FF                         unsat   (expect unsat)    0.039s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-min<=-FR                        sat     (expect sat  )    0.003s  witness search N=2..4
+          model: [N=2] lost0 = True; lost1 = False; min_all = 0; min_kept = 1; theta = 0; v0 = 0; v1 = 1
+[PASS   ] P2-min<=-FF                        unsat   (expect unsat)    0.020s  bounded N=1..10, all subsets, all reals  premises-sat 10/10
+[PASS   ] P2-avg>-FR                         sat     (expect sat  )    0.007s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 0; v0 = 0; v1 = 1
+[PASS   ] P2-avg>-FF                         sat     (expect sat  )    0.012s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 3/4; v0 = 1; v1 = 0
+[PASS   ] P2-avg>=-FR                        sat     (expect sat  )    0.006s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1/4; v0 = 0; v1 = 1
+[PASS   ] P2-avg>=-FF                        sat     (expect sat  )    0.004s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 3/4; v0 = 1; v1 = 0
+[PASS   ] P2-avg<-FR                         sat     (expect sat  )    0.007s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 3/4; v0 = 1; v1 = 0
+[PASS   ] P2-avg<-FF                         sat     (expect sat  )    0.006s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1/4; v0 = 0; v1 = 1
+[PASS   ] P2-avg<=-FR                        sat     (expect sat  )    0.033s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 3/4; v0 = 1; v1 = 0
+[PASS   ] P2-avg<=-FF                        sat     (expect sat  )    0.040s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 0; v0 = 0; v1 = 1
+[PASS   ] P2-stdvar>-FR                      sat     (expect sat  )    0.008s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 0; v0 = 0; v1 = 1
+[PASS   ] P2-stdvar>-FF                      sat     (expect sat  )    0.025s  witness search N=2..4
+          model: [N=3] lost0 = False; lost1 = False; lost2 = True; theta = 15/64; v0 = 1; v1 = 0; v2 = 0
+[PASS   ] P2-stdvar>=-FR                     sat     (expect sat  )    0.006s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1/8; v0 = 0; v1 = 1
+[PASS   ] P2-stdvar>=-FF                     sat     (expect sat  )    0.088s  witness search N=2..4
+          model: [N=3] lost0 = False; lost1 = False; lost2 = True; theta = 15/64; v0 = 1; v1 = 0; v2 = 0
+[PASS   ] P2-stdvar<-FR                      sat     (expect sat  )    0.035s  witness search N=2..4
+          model: [N=3] lost0 = False; lost1 = False; lost2 = True; theta = 15/64; v0 = 1; v1 = 0; v2 = 0
+[PASS   ] P2-stdvar<-FF                      sat     (expect sat  )    0.014s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 1/8; v0 = 0; v1 = 1
+[PASS   ] P2-stdvar<=-FR                     sat     (expect sat  )    0.021s  witness search N=2..4
+          model: [N=3] lost0 = False; lost1 = False; lost2 = True; theta = 15/64; v0 = 1; v1 = 0; v2 = 0
+[PASS   ] P2-stdvar<=-FF                     sat     (expect sat  )    0.027s  witness search N=2..4
+          model: [N=2] lost0 = False; lost1 = True; theta = 0; v0 = 0; v1 = 1
+[PASS   ] P2-ratio>-FR                       sat     (expect sat  )    0.007s  witness search N=2..4
+          model: [N=2] a0 = 0; a1 = 1; b0 = 1; b1 = 0; lost0 = False; lost1 = True; theta = 0
+[PASS   ] P2-ratio>-FF                       sat     (expect sat  )    0.026s  witness search N=2..4
+          model: [N=2] a0 = 1; a1 = 0; b0 = 1; b1 = 1; lost0 = False; lost1 = True; theta = 3/4
+[PASS   ] P2-ratio>=-FR                      sat     (expect sat  )    0.011s  witness search N=2..4
+          model: [N=2] a0 = 0; a1 = 1; b0 = 1; b1 = 0; lost0 = False; lost1 = True; theta = 1/2
+[PASS   ] P2-ratio>=-FF                      sat     (expect sat  )    0.007s  witness search N=2..4
+          model: [N=2] a0 = 1; a1 = 0; b0 = 1; b1 = 1; lost0 = False; lost1 = True; theta = 3/4
+[PASS   ] P2-ratio<-FR                       sat     (expect sat  )    0.008s  witness search N=2..4
+          model: [N=2] a0 = 1; a1 = 0; b0 = 1; b1 = 1; lost0 = False; lost1 = True; theta = 3/4
+[PASS   ] P2-ratio<-FF                       sat     (expect sat  )    0.006s  witness search N=2..4
+          model: [N=2] a0 = 0; a1 = 1; b0 = 1; b1 = 0; lost0 = False; lost1 = True; theta = 1/2
+[PASS   ] P2-ratio<=-FR                      sat     (expect sat  )    0.006s  witness search N=2..4
+          model: [N=2] a0 = 1; a1 = 0; b0 = 1; b1 = 1; lost0 = False; lost1 = True; theta = 3/4
+[PASS   ] P2-ratio<=-FF                      sat     (expect sat  )    0.008s  witness search N=2..4
+          model: [N=2] a0 = 0; a1 = 1; b0 = 1; b1 = 0; lost0 = False; lost1 = True; theta = 0
+[PASS   ] P2-hq50>-FR                        sat     (expect sat  )    0.013s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 1; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 3/2; lost0 = False; lost1 = True; theta = 7/4
+[PASS   ] P2-hq50>-FF                        sat     (expect sat  )    0.009s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 3/4; c0_2 = 1; c1_0 = 0; c1_1 = 1; c1_2 = 1; hq_all = 11/7; hq_kept = 5/3; lost0 = False; lost1 = True; theta = 13/8
+[PASS   ] P2-hq50>=-FR                       sat     (expect sat  )    0.012s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 1; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 3/2; lost0 = False; lost1 = True; theta = 7/4
+[PASS   ] P2-hq50>=-FF                       sat     (expect sat  )    0.008s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 3/4; c0_2 = 1; c1_0 = 0; c1_1 = 1; c1_2 = 1; hq_all = 11/7; hq_kept = 5/3; lost0 = False; lost1 = True; theta = 13/8
+[PASS   ] P2-hq50<-FR                        sat     (expect sat  )    0.010s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 3/4; c0_2 = 1; c1_0 = 0; c1_1 = 1; c1_2 = 1; hq_all = 11/7; hq_kept = 5/3; lost0 = False; lost1 = True; theta = 13/8
+[PASS   ] P2-hq50<-FF                        sat     (expect sat  )    0.013s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 1; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 3/2; lost0 = False; lost1 = True; theta = 7/4
+[PASS   ] P2-hq50<=-FR                       sat     (expect sat  )    0.012s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 3/4; c0_2 = 1; c1_0 = 0; c1_1 = 1; c1_2 = 1; hq_all = 11/7; hq_kept = 5/3; lost0 = False; lost1 = True; theta = 13/8
+[PASS   ] P2-hq50<=-FF                       sat     (expect sat  )    0.011s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 1; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 3/2; lost0 = False; lost1 = True; theta = 7/4
+[PASS   ] P2-hq99>-FR                        sat     (expect sat  )    0.013s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 127/128; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 6343/3175; lost0 = False; lost1 = True; theta = 1023/512
+[PASS   ] P2-hq99>-FF                        sat     (expect sat  )    0.018s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 253/256; c0_2 = 1; c1_0 = 0; c1_1 = 127/128; c1_2 = 1; hq_all = 8449/4225; hq_kept = 2; lost0 = False; lost1 = True; theta = 16383/8192
+[PASS   ] P2-hq99>=-FR                       sat     (expect sat  )    0.015s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 127/128; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 6343/3175; lost0 = False; lost1 = True; theta = 1023/512
+[PASS   ] P2-hq99>=-FF                       sat     (expect sat  )    0.018s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 253/256; c0_2 = 1; c1_0 = 0; c1_1 = 127/128; c1_2 = 1; hq_all = 8449/4225; hq_kept = 2; lost0 = False; lost1 = True; theta = 16383/8192
+[PASS   ] P2-hq99<-FR                        sat     (expect sat  )    0.016s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 253/256; c0_2 = 1; c1_0 = 0; c1_1 = 127/128; c1_2 = 1; hq_all = 8449/4225; hq_kept = 2; lost0 = False; lost1 = True; theta = 16383/8192
+[PASS   ] P2-hq99<-FF                        sat     (expect sat  )    0.009s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 127/128; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 6343/3175; lost0 = False; lost1 = True; theta = 1023/512
+[PASS   ] P2-hq99<=-FR                       sat     (expect sat  )    0.007s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 253/256; c0_2 = 1; c1_0 = 0; c1_1 = 127/128; c1_2 = 1; hq_all = 8449/4225; hq_kept = 2; lost0 = False; lost1 = True; theta = 16383/8192
+[PASS   ] P2-hq99<=-FF                       sat     (expect sat  )    0.011s  witness search N=2..4
+          model: [N=2] c0_0 = 0; c0_1 = 127/128; c0_2 = 1; c1_0 = 0; c1_1 = 0; c1_2 = 1; hq_all = 2; hq_kept = 6343/3175; lost0 = False; lost1 = True; theta = 1023/512
+[PASS   ] P2-ratio>-FR-dominated             sat     (expect sat  )    0.003s  N=2
+          model: a0 = 0; a1 = 1/2; b0 = 1; b1 = 1; lost0 = False; lost1 = True; theta = 0
+[PASS   ] P2-ratio>-FF-dominated             sat     (expect sat  )    0.006s  N=2
+          model: a0 = 1/2; a1 = 0; b0 = 1; b1 = 1; lost0 = False; lost1 = True; theta = 3/8
+[PASS   ] P2U-sum>-FF                        unsat   (expect unsat)    0.004s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-count>-FF                      unsat   (expect unsat)    0.002s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-max>-FF                        unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-min>-FR                        unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-sum>=-FF                       unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-count>=-FF                     unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-max>=-FF                       unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-min>=-FR                       unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-sum<-FR                        unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-count<-FR                      unsat   (expect unsat)    0.002s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-max<-FR                        unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-min<-FF                        unsat   (expect unsat)    0.002s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-sum<=-FR                       unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-count<=-FR                     unsat   (expect unsat)    0.002s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-max<=-FR                       unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2U-min<=-FF                       unsat   (expect unsat)    0.001s  unbounded (symbolic group sizes)  premises-sat 1/1
+[PASS   ] P2-dropA0-sum>-FF                  sat     (expect sat  )    0.002s  N=1..6  premises-sat 2/2
+          model: [N=2] lost0 = False; lost1 = True; theta = -2; v0 = -1; v1 = -1
+[PASS   ] P2-dropA0-max>-FF                  unsat   (expect unsat)    0.012s  N=1..6  premises-sat 6/6
+[PASS   ] P2-dropA0-min>-FR                  unsat   (expect unsat)    0.012s  N=1..6  premises-sat 6/6
+[PASS   ] P2-dropA0-count>-FF                unsat   (expect unsat)    0.015s  N=1..6  premises-sat 6/6
+[PASS   ] P2-dropPersist-min>-FR             sat     (expect sat  )    0.005s  N=3
+          model: lost0 = True; lost1 = True; lost2 = True; min_all = 0; min_kept = -1; theta = -2; v0 = 0; v1 = 0; v2 = 0
+[PASS   ] P2-up-min>-FR                      sat     (expect sat  )    0.002s  N=1..5
+          model: [N=1] failed0 = True; min_a = 0; min_b = 1; theta = 0; v0 = 1
+[PASS   ] P2-up-sum>-FF                      unsat   (expect unsat)    0.013s  N=1..5  premises-sat 5/5
+[PASS   ] P2-dropUnfiltered-A19-FF           sat     (expect sat  )    0.003s  3 targets, 2 depts
+          model: lost0 = True; lost1 = False; lost2 = False; sal0 = 1/2; sal1 = 20; sal2 = 20; theta = 20
+[PASS   ] P1-C3-product-ce                   sat     (expect sat  )    0.009s  symbolic sums
+          model: Lx = 1; Sx = 2; Sy = 2
+[PASS   ] P1-C3-product-ok                   unsat   (expect unsat)    0.003s  symbolic sums  premises-sat 1/1
+[PASS   ] P1-C3-paper-numbers                sat     (expect sat  )    0.006s  concrete
+          model: Lx = 1; Sx = 3; Sy = 3
+[PASS   ] P2-eq-necessary                    unsat   (expect unsat)    0.001s  symbolic
+
+=== (b) P6 certain resolution ===
+[PASS   ] P6-sum-mand-Ufin-SUFF              unsat   (expect unsat)    0.082s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-sum-mand-Ufin-NECq              unsat   (expect unsat)    0.127s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-sum-mand-Ufin-NECw              unsat   (expect unsat)    0.037s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-sum-mand-Uinf-SUFF              unsat   (expect unsat)    0.027s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 7/49
+[PASS   ] P6-sum-mand-Uinf-NECq              unsat   (expect unsat)    0.126s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-sum-mand-Uinf-NECw              unsat   (expect unsat)    0.088s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-sum-opt-Ufin-SUFF               unsat   (expect unsat)    0.106s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-sum-opt-Ufin-NECq               unsat   (expect unsat)    0.154s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-sum-opt-Ufin-NECw               unsat   (expect unsat)    0.062s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-sum-opt-Uinf-SUFF               unsat   (expect unsat)    0.031s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 7/49
+[PASS   ] P6-sum-opt-Uinf-NECq               unsat   (expect unsat)    0.116s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-sum-opt-Uinf-NECw               unsat   (expect unsat)    0.109s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-count-mand-Ufin-SUFF            unsat   (expect unsat)    0.124s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-count-mand-Ufin-NECq            unsat   (expect unsat)    0.119s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-count-mand-Ufin-NECw            unsat   (expect unsat)    0.047s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-count-mand-Uinf-SUFF            unsat   (expect unsat)    0.052s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-count-mand-Uinf-NECq            unsat   (expect unsat)    0.034s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-count-mand-Uinf-NECw            unsat   (expect unsat)    0.028s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-count-opt-Ufin-SUFF             unsat   (expect unsat)    0.105s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-count-opt-Ufin-NECq             unsat   (expect unsat)    0.118s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-count-opt-Ufin-NECw             unsat   (expect unsat)    0.030s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-count-opt-Uinf-SUFF             unsat   (expect unsat)    0.075s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-count-opt-Uinf-NECq             unsat   (expect unsat)    0.086s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-count-opt-Uinf-NECw             unsat   (expect unsat)    0.056s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-max-mand-Ufin-SUFF              unsat   (expect unsat)    0.176s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-max-mand-Ufin-NECq              unsat   (expect unsat)    0.200s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-max-mand-Ufin-NECw              unsat   (expect unsat)    0.063s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-max-mand-Uinf-SUFF              unsat   (expect unsat)    0.017s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 7/49
+[PASS   ] P6-max-mand-Uinf-NECq              unsat   (expect unsat)    0.146s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-max-mand-Uinf-NECw              unsat   (expect unsat)    0.092s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-max-opt-Ufin-SUFF               unsat   (expect unsat)    0.071s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-max-opt-Ufin-NECq               unsat   (expect unsat)    0.187s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-max-opt-Ufin-NECw               unsat   (expect unsat)    0.063s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-max-opt-Uinf-SUFF               unsat   (expect unsat)    0.044s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 7/49
+[PASS   ] P6-max-opt-Uinf-NECq               unsat   (expect unsat)    0.133s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-max-opt-Uinf-NECw               unsat   (expect unsat)    0.094s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-min-mand-Ufin-SUFF              unsat   (expect unsat)    0.080s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-min-mand-Ufin-NECq              unsat   (expect unsat)    0.145s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-min-mand-Ufin-NECw              unsat   (expect unsat)    0.069s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-min-mand-Uinf-SUFF              unsat   (expect unsat)    0.054s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 43/49
+[PASS   ] P6-min-mand-Uinf-NECq              unsat   (expect unsat)    0.112s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-min-mand-Uinf-NECw              unsat   (expect unsat)    0.170s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-min-opt-Ufin-SUFF               unsat   (expect unsat)    0.084s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-min-opt-Ufin-NECq               unsat   (expect unsat)    0.145s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-min-opt-Ufin-NECw               unsat   (expect unsat)    0.053s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-min-opt-Uinf-SUFF               unsat   (expect unsat)    0.045s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 43/49
+[PASS   ] P6-min-opt-Uinf-NECq               unsat   (expect unsat)    0.148s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-min-opt-Uinf-NECw               unsat   (expect unsat)    0.051s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-avg-mand-Ufin-SUFF              unsat   (expect unsat)    0.089s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-avg-mand-Ufin-NECq              unsat   (expect unsat)    0.146s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-avg-mand-Ufin-NECw              unsat   (expect unsat)    0.151s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-avg-mand-Uinf-SUFF              unsat   (expect unsat)    0.127s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 7/49
+[PASS   ] P6-avg-mand-Uinf-NECq              unsat   (expect unsat)    0.123s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-avg-mand-Uinf-NECw              unsat   (expect unsat)    0.082s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-avg-opt-Ufin-SUFF               unsat   (expect unsat)    0.251s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 49/49
+[PASS   ] P6-avg-opt-Ufin-NECq               unsat   (expect unsat)    0.437s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-avg-opt-Ufin-NECw               unsat   (expect unsat)    0.120s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-avg-opt-Uinf-SUFF               unsat   (expect unsat)    0.051s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 7/49
+[PASS   ] P6-avg-opt-Uinf-NECq               unsat   (expect unsat)    0.244s  n=0..4, m=0..4; v, θ, U symbolic  premises-sat 24/25
+[PASS   ] P6-avg-opt-Uinf-NECw               unsat   (expect unsat)    0.204s  n=0..6, m=0..6; v, θ, U symbolic  premises-sat 48/49
+[PASS   ] P6-drop-sum-Uinf-m0                sat     (expect sat  )    0.001s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] p0 = True; theta = 0; w0 = 1
+[PASS   ] P6-drop-sum-Ufin-mU                sat     (expect sat  )    0.006s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] U = 1/2; p0 = True; theta = 0; w0 = 1/2
+[PASS   ] P6-drop-max-Uinf-m0                sat     (expect sat  )    0.002s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] p0 = True; theta = -1; w0 = 0
+[PASS   ] P6-drop-max-Ufin-U                 sat     (expect sat  )    0.006s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] U = 1; p0 = True; theta = 0; w0 = 1
+[PASS   ] P6-drop-avg-Uinf-m0                sat     (expect sat  )    0.001s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] p0 = True; theta = -1; w0 = 0
+[PASS   ] P6-drop-avg-Ufin-mU                sat     (expect sat  )    0.001s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] U = 1/2; p0 = True; theta = -1/2; w0 = 0
+[PASS   ] P6-drop-count-m                    sat     (expect sat  )    0.003s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] U = 1/2; p0 = True; theta = 0; w0 = 0
+[PASS   ] P6-drop-min-n1                     sat     (expect sat  )    0.002s  search n,m ≤ 3  premises-sat 2/2
+          model: [n=0,m=1] p0 = True; theta = -1; w0 = 0
+[PASS   ] P6-oldminrow-mand-Ufin-NECq        sat     (expect sat  )    0.016s  n,m ≤ 2  premises-sat 4/5
+          model: [n=1,m=1] U = 1/4; theta = 1/4; v0 = 1/2
+[PASS   ] P6-oldminrow-mand-Uinf-NECq        unsat   (expect unsat)    0.062s  n,m ≤ 3  premises-sat 15/16
+[PASS   ] P6-count-noguard-edge              sat     (expect sat  )    0.003s  n = m = 0
+          model: U = 1; theta = -1
+[PASS   ] C6a-sum-mand-Uinf                  unsat   (expect unsat)    0.047s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-sum-opt-Uinf                   unsat   (expect unsat)    0.065s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-avg-mand-Uinf                  unsat   (expect unsat)    0.050s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-avg-opt-Uinf                   unsat   (expect unsat)    0.084s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-max-mand-Uinf                  unsat   (expect unsat)    0.078s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-max-opt-Uinf                   unsat   (expect unsat)    0.090s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-max-mand-UfinGTtheta           unsat   (expect unsat)    0.079s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-max-opt-UfinGTtheta            unsat   (expect unsat)    0.072s  n=0..3, m=1..3  premises-sat 12/12
+[PASS   ] C6a-weaker-count-Uinf              sat     (expect sat  )    0.001s  n ≤ 2, m = 1..2
+          model: [n=0,m=1] theta = 1
+[PASS   ] C6a-weaker-min-Uinf                sat     (expect sat  )    0.020s  n ≤ 2, m = 1..2
+          model: [n=1,m=1] theta = 0; v0 = 0
+[PASS   ] C6a-weaker-sum-Ufin                sat     (expect sat  )    0.003s  n ≤ 2, m = 1..2
+          model: [n=0,m=1] U = 1/4; theta = 1/4
+[PASS   ] P6U-sum-mand-Ufin-SUFF             unsat   (expect unsat)    0.004s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-sum-mand-Ufin-NECw             unsat   (expect unsat)    0.001s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-sum-Uinf-SUFF                  unsat   (expect unsat)    0.000s  unbounded n  premises-sat 1/1
+[PASS   ] P6U-sum-Uinf-NECw                  unsat   (expect unsat)    0.004s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-count-SUFF                     unsat   (expect unsat)    0.001s  unbounded n, m, k  premises-sat 1/1
+[PASS   ] P6U-count-NECw                     unsat   (expect unsat)    0.000s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-max-Ufin-SUFF                  unsat   (expect unsat)    0.001s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-min-mand-Ufin-SUFF             unsat   (expect unsat)    0.001s  unbounded n, m ≥ 1  premises-sat 1/1
+[PASS   ] P6U-min-mand-Ufin-NECw             unsat   (expect unsat)    0.001s  unbounded n, m ≥ 1  premises-sat 1/1
+[PASS   ] P6U-avg-mand-Ufin-SUFF             unsat   (expect unsat)    0.001s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-avg-Uinf-NECw                  unsat   (expect unsat)    0.042s  unbounded n, m  premises-sat 1/1
+[PASS   ] P6U-avg-opt-Ufin-SUFF              unsat   (expect unsat)    0.030s  unbounded n, m, k  premises-sat 1/1
+[PASS   ] P6U-avg-opt-Ufin-NECw              unsat   (expect unsat)    0.002s  unbounded n, m  premises-sat 1/1
+
+=== (b) P6-ratio ===
+[PASS   ] P6R-I-Ufin-SUFF                    unsat   (expect unsat)    0.020s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-I-Ufin-NECw                    unsat   (expect unsat)    0.021s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-I-Ufin-NECq                    unsat   (expect unsat)    2.542s  m=0..3; A_o, B_o, θ, U, ρ symbolic  premises-sat 4/4
+[PASS   ] P6R-I-Uinf-SUFF                    unsat   (expect unsat)    0.021s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 1/5
+[PASS   ] P6R-I-Uinf-NECw                    unsat   (expect unsat)    0.025s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-I-Uinf-NECq                    unsat   (expect unsat)    0.032s  m=0..3; A_o, B_o, θ, U, ρ symbolic  premises-sat 4/4
+[PASS   ] P6R-D-Ufin-SUFF                    unsat   (expect unsat)    0.050s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D-Ufin-NECw                    unsat   (expect unsat)    0.025s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D-Ufin-NECq                    unsat   (expect unsat)    0.021s  m=0..1; A_o, B_o, θ, U, ρ symbolic  premises-sat 2/2
+[PASS   ] P6R-D-Uinf-SUFF                    unsat   (expect unsat)    0.051s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D-Uinf-NECw                    unsat   (expect unsat)    0.025s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D-Uinf-NECq                    unsat   (expect unsat)    0.059s  m=0..3; A_o, B_o, θ, U, ρ symbolic  premises-sat 4/4
+[PASS   ] P6R-D1-Ufin-SUFF                   unsat   (expect unsat)    0.053s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D1-Ufin-NECw                   unsat   (expect unsat)    0.052s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D1-Ufin-NECq                   unsat   (expect unsat)    0.015s  m=0..1; A_o, B_o, θ, U, ρ symbolic  premises-sat 2/2
+[PASS   ] P6R-D1-Uinf-SUFF                   unsat   (expect unsat)    0.003s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 1/5
+[PASS   ] P6R-D1-Uinf-NECw                   unsat   (expect unsat)    0.029s  m=0..4; A_o, B_o, θ, U, ρ symbolic  premises-sat 5/5
+[PASS   ] P6R-D1-Uinf-NECq                   unsat   (expect unsat)    0.038s  m=0..3; A_o, B_o, θ, U, ρ symbolic  premises-sat 4/4
+[PASS   ] P6RU-I-Ufin-SUFF                   unsat   (expect unsat)    0.005s  any m (real m ≥ 0), finite U  premises-sat 1/1
+[PASS   ] P6RU-I-Ufin-NECq                   unsat   (expect unsat)    0.048s  any m (real m ≥ 0), finite U  premises-sat 1/1
+[PASS   ] P6RU-I-Uinf-NECq                   unsat   (expect unsat)    0.006s  any m ≥ 1, U = ∞  premises-sat 1/1
+[PASS   ] P6RU-D-Ufin-SUFF                   unsat   (expect unsat)    0.004s  any m (real m ≥ 0), finite U  premises-sat 1/1
+[PASS   ] P6RU-D-Ufin-NECq                   unsat   (expect unsat)    0.018s  any m (real m ≥ 0), finite U  premises-sat 1/1
+[PASS   ] P6RU-D-Uinf-SUFF                   unsat   (expect unsat)    0.004s  any m ≥ 1, U = ∞  premises-sat 1/1
+[PASS   ] P6RU-D-Uinf-NECq                   unsat   (expect unsat)    0.011s  any m ≥ 1, U = ∞  premises-sat 1/1
+[PASS   ] P6RU-D1-Ufin-SUFF                  unsat   (expect unsat)    0.005s  any m (real m ≥ 0), finite U  premises-sat 1/1
+[PASS   ] P6RU-D1-Ufin-NECq                  unsat   (expect unsat)    0.014s  any m (real m ≥ 0), finite U  premises-sat 1/1
+[PASS   ] P6RU-D1-Uinf-NECq                  unsat   (expect unsat)    0.005s  any m ≥ 1, U = ∞  premises-sat 1/1
+[PASS   ] P6R-D1-theta>=1-always             unsat   (expect unsat)    0.062s  m=0..4, U finite and ∞  premises-sat 10/10
+[PASS   ] P6R-D1-theta>=1-needs-observed-domination sat     (expect sat  )    0.003s  m=1
+          model: A_o = 2; B_o = 1; rho = 1; theta = 3/2; x0 = 0; y0 = 0
+[PASS   ] P6R-Bo0-I-never                    unsat   (expect unsat)    0.027s  m=1..4  premises-sat 8/8
+[PASS   ] P6R-Bo0-D-SUFF                     unsat   (expect unsat)    0.064s  m=1..4  premises-sat 8/8
+[PASS   ] P6R-Bo0-D-NECw                     unsat   (expect unsat)    0.027s  m=1..4  premises-sat 8/8
+[PASS   ] P6R-LemmaR-mediant                 unsat   (expect unsat)    0.007s  symbolic  premises-sat 1/1
+[PASS   ] P6R-drop-Ro-conjunct               sat     (expect sat  )    0.005s  m=1
+          model: A_o = 1; B_o = 1; U = 1; rho = 0; theta = 3/4; x0 = 0; y0 = 0
+[PASS   ] P6R-CorR1                          unsat   (expect unsat)    0.005s  one missing slot (others may be (0,0))  premises-sat 1/1
+[PASS   ] P6R-example-D1-U100-m1             sat     (expect sat  )    0.001s  concrete
+          model: x0 = 820/19; y0 = 820/19
+[PASS   ] P6R-example-D1-U10-m4              unsat   (expect unsat)    0.002s  concrete
+[PASS   ] P6R-example-D1-U10-m5              sat     (expect sat  )    0.004s  concrete
+          model: x0 = 10; x1 = 10; x2 = 10; x3 = 10; x4 = 60/19; y0 = 10; y1 = 10; y2 = 10; y3 = 10; y4 = 60/19
+[PASS   ] P6R-example-I-U10-m4               unsat   (expect unsat)    0.008s  concrete
+[PASS   ] P6R-example-I-U10-m5               sat     (expect sat  )    0.006s  concrete
+          model: x0 = 10; x1 = 10; x2 = 1/2; x3 = 10; x4 = 10; y0 = 0; y1 = 0; y2 = 0; y3 = 0; y4 = 0
+[PASS   ] P6R-inverseSLO-Uinf                unsat   (expect unsat)    0.008s  one missing slot  premises-sat 1/1
+
+=== (c) v2c offset lemma ===
+[PASS   ] V2C-L1p                            unsat   (expect unsat)    0.087s  n = 2..8; τ, t, W, x, c symbolic reals  premises-sat 7/7
+[PASS   ] V2C-L1p-anyN                       unsat   (expect unsat)    0.032s  unbounded n (real relaxation)  premises-sat 1/1
+[PASS   ] V2C-L1pp-strict                    unsat   (expect unsat)    0.119s  n = 2..8  premises-sat 7/7
+[PASS   ] V2C-L1pp-Xfails                    unsat   (expect unsat)    0.054s  n = 2..8  premises-sat 7/7
+[PASS   ] V2C-L1pp-converse-fails            sat     (expect sat  )    0.006s  witness n = 2..8
+          model: [n=2] W = 5; obs_dZ = 1/2; obs_increase = 5; obs_rate = 1; t = 2; tau0 = 0; tau1 = 1; x0 = 1; x1 = 3
+[PASS   ] V2C-ruleX-implies-X                unsat   (expect unsat)    0.019s  n = 2..8  premises-sat 7/7
+[PASS   ] V2C-L2p                            unsat   (expect unsat)    0.035s  n = 2..8; any restarts before/inside the window  premises-sat 7/7
+[PASS   ] V2C-T1p-core                       unsat   (expect unsat)    6.468s  n = 2..8  premises-sat 7/7
+[PASS   ] V2C-L2p-step                       unsat   (expect unsat)    0.002s  one gap (induction step, all n)  premises-sat 1/1
+[PASS   ] V2C-drop-HresetW                   sat     (expect sat  )    0.021s  witness n = 3..6
+          model: [n=3] W = 5/2; c0 = 0; dstar0 = 0; dstar1 = 0; dstar2 = 1; dstar_dZ = 0; dstar_increase = 5/4; dstar_rate = 1/2; obs_dZ = 0; obs_increase = 0; obs_rate = 0; restart_after_0 = False; restart_after_1 = True; restart_val0 = 0; restart_val1 = 1; t = 2; tau0 = 0; tau1 = 1/2; tau2 = 1; w_max = 0; w_min = 0
+[PASS   ] V2C-drop-HresetW-burst             sat     (expect sat  )    0.017s  witness n = 3..6
+          model: [n=3] W = 5/2; c0 = 1/2; dstar0 = 1; dstar1 = 9/8; dstar2 = 2; dstar_dZ = 1; dstar_increase = 7/4; dstar_rate = 7/10; obs_dZ = 2; obs_increase = 7/16; obs_rate = 7/40; restart_after_0 = False; restart_after_1 = True; restart_val0 = 17/16; restart_val1 = 5/4; t = 2; tau0 = 0; tau1 = 1/2; tau2 = 1; w_max = 3/4; w_min = 1/2
+[PASS   ] V2C-drop-X                         sat     (expect sat  )    0.045s  witness n = 3..6
+          model: [n=3] W = 5/2; c0 = 1; dstar0 = 1; dstar1 = 3/2; dstar2 = 2; dstar_dZ = 1; dstar_increase = 7/4; dstar_rate = 7/10; obs_dZ = 0; obs_increase = 5/4; obs_rate = 1/2; restart_after_0 = False; restart_after_1 = False; restart_val0 = 5/4; restart_val1 = 7/4; t = 2; tau0 = 0; tau1 = 1/2; tau2 = 1
+[PASS   ] V2C-drop-lossdown                  sat     (expect sat  )    0.016s  witness n = 3..6
+          model: [n=3] W = 5/2; c0 = -2; dstar0 = 0; dstar1 = 0; dstar2 = 1; dstar_dZ = 0; dstar_increase = 5/4; dstar_rate = 1/2; obs_dZ = 2; obs_increase = 7/4; obs_rate = 7/10; restart_after_0 = False; restart_after_1 = False; restart_val0 = 0; restart_val1 = 0; t = 2; tau0 = 0; tau1 = 1/2; tau2 = 1; w_max = 3; w_min = 2
+[PASS   ] V2C-drop-T4-departed               sat     (expect sat  )    0.033s  witness n = 3..6
+          model: [n=3] W = 5/2; c0 = 0; dstar0 = 1; dstar1 = 1; dstar2 = 2; dstar_dZ = 1; dstar_increase = 7/4; dstar_rate = 7/10; obs_dZ = 2; obs_increase = 7/8; obs_rate = 7/20; restart_after_0 = False; restart_after_1 = True; restart_val0 = 1; restart_val1 = 3/2; t = 2; tau0 = 0; tau1 = 1/2; tau2 = 1; w_max = 1; w_min = 1/2
+[PASS   ] V2C-Hfp-float64                    sat     (expect sat  )   24.769s  x, c ∈ [1, 1e9] float64
+          model: x1 = 67108863.4712232; xn = 67108865.47122319; c = 67108863.028776795
+
+=== (d) indistinguishability ===
+[PASS   ] T3-L2-unbounded                    unsat   (expect unsat)    0.011s  unbounded integer time; M uninterpreted  premises-sat 1/1
+[PASS   ] T3-L2-nonvacuous-live              sat     (expect sat  )    0.007s  unbounded integer time
+          model: M = [resolved]; fault_f = [True]; fault_r = [False]; pref_f = [[7719, Prefix!val!0], pref_r(Var(0))]; pref_r = [Prefix!val!0]; t0 = 7719; tau = 0; tau_prime = 21238
+[PASS   ] T3-Cor-i-latency                   unsat   (expect unsat)    0.005s  symbolic d, unbounded time  premises-sat 1/1
+[PASS   ] T3-Cor-i-needs-order               sat     (expect sat  )    0.009s  explicit runs, T = 6, τ′ = 1, d = 1, τ = 4
+          model: M = [[Concat(Unit(0),
+       Concat(Unit(1),
+              Concat(Unit(1), Concat(Unit(0), Unit(1))))), firing], [Concat(Unit(0),
+       Concat(Unit(1),
+              Concat(Unit(1),
+                     Concat(Unit(0),
+                            Concat(Unit(1), Unit(1)))))), firing], [Concat(Unit(0),
+       Concat(Unit(1),
+              Concat(Unit(1),
+                     Concat(Unit(0),
+                            Concat(Unit(1),
+                                   Concat(Unit(1), Unit(1))))))), firing], resolved]; obs_f0 = 0; obs_f1 = 1; obs_f2 = 1; obs_f3 = 0; obs_f4 = 1; obs_f5 = 1; obs_f6 = 1; obs_r0 = 0; obs_r1 = 1; obs_r2 = 1; obs_r3 = 1; obs_r4 = 1; obs_r5 = 1; obs_r6 = 0
+[PASS   ] T3-L2-bounded                      unsat   (expect unsat)    0.020s  T = 0..8; τ, τ′ ≤ T symbolic; obs ∈ {0,1}  premises-sat 9/9
+[PASS   ] T3-L2-drop-indist                  sat     (expect sat  )    0.005s  T ≤ 8
+          model: [T=2,differ_at=1] M = [[Concat(Unit(0), Concat(Unit(1), Unit(1))), resolved], firing]; fault_f0 = True; fault_f1 = True; fault_f2 = True; fault_r0 = False; fault_r1 = False; fault_r2 = False; obs_f0 = 0; obs_f1 = 0; obs_f2 = 0; obs_r0 = 0; obs_r1 = 1; obs_r2 = 1; tau = 0; tau_prime = 0
+[PASS   ] T3-AlwaysUnknown-safe              unsat   (expect unsat)    0.009s  T = 0..8  premises-sat 9/9
+[PASS   ] T3-AlwaysUnknown-notlive           unsat   (expect unsat)    0.009s  T = 0..8  premises-sat 9/9
+[PASS   ] T3-Cor-ii-safe                     unsat   (expect unsat)    0.003s  symbolic M, unbounded time  premises-sat 1/1
+[PASS   ] T3-Cor-ii-live                     unsat   (expect unsat)    0.004s  symbolic M, unbounded time  premises-sat 1/1
+[PASS   ] T3-Cor-ii-drop-sound               sat     (expect sat  )    0.001s  explicit, T = 10, M = 2
+          model: fault1 = True; fault10 = True; fault2 = True; fault3 = True; fault4 = True; fault5 = True; fault6 = True; fault7 = False; fault8 = False; fault9 = True; healthy0 = True; healthy1 = True; healthy10 = True; healthy2 = True; healthy3 = True; healthy4 = True; healthy5 = True; healthy6 = True; healthy7 = False; healthy8 = True; healthy9 = True
+[PASS   ] T3-Cor-ii-drop-avail               sat     (expect sat  )    0.002s  explicit, T = 10, M = 2
+          model: fault0 = False; fault1 = False; fault10 = False; fault2 = False; fault3 = False; fault4 = False; fault5 = False; fault6 = False; fault7 = False; fault8 = False; fault9 = False; healthy0 = False; healthy1 = False; healthy10 = False; healthy2 = False; healthy3 = False; healthy4 = False; healthy5 = False; healthy6 = False; healthy7 = False; healthy8 = False; healthy9 = False
+[PASS   ] L3-generic                         unsat   (expect unsat)    0.008s  unbounded time; G uninterpreted in (samples, oracle, config, t)  premises-sat 1/1
+[PASS   ] L3-ConstUnknown-safe               unsat   (expect unsat)    0.006s  unbounded time  premises-sat 1/1
+[PASS   ] L3-UnknownAfterTau-as-stated       sat     (expect sat  )    0.012s  unbounded time
+          model: G = [[SamplesPrefix!val!0, OraclePrefix!val!0, Config!val!0, 0, release], g_unknown]; cfg = Config!val!0; cond_complete_f = [True]; cond_complete_h = [False]; contrib_faulty_f = [True]; oracle_f = [OraclePrefix!val!0]; oracle_h = [OraclePrefix!val!0]; samples_f = [SamplesPrefix!val!0]; samples_h = [SamplesPrefix!val!0]; t_bad = 0; tau = 1
+[PASS   ] L3-UnknownAfterTau-fixed           unsat   (expect unsat)    0.004s  unbounded time  premises-sat 1/1
+[PASS   ] L3-AlwaysUnknown-notlive           unsat   (expect unsat)    0.010s  unbounded time  premises-sat 1/1
+[PASS   ] L3-pair-i-oracle-shrink            sat     (expect sat  )    0.003s  2 contributors, horizon 4
+          model: contribf_0_0 = True; contribf_0_1 = True; contribf_0_2 = True; contribf_0_3 = True; contribf_0_4 = True; contribf_1_0 = True; contribf_1_1 = True; contribf_1_2 = True; contribf_1_3 = True; contribf_1_4 = True; contribh_0_0 = True; contribh_0_1 = True; contribh_0_2 = True; contribh_0_3 = True; contribh_0_4 = True; contribh_1_0 = True; contribh_1_1 = True; contribh_1_2 = False; contribh_1_3 = False; contribh_1_4 = False; expf_0_0 = False; expf_0_1 = False; expf_0_2 = False; expf_0_3 = False; expf_0_4 = False; expf_1_0 = False; expf_1_1 = False; expf_1_2 = False; expf_1_3 = False; expf_1_4 = False; exph_0_0 = False; exph_0_1 = False; exph_0_2 = False; exph_0_3 = False; exph_0_4 = False; exph_1_0 = False; exph_1_1 = False; exph_1_2 = False; exph_1_3 = False; exph_1_4 = False; lostf_0_0 = True; lostf_0_1 = True; lostf_0_2 = True; lostf_0_3 = True; lostf_0_4 = True; lostf_1_0 = False; lostf_1_
+[PASS   ] L3-pair-i-with-H1                  unsat   (expect unsat)    0.001s  2 contributors, horizon 4
+[PASS   ] L3-pair-ii-new-slot                sat     (expect sat  )    0.001s  1 object, 2 slots, horizon 4
+          model: theta = 0; va_0 = 0; va_1 = 0; va_2 = 0; va_3 = 0; va_4 = 0; vb_f_0 = 0; vb_f_1 = 0; vb_f_2 = 1; vb_f_3 = 1; vb_f_4 = 1
+[PASS   ] L3-pair-iii-hidden-reset           sat     (expect sat  )    0.013s  n = 4 samples, one evaluation
+          model: W = 5/4; W_f_dZ = 2/5; W_f_increase = 25/4; W_f_rate = 5; W_h_dZ = 2; W_h_increase = 5/2; W_h_rate = 2; c0_f = 1; c_h = 3; dstar_f0 = 2; dstar_f1 = 3; dstar_f2 = 13/2; dstar_f3 = 7; restart_val = 4; stored0 = 1; stored1 = 2; stored2 = 5/2; stored3 = 3; t = 0; tau0 = -1; tau1 = -1/2; tau2 = -1/4; tau3 = 0; theta_rate = 3; w_max = 3; w_min = 1
+
+TOTAL 275 checks, 3112 solver instances: PASS 275, FAIL 0, UNKNOWN 0; wall 66.99 s

@@ -1,0 +1,92 @@
+# C1 mechanical_v2 witness for rule k02_l3b_count, contract original (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2', 'e4', 'e5'], 'event': 'removal', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=6 bad=['e1', 'e2', 'e3'] split=[]
+# replay: promtool test rules k02_l3b_count_original.yml
+rule_files:
+- k02_l3b_count_original.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: up{instance="e1",job="a"}
+    values: '0x154'
+  - series: up{instance="e2",job="a"}
+    values: '0x154'
+  - series: up{instance="e3",job="a"}
+    values: '0x154'
+  - series: up{instance="e4",job="a"}
+    values: 1x154
+  - series: up{instance="e5",job="a"}
+    values: 1x154
+  - series: up{instance="e6",job="a"}
+    values: 1x154
+  - series: up{instance="e1",job="zz"}
+    values: '0x154'
+  - series: up{instance="e2",job="zz"}
+    values: '0x154'
+  - series: up{instance="e3",job="zz"}
+    values: '0x154'
+  - series: up{instance="e4",job="zz"}
+    values: 1x154
+  - series: up{instance="e5",job="zz"}
+    values: 1x154
+  - series: up{instance="e6",job="zz"}
+    values: 1x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: up{instance="e1",job="a"}
+    values: 0x119 stale
+  - series: up{instance="e2",job="a"}
+    values: 0x119 stale
+  - series: up{instance="e3",job="a"}
+    values: '0x154'
+  - series: up{instance="e4",job="a"}
+    values: 1x119 stale
+  - series: up{instance="e5",job="a"}
+    values: 1x119 stale
+  - series: up{instance="e6",job="a"}
+    values: 1x154
+  - series: up{instance="e1",job="zz"}
+    values: 0x119 stale
+  - series: up{instance="e2",job="zz"}
+    values: 0x119 stale
+  - series: up{instance="e3",job="zz"}
+    values: '0x154'
+  - series: up{instance="e4",job="zz"}
+    values: 1x119 stale
+  - series: up{instance="e5",job="zz"}
+    values: 1x119 stale
+  - series: up{instance="e6",job="zz"}
+    values: 1x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

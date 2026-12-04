@@ -1,0 +1,79 @@
+# ceA71: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2243522 (generator seed 2243522, template cond_unless_gate)
+# loss: scrape_failure of ['e4'] at 1800s; post-drain after 2160s (W* = 360s)
+# resolved key {'le': '+Inf', 'job': 'api', 'pod': 'p5', 'instance': 'e5'} at 2220s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level absence-firing, Warn(r) = []
+# skeleton: (rate(B[w]) unless on() (SS unless on(instance,pod) rate(C[w])))
+rule_files:
+- ceA71.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: y_total{instance="e4",job="api",pod="p4"}
+    values: 0+7.5x168
+  - series: lat_bucket{instance="e5",job="api",le="+Inf",pod="p5"}
+    values: 0+1.5x168
+  - series: scrape_samples_scraped{instance="e4",job="api",pod="p4"}
+    values: 8x168
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: api
+        le: +Inf
+        pod: p5
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: api
+        le: +Inf
+        pod: p5
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: api
+        le: +Inf
+        pod: p5
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: y_total{instance="e4",job="api",pod="p4"}
+    values: 0+7.5x119 stale
+  - series: lat_bucket{instance="e5",job="api",le="+Inf",pod="p5"}
+    values: 0+1.5x168
+  - series: scrape_samples_scraped{instance="e4",job="api",pod="p4"}
+    values: 8x119 0x48
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: api
+        le: +Inf
+        pod: p5
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(lat_bucket[5m])
+    eval_time: 37m
+    exp_samples:
+    - labels: '{instance="e5",job="api",le="+Inf",pod="p5"}'
+      value: 0.09999999999999999
+  - expr: rate(lat_bucket[5m])
+    eval_time: 37m
+    exp_samples:
+    - labels: '{instance="e5",job="api",le="+Inf",pod="p5"}'
+      value: 0.09999999999999999

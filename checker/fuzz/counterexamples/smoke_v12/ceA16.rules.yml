@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: clamp_max(rate(req_total{code=~"5.."}[5m]), scalar(rate(y_total[10m] offset 1m))) > 0.255

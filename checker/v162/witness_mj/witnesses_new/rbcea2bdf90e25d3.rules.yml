@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrbcea2bdf90e25d3
+    expr: "(\n  sum by(instance) (rate(node_cpu_seconds_total{mode!=\"idle\"}[2m]))\n  /\n  sum by(instance) (rate(node_cpu_seconds_total[2m]))\n) * 100 > 85\n"
+    for: 2m

@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "histogram_quantile(\n  0.95,\n  sum by (le) (rate(ea_http_request_duration_seconds_bucket[10m]))\n) > 5\nand sum(rate(ea_http_request_duration_seconds_count[10m])) > 0.05\n"
+        for: "600s"
+        labels:
+          severity: "warning"

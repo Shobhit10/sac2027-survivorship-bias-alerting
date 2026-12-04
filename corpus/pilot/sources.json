@@ -1,0 +1,1740 @@
+{
+  "generated_at_utc": "2026-10-11T09:31:20Z",
+  "fetch_tool": "gh api (read-only GET) + raw.githubusercontent.com at pinned SHA",
+  "sources": [
+    {
+      "source_key": "kube-prometheus",
+      "repo": "prometheus-operator/kube-prometheus",
+      "repo_url": "https://github.com/prometheus-operator/kube-prometheus",
+      "default_branch": "main",
+      "commit_sha": "799f3d73b5adf5758c3119c9201d9f417accb6d0",
+      "commit_date_utc": "2026-09-24T06:12:15Z",
+      "commit_message_head": "Merge pull request #2893 from slashpai/cut-v0.19",
+      "fetched_at_utc": "2026-10-11T09:31:20Z",
+      "description": "Generated PrometheusRule manifests (rendered kubernetes-mixin, node-mixin, prometheus/alertmanager/prometheus-operator mixins, kube-state-metrics, grafana, kube-prometheus own rules).",
+      "licence": {
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "path": "LICENSE",
+        "git_blob_sha": "e06d2081865a766a8668acc12878f98b27fc9ea0",
+        "html_url": "https://github.com/prometheus-operator/kube-prometheus/blob/799f3d73b5adf5758c3119c9201d9f417accb6d0/LICENSE",
+        "text_head": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are",
+        "saved_copy": "raw/kube-prometheus/_LICENCE/LICENSE"
+      },
+      "paths": [
+        "manifests/alertmanager-prometheusRule.yaml",
+        "manifests/grafana-prometheusRule.yaml",
+        "manifests/kubePrometheus-prometheusRule.yaml",
+        "manifests/kubeStateMetrics-prometheusRule.yaml",
+        "manifests/kubernetesControlPlane-prometheusRule.yaml",
+        "manifests/nodeExporter-prometheusRule.yaml",
+        "manifests/prometheus-prometheusRule.yaml",
+        "manifests/prometheusOperator-prometheusRule.yaml"
+      ],
+      "files": [
+        {
+          "path": "manifests/alertmanager-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/alertmanager-prometheusRule.yaml",
+          "bytes": 8114,
+          "git_blob_sha": "7acb6bebc1e722c1f9738ceb7b9e97209a6d049e",
+          "sha256": "795f2c0a7312364c0bf47ce9206530f198b0e274cf3c2a21c02132296f99f2e7",
+          "fetched_at_utc": "2026-10-11T09:31:25Z"
+        },
+        {
+          "path": "manifests/grafana-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/grafana-prometheusRule.yaml",
+          "bytes": 1423,
+          "git_blob_sha": "ec6d67def3e55afc06428270ecde309bbac0649b",
+          "sha256": "31660847dd5304407abd3c40c73c176b53105b53554cfb9ee26476fe0cbff2b0",
+          "fetched_at_utc": "2026-10-11T09:31:31Z"
+        },
+        {
+          "path": "manifests/kubePrometheus-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/kubePrometheus-prometheusRule.yaml",
+          "bytes": 4350,
+          "git_blob_sha": "f14be25a7417c6611422f091e80975f4def2c17a",
+          "sha256": "5bf4529862bf908953a6331c926d9a21435a69b0946187bbf40fcb17e62231c6",
+          "fetched_at_utc": "2026-10-11T09:31:56Z"
+        },
+        {
+          "path": "manifests/kubeStateMetrics-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/kubeStateMetrics-prometheusRule.yaml",
+          "bytes": 3183,
+          "git_blob_sha": "9d2650af06d3d63048db3a8099de433a6c479f41",
+          "sha256": "098ce9003b41990335714b981aa40289c37ef9597432b09c21a513f5908a9dd1",
+          "fetched_at_utc": "2026-10-11T09:32:16Z"
+        },
+        {
+          "path": "manifests/kubernetesControlPlane-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/kubernetesControlPlane-prometheusRule.yaml",
+          "bytes": 84422,
+          "git_blob_sha": "348469fc09a525764aee230ad107976cd65b8fd9",
+          "sha256": "a5545dabab60c1d8f63c49e9da59f3bd9e77368d98abcce7a78f415fb9ce1b43",
+          "fetched_at_utc": "2026-10-11T09:32:16Z"
+        },
+        {
+          "path": "manifests/nodeExporter-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/nodeExporter-prometheusRule.yaml",
+          "bytes": 21237,
+          "git_blob_sha": "f53de25b162bc41c0ff13adbd98827e7ffdf50f3",
+          "sha256": "ae160575bd33a4d17281180caf0ccdd513957a66cb790f25627ff1dd110a9a2a",
+          "fetched_at_utc": "2026-10-11T09:32:22Z"
+        },
+        {
+          "path": "manifests/prometheus-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/prometheus-prometheusRule.yaml",
+          "bytes": 17233,
+          "git_blob_sha": "b93e91993964396820dc4fa6e2688884eda82369",
+          "sha256": "f35c8bf4968abcdf211b95d2c2c8f4b62fe59fcfd1fe0887e6abb470e731de01",
+          "fetched_at_utc": "2026-10-11T09:32:23Z"
+        },
+        {
+          "path": "manifests/prometheusOperator-prometheusRule.yaml",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/manifests/prometheusOperator-prometheusRule.yaml",
+          "bytes": 6591,
+          "git_blob_sha": "38acc79cec7ae7435e34dad26cc777f05aa094bc",
+          "sha256": "ea33fc88d13dac23c2b9455e68dbacb31d39a285b4f8a8cbff1709e71ed15d8b",
+          "fetched_at_utc": "2026-10-11T09:32:23Z"
+        }
+      ],
+      "aux_paths_note": "jsonnetfile.lock.json records the exact upstream mixin versions vendored into the manifests (lineage metadata; not ingested as rules).",
+      "aux_files": [
+        {
+          "path": "jsonnetfile.lock.json",
+          "url": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/799f3d73b5adf5758c3119c9201d9f417accb6d0/jsonnetfile.lock.json",
+          "bytes": 7226,
+          "git_blob_sha": "40243ec8c75ca894d70a0ce1b3e326a6d0599103",
+          "sha256": "fa58f9cafecc673a3953bb4fa8675579284f2e260d0e3b7e5f1fa7223a48f02f",
+          "fetched_at_utc": "2026-10-11T09:32:25Z"
+        }
+      ],
+      "raw_dir": "raw/kube-prometheus"
+    },
+    {
+      "source_key": "awesome-prometheus-alerts",
+      "repo": "samber/awesome-prometheus-alerts",
+      "repo_url": "https://github.com/samber/awesome-prometheus-alerts",
+      "default_branch": "master",
+      "commit_sha": "822af1e59938844e9f32c9c2ff7cbe63e8438655",
+      "commit_date_utc": "2026-10-02T09:36:42Z",
+      "commit_message_head": "Publish",
+      "fetched_at_utc": "2026-10-11T09:32:25Z",
+      "description": "Rule data file _data/rules.yml (groups -> services -> exporters -> rules{name,description,query,severity,for,comments,summary}).",
+      "licence": {
+        "spdx_id": "NOASSERTION",
+        "name": "Other",
+        "path": "LICENSE",
+        "git_blob_sha": "adfecfa424e8b7d9fffba12e9e3a6e7a0762e8c7",
+        "html_url": "https://github.com/samber/awesome-prometheus-alerts/blob/822af1e59938844e9f32c9c2ff7cbe63e8438655/LICENSE",
+        "text_head": "This repository uses a dual license:\n\n- Alert rules and content (_data/rules.yml, dist/rules/, README.md):\n  Creative Commons Attribution 4.0 International (CC BY 4.0)\n  https://creativecommons.org/licenses/by/4.0/\n\n- Site source code (site/):\n  MIT License\n  https://opensource.org/licenses/MIT\n\n---\n\nCreative Commons Attribution 4.0 International License (CC BY 4.0)\n\nhttps://creativecommons.org/licenses/by/4.0/\n\n---\n\nMIT License (site source code)\n\nCopyright (c) 2018 Samuel Berthe\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated docu",
+        "licences_named_in_text": [
+          "CC-BY-4.0",
+          "MIT"
+        ],
+        "note": "GitHub licence detection returned NOASSERTION; licences_named_in_text lists licence names found in the LICENSE text (see text_head / saved_copy for the scope of each).",
+        "saved_copy": "raw/awesome-prometheus-alerts/_LICENCE/LICENSE"
+      },
+      "paths": [
+        "_data/rules.yml"
+      ],
+      "files": [
+        {
+          "path": "_data/rules.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/_data/rules.yml",
+          "bytes": 558477,
+          "git_blob_sha": "3dbcfb009583a2623e68823b0a42e28943b70b17",
+          "sha256": "9127cf70e12594996514bbe62fd18108668e659a6b70380a2a1b09130dca89e1",
+          "fetched_at_utc": "2026-10-11T09:32:33Z"
+        }
+      ],
+      "aux_paths_note": "dist/template.yml is the Liquid template the repo uses to render _data/rules.yml into Prometheus rule files; dist/rules/** are those committed renderings at the same SHA. Used only to verify alert-name/expr/for/labels/annotations rendering (not ingested, to avoid double counting).",
+      "aux_files": [
+        {
+          "path": "dist/rules/apache-flink/flink-prometheus-reporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/apache-flink/flink-prometheus-reporter.yml",
+          "bytes": 6470,
+          "git_blob_sha": "426ddb9ab901cfb3df2b6e442b75a3676e48437f",
+          "sha256": "0dd66188c9176e5e1cf750981e4084e6175a0f196e0248e0eb4d0cba9f6205e9",
+          "fetched_at_utc": "2026-10-11T09:32:33Z"
+        },
+        {
+          "path": "dist/rules/apache-spark/spark-prometheus.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/apache-spark/spark-prometheus.yml",
+          "bytes": 4575,
+          "git_blob_sha": "a89b8caffcdf2582b6481fca72da4e78244236ea",
+          "sha256": "b4bacdd039d2e2dd6de8fd1f46e012d0bed7e0f3d95e97aa5a5e61678cebe59c",
+          "fetched_at_utc": "2026-10-11T09:32:34Z"
+        },
+        {
+          "path": "dist/rules/apache/lusitaniae-apache-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/apache/lusitaniae-apache-exporter.yml",
+          "bytes": 1805,
+          "git_blob_sha": "00c94919549fc35e19c09caf9036699ded36e541",
+          "sha256": "e42027c8901eb7bdf36a5cd20c178615b7199f41f11ce1b0dae25e6ec043dceb",
+          "fetched_at_utc": "2026-10-11T09:32:37Z"
+        },
+        {
+          "path": "dist/rules/apc-ups/apcupsd_exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/apc-ups/apcupsd_exporter.yml",
+          "bytes": 2276,
+          "git_blob_sha": "820a0063f71533159d19e640cca32d26be68bc61",
+          "sha256": "270c57fb089bd0d0e7ed659df7a2e7f0c2d6566e00527b896104851aebb7db15",
+          "fetched_at_utc": "2026-10-11T09:32:53Z"
+        },
+        {
+          "path": "dist/rules/argocd/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/argocd/embedded-exporter.yml",
+          "bytes": 5066,
+          "git_blob_sha": "9029f777b07eee2d2d48c351d0159f7ca40c11f9",
+          "sha256": "44accdc685eea4b6f953de85bdc29c402234e3f22d8b8a064d5edcbda6dba7be",
+          "fetched_at_utc": "2026-10-11T09:32:53Z"
+        },
+        {
+          "path": "dist/rules/aws-cloudwatch/prometheus-cloudwatch-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/aws-cloudwatch/prometheus-cloudwatch-exporter.yml",
+          "bytes": 7754,
+          "git_blob_sha": "2ebee48ea275c6393cedd3baaa77ebcd53d6974b",
+          "sha256": "8e088bd75ad7c73a791c8e9f8da1ecf516ec9870622925ceee7919833444e7f0",
+          "fetched_at_utc": "2026-10-11T09:32:56Z"
+        },
+        {
+          "path": "dist/rules/azure/azure-metrics-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/azure/azure-metrics-exporter.yml",
+          "bytes": 2516,
+          "git_blob_sha": "0cd1fb01bb7e0fa905e372c0c1ccd4ad030a414f",
+          "sha256": "b82e8d52cc8130f2a94701ca0329b5ff8cd24063db03c602b5fdcbf270b843d3",
+          "fetched_at_utc": "2026-10-11T09:32:58Z"
+        },
+        {
+          "path": "dist/rules/blackbox/blackbox-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/blackbox/blackbox-exporter.yml",
+          "bytes": 4860,
+          "git_blob_sha": "2aea528ef8a8a4e48f0e3ced1f4ea4ba9b6b546e",
+          "sha256": "74f60cd46582cc75cc8c041289bf40cdc043472ee5ece8459baf81c445ab95ba",
+          "fetched_at_utc": "2026-10-11T09:33:00Z"
+        },
+        {
+          "path": "dist/rules/caddy/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/caddy/embedded-exporter.yml",
+          "bytes": 1794,
+          "git_blob_sha": "f6ccf919719f354f714e0b0131ecec43e5e2cd50",
+          "sha256": "421f993186d919a862df44013ba22dbdcfd50de5a2d2d249d3b9946729de3dc1",
+          "fetched_at_utc": "2026-10-11T09:33:00Z"
+        },
+        {
+          "path": "dist/rules/cassandra/criteo-cassandra-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/cassandra/criteo-cassandra-exporter.yml",
+          "bytes": 9727,
+          "git_blob_sha": "def3fff6d857c72bbad1a725a13b8169d5415009",
+          "sha256": "0b0ba16302de44c1d06ef7674445e27055086e35f1640b575cfefbf93f6246b4",
+          "fetched_at_utc": "2026-10-11T09:33:05Z"
+        },
+        {
+          "path": "dist/rules/cassandra/instaclustr-cassandra-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/cassandra/instaclustr-cassandra-exporter.yml",
+          "bytes": 6616,
+          "git_blob_sha": "e0e6f6f892a5155a210555ab7d44c331920fc7f8",
+          "sha256": "7592c764970830706cdb50e3c8a3a676a5b3b1e2cbd3ad6f5d1df8e39477569f",
+          "fetched_at_utc": "2026-10-11T09:33:06Z"
+        },
+        {
+          "path": "dist/rules/ceph/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/ceph/embedded-exporter.yml",
+          "bytes": 11156,
+          "git_blob_sha": "d6f36dbdfb8555363c6be176395496ce903f1d49",
+          "sha256": "fae3f08c4f6b12eed817fe73abca8657332a5a1088a2334d2e0df1f98dc25ad9",
+          "fetched_at_utc": "2026-10-11T09:33:24Z"
+        },
+        {
+          "path": "dist/rules/cert-manager/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/cert-manager/embedded-exporter.yml",
+          "bytes": 2502,
+          "git_blob_sha": "591a58509ce7bb9cf2ea21abf5d4b6e1530ee2ba",
+          "sha256": "e1151cb3364b138f7bddef9301ac44746f3ad56ebc66fe826c4be856c87afcfc",
+          "fetched_at_utc": "2026-10-11T09:33:25Z"
+        },
+        {
+          "path": "dist/rules/cilium/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/cilium/embedded-exporter.yml",
+          "bytes": 16530,
+          "git_blob_sha": "1ebec2ef7a2e3f48500e3f90df67e9b9f7bd1b7d",
+          "sha256": "4393e2795c6bb6ce34c3f6a1943c74dd16a0557c2d7f6a5f5a29be37242f316c",
+          "fetched_at_utc": "2026-10-11T09:33:25Z"
+        },
+        {
+          "path": "dist/rules/clickhouse/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/clickhouse/embedded-exporter.yml",
+          "bytes": 11865,
+          "git_blob_sha": "3eb86892150ab8176049f8b7ba34a901ef790eb0",
+          "sha256": "4e069dae677ef95fe6ddac928382d2860ce3446b38bea8048c836fe7b9959ad8",
+          "fetched_at_utc": "2026-10-11T09:33:26Z"
+        },
+        {
+          "path": "dist/rules/cloudflare/lablabs-cloudflare-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/cloudflare/lablabs-cloudflare-exporter.yml",
+          "bytes": 3144,
+          "git_blob_sha": "c0406a77564ec22631209baa540c299a714d8f91",
+          "sha256": "f4570752e0b699df4ef480eabeb9bbb057e62a964c59739daf6d7eb4b308eefe",
+          "fetched_at_utc": "2026-10-11T09:33:27Z"
+        },
+        {
+          "path": "dist/rules/consul/consul-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/consul/consul-exporter.yml",
+          "bytes": 2311,
+          "git_blob_sha": "46579d1f369a14cc00f8173044a1ff36c90d831a",
+          "sha256": "2718fff5b475419500f9e6e3dafa4e94a0ff30c7400ab1cd315d9df512c53e48",
+          "fetched_at_utc": "2026-10-11T09:33:27Z"
+        },
+        {
+          "path": "dist/rules/coredns/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/coredns/embedded-exporter.yml",
+          "bytes": 5553,
+          "git_blob_sha": "d5615055157299a10d52fc5ff2290675dac43de8",
+          "sha256": "44a17d2c44f950c178e0a67d6ab011494ba16018f4d3c32f095d95a3c1edf6ce",
+          "fetched_at_utc": "2026-10-11T09:33:28Z"
+        },
+        {
+          "path": "dist/rules/cortex/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/cortex/embedded-exporter.yml",
+          "bytes": 13706,
+          "git_blob_sha": "ee55af56282e17fa59b84c33dc11309b6496ae03",
+          "sha256": "9548e60126193a625e9dc8ccb1d70239debd11dd60af3d588191a63d721f515d",
+          "fetched_at_utc": "2026-10-11T09:33:29Z"
+        },
+        {
+          "path": "dist/rules/couchdb/gesellix-couchdb-prometheus-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/couchdb/gesellix-couchdb-prometheus-exporter.yml",
+          "bytes": 11386,
+          "git_blob_sha": "204a871cacca979f462766390778f3768fea4e32",
+          "sha256": "12c5ec6a82221c01ca761f91cc51491ce6e62fb700721ea15dab283571b68bc2",
+          "fetched_at_utc": "2026-10-11T09:33:35Z"
+        },
+        {
+          "path": "dist/rules/digitalocean/digitalocean-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/digitalocean/digitalocean-exporter.yml",
+          "bytes": 5021,
+          "git_blob_sha": "de2d519c1d2b0579811c316e23ba713974b27e4f",
+          "sha256": "037e0efafee90be44fc22a07cd0d22c4d614c444b8675fb4f2f558f8e4fc9085",
+          "fetched_at_utc": "2026-10-11T09:33:36Z"
+        },
+        {
+          "path": "dist/rules/docker-containers/google-cadvisor.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/docker-containers/google-cadvisor.yml",
+          "bytes": 6141,
+          "git_blob_sha": "fc8b13cbd7b65a0206d951ed03709b23b8cfc707",
+          "sha256": "4647f6f80e825e8f0b06c1938ed3abfd7b341d82059c221bdfebdbeeca83b181",
+          "fetched_at_utc": "2026-10-11T09:33:38Z"
+        },
+        {
+          "path": "dist/rules/ebpf/ebpf-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/ebpf/ebpf-exporter.yml",
+          "bytes": 1627,
+          "git_blob_sha": "bd2873e4cb8ea5f50f4c8bcc1b21ae70b28e2c62",
+          "sha256": "8451b31d13ca657a2b6aaed4ff8b40ac2902bd8b24524c5cb6e722303a381b38",
+          "fetched_at_utc": "2026-10-11T09:33:44Z"
+        },
+        {
+          "path": "dist/rules/elasticsearch/prometheus-community-elasticsearch-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/elasticsearch/prometheus-community-elasticsearch-exporter.yml",
+          "bytes": 10863,
+          "git_blob_sha": "d549f3a7c55303d06dca36122e612fdc5025a797",
+          "sha256": "3f303178fa57e1ec402526742f29339ab73acd37ba71a6f25c9c1353930b740b",
+          "fetched_at_utc": "2026-10-11T09:33:47Z"
+        },
+        {
+          "path": "dist/rules/envoy/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/envoy/embedded-exporter.yml",
+          "bytes": 11224,
+          "git_blob_sha": "802b4cd0b84bde2465291fca4efc1a1dd1a2e99b",
+          "sha256": "4a1ef3468fbb044061b4404bd1f265965b977fee3194461cc0de48718430a100",
+          "fetched_at_utc": "2026-10-11T09:33:48Z"
+        },
+        {
+          "path": "dist/rules/etcd/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/etcd/embedded-exporter.yml",
+          "bytes": 11097,
+          "git_blob_sha": "f273867e555ed0b4a480411de28f5698adad4bf2",
+          "sha256": "f03c72d463a87c861ed65b07c9c48714ed854498fe8c8634fb34ac30373eabb7",
+          "fetched_at_utc": "2026-10-11T09:33:53Z"
+        },
+        {
+          "path": "dist/rules/fluxcd/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/fluxcd/embedded-exporter.yml",
+          "bytes": 1911,
+          "git_blob_sha": "f0fd9abbe499446596f237929babe55495474b3a",
+          "sha256": "b902d04b30008db01a05219a2846debaaa9086a4ff45d52e1897e716a3925422",
+          "fetched_at_utc": "2026-10-11T09:33:55Z"
+        },
+        {
+          "path": "dist/rules/freeswitch/znerol-freeswitch-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/freeswitch/znerol-freeswitch-exporter.yml",
+          "bytes": 1298,
+          "git_blob_sha": "ac09c676065e987e64fb5b5c4133f11be654a1fc",
+          "sha256": "c14c4201ec17ed9cb49384461f3d7c883596df5663ac7d5431e92c5decfcf7be",
+          "fetched_at_utc": "2026-10-11T09:33:56Z"
+        },
+        {
+          "path": "dist/rules/gitlab-ci/gitaly.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/gitlab-ci/gitaly.yml",
+          "bytes": 3871,
+          "git_blob_sha": "e6cb466d847901adc1587f171c9551f22e796490",
+          "sha256": "2b8596149c398c97c60344efc693234f0ff1c27458424e8caf667ab8f59c387d",
+          "fetched_at_utc": "2026-10-11T09:33:57Z"
+        },
+        {
+          "path": "dist/rules/gitlab-ci/gitlab-built-in-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/gitlab-ci/gitlab-built-in-exporter.yml",
+          "bytes": 13113,
+          "git_blob_sha": "701ba1308aa37896f30313fd81d912097eaac55c",
+          "sha256": "34301cb32f23372a517f72f81ec89a628c79632a2ec5a8371739b19ee6fa731a",
+          "fetched_at_utc": "2026-10-11T09:34:09Z"
+        },
+        {
+          "path": "dist/rules/gitlab-ci/workhorse.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/gitlab-ci/workhorse.yml",
+          "bytes": 1955,
+          "git_blob_sha": "d282d97733c5c7fcad589e729b5891473f40c0c6",
+          "sha256": "ea871fb50db8139e0ee205bde8b6e1bc423592ebdc06568c0301e84f6b026a42",
+          "fetched_at_utc": "2026-10-11T09:34:09Z"
+        },
+        {
+          "path": "dist/rules/golang/golang-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/golang/golang-exporter.yml",
+          "bytes": 5394,
+          "git_blob_sha": "5eb44feadcaef4654408e92aa616dc54556778f9",
+          "sha256": "bfef42f3d50e49f595de65731596afb8e166ea6b4ec1a20b42444d8f06fe041f",
+          "fetched_at_utc": "2026-10-11T09:34:10Z"
+        },
+        {
+          "path": "dist/rules/google-cloud-stackdriver/stackdriver-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/google-cloud-stackdriver/stackdriver-exporter.yml",
+          "bytes": 2871,
+          "git_blob_sha": "9ffe8a66da7bbc8ba1965ec0e07b763aeb9112e2",
+          "sha256": "45adb2d3ded1ddbcef20fca14d3b679b6aa6dbbc130d05f185a8cae16d22d1eb",
+          "fetched_at_utc": "2026-10-11T09:34:11Z"
+        },
+        {
+          "path": "dist/rules/grafana-alloy/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/grafana-alloy/embedded-exporter.yml",
+          "bytes": 4565,
+          "git_blob_sha": "4d1a296b0b116a9f805160e54d2e2d0b786ddb02",
+          "sha256": "7af1b09986c2b60c8d7c33b752a37128da0aa9ab2f1dfb09229ba02eb0e11011",
+          "fetched_at_utc": "2026-10-11T09:34:11Z"
+        },
+        {
+          "path": "dist/rules/grafana-mimir/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/grafana-mimir/embedded-exporter.yml",
+          "bytes": 30790,
+          "git_blob_sha": "c47fc115e6eb72c3ff9dd416dc5fdcdf44f48d74",
+          "sha256": "de1a2f913e3f7216ae72fbf74929bd90b73779bb0c9784dbae0ced6a04144e87",
+          "fetched_at_utc": "2026-10-11T09:34:12Z"
+        },
+        {
+          "path": "dist/rules/grafana-tempo/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/grafana-tempo/embedded-exporter.yml",
+          "bytes": 17649,
+          "git_blob_sha": "e77f0539f1187f9929d7c19ea2a885ec890b1149",
+          "sha256": "a8ded05d2480aeab1a6d0862663e43cbfc9d61cf6aad4a1b17bb0c1d37fa0824",
+          "fetched_at_utc": "2026-10-11T09:34:13Z"
+        },
+        {
+          "path": "dist/rules/graph-node/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/graph-node/embedded-exporter.yml",
+          "bytes": 4227,
+          "git_blob_sha": "e79e5084b20737b1e174a6c3cdb9d9ed46f08488",
+          "sha256": "d54e413f38c3f16496740f77b51ab1d6173fc09e92d11dda1cb02e00e16e525e",
+          "fetched_at_utc": "2026-10-11T09:34:15Z"
+        },
+        {
+          "path": "dist/rules/hadoop/jmx_exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/hadoop/jmx_exporter.yml",
+          "bytes": 7545,
+          "git_blob_sha": "9805cb8ca85131d7976716b04b70ea8caf0cc66a",
+          "sha256": "f0e90032cdec504d85e75e21b10b2f63343f29dc4245682276780d1de58ac393",
+          "fetched_at_utc": "2026-10-11T09:34:16Z"
+        },
+        {
+          "path": "dist/rules/haproxy/embedded-exporter-v2.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/haproxy/embedded-exporter-v2.yml",
+          "bytes": 9663,
+          "git_blob_sha": "25997d0e139cba5c8ef2c9adbb460a6a9d9b3509",
+          "sha256": "42ce6cc80054f20a8ea57c3b9c9b48b57066b691ca40bb901bdfc1862bdf41fd",
+          "fetched_at_utc": "2026-10-11T09:34:22Z"
+        },
+        {
+          "path": "dist/rules/haproxy/haproxy-exporter-v1.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/haproxy/haproxy-exporter-v1.yml",
+          "bytes": 8068,
+          "git_blob_sha": "0d155fd4fe278e069d623a1a04a158155d9a580d",
+          "sha256": "f6f31909c6b06a95ce41667e7e895928d934ebaf2476c8f25c8af5686e0d906c",
+          "fetched_at_utc": "2026-10-11T09:34:24Z"
+        },
+        {
+          "path": "dist/rules/hashicorp-vault/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/hashicorp-vault/embedded-exporter.yml",
+          "bytes": 3709,
+          "git_blob_sha": "14084265cb7332b82b20a049b2cdfc3e94692824",
+          "sha256": "6bbfda7be88945a1edc323f3172e7ee068f31e4731bdaf29766c5963cf4b28f3",
+          "fetched_at_utc": "2026-10-11T09:34:25Z"
+        },
+        {
+          "path": "dist/rules/host-and-hardware/node-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/host-and-hardware/node-exporter.yml",
+          "bytes": 20839,
+          "git_blob_sha": "f1935b3a9622d1336fb5a9435ca256ff8c379c68",
+          "sha256": "7074d1976107d4d162dd770d23bb97d77a1a677a4290f5048dd35ba11982a975",
+          "fetched_at_utc": "2026-10-11T09:34:29Z"
+        },
+        {
+          "path": "dist/rules/ipmi/ipmi-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/ipmi/ipmi-exporter.yml",
+          "bytes": 7461,
+          "git_blob_sha": "ae052d6cb0d1bb8ea13d6ba46cf0fb695487af19",
+          "sha256": "a545fa27a237924d51e66d8bd8ce92acf75c6f11faf8854e51efbe39bdbe94e3",
+          "fetched_at_utc": "2026-10-11T09:34:32Z"
+        },
+        {
+          "path": "dist/rules/istio/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/istio/embedded-exporter.yml",
+          "bytes": 6763,
+          "git_blob_sha": "097b292be11dcbcd270c43b7b5c8dc83835f9d79",
+          "sha256": "7b5c1e3b658ac84a98c1567a565cca49e313e84853e5c2d8876bc1ae158c84d6",
+          "fetched_at_utc": "2026-10-11T09:34:32Z"
+        },
+        {
+          "path": "dist/rules/jaeger/embedded-exporter-legacy.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/jaeger/embedded-exporter-legacy.yml",
+          "bytes": 9128,
+          "git_blob_sha": "5ced450c0b19801f28194bb4bc7a524f2df6a572",
+          "sha256": "c706820e279da404f06f230a154e8ccf2f6056497085caaaa2d4c4c3626aee48",
+          "fetched_at_utc": "2026-10-11T09:34:34Z"
+        },
+        {
+          "path": "dist/rules/jaeger/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/jaeger/embedded-exporter.yml",
+          "bytes": 6638,
+          "git_blob_sha": "96802703db2dec8689377edadb9bbb3b082d4059",
+          "sha256": "91311235b8c4a392812e2bdd7cdba007eee73f2b24a2e2dd888d3822408d791c",
+          "fetched_at_utc": "2026-10-11T09:34:38Z"
+        },
+        {
+          "path": "dist/rules/jenkins/metric-plugin.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/jenkins/metric-plugin.yml",
+          "bytes": 4100,
+          "git_blob_sha": "78e2171a16cecefae0f12e6379b50ba173f4c884",
+          "sha256": "e682c245b1ca53b079b2ecf4f6f9366da5339a04632b96eddf33e07593e0a315",
+          "fetched_at_utc": "2026-10-11T09:34:40Z"
+        },
+        {
+          "path": "dist/rules/juniper/czerwonk-junos-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/juniper/czerwonk-junos-exporter.yml",
+          "bytes": 1454,
+          "git_blob_sha": "b70635bb15a455df7be50d66ff9db80350fcc91c",
+          "sha256": "2259f23f664fedd1582b7601a426bdcd85cac937108cb2397c73cf5d61a1170f",
+          "fetched_at_utc": "2026-10-11T09:34:42Z"
+        },
+        {
+          "path": "dist/rules/jvm/jvm-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/jvm/jvm-exporter.yml",
+          "bytes": 6537,
+          "git_blob_sha": "f26aa2a5c665fc2bfffd64f12ae5f46d0b47b34c",
+          "sha256": "5d49e77aeedb4d708d65ca7358ad10378c005fa195b8f60f7fa6d3b02caa3798",
+          "fetched_at_utc": "2026-10-11T09:34:42Z"
+        },
+        {
+          "path": "dist/rules/kafka/danielqsj-kafka-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/kafka/danielqsj-kafka-exporter.yml",
+          "bytes": 1837,
+          "git_blob_sha": "2e66dae8e3d723463f1ae6467a90ecbc20a08867",
+          "sha256": "fcbcd9a753c14944f64c738bce7c230160226c6cd91102b71d614865f249ca53",
+          "fetched_at_utc": "2026-10-11T09:34:43Z"
+        },
+        {
+          "path": "dist/rules/kafka/linkedin-kafka-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/kafka/linkedin-kafka-exporter.yml",
+          "bytes": 1126,
+          "git_blob_sha": "01f6a837459927c7acd637a801b72251ee44a0f1",
+          "sha256": "ac7f2da5a6ab45aef576a416bdba6ad016abdbd4309d1cba151e89d7f530ec18",
+          "fetched_at_utc": "2026-10-11T09:34:45Z"
+        },
+        {
+          "path": "dist/rules/keycloak/aerogear-keycloak-metrics-spi.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/keycloak/aerogear-keycloak-metrics-spi.yml",
+          "bytes": 4491,
+          "git_blob_sha": "13a19f26597b33dcaf867fe2175c006ed8723f0a",
+          "sha256": "6b9fdb0b610685acff63ecefaebde30db450d6220878c6522ee14b962e23baee",
+          "fetched_at_utc": "2026-10-11T09:34:46Z"
+        },
+        {
+          "path": "dist/rules/kubernetes/kubestate-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/kubernetes/kubestate-exporter.yml",
+          "bytes": 26246,
+          "git_blob_sha": "b00fb122702cc88645f92ea9492b54f3661c0cec",
+          "sha256": "37903f0bd6407362035e088369337c59229af6f1de2c68c8781dfc3d86708d4e",
+          "fetched_at_utc": "2026-10-11T09:34:52Z"
+        },
+        {
+          "path": "dist/rules/linkerd/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/linkerd/embedded-exporter.yml",
+          "bytes": 682,
+          "git_blob_sha": "30d44565810b04d353560a196a15df5638fc255b",
+          "sha256": "b37be2d3da9d9db47b9389afb51f048e2c1235bc2792bdb4be57e22a41069053",
+          "fetched_at_utc": "2026-10-11T09:34:53Z"
+        },
+        {
+          "path": "dist/rules/litellm/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/litellm/embedded-exporter.yml",
+          "bytes": 2456,
+          "git_blob_sha": "7de45a97ef730bfb00dbac760c87711507c53ee3",
+          "sha256": "b87d8cc11aaa2c96e7e65cab284157b260c5f13431aca5388e8eb96cac1c3334",
+          "fetched_at_utc": "2026-10-11T09:34:59Z"
+        },
+        {
+          "path": "dist/rules/loki/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/loki/embedded-exporter.yml",
+          "bytes": 3639,
+          "git_blob_sha": "514de96b729203dd84881b1c1bcfc1291a7b2a81",
+          "sha256": "356a29f0a5fc2ab0ffc653ce1031f808059d030c6f4b558c3015b3724812f6be",
+          "fetched_at_utc": "2026-10-11T09:35:01Z"
+        },
+        {
+          "path": "dist/rules/meilisearch/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/meilisearch/embedded-exporter.yml",
+          "bytes": 933,
+          "git_blob_sha": "5b05c29cee2423decb92512f6ed4ecf87643ff22",
+          "sha256": "eceaea7589eefef63b523d935d48a24dd57e6575bec2807ff10cceb9d8b1b021",
+          "fetched_at_utc": "2026-10-11T09:35:05Z"
+        },
+        {
+          "path": "dist/rules/memcached/memcached-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/memcached/memcached-exporter.yml",
+          "bytes": 5561,
+          "git_blob_sha": "2168032640afd54116ecd23bef7a13f6ead7d809",
+          "sha256": "98993365bc81a99d43d96b450d035f30355ef532e9bdcebc59f024cbf5f53980",
+          "fetched_at_utc": "2026-10-11T09:35:06Z"
+        },
+        {
+          "path": "dist/rules/minio/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/minio/embedded-exporter.yml",
+          "bytes": 2306,
+          "git_blob_sha": "a287af7c885e93b33872321127f0e6d9860d28f6",
+          "sha256": "036fc36230a72298d0f90fdd41b497ecabcbbf96dad2825e975638f3d8cc5a3a",
+          "fetched_at_utc": "2026-10-11T09:35:08Z"
+        },
+        {
+          "path": "dist/rules/mongodb/dcu-mongodb-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/mongodb/dcu-mongodb-exporter.yml",
+          "bytes": 4296,
+          "git_blob_sha": "021f0e7426c0827cdb04f68b54135937716a903d",
+          "sha256": "d43f74461eeb8c85f9dc3266f441b06ba904c0a3661690800bb406973c1cd835",
+          "fetched_at_utc": "2026-10-11T09:35:14Z"
+        },
+        {
+          "path": "dist/rules/mongodb/percona-mongodb-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/mongodb/percona-mongodb-exporter.yml",
+          "bytes": 7316,
+          "git_blob_sha": "36b4e046dc15eccd4166aa8d70a43e3e76450652",
+          "sha256": "9d980a5bb2e6c6e14bb1fa24ee3425181caae5c83c37c970e30f1f406d6ab3fc",
+          "fetched_at_utc": "2026-10-11T09:35:14Z"
+        },
+        {
+          "path": "dist/rules/mongodb/stefanprodan-mgob-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/mongodb/stefanprodan-mgob-exporter.yml",
+          "bytes": 402,
+          "git_blob_sha": "885a5bb49297302e61288d0a01c27a842408ba37",
+          "sha256": "cfb465dc57343d489c25cb05eaef9eebde1bb227d6bb0c0ed2720cd8098ebe98",
+          "fetched_at_utc": "2026-10-11T09:35:16Z"
+        },
+        {
+          "path": "dist/rules/mysql/mysqld-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/mysql/mysqld-exporter.yml",
+          "bytes": 9156,
+          "git_blob_sha": "427358726d58c1baece8f9aa8ac52a10f1b47cd8",
+          "sha256": "0b22c171f6bab3b82c162770e94bdd7777da0257fb508cd6dac6929f25101f4c",
+          "fetched_at_utc": "2026-10-11T09:35:17Z"
+        },
+        {
+          "path": "dist/rules/nats/nats-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/nats/nats-exporter.yml",
+          "bytes": 6252,
+          "git_blob_sha": "efe51da9c7c84db133fe944becaf8e82c3b5f92f",
+          "sha256": "be9baa0374c2f4650cd89484dc11b48b7c5a9870bda1fab7d28583f04c1e7e85",
+          "fetched_at_utc": "2026-10-11T09:35:19Z"
+        },
+        {
+          "path": "dist/rules/netdata/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/netdata/embedded-exporter.yml",
+          "bytes": 4074,
+          "git_blob_sha": "38eaacb74dde049540485d2d400377073e261528",
+          "sha256": "d415aa87446c74b5c1a910e7d2cb080ffc6bbe5a527ba9b05fba279275bb68a9",
+          "fetched_at_utc": "2026-10-11T09:35:20Z"
+        },
+        {
+          "path": "dist/rules/nginx/knyar-nginx-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/nginx/knyar-nginx-exporter.yml",
+          "bytes": 2279,
+          "git_blob_sha": "4c68dff18e007deb4c3544a64a59fc50ee987b3c",
+          "sha256": "f32211a216db9f617139164e4b6536387691cfc699103f99a08d5eca4fab0891",
+          "fetched_at_utc": "2026-10-11T09:35:20Z"
+        },
+        {
+          "path": "dist/rules/nomad/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/nomad/embedded-exporter.yml",
+          "bytes": 1524,
+          "git_blob_sha": "902e1343814f6f21f3257850f59021454c2d9dfe",
+          "sha256": "9d2f63a6f0cd6498a4222eb7b689781947163901ed2d846520cd88f18fd549cc",
+          "fetched_at_utc": "2026-10-11T09:35:21Z"
+        },
+        {
+          "path": "dist/rules/openebs/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/openebs/embedded-exporter.yml",
+          "bytes": 2010,
+          "git_blob_sha": "dab0379fa55337b15381ccd945637dd8696cdfcb",
+          "sha256": "197926062519c3c5728f81b4463954723880329a8f435761498c2e883afc8f78",
+          "fetched_at_utc": "2026-10-11T09:35:22Z"
+        },
+        {
+          "path": "dist/rules/opensearch/opensearch-project-opensearch-prometheus-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/opensearch/opensearch-project-opensearch-prometheus-exporter.yml",
+          "bytes": 5911,
+          "git_blob_sha": "08edf0dde6080ebd0861616406707bb32b4e9afb",
+          "sha256": "8b4796a70ae60e0e94877c2de768b863ff251e22f8f80cae85312c7485d4ce44",
+          "fetched_at_utc": "2026-10-11T09:35:22Z"
+        },
+        {
+          "path": "dist/rules/openstack/openstack-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/openstack/openstack-exporter.yml",
+          "bytes": 9957,
+          "git_blob_sha": "c10183fcaced5632dac523bca77c2f7b193e5b35",
+          "sha256": "b6564d956253e43ce2f8bca8c998c999b9f58ea64c5323e5739f3f5b070c197d",
+          "fetched_at_utc": "2026-10-11T09:35:28Z"
+        },
+        {
+          "path": "dist/rules/opentelemetry-collector/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/opentelemetry-collector/embedded-exporter.yml",
+          "bytes": 8798,
+          "git_blob_sha": "b3f7e3e3f2557875065e32e4e2284f444807356b",
+          "sha256": "614ae9bcddb6cfbfa5c2078d51966ea3d69c51032414dc5782fd60045dcd4eac",
+          "fetched_at_utc": "2026-10-11T09:35:28Z"
+        },
+        {
+          "path": "dist/rules/oracle-database/iamseth-oracledb-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/oracle-database/iamseth-oracledb-exporter.yml",
+          "bytes": 4642,
+          "git_blob_sha": "c088d585260796325e9bab046707c0d97a7916b9",
+          "sha256": "79ffc61f6edaf1b2ca43c5701481ee7f9ea3cfbcff4b2f725e67cd3b94dddf37",
+          "fetched_at_utc": "2026-10-11T09:35:29Z"
+        },
+        {
+          "path": "dist/rules/patroni/embedded-exporter-patroni.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/patroni/embedded-exporter-patroni.yml",
+          "bytes": 570,
+          "git_blob_sha": "8055230a1c02ca49e27e0a78b8e67c04cd7b1cb4",
+          "sha256": "f02443f58f0722d6ea14efe0ce893efa5a3ba03da8c394d1a82d2202e423a573",
+          "fetched_at_utc": "2026-10-11T09:35:30Z"
+        },
+        {
+          "path": "dist/rules/pgbouncer/spreaker-pgbouncer-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/pgbouncer/spreaker-pgbouncer-exporter.yml",
+          "bytes": 3746,
+          "git_blob_sha": "7eb8db64f555714e9498332db912e9ea71a2515d",
+          "sha256": "23e461fe73db39c43442f4a1d16f4e90c721a5cdd230f479f5bd93c740283001",
+          "fetched_at_utc": "2026-10-11T09:35:46Z"
+        },
+        {
+          "path": "dist/rules/php-fpm/bakins-fpm-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/php-fpm/bakins-fpm-exporter.yml",
+          "bytes": 2396,
+          "git_blob_sha": "d3266f1626abb87c9815effe2452dacd1879e63c",
+          "sha256": "0eeeb34e0df844588d363d0240c66179556252c710321b8273ecf7637d3a9ece",
+          "fetched_at_utc": "2026-10-11T09:35:47Z"
+        },
+        {
+          "path": "dist/rules/postgresql/postgres-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/postgresql/postgres-exporter.yml",
+          "bytes": 15307,
+          "git_blob_sha": "929f27dbfdc8c6255769d7234683472f2ff89acd",
+          "sha256": "76fa633cbf530e8a0fb5d22fa75639377f18d0d9b0c321a577e90993093e8e2c",
+          "fetched_at_utc": "2026-10-11T09:36:04Z"
+        },
+        {
+          "path": "dist/rules/process-exporter/process-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/process-exporter/process-exporter.yml",
+          "bytes": 5447,
+          "git_blob_sha": "af534455a25bb78be8c01b807fb6a9c5e72fb5f7",
+          "sha256": "c13cb3bd9c931e6c4e9e402684a33a83d863d9266a096ed640dc2d4e67e7add1",
+          "fetched_at_utc": "2026-10-11T09:36:07Z"
+        },
+        {
+          "path": "dist/rules/prometheus-self-monitoring/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/prometheus-self-monitoring/embedded-exporter.yml",
+          "bytes": 17425,
+          "git_blob_sha": "ae054af953c26d84d7ff768a2e4e014c861f0652",
+          "sha256": "07e1aa4eb53497aab586e5e9262baef2e47bffada559bc09d9eb8442561c4ed4",
+          "fetched_at_utc": "2026-10-11T09:36:10Z"
+        },
+        {
+          "path": "dist/rules/promtail/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/promtail/embedded-exporter.yml",
+          "bytes": 1919,
+          "git_blob_sha": "c069e18fd8787d36c68598dc7a977f13d1cc3f0e",
+          "sha256": "6ed71570bdd646f2cd88beb5c2f9a190d88321c0ab4bbf91f18f1abb06db24a6",
+          "fetched_at_utc": "2026-10-11T09:36:11Z"
+        },
+        {
+          "path": "dist/rules/proxmox-ve/prometheus-pve-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/proxmox-ve/prometheus-pve-exporter.yml",
+          "bytes": 4019,
+          "git_blob_sha": "ee05e7de75399f0dd8859fc562a30f4dcfc9f024",
+          "sha256": "a126dcbcaf450bfa4f67b6d94e4a6b7c072e25d3646f8b1b56621398d3693765",
+          "fetched_at_utc": "2026-10-11T09:36:12Z"
+        },
+        {
+          "path": "dist/rules/pulsar/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/pulsar/embedded-exporter.yml",
+          "bytes": 5693,
+          "git_blob_sha": "5f38b10e8d9581e30730c89cb300c665b8603f69",
+          "sha256": "f95b5cdd584a3980feed8cbe2ee193b38c74f8fec16fba746da1f45d9703f6eb",
+          "fetched_at_utc": "2026-10-11T09:36:13Z"
+        },
+        {
+          "path": "dist/rules/python/python-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/python/python-exporter.yml",
+          "bytes": 2671,
+          "git_blob_sha": "e4fc9dc1823b5c41dc2b353878614edb05e9c5a6",
+          "sha256": "e453463797833f7ffaa002713e012e547e1659c86a75ddd55734b2cde07ad607",
+          "fetched_at_utc": "2026-10-11T09:36:15Z"
+        },
+        {
+          "path": "dist/rules/rabbitmq/kbudde-rabbitmq-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/rabbitmq/kbudde-rabbitmq-exporter.yml",
+          "bytes": 4678,
+          "git_blob_sha": "229fb2779f0768c97356244aa5cd0db2de7e14b6",
+          "sha256": "7297169f4e2b0e6e8e2bc0f0ed0ae6eb2d1e8cd4d1fc4d58f79709dd488df5ff",
+          "fetched_at_utc": "2026-10-11T09:36:17Z"
+        },
+        {
+          "path": "dist/rules/rabbitmq/rabbitmq-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/rabbitmq/rabbitmq-exporter.yml",
+          "bytes": 6946,
+          "git_blob_sha": "7136cc143d67d3dce0ba304dba56d0476d10bcdf",
+          "sha256": "a6b7d791cc078314a35a11a6d1d4afe635a788ada08f491c719b686bbf8ea1b2",
+          "fetched_at_utc": "2026-10-11T09:36:18Z"
+        },
+        {
+          "path": "dist/rules/redis/oliver006-redis-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/redis/oliver006-redis-exporter.yml",
+          "bytes": 7479,
+          "git_blob_sha": "f35034c251825599fdba89d4346fd1ba827270ff",
+          "sha256": "707da73e5f8f0b9b5efa4b791668ffb587611593b5656b7b4d741f6a51e8f7f6",
+          "fetched_at_utc": "2026-10-11T09:36:18Z"
+        },
+        {
+          "path": "dist/rules/ruby/ruby-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/ruby/ruby-exporter.yml",
+          "bytes": 2451,
+          "git_blob_sha": "3b631cc7e09c7696732e34787849cb391e0658be",
+          "sha256": "fd39013cfb0bb448b68301e731338815e60d9102e951d5084a1cdc7e65d539ec",
+          "fetched_at_utc": "2026-10-11T09:36:20Z"
+        },
+        {
+          "path": "dist/rules/s.m.a.r.t-device-monitoring/smartctl-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/s.m.a.r.t-device-monitoring/smartctl-exporter.yml",
+          "bytes": 4456,
+          "git_blob_sha": "f631f7ed6d81391afd5d78128c8608f453c17b6c",
+          "sha256": "15c39cc99670eb2d416f47885270a9150e2acdf8cb328a8e530bfd3d3dbacf46",
+          "fetched_at_utc": "2026-10-11T09:36:20Z"
+        },
+        {
+          "path": "dist/rules/sidekiq/strech-sidekiq-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/sidekiq/strech-sidekiq-exporter.yml",
+          "bytes": 1183,
+          "git_blob_sha": "bf861d0604d1dfd89ac98c1c4da403cd8111af8a",
+          "sha256": "b33d27f9b58f834c3ac9d77a8ab75559048afedf4ca3353f97e3f1bc61fd5ddf",
+          "fetched_at_utc": "2026-10-11T09:36:21Z"
+        },
+        {
+          "path": "dist/rules/sip-exporter/aibudaevv-sip-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/sip-exporter/aibudaevv-sip-exporter.yml",
+          "bytes": 5850,
+          "git_blob_sha": "e4ef356b249dfa34bf9309eb1b676dfba4bb525d",
+          "sha256": "dd1b61e6001d85399c967608c36e4bf3b9653df2fbdd405aa223abe3cd134ae5",
+          "fetched_at_utc": "2026-10-11T09:36:22Z"
+        },
+        {
+          "path": "dist/rules/snmp/snmp-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/snmp/snmp-exporter.yml",
+          "bytes": 4415,
+          "git_blob_sha": "1079f20d51c9467bf548b9db43469a9913772b9a",
+          "sha256": "5954dc4ba8882ed1fcb3447dca60e8ad9531b230095c9f22629969014a7acf6b",
+          "fetched_at_utc": "2026-10-11T09:36:24Z"
+        },
+        {
+          "path": "dist/rules/solr/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/solr/embedded-exporter.yml",
+          "bytes": 5008,
+          "git_blob_sha": "7f262af719a22f21cfc0c838662ce6573d1f4afe",
+          "sha256": "3a85f243c277e54cdbbce0d6f8ce00c3a966fc81150624e656c08888accc884c",
+          "fetched_at_utc": "2026-10-11T09:36:26Z"
+        },
+        {
+          "path": "dist/rules/speedtest/nlamirault-speedtest-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/speedtest/nlamirault-speedtest-exporter.yml",
+          "bytes": 1055,
+          "git_blob_sha": "35ea2e8a0adb1fcd11b2b47caf818afa6204f70c",
+          "sha256": "06b6a2d725e64913795a3ed5c776ffdb1a0432ec7de1dac221198e566c2fce09",
+          "fetched_at_utc": "2026-10-11T09:36:26Z"
+        },
+        {
+          "path": "dist/rules/spinnaker/embedded-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/spinnaker/embedded-exporter.yml",
+          "bytes": 7063,
+          "git_blob_sha": "b0c06a2bfa4b4780c47a429e6213bae6009ff9fa",
+          "sha256": "45804bb4fdf56486b4c2f4f4a7ea9194a40c5a092c720ac828b0446495e9aafc",
+          "fetched_at_utc": "2026-10-11T09:36:31Z"
+        },
+        {
+          "path": "dist/rules/sql-server/ozarklake-mssql-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/sql-server/ozarklake-mssql-exporter.yml",
+          "bytes": 772,
+          "git_blob_sha": "51ffd9414d8f1f16f583da2e020c0e00983c08f1",
+          "sha256": "cc93b5b6c2b5ef231f870bbb3c10719dba6dcd1bbec23cfe3e67b8b545b86202",
+          "fetched_at_utc": "2026-10-11T09:36:32Z"
+        },
+        {
+          "path": "dist/rules/ssl/tls/ribbybibby-ssl-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/ssl/tls/ribbybibby-ssl-exporter.yml",
+          "bytes": 1548,
+          "git_blob_sha": "9e983d6899905c6e165d98e83d3cd4f32231af79",
+          "sha256": "3e569d74dbfd87bd3bc0d1aabf6cd61b566f6591bd421f445a8d189ba3888b56",
+          "fetched_at_utc": "2026-10-11T09:36:38Z"
+        },
+        {
+          "path": "dist/rules/systemd/systemd-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/systemd/systemd-exporter.yml",
+          "bytes": 3704,
+          "git_blob_sha": "c53907c85a133dc79ba0d0ca57969dbfaed8d248",
+          "sha256": "15ff86a3dfd00daebc3eb9750e2c745831a9d1e8c6f52ae86eea1719f4d55765",
+          "fetched_at_utc": "2026-10-11T09:36:39Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-bucket-replicate.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-bucket-replicate.yml",
+          "bytes": 1446,
+          "git_blob_sha": "a53f045ada87ce94825a15fc13da84760356f8ea",
+          "sha256": "30d0a8f0bdc971263300826ecb87b64668e1d03f4cd3e005b068e65f2fe99f77",
+          "fetched_at_utc": "2026-10-11T09:36:40Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-compactor.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-compactor.yml",
+          "bytes": 2682,
+          "git_blob_sha": "f67a53f3217c17007f862c982152523cf1b9c4d3",
+          "sha256": "44f359c5241c91bf82db5c4169e804c926c698746d7d82b1dc0b6e31d0e22e68",
+          "fetched_at_utc": "2026-10-11T09:36:41Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-component-absent.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-component-absent.yml",
+          "bytes": 4267,
+          "git_blob_sha": "dc1a471fb5d2247b60927a65bd8f10c106dab199",
+          "sha256": "a24fdd39b21208140234a0de37435f04bbff4e1bf7b1e69a7d9e8c169a28180a",
+          "fetched_at_utc": "2026-10-11T09:36:43Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-query.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-query.yml",
+          "bytes": 6046,
+          "git_blob_sha": "d00892cd5b3554399cfc43693cc2a0ba24798a93",
+          "sha256": "def853510f9fdb0228cf429e08aadf9c6d97f791433ccdff000c818854ecf33f",
+          "fetched_at_utc": "2026-10-11T09:36:46Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-receiver.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-receiver.yml",
+          "bytes": 6067,
+          "git_blob_sha": "122413e1016713826ff9657cc225d67aa9b6282d",
+          "sha256": "45c1ad4dde1a385293468a490a76d5aed1285250f8ccc5db872a385e8f107471",
+          "fetched_at_utc": "2026-10-11T09:36:46Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-ruler.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-ruler.yml",
+          "bytes": 6511,
+          "git_blob_sha": "5bf45a728c93e970e66a2dda165b01069df5f809",
+          "sha256": "df70163d5c4c659b56e53d84dd91f1dae5c587bd3569e6cae4943dc92b51e8f5",
+          "fetched_at_utc": "2026-10-11T09:36:49Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-sidecar.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-sidecar.yml",
+          "bytes": 1112,
+          "git_blob_sha": "75edaad3341671c57c3518fba3504e4b1de312fd",
+          "sha256": "fdbe55acbf5ddb7433db53ae9ff34a764821d3afc483ebf233db6ae704bcce7a",
+          "fetched_at_utc": "2026-10-11T09:36:51Z"
+        },
+        {
+          "path": "dist/rules/thanos/thanos-store.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/thanos/thanos-store.yml",
+          "bytes": 3045,
+          "git_blob_sha": "8b0d91bbdc6bc7a1e274ce4ba033d454be1840ff",
+          "sha256": "d4cc0ec0b454a30cf0c62331766f40a7936cc5ade90ba760e1ee252fe9231a89",
+          "fetched_at_utc": "2026-10-11T09:36:51Z"
+        },
+        {
+          "path": "dist/rules/traefik/embedded-exporter-v1.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/traefik/embedded-exporter-v1.yml",
+          "bytes": 1702,
+          "git_blob_sha": "83ce9b9c5b3a25b90667b8f2d7fa3c7f292c75c6",
+          "sha256": "2d9e4f281b185039785b97ab43cd5afcbd692acbbc0c9da6d24f0f08482200f0",
+          "fetched_at_utc": "2026-10-11T09:36:53Z"
+        },
+        {
+          "path": "dist/rules/traefik/embedded-exporter-v2.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/traefik/embedded-exporter-v2.yml",
+          "bytes": 3229,
+          "git_blob_sha": "d6072f1b5fc0e50ec9f6b48f447468e79b11a897",
+          "sha256": "20c36186b86162d818b9d8b709fc660a6d492c80226ea555ea76fc831aad406b",
+          "fetched_at_utc": "2026-10-11T09:36:54Z"
+        },
+        {
+          "path": "dist/rules/vmware/pryorda-vmware-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/vmware/pryorda-vmware-exporter.yml",
+          "bytes": 1959,
+          "git_blob_sha": "b3b79d517ca6758ca49e30eff136f49eb790f381",
+          "sha256": "d200b62f0882ee9d2a8a8d38616c6d5bcc517415dd2b0b93068a6cb8c93edc3a",
+          "fetched_at_utc": "2026-10-11T09:36:54Z"
+        },
+        {
+          "path": "dist/rules/windows-server/windows-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/windows-server/windows-exporter.yml",
+          "bytes": 3705,
+          "git_blob_sha": "b2af2bc5cd6394641ac156f48c6af53faa10f113",
+          "sha256": "ac7189abf1701f868c7d3305de02530383e9eb65933c5bbb60e268cfaa479628",
+          "fetched_at_utc": "2026-10-11T09:36:56Z"
+        },
+        {
+          "path": "dist/rules/wireguard/mindflavor-prometheus-wireguard-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/wireguard/mindflavor-prometheus-wireguard-exporter.yml",
+          "bytes": 2334,
+          "git_blob_sha": "d74bee13a92d81a33a1cd1bff4d78f740fa078c7",
+          "sha256": "bb34e6b9cd92c618424deb60f59e16105a507f22340d6de1c4e3fd071b699e77",
+          "fetched_at_utc": "2026-10-11T09:36:56Z"
+        },
+        {
+          "path": "dist/rules/zfs/node-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/zfs/node-exporter.yml",
+          "bytes": 402,
+          "git_blob_sha": "546abf1d4731511a2085bc1fb6bb9625c2c23786",
+          "sha256": "4d89ec09098b91114456327b3c2ddd0ad1e0a72adb95bb96d80dbb384bdac018",
+          "fetched_at_utc": "2026-10-11T09:37:02Z"
+        },
+        {
+          "path": "dist/rules/zfs/zfs_exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/zfs/zfs_exporter.yml",
+          "bytes": 1317,
+          "git_blob_sha": "5fd8c2e84e7cf6929d2a0b2951d97c5d0826fc1d",
+          "sha256": "67fe17ecb8187501f171f06cb2d7022081cda731a537fb3e594abb2ead029374",
+          "fetched_at_utc": "2026-10-11T09:37:03Z"
+        },
+        {
+          "path": "dist/rules/zookeeper/cloudflare-kafka-zookeeper-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/zookeeper/cloudflare-kafka-zookeeper-exporter.yml",
+          "bytes": 63,
+          "git_blob_sha": "e088e693b9589ac92c40b0872579fa0ea5a5caf5",
+          "sha256": "21ba81b84c40bb65c59037f8e3b33cd59e6fe154461ed7605187ca4d96169833",
+          "fetched_at_utc": "2026-10-11T09:37:04Z"
+        },
+        {
+          "path": "dist/rules/zookeeper/dabealu-zookeeper-exporter.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/rules/zookeeper/dabealu-zookeeper-exporter.yml",
+          "bytes": 1522,
+          "git_blob_sha": "e0873a26abe6aaa9b7bdb19f7218a92386839b70",
+          "sha256": "e8a88feac9e9994447847c18d40ec8d27ff88709a22c091f9aedf18280d7a081",
+          "fetched_at_utc": "2026-10-11T09:37:04Z"
+        },
+        {
+          "path": "dist/template.yml",
+          "url": "https://raw.githubusercontent.com/samber/awesome-prometheus-alerts/822af1e59938844e9f32c9c2ff7cbe63e8438655/dist/template.yml",
+          "bytes": 1160,
+          "git_blob_sha": "5c991cb4c5cc6b5a8c96bf014c64992ebae9571c",
+          "sha256": "47b6ce3cf941f0bff73b8f64c78656a43b02893c64779fffe482104b330e5f69",
+          "fetched_at_utc": "2026-10-11T09:37:05Z"
+        }
+      ],
+      "raw_dir": "raw/awesome-prometheus-alerts"
+    }
+  ],
+  "evaluated_not_ingested": [
+    {
+      "source_key": "monitoring-mixins-site",
+      "repo": "monitoring-mixins/website",
+      "repo_url": "https://github.com/monitoring-mixins/website",
+      "default_branch": "master",
+      "commit_sha": "97c701c0918b211a1d33791cf9d70c4fdb57a2cb",
+      "commit_date_utc": "2026-10-02T09:41:27Z",
+      "commit_message_head": "assets,site/content: daily assets regeneration",
+      "fetched_at_utc": "2026-10-11T09:37:05Z",
+      "description": "Rendered mixin alerts published at monitoring.mixins.dev: assets/<mixin>/alerts.yaml (+ rules.yaml recording rules).",
+      "licence": {
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "path": "LICENSE",
+        "git_blob_sha": "7db46ce89fde3951ea3eb8cb89576fcb26361cc6",
+        "note": "site licence; rendered rules originate from upstream mixin repos with their own licences"
+      },
+      "status": "available_not_ingested",
+      "reason": "Stop rule: sources 1+2 already exceed ~500 alerting rules (see dedup_report.md); rerun fetch_sources.py/build_corpus.py with --with-mixins-site to add it.",
+      "rendered_alerts_available": true,
+      "n_alerts_yaml": 106,
+      "n_rules_yaml": 106,
+      "alerts_yaml_paths": [
+        {
+          "path": "assets/MSSQL/alerts.yaml",
+          "bytes": 2096,
+          "git_blob_sha": "16283854b850d53f272a8ab131ca7bfa19cfd515",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/aerospike/alerts.yaml",
+          "bytes": 4872,
+          "git_blob_sha": "d2895a4341979f7ee59f2472a9b6c3911513eb6e",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/alertmanager/alerts.yaml",
+          "bytes": 5534,
+          "git_blob_sha": "d6698b2b02b3913106d31dab944584e9a1e7c80e",
+          "covered_by_kube_prometheus": "alertmanager-mixin"
+        },
+        {
+          "path": "assets/apache-activemq/alerts.yaml",
+          "bytes": 2088,
+          "git_blob_sha": "3a32ba72286f37a167d5e65eb55984ebd6c6c142",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-airflow/alerts.yaml",
+          "bytes": 2032,
+          "git_blob_sha": "b5cc3e200bd12e66668fb6d8f33e71f8324c0fe2",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-camel/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-cassandra/alerts.yaml",
+          "bytes": 3776,
+          "git_blob_sha": "33e497e209575fb1976251e3ede7048542e16c24",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-couchdb/alerts.yaml",
+          "bytes": 4939,
+          "git_blob_sha": "f8765eab8d338f1e0e9e689f2cff6801e599a298",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-hadoop/alerts.yaml",
+          "bytes": 4106,
+          "git_blob_sha": "4e32805556f2e5a4286659a7bf47cf1cdf3d99c3",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-hbase/alerts.yaml",
+          "bytes": 2794,
+          "git_blob_sha": "a261b23bb4b54d15464b6a55411f6f6dcc1c6b7c",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-http/alerts.yaml",
+          "bytes": 1342,
+          "git_blob_sha": "2a508dee08c1171df3f967a322ec715fd3bd870a",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-mesos/alerts.yaml",
+          "bytes": 2000,
+          "git_blob_sha": "3fe1bdcfca0bcd79c344982c20d96c5e112cde44",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-solr/alerts.yaml",
+          "bytes": 4798,
+          "git_blob_sha": "ca86757622cd197d57ff0531e8098c15f1417e26",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/apache-tomcat/alerts.yaml",
+          "bytes": 2060,
+          "git_blob_sha": "8b2431e1387e27d78a301e13ce69b51fb5d3eea2",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/argo-cd-2/alerts.yaml",
+          "bytes": 11837,
+          "git_blob_sha": "7c668263f3c36667e9e327cd5c7931fe629953f5",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/argocd/alerts.yaml",
+          "bytes": 957,
+          "git_blob_sha": "0f0d87accad629e01f4fdda8ad48f8bc3a8c821e",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/asterisk/alerts.yaml",
+          "bytes": 1422,
+          "git_blob_sha": "c689178ed28195aca3cc71b0c4f628e0484d5866",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/awx/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/blackbox_exporter/alerts.yaml",
+          "bytes": 2131,
+          "git_blob_sha": "f60030215a7aba44326d7a7a94faac689de8b68e",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/caddy/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/celery/alerts.yaml",
+          "bytes": 2308,
+          "git_blob_sha": "9f8d8c155e7912da051eb74a14daddc5be7347c0",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/ceph/alerts.yaml",
+          "bytes": 61834,
+          "git_blob_sha": "3d651878d5b7c593e89ec47a3c57f3b61760a07f",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/cert-manager/alerts.yaml",
+          "bytes": 3002,
+          "git_blob_sha": "1a67a65b0e13ffd2bac01143b4e006025838b91d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/cilium-enterprise/alerts.yaml",
+          "bytes": 12481,
+          "git_blob_sha": "0c811a716306a7d462d015471a5b008d7a91d24e",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/clickhouse/alerts.yaml",
+          "bytes": 1744,
+          "git_blob_sha": "a80e55ff799e1581309974aaac3dd4ce885c249b",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/cloudflare/alerts.yaml",
+          "bytes": 2183,
+          "git_blob_sha": "b048f6acb3f4c829de71266958d6c76fc9601553",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/confluent-kafka/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/consul/alerts.yaml",
+          "bytes": 714,
+          "git_blob_sha": "6d2dc3220d4c87e7c5bd4c6f364b5e3821cc0b97",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/coredns/alerts.yaml",
+          "bytes": 5337,
+          "git_blob_sha": "22048c8a13a96cb36e6ed2c85ce50c05e82d2130",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/cortex/alerts.yaml",
+          "bytes": 25676,
+          "git_blob_sha": "bfb33b0345c45c6a1ec6ef4f04f44b1950d1ed79",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/couchbase/alerts.yaml",
+          "bytes": 1859,
+          "git_blob_sha": "921e52548cb93c8a7f043e0659f129db604eaa5e",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/discourse/alerts.yaml",
+          "bytes": 1096,
+          "git_blob_sha": "41738cc385c230e7c3d0f6dd7a59caaf02ae27b6",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/django/alerts.yaml",
+          "bytes": 3320,
+          "git_blob_sha": "cf7eb709dd7af8d2fc73aa65633a629b37d5afa4",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/docker/alerts.yaml",
+          "bytes": 3,
+          "git_blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/elasticsearch/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/envoy/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/etcd/alerts.yaml",
+          "bytes": 8054,
+          "git_blob_sha": "7a2695810987ac0b8b005bc82a90507627fc8a16",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/f5-bigip/alerts.yaml",
+          "bytes": 2164,
+          "git_blob_sha": "f16ab8c6eba83eb894c132fb8a076ada13683410",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/gitea/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/gitlab/alerts.yaml",
+          "bytes": 2148,
+          "git_blob_sha": "43008ccacce5092f190050c665b703c3a2fb94ff",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/gluster/alerts.yaml",
+          "bytes": 3599,
+          "git_blob_sha": "515f06d9572cbaf615b317905dc58defe53b67dc",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/go-runtime/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/grafana/alerts.yaml",
+          "bytes": 710,
+          "git_blob_sha": "218efa8e18a1dc6db7915002d33b5a44ae7a9bd2",
+          "covered_by_kube_prometheus": "grafana-mixin"
+        },
+        {
+          "path": "assets/haproxy/alerts.yaml",
+          "bytes": 1002,
+          "git_blob_sha": "78a14fd7f398fecfa8241b8e0f7bac2cc901b02c",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/harbor/alerts.yaml",
+          "bytes": 1104,
+          "git_blob_sha": "8f1d00ec351e76484b8d49a431b5e6e47a55879a",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/hass/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/ibm-mq/alerts.yaml",
+          "bytes": 1866,
+          "git_blob_sha": "a65909ccc383b0bd263796e86abf54e71ed8b7d2",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/influxdb/alerts.yaml",
+          "bytes": 3617,
+          "git_blob_sha": "d32714a95e409a3d80321c6784a4de8cb5660e37",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/ingress-nginx-mixin/alerts.yaml",
+          "bytes": 2753,
+          "git_blob_sha": "484798dfbaa08fc92e3b0c1d93c18f10b3803555",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/istio/alerts.yaml",
+          "bytes": 4597,
+          "git_blob_sha": "d6ddf73fc47526e7f7d79de1a99772c9c7b6ad24",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/jaeger/alerts.yaml",
+          "bytes": 5508,
+          "git_blob_sha": "3340763002bb395ba53b1985208fdd4ee79e6530",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/jenkins/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/jira/alerts.yaml",
+          "bytes": 1142,
+          "git_blob_sha": "16e648f4c5a35db514a52987bd3a9088d0d34f79",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/jvm/alerts.yaml",
+          "bytes": 927,
+          "git_blob_sha": "46f71da38b53c2d0a354d8ab85a3b5326bf22dd6",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/kafka/alerts.yaml",
+          "bytes": 18321,
+          "git_blob_sha": "91894efd355dcc0aeb60f1f2bbc205a26eed1cf5",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/kube-cockroachdb/alerts.yaml",
+          "bytes": 3084,
+          "git_blob_sha": "0b377f31546cbdc0e57765930b94fcb34f06a400",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/kube-state-metrics/alerts.yaml",
+          "bytes": 2308,
+          "git_blob_sha": "0e3e061d920904136b78a6e31e183b6536f9f856",
+          "covered_by_kube_prometheus": "kube-state-metrics-mixin"
+        },
+        {
+          "path": "assets/kubernetes-autoscaling/alerts.yaml",
+          "bytes": 11890,
+          "git_blob_sha": "552917dfcc40cd2f236ff812e1f16be5340878f1",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/kubernetes/alerts.yaml",
+          "bytes": 46629,
+          "git_blob_sha": "bed892c880c572181868c552551fce4e20e2525a",
+          "covered_by_kube_prometheus": "kubernetes-mixin"
+        },
+        {
+          "path": "assets/loki/alerts.yaml",
+          "bytes": 3341,
+          "git_blob_sha": "c6a45cef53fd3f20d473f1a3ffc884f5ed8e3d66",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/memcached/alerts.yaml",
+          "bytes": 1618,
+          "git_blob_sha": "657853135e2c7fe2ecb541def855316dbc4d9fb9",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/microsoft-iis/alerts.yaml",
+          "bytes": 2634,
+          "git_blob_sha": "9a450c06a0301fee1fc53f5c5d0ff88206af2fc3",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/mongodb-atlas/alerts.yaml",
+          "bytes": 6833,
+          "git_blob_sha": "1be406ee68641549f64939fda9788b21ca1e00be",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/mongodb/alerts.yaml",
+          "bytes": 3855,
+          "git_blob_sha": "c1d93edebd552f145f9a5a0540dfeef123a20cc3",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/mysql/alerts.yaml",
+          "bytes": 2743,
+          "git_blob_sha": "f86efa92b2e4218734b8887146c491fd93c6abb1",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/nginx/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/node-exporter/alerts.yaml",
+          "bytes": 13586,
+          "git_blob_sha": "8da715ec6f7b28980552e85eeeff7578eb5ff265",
+          "covered_by_kube_prometheus": "node-mixin"
+        },
+        {
+          "path": "assets/nodejs/alerts.yaml",
+          "bytes": 327,
+          "git_blob_sha": "7382eb52697f10169cbdd008af3f88f6ca01e7b1",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/nomad/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/nsq/alerts.yaml",
+          "bytes": 720,
+          "git_blob_sha": "1301123d4f62d62dec1e0c44113132d8d3720a92",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/openldap/alerts.yaml",
+          "bytes": 2408,
+          "git_blob_sha": "44911f469aa8a32358f278aef9247130fd7f5504",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/opensearch/alerts.yaml",
+          "bytes": 5546,
+          "git_blob_sha": "f939cf929bf6ca3d1203c62a42d5cefdc7290533",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/openstack/alerts.yaml",
+          "bytes": 13314,
+          "git_blob_sha": "e98cfc137dd6ef0a98958e612ad124e6a1b6303c",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/oracledb/alerts.yaml",
+          "bytes": 1616,
+          "git_blob_sha": "074c834dde0e793b49beaff68411d58b86182402",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/pgbouncer/alerts.yaml",
+          "bytes": 2152,
+          "git_blob_sha": "0f5a9abe57052c94fbccb1d997dfdd31387b6b9c",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/postgres-exporter/alerts.yaml",
+          "bytes": 8030,
+          "git_blob_sha": "afeb1eda0060f991cc5eb0ebbb620bd749f11a91",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/presto/alerts.yaml",
+          "bytes": 3909,
+          "git_blob_sha": "185cdf17489d58702ba8d179e12d9347c1d03a33",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/prometheus-operator/alerts.yaml",
+          "bytes": 4682,
+          "git_blob_sha": "3d1e2f0594f16d2bb84e4073d1e7c82f29ccd4c7",
+          "covered_by_kube_prometheus": "prometheus-operator-mixin"
+        },
+        {
+          "path": "assets/prometheus/alerts.yaml",
+          "bytes": 12552,
+          "git_blob_sha": "a920ad1d95a873434fbaf0b0859dcd373c7993bc",
+          "covered_by_kube_prometheus": "prometheus-mixin"
+        },
+        {
+          "path": "assets/promscale/alerts.yaml",
+          "bytes": 14554,
+          "git_blob_sha": "a7e63f4f2fde56454addd0970b37e1d3fe545ee1",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/promtail/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/python-runtime/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/rabbitmq/alerts.yaml",
+          "bytes": 1572,
+          "git_blob_sha": "b83772282ae62a4a6a2fe499058cbe6e4e62ce42",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/rclone/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/redis/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/ruby/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/sap-hana/alerts.yaml",
+          "bytes": 3612,
+          "git_blob_sha": "6d3c63ab36514444234c496febef557167028f13",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/sealed-secrets/alerts.yaml",
+          "bytes": 470,
+          "git_blob_sha": "1ad817f641c347964417d50d56cb8ef55089cafa",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/snmp/alerts.yaml",
+          "bytes": 7782,
+          "git_blob_sha": "3211183debabaf14f984b5dcefe1c1bbbe954b09",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/spark/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/spinnaker/alerts.yaml",
+          "bytes": 503,
+          "git_blob_sha": "c80d701afd62d9a53b7c147794349b9254c316d9",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/spring-boot/alerts.yaml",
+          "bytes": 947,
+          "git_blob_sha": "1abc6f4f78c4aeba2e62ee4e4e5a02becc69bf2d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/squid/alerts.yaml",
+          "bytes": 2450,
+          "git_blob_sha": "85b0e18374a2ce68240e06d946efe99595d016f2",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/supabase/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/tensorflow/alerts.yaml",
+          "bytes": 1163,
+          "git_blob_sha": "1efeee6e0921b6a6b1d4a07931a496c1c3a2a3bf",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/thanos/alerts.yaml",
+          "bytes": 30503,
+          "git_blob_sha": "6c24ee484faf192f596c60e16bff426a44e9fbe8",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/traefik/alerts.yaml",
+          "bytes": 1381,
+          "git_blob_sha": "66795872a2c0b8d5e5f7bbec7a48924ebc4834c9",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/ubnt-edgerouter/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/varnish/alerts.yaml",
+          "bytes": 2856,
+          "git_blob_sha": "85d6dc91eba242e7bbe57a444a0a5879d80f274b",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/vault/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/velero/alerts.yaml",
+          "bytes": 1871,
+          "git_blob_sha": "1faf7f4d691c364721a1b692a54791b26e30f0f4",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/wildfly/alerts.yaml",
+          "bytes": 1055,
+          "git_blob_sha": "524b40a11445b477535a53353edcd48f6943dca5",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/windows-active-directory/alerts.yaml",
+          "bytes": 4601,
+          "git_blob_sha": "eb2cf4c3e03d65b67a47368270b25a909066e019",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/windows/alerts.yaml",
+          "bytes": 4592,
+          "git_blob_sha": "00835b171e7d4f993471a630b1592c88c1ad5259",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/wso2-enterprise-integrator/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        },
+        {
+          "path": "assets/wso2-streaming-integrator/alerts.yaml",
+          "bytes": 5,
+          "git_blob_sha": "19765bd501b636fce433540d9e6735f51d66151d",
+          "covered_by_kube_prometheus": null
+        }
+      ],
+      "mixins_already_covered_by_source1": {
+        "alertmanager": "alertmanager-mixin",
+        "grafana": "grafana-mixin",
+        "kube-state-metrics": "kube-state-metrics-mixin",
+        "kubernetes": "kubernetes-mixin",
+        "node-exporter": "node-mixin",
+        "prometheus": "prometheus-mixin",
+        "prometheus-operator": "prometheus-operator-mixin"
+      }
+    }
+  ]
+}

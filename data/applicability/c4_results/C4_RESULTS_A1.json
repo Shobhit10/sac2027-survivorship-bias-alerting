@@ -1,0 +1,400 @@
+{
+ "N_frame": 1771,
+ "n": 100,
+ "N_h": {
+  "S1-N2": 149,
+  "S2-github": 1196,
+  "S3-apa": 229,
+  "S4-mixins": 168,
+  "S5-kube-prometheus": 29
+ },
+ "n_h": {
+  "S1-N2": 24,
+  "S2-github": 46,
+  "S3-apa": 12,
+  "S4-mixins": 12,
+  "S5-kube-prometheus": 6
+ },
+ "distinct_repos": 61,
+ "distinct_clusters": 82,
+ "largest_cluster": [
+  "opnfv/vswitchperf",
+  3
+ ],
+ "counts": {
+  "unknown": 72,
+  "contradicted": 24,
+  "supported": 4
+ },
+ "counts_by_stratum": {
+  "S1-N2": {
+   "unknown": 21,
+   "contradicted": 3
+  },
+  "S2-github": {
+   "unknown": 39,
+   "contradicted": 7
+  },
+  "S3-apa": {
+   "contradicted": 4,
+   "unknown": 8
+  },
+  "S4-mixins": {
+   "unknown": 4,
+   "supported": 2,
+   "contradicted": 6
+  },
+  "S5-kube-prometheus": {
+   "contradicted": 4,
+   "supported": 2
+  }
+ },
+ "inspected_by_stratum": {
+  "S1-N2": 3,
+  "S2-github": 7,
+  "S3-apa": 4,
+  "S4-mixins": 12,
+  "S5-kube-prometheus": 6
+ },
+ "by_tier": {
+  "B1": {
+   "contradicted": 3
+  },
+  "B2": {
+   "contradicted": 11,
+   "unknown": 3,
+   "supported": 4
+  },
+  "B3": {
+   "contradicted": 10,
+   "unknown": 1
+  },
+  "none": {
+   "unknown": 68
+  }
+ },
+ "weighted": {
+  "supported": {
+   "share": 0.02126858648597779,
+   "strat_boot95": [
+    0.0027291549030679465,
+    0.04498400150574064
+   ],
+   "cluster_boot95": [
+    0.0,
+    0.049922903183772745
+   ]
+  },
+  "contradicted": {
+   "share": 0.21473273103707888,
+   "strat_boot95": [
+    0.13532843967626576,
+    0.30201863354037267
+   ],
+   "cluster_boot95": [
+    0.1244849518770972,
+    0.31216826651609264
+   ]
+  },
+  "unknown": {
+   "share": 0.7639986824769434,
+   "strat_boot95": [
+    0.6771127423301336,
+    0.8414031620553358
+   ],
+   "cluster_boot95": [
+    0.6680391150351624,
+    0.854790137398833
+   ]
+  }
+ },
+ "others_weighted": {
+  "supported": {
+   "share": 0.02322235922729141,
+   "strat_boot95": [
+    0.002979860254829429,
+    0.04911631730374024
+   ]
+  },
+  "contradicted": {
+   "share": 0.2229757501027538,
+   "strat_boot95": [
+    0.13784422523633375,
+    0.31771475544595146
+   ]
+  },
+  "unknown": {
+   "share": 0.7538018906699548,
+   "strat_boot95": [
+    0.6594225236333744,
+    0.8383168927250307
+   ]
+  }
+ },
+ "N2": {
+  "n": 24,
+  "N": 149,
+  "inspected": 3,
+  "supported": {
+   "k": 0,
+   "share": 0.0,
+   "cp95": [
+    0.0,
+    0.14247359772252566
+   ],
+   "cluster_boot95": [
+    0.0,
+    0.0
+   ]
+  },
+  "contradicted": {
+   "k": 3,
+   "share": 0.125,
+   "cp95": [
+    0.026559314986248472,
+    0.323611358188833
+   ],
+   "cluster_boot95": [
+    0.0,
+    0.34615384615384615
+   ]
+  },
+  "unknown": {
+   "k": 21,
+   "share": 0.875,
+   "cp95": [
+    0.6763886418111671,
+    0.9734406850137511
+   ],
+   "cluster_boot95": [
+    0.6538461538461539,
+    1.0
+   ]
+  },
+  "by_witness": {
+   "v1.6.1-mj-W-diff": {
+    "unknown": 16,
+    "contradicted": 2
+   },
+   "v1.6.1-mj-W-dup": {
+    "unknown": 5,
+    "contradicted": 1
+   }
+  }
+ },
+ "option_supported_sensitivity": 0.02126858648597779,
+ "supported_excluding_cluster_dependent": 0.018539431582909844,
+ "by_stratum_cp95": {
+  "S1-N2": {
+   "supported": {
+    "k": 0,
+    "n": 24,
+    "cp95": [
+     0.0,
+     0.14247359772252566
+    ]
+   },
+   "contradicted": {
+    "k": 3,
+    "n": 24,
+    "cp95": [
+     0.026559314986248472,
+     0.323611358188833
+    ]
+   },
+   "unknown": {
+    "k": 21,
+    "n": 24,
+    "cp95": [
+     0.6763886418111671,
+     0.9734406850137511
+    ]
+   }
+  },
+  "S2-github": {
+   "supported": {
+    "k": 0,
+    "n": 46,
+    "cp95": [
+     0.0,
+     0.07706182705190073
+    ]
+   },
+   "contradicted": {
+    "k": 7,
+    "n": 46,
+    "cp95": [
+     0.06344429812505181,
+     0.28869100406004977
+    ]
+   },
+   "unknown": {
+    "k": 39,
+    "n": 46,
+    "cp95": [
+     0.7113089959399641,
+     0.9365557018749533
+    ]
+   }
+  },
+  "S3-apa": {
+   "supported": {
+    "k": 0,
+    "n": 12,
+    "cp95": [
+     0.0,
+     0.2646484693970512
+    ]
+   },
+   "contradicted": {
+    "k": 4,
+    "n": 12,
+    "cp95": [
+     0.09924609114958272,
+     0.651124493581186
+    ]
+   },
+   "unknown": {
+    "k": 8,
+    "n": 12,
+    "cp95": [
+     0.34887550641881204,
+     0.9007539088504166
+    ]
+   }
+  },
+  "S4-mixins": {
+   "supported": {
+    "k": 2,
+    "n": 12,
+    "cp95": [
+     0.020862525460092193,
+     0.48413774868596715
+    ]
+   },
+   "contradicted": {
+    "k": 6,
+    "n": 12,
+    "cp95": [
+     0.21094463823929693,
+     0.789055361760703
+    ]
+   },
+   "unknown": {
+    "k": 4,
+    "n": 12,
+    "cp95": [
+     0.09924609114958272,
+     0.651124493581186
+    ]
+   }
+  },
+  "S5-kube-prometheus": {
+   "supported": {
+    "k": 2,
+    "n": 6,
+    "cp95": [
+     0.043271868292741725,
+     0.7772219044964881
+    ]
+   },
+   "contradicted": {
+    "k": 4,
+    "n": 6,
+    "cp95": [
+     0.22277809550351435,
+     0.9567281317072585
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 6,
+    "cp95": [
+     0.0,
+     0.4592581264399005
+    ]
+   }
+  }
+ },
+ "curated_S4_S5_fully_inspected": {
+  "N": 197,
+  "n": 18,
+  "supported": {
+   "share": 0.19120135363790186,
+   "strat_boot95": [
+    0.024534686971235193,
+    0.3824027072758037
+   ],
+   "cluster_boot95": [
+    0.0,
+    0.4538071065989848
+   ]
+  },
+  "contradicted": {
+   "share": 0.5245346869712352,
+   "strat_boot95": [
+    0.2868020304568528,
+    0.7622673434856176
+   ],
+   "cluster_boot95": [
+    0.2914628518689433,
+    0.7842639593908629
+   ]
+  },
+  "unknown": {
+   "share": 0.28426395939086296,
+   "strat_boot95": [
+    0.07106598984771574,
+    0.49746192893401014
+   ],
+   "cluster_boot95": [
+    0.07106598984771574,
+    0.5116751269035533
+   ]
+  }
+ },
+ "inspected_only_descriptive": {
+  "n": 32,
+  "counts": {
+   "contradicted": 24,
+   "unknown": 4,
+   "supported": 4
+  },
+  "by_stratum": {
+   "S1-N2": {
+    "contradicted": 3
+   },
+   "S2-github": {
+    "contradicted": 7
+   },
+   "S3-apa": {
+    "contradicted": 4
+   },
+   "S4-mixins": {
+    "unknown": 4,
+    "supported": 2,
+    "contradicted": 6
+   },
+   "S5-kube-prometheus": {
+    "contradicted": 4,
+    "supported": 2
+   }
+  },
+  "note": "descriptive; inspection after amendment A1 depended on what could be established offline, so this subset is not a probability sample"
+ },
+ "supported_units": [
+  "S4-02",
+  "S4-06",
+  "S5-02",
+  "S5-04"
+ ],
+ "contradicted_reasons": {
+  "multiplicity/identity (c)": 6,
+  "singleton/cluster-view (e)": 18
+ },
+ "unknown_reasons": {
+  "not inspected (fetch budget)": 68,
+  "leader-elected": 2,
+  "multiplicity user-defined / undocumented": 2
+ }
+}

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (sum by (job) (max without (job) (last_over_time(g[5m] offset 1m)) + on(pod) group_left() (info / on(job) group_left() irate(req_total{code=~"5.."}[5m]))) or vector(0)) > 31.2

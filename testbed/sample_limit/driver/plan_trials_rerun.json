@@ -1,0 +1,28 @@
+{
+ "rule": "re-run once every trial quarantined in either view (s.6)",
+ "trials": [
+  {
+   "id": "CC05-D-r",
+   "cond": "D",
+   "ranks": [
+    0,
+    3
+   ],
+   "reason": [
+    "Q13_D_target_ready_at_resolution:R-H2:catalogue-ff5d49df7-gqxqh",
+    "Q13_D_target_ready_at_resolution:R-H2:catalogue-ff5d49df7-vt6tw"
+   ]
+  },
+  {
+   "id": "CC11-D-r",
+   "cond": "D",
+   "ranks": [
+    1,
+    2
+   ],
+   "reason": [
+    "Q13_D_target_ready_at_resolution:R-H2:catalogue-78cf7859c7-dd8st"
+   ]
+  }
+ ]
+}

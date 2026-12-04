@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by () (rate(x_total{job="db"}[5m] offset 5m) + changes(err_total[5m] offset 1m))

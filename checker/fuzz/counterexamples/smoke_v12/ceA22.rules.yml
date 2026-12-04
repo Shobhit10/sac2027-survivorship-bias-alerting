@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: g > (scalar(rate(lat_count[1m])) + 0.01)

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: avg (rate(x_total[5m] offset 5m) * on(instance, pod) group_left() rate(req_total[1m] offset 5m))

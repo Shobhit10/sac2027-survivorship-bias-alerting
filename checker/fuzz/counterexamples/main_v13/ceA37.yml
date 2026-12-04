@@ -1,0 +1,74 @@
+# ceA37: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2020006 (generator seed 2020006, template idiom:vector_thr)
+# loss: scrape_failure of ['e3'] at 1575s; post-drain after 2235s (W* = 660s)
+# resolved key {'le': '+Inf', 'instance': 'e2', 'pod': 'p2', 'container': 'app', 'job': 'db'} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: ((rate(B[w]) or on() vector(c)) > on(job) group_left max by(job)((rate(C[w]) / c)))
+rule_files:
+- ceA37.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: y_total{container="side",instance="e3",job="db",pod="p3"}
+    values: 0+150x176
+  - series: lat_bucket{container="app",instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+150x176
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: y_total{container="side",instance="e3",job="db",pod="p3"}
+    values: 0+150x104 stale
+  - series: lat_bucket{container="app",instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+150x176
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        le: +Inf
+        pod: p2
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(lat_bucket[10m]) or on() vector(0)
+    eval_time: 38m
+    exp_samples:
+    - labels: '{container="app",instance="e2",job="db",le="+Inf",pod="p2"}'
+      value: 9.999999999999998

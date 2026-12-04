@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: q / on(instance) group_right() min_over_time(q[1m])
+    labels:
+      team: t1
+  - alert: A
+    expr: sum by (job, team) (fz:r1)

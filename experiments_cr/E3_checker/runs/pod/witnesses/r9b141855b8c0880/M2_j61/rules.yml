@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "max by (name) (resilience4j_circuitbreaker_state{state=\"open\"}) == 1"
+        for: "300s"
+        labels:
+          severity: "warning"

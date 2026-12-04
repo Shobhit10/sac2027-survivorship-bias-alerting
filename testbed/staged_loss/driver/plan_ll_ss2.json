@@ -1,0 +1,49 @@
+{
+ "app": "sock-shop",
+ "seed": 20261015,
+ "study": "LONGLOSS (additional protocol-locked study)",
+ "instance": "SS2",
+ "trials": [
+  {
+   "id": "L01-L",
+   "cond": "L",
+   "pair": [
+    0,
+    1
+   ],
+   "block": 100,
+   "block_kind": "LL"
+  },
+  {
+   "id": "L03-L",
+   "cond": "L",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 100,
+   "block_kind": "LL"
+  },
+  {
+   "id": "L05-L",
+   "cond": "L",
+   "pair": [
+    1,
+    2
+   ],
+   "block": 100,
+   "block_kind": "LL"
+  },
+  {
+   "id": "L07-Lp",
+   "cond": "Lp",
+   "pair": [
+    0,
+    3
+   ],
+   "block": 100,
+   "block_kind": "LL",
+   "optional": true
+  }
+ ]
+}

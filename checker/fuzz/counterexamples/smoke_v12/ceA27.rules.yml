@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: clamp_min(irate(x_total[2m]), scalar(count (q offset 5m)) * 10) > 18

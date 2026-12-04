@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (q and on(job) rate(lat_bucket[10m])) * rate(x_total[5m])

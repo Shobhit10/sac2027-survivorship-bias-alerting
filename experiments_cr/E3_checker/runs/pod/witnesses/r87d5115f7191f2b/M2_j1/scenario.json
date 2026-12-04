@@ -1,0 +1,515 @@
+{
+ "R": 2,
+ "archetype": "hosts",
+ "collisions": 0,
+ "degraded_replicas": [
+  1
+ ],
+ "families": {
+  "traefik_backend_requests_total": {
+   "data_labels": {
+    "backend": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "backend-a"
+     ]
+    },
+    "code": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "code-a"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [],
+    [
+     [
+      "code",
+      "=~",
+      "5.*"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 1,
+ "k": 1,
+ "levels": {
+  "traefik_backend_requests_total|": [
+   0.5,
+   100.0
+  ],
+  "traefik_backend_requests_total|code=~5.*": [
+   0.0,
+   6.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "traefik_backend_requests_total{backend=\"backend-a\", code=\"code-a\", instance=\"host-1:9100\", job=\"node\"} stale",
+   "traefik_backend_requests_total{backend=\"backend-a\", code=\"58c\", instance=\"host-1:9100\", job=\"node\"} stale",
+   "up{instance=\"host-1:9100\", job=\"node\"} stale"
+  ],
+  "m3_choice": null,
+  "mode": "M2",
+  "na": null
+ },
+ "mode": "M2",
+ "n_series": 6,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1080": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1110": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1140": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1170": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1200": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1230": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1260": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1290": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1320": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1350": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1380": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1410": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1680": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1710": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ]
+  },
+  "loss": {
+   "1080": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1110": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1140": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1170": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1200": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1230": [
+    {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    }
+   ],
+   "1260": [],
+   "1290": [],
+   "1320": [],
+   "1350": [],
+   "1380": [],
+   "1410": [],
+   "1440": [],
+   "1470": [],
+   "1500": [],
+   "1530": [],
+   "1560": [],
+   "1590": [],
+   "1620": [],
+   "1650": [],
+   "1680": [],
+   "1710": [],
+   "1740": [],
+   "1770": [],
+   "1800": [],
+   "1830": [],
+   "1860": [],
+   "1890": [],
+   "1920": [],
+   "1950": [],
+   "1980": [],
+   "2010": [],
+   "2040": [],
+   "2070": [],
+   "2100": [],
+   "2130": [],
+   "2160": [],
+   "2190": [],
+   "2220": [],
+   "2250": [],
+   "2280": [],
+   "2310": [],
+   "2340": []
+  }
+ },
+ "owned_values_lost_only": [
+  "host-1:9100"
+ ],
+ "replica_target_values": [
+  {
+   "instance": "host-0:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-1:9100",
+   "job": "node"
+  }
+ ],
+ "rule_id": "r87d5115f7191f2b",
+ "seed": "e3oom-20261124:r87d5115f7191f2b:M2:1",
+ "target_labels": [
+  "job",
+  "instance"
+ ],
+ "timeline": {
+  "T_end": 2340,
+  "T_f": 600,
+  "T_l": 1140,
+  "W": 180.0,
+  "checkpoints": 43,
+  "for": 60.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 1260,
+    "key": {
+     "alertname": "E3_ALERT",
+     "backend": "backend-a",
+     "severity": "critical"
+    },
+    "missing_checkpoints": 37,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

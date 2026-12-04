@@ -1,0 +1,47 @@
+# promruval 3.13.0 configuration: the tool's shipped default (docs/default_validation.yaml @ v3.13.0)
+# plus every offline, site-independent validator that the default omits. Site-specific policy validators
+# (hasLabels, hasAnnotations, expressionDoesNotUseMetrics/Labels, source tenants, typos) and the three
+# live-Prometheus validators are not runnable offline / need a local policy and are excluded.
+validationRules:
+  - name: check-groups
+    scope: Group
+    validations:
+      - type: hasAllowedEvaluationInterval
+        params:
+          minimum: "20s"
+      - type: hasValidPartialResponseStrategy
+      - type: maxRulesPerGroup
+        params:
+          limit: 20
+  - name: check-alerts
+    scope: Alert
+    validations:
+      - type: validateLabelTemplates
+      - type: validateAnnotationTemplates
+      - type: forIsNotLongerThan
+        params:
+          limit: "1d"
+      - type: keepFiringForIsNotLongerThan
+        params:
+          limit: "1d"
+  - name: check-all-rules
+    scope: All rules
+    validations:
+      - type: expressionIsValidPromQL
+      - type: nonEmptyLabels
+      - type: expressionDoesNotUseIrate
+      - type: validFunctionsOnCounters
+      - type: rateBeforeAggregation
+      - type: expressionWithNoMetricName
+      - type: expressionDoesNotUseExperimentalFunctions
+      - type: expressionUsesUnderscoresInLargeNumbers
+      - type: expressionIsWellFormatted
+        params:
+          showExpectedForm: false
+      - type: expressionDoesNotUseRangeShorterThan
+        params:
+          limit: "1m"
+      - type: expressionDoesNotUseOlderDataThan
+        params:
+          limit: "4w"
+      - type: expressionDoesNotUseClassicHistogramBucketOperations

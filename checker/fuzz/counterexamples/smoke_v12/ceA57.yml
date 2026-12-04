@@ -1,0 +1,68 @@
+# ceA57: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1035160 (generator seed 1035160, template idiom:fallback)
+# loss: scrape_failure of ['e5'] at 1590s; post-drain after 2250s (W* = 660s)
+# resolved key {'job': 'api'} at 2280s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level absence-firing, Warn(r) = []
+# skeleton: ((sum by(job)((rate(C[w]) / on(job) group_left histogram_quantile(c,rate(B[w])))) or vector(c)) < c)
+rule_files:
+- ceA57.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+60x88
+  - series: lat_bucket{instance="e5",job="api",le="2.5",pod="p5"}
+    values: 0+29.7x88
+  - series: lat_bucket{instance="e5",job="api",le="+Inf",pod="p5"}
+    values: 0+30x88
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: api
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: api
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+60x88
+  - series: lat_bucket{instance="e5",job="api",le="2.5",pod="p5"}
+    values: 0+29.7x52 stale
+  - series: lat_bucket{instance="e5",job="api",le="+Inf",pod="p5"}
+    values: 0+30x52 stale
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: api
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  promql_expr_test:
+  - expr: sum by (job) (rate(x_total[10m]) / on(job) group_left() histogram_quantile(0.9, rate(lat_bucket[2m]))) or vector(1)
+    eval_time: 38m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0

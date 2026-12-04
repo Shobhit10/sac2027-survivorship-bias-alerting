@@ -1,0 +1,129 @@
+rule_files:
+- r68a621ad6077eed.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: container_memory_working_set_bytes{instance="shared:80",job="b",name="g"}
+    values: 0.75x38
+  - series: container_spec_memory_limit_bytes{instance="shared:80",job="a",name="g"}
+    values: 0.5x38
+  - series: container_spec_memory_limit_bytes{instance="shared:80",job="b",name="g"}
+    values: 0.05x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 25m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 26m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 27m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 28m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 29m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 36m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 37m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 38m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: container_memory_working_set_bytes{instance="shared:80",job="b",name="g"}
+    values: 0.75x29 stale _x7
+  - series: container_spec_memory_limit_bytes{instance="shared:80",job="a",name="g"}
+    values: 0.5x38
+  - series: container_spec_memory_limit_bytes{instance="shared:80",job="b",name="g"}
+    values: 0.05x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 25m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 26m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 27m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 28m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 29m
+    alertname: Wr68a621ad6077eed
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+  - eval_time: 36m
+    alertname: Wr68a621ad6077eed
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wr68a621ad6077eed
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wr68a621ad6077eed
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"container_memory_working_set_bytes|container_spec_memory_limit_bytes", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

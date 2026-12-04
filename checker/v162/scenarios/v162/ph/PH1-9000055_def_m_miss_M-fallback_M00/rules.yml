@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 30s
+  rules:
+  - alert: C2
+    expr: (((sum by (pod) (app_x) or vector(0)) > 0.5) and sum (app_z))

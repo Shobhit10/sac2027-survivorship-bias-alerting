@@ -1,0 +1,28 @@
+# C6 otel-stack: temporary results reader (mounts the results PVC read-only; image already in use in the cluster).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ps-otel-fetch
+  namespace: ps-otel
+  labels: {app: ps-otel-fetch, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 2
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/hostname
+            operator: In
+            values: [node-08]
+  containers:
+  - name: fetch
+    image: python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+    command: ["sleep", "7200"]
+    volumeMounts: [{name: results, mountPath: /results, readOnly: true}]
+    resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 500m, memory: 128Mi}}
+    securityContext: {allowPrivilegeEscalation: false, runAsNonRoot: true, runAsUser: 1000, capabilities: {drop: ["ALL"]}}
+  securityContext: {fsGroup: 1000}
+  volumes:
+  - {name: results, persistentVolumeClaim: {claimName: ps-otel-results, readOnly: true}}

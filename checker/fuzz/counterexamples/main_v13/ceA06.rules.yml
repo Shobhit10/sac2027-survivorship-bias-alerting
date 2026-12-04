@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum (increase(req_total{code="500"}[5m] offset 5m) + on(container, instance, job, pod) group_left() g)

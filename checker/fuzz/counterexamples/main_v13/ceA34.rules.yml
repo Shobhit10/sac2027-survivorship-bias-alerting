@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (g and rate(lat_count[1m] offset 5m)) or vector(1)) > 0.5

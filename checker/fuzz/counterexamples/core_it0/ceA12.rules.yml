@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: g / on(container, pod) group_left() info
+    labels:
+      team: t1
+  - alert: A
+    expr: sum by (job) (fz:r1)

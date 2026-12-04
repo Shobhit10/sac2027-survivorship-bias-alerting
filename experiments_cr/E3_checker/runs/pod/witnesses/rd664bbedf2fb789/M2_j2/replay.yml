@@ -1,0 +1,62 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s2_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-0:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x80"
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-1:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x19 0.6+60000x60"
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-2:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x80"
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-3:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x19 0.6+60000x60"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x80"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x80"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x80"
+      - series: "up{instance=\"host-3:9100\", job=\"node\"}"
+        values: "1+0x80"
+    alert_rule_test:
+      - eval_time: "1230s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              application: "application-a"
+              severity: "warning"
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              application: "application-a"
+              severity: "warning"
+  - name: "s2_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-0:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x80"
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-1:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x19 0.6+60000x19 stale"
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-2:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x80"
+      - series: "outbox_pending_events_count{application=\"application-a\", instance=\"host-3:9100\", job=\"node\", namespace=\"shop-system\"}"
+        values: "0+0.03x19 0.6+60000x19 stale"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x80"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x39 stale"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x80"
+      - series: "up{instance=\"host-3:9100\", job=\"node\"}"
+        values: "1+0x39 stale"
+    alert_rule_test:
+      - eval_time: "1230s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

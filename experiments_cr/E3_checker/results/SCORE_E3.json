@@ -1,0 +1,1656 @@
+{
+ "confusion_unweighted": {
+  "TP": 35,
+  "FP": 9,
+  "TN": 69,
+  "FN": 6
+ },
+ "confusion_weighted": {
+  "TP": 893.427,
+  "FP": 103.553,
+  "TN": 2720.26,
+  "FN": 40.8
+ },
+ "primary": {
+  "precision_KG": {
+   "p": 0.8961329882913065,
+   "lo": 0.7652942171522572,
+   "hi": 0.9680593705928557,
+   "n_domain": 44,
+   "se": 0.03655890193522648,
+   "n_eff": 44.0,
+   "n_star": 43.26861479474414,
+   "df": 145,
+   "weighted_domain_size": 996.98
+  },
+  "recall_KG": {
+   "p": 0.9563275150926971,
+   "lo": 0.8406602453868011,
+   "hi": 0.9956933091594335,
+   "n_domain": 41,
+   "se": 0.014306009349691074,
+   "n_eff": 41.0,
+   "n_star": 40.31848196782977,
+   "df": 145,
+   "weighted_domain_size": 934.2266666666667
+  },
+  "specificity_KG": {
+   "p": 0.9633285486292767,
+   "lo": 0.8934074526042222,
+   "hi": 0.9929053027091759,
+   "n_domain": 78,
+   "se": 0.01264081334043183,
+   "n_eff": 78.0,
+   "n_star": 76.7034534997737,
+   "df": 145,
+   "weighted_domain_size": 2823.8133333333335
+  },
+  "supported_scope_recall_S1_S4_KG": {
+   "p": 1.0,
+   "lo": 0.898365648745556,
+   "hi": 1.0,
+   "n_domain": 35,
+   "se": 0.0,
+   "n_eff": 35.0,
+   "n_star": 34.41821631400102,
+   "df": 145,
+   "weighted_domain_size": 893.4266666666667
+  },
+  "label": "out-of-model: real Prometheus rule engine, independent scenario generator, bounded search"
+ },
+ "unweighted": {
+  "precision": {
+   "x": 35,
+   "n": 44,
+   "p": 0.7954545454545454,
+   "cp": [
+    0.6469549432217505,
+    0.9019568236394089
+   ]
+  },
+  "recall": {
+   "x": 35,
+   "n": 41,
+   "p": 0.8536585365853658,
+   "cp": [
+    0.7082695119825066,
+    0.9443426362875631
+   ]
+  },
+  "supported_scope_recall": {
+   "x": 35,
+   "n": 35,
+   "p": 1.0,
+   "cp": [
+    0.899967564427895,
+    1.0
+   ]
+  }
+ },
+ "per_stratum": {
+  "S1_flagged_witnessed": {
+   "N_h": 937,
+   "n_h": 30,
+   "weight": 31.233333333333334,
+   "labels": {
+    "H": 26,
+    "N": 1,
+    "V": 3
+   },
+   "H": 26,
+   "N": 1,
+   "V": 3,
+   "X": 0,
+   "not_run": 0,
+   "ERR": 0,
+   "H_rate_among_HN": 0.9629629629629629,
+   "H_rate_cp95": [
+    0.8102943825869551,
+    0.9990627429080552
+   ],
+   "H_rate_upper_one_sided95": null,
+   "H_share_of_sampled": 0.8666666666666667,
+   "H_share_of_sampled_cp95": [
+    0.6927816497238728,
+    0.9624465036616368
+   ],
+   "V_plus_X_share": 0.1,
+   "low_coverage_D4": false,
+   "X_reasons": {},
+   "cells": {
+    "TP": 26,
+    "FP": 1
+   }
+  },
+  "S2_flagged_unconfirmed": {
+   "N_h": 226,
+   "n_h": 25,
+   "weight": 9.04,
+   "labels": {
+    "X": 1,
+    "V": 7,
+    "H": 9,
+    "N": 8
+   },
+   "H": 9,
+   "N": 8,
+   "V": 7,
+   "X": 1,
+   "not_run": 0,
+   "ERR": 0,
+   "H_rate_among_HN": 0.5294117647058824,
+   "H_rate_cp95": [
+    0.2781183003311063,
+    0.7701673127340096
+   ],
+   "H_rate_upper_one_sided95": null,
+   "H_share_of_sampled": 0.36,
+   "H_share_of_sampled_cp95": [
+    0.1797168205836554,
+    0.5747936504461508
+   ],
+   "V_plus_X_share": 0.32,
+   "low_coverage_D4": true,
+   "X_reasons": {
+    "window_or_offset_gt_26h": 1
+   },
+   "cells": {
+    "TP": 9,
+    "FP": 8
+   }
+  },
+  "S3_conditional": {
+   "N_h": 145,
+   "n_h": 20,
+   "weight": 7.25,
+   "labels": {
+    "N": 18,
+    "X": 1,
+    "V": 1
+   },
+   "H": 0,
+   "N": 18,
+   "V": 1,
+   "X": 1,
+   "not_run": 0,
+   "ERR": 0,
+   "H_rate_among_HN": 0.0,
+   "H_rate_cp95": [
+    0.0,
+    0.185301968137852
+   ],
+   "H_rate_upper_one_sided95": 0.15331755395727797,
+   "H_share_of_sampled": 0.0,
+   "H_share_of_sampled_cp95": [
+    0.0,
+    0.1684334709830852
+   ],
+   "V_plus_X_share": 0.1,
+   "low_coverage_D4": false,
+   "X_reasons": {
+    "window_or_offset_gt_26h": 1
+   },
+   "cells": {
+    "TN": 18
+   }
+  },
+  "S4_not_flagged": {
+   "N_h": 2778,
+   "n_h": 50,
+   "weight": 55.56,
+   "labels": {
+    "N": 46,
+    "V": 4
+   },
+   "H": 0,
+   "N": 46,
+   "V": 4,
+   "X": 0,
+   "not_run": 0,
+   "ERR": 0,
+   "H_rate_among_HN": 0.0,
+   "H_rate_cp95": [
+    0.0,
+    0.07706182705190084
+   ],
+   "H_rate_upper_one_sided95": 0.06304930167405465,
+   "H_share_of_sampled": 0.0,
+   "H_share_of_sampled_cp95": [
+    0.0,
+    0.07112173646419778
+   ],
+   "V_plus_X_share": 0.08,
+   "low_coverage_D4": false,
+   "X_reasons": {},
+   "cells": {
+    "TN": 46
+   }
+  },
+  "S5_unsupported": {
+   "N_h": 170,
+   "n_h": 25,
+   "weight": 6.8,
+   "labels": {
+    "H": 6,
+    "V": 6,
+    "X": 8,
+    "N": 5
+   },
+   "H": 6,
+   "N": 5,
+   "V": 6,
+   "X": 8,
+   "not_run": 0,
+   "ERR": 0,
+   "H_rate_among_HN": 0.5454545454545454,
+   "H_rate_cp95": [
+    0.23379359765934515,
+    0.8325119059362927
+   ],
+   "H_rate_upper_one_sided95": null,
+   "H_share_of_sampled": 0.24,
+   "H_share_of_sampled_cp95": [
+    0.09356443933174291,
+    0.45128801781668626
+   ],
+   "V_plus_X_share": 0.56,
+   "low_coverage_D4": true,
+   "X_reasons": {
+    "parse_error": 2,
+    "undefined_recording_rule": 5,
+    "multiply_defined_recording_rule": 1
+   },
+   "cells": {
+    "FN": 6,
+    "TN": 5
+   }
+  }
+ },
+ "q2_crosstab": {
+  "H|H": 37,
+  "H|N": 11,
+  "H|V": 4,
+  "H|X": 1,
+  "N|H": 1,
+  "N|N": 66,
+  "N|V": 14,
+  "N|X": 1,
+  "OOM|H": 3,
+  "OOM|N": 1,
+  "OOM|V": 3,
+  "OOM|X": 8
+ },
+ "q2": {
+  "P(engine H | in-model H)": {
+   "x": 37,
+   "n": 48,
+   "p": 0.7708333333333334,
+   "cp95": [
+    0.6268797526841399,
+    0.8796698331742163
+   ],
+   "denominator": "engine label H or N"
+  },
+  "P(engine H | in-model H) all units": {
+   "x": 37,
+   "n": 53,
+   "p": 0.6981132075471698,
+   "cp95": [
+    0.5565659841604231,
+    0.8165979838178477
+   ],
+   "denominator": "all units with this in-model label"
+  },
+  "P(engine H | in-model N)": {
+   "x": 1,
+   "n": 67,
+   "p": 0.014925373134328358,
+   "cp95": [
+    0.00037780634431109565,
+    0.08037645062301693
+   ],
+   "denominator": "engine label H or N"
+  },
+  "P(engine H | in-model N) all units": {
+   "x": 1,
+   "n": 82,
+   "p": 0.012195121951219513,
+   "cp95": [
+    0.0003087060963702377,
+    0.06608270938930616
+   ],
+   "denominator": "all units with this in-model label"
+  }
+ },
+ "per_mode": {
+  "H_units": 41,
+  "M1": {
+   "H": 39,
+   "share": 0.9512195121951219,
+   "only_this_mode": 0,
+   "NA_units": 0
+  },
+  "M2": {
+   "H": 41,
+   "share": 1.0,
+   "only_this_mode": 1,
+   "NA_units": 0
+  },
+  "M3": {
+   "H": 27,
+   "share": 0.6585365853658537,
+   "only_this_mode": 0,
+   "NA_units": 65
+  }
+ },
+ "disagreements": [
+  {
+   "cell": "FP",
+   "stratum": "S1_flagged_witnessed",
+   "unit_id": "Ue6f8298c7a",
+   "key": "github/r23085367d41dcc3",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "(100 - (avg by (instance) (irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)) > 80",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:55/150;M2:46/150;M3:0/150",
+   "mode_labels": "M1:N;M2:N;M3:NA",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U0d6b4a54ef",
+   "key": "pilot_mixins/r2706aa382aad857",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "(sum by (instance) (apache_workers{state=\"busy\"}) / sum by (instance) (apache_scoreboard) ) * 100 > 80\n",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:116/150;M2:125/150;M3:121/150",
+   "mode_labels": "M1:N;M2:N;M3:N",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U5e4d7b6c5d",
+   "key": "pilot/r127e86eef05cab4",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "max without(job,name)(100*hadoop_resourcemanager_allocatedvcores/clamp_min(hadoop_resourcemanager_availablevcores+hadoop_resourcemanager_allocatedvcores,1)) > 80",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:61/150;M2:58/150;M3:62/150",
+   "mode_labels": "M1:N;M2:N;M3:N",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U3f9f86b8a6",
+   "key": "pilot/r6a34ae02295c0ae",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "sum by (instance, iface) (rate(sip_exporter_socket_packets_dropped_total[5m])) / sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0.01 and on (instance, iface) sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:116/150;M2:117/150;M3:116/150",
+   "mode_labels": "M1:N;M2:N;M3:N",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U1c057dd761",
+   "key": "pilot/rf1160ce33dfe681",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "max_over_time(smartctl_device_temperature{temperature_type=\"current\"} [10m]) >= on(device, instance) (smartctl_device_temperature{temperature_type=\"drive_trip\"} * .80)",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:121/150;M2:123/150;M3:122/150",
+   "mode_labels": "M1:N;M2:N;M3:N",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U86a1ae1395",
+   "key": "github/r1284a6c9a831ace",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "(sum by (instance) (increase(support_agent_review_retries_total{outcome=\"recovered\"}[6h])) / clamp_min(sum by (instance) (increase(support_agent_review_retries_total{outcome=\"retried\"}[6h])), 1) < 0.8) and on (instance) (sum by (instance) (increase(support_agent_review_retries_total{outcome=\"retried\"}[6h])) > 3)",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:106/150;M2:103/150;M3:106/150",
+   "mode_labels": "M1:N;M2:N;M3:N",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U6a8e55bc1b",
+   "key": "pilot/r4c5171f5bcba2fc",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "sum by (cluster, instance, node) (opensearch_process_cpu_percent) > 90",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:75/150;M2:75/150;M3:0/150",
+   "mode_labels": "M1:N;M2:N;M3:NA",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U473523048e",
+   "key": "pilot/r08d95ae8109e556",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "sum by (instance)(rate(jvm_gc_collection_seconds_sum[5m])) > 0.05",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:138/150;M2:139/150;M3:0/150",
+   "mode_labels": "M1:N;M2:N;M3:NA",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FP",
+   "stratum": "S2_flagged_unconfirmed",
+   "unit_id": "U009b27db0d",
+   "key": "pilot_mixins/read8fc60c08e9d9",
+   "v162_exp": "L3",
+   "ref_declared": "H",
+   "engine": "N",
+   "expr": "min without(job, name) (100 * hadoop_namenode_capacityremaining / clamp_min(hadoop_namenode_capacitytotal, 1)) < 20\n",
+   "hazard_modes": "",
+   "witnesses": "",
+   "valid_scenarios": "M1:70/150;M2:81/150;M3:70/150",
+   "mode_labels": "M1:N;M2:N;M3:N",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FN",
+   "stratum": "S5_unsupported",
+   "unit_id": "Ucd26d3e385",
+   "key": "github/ra84104dbf9a4fa5",
+   "v162_exp": "unsupported",
+   "ref_declared": "H",
+   "engine": "H",
+   "expr": "rate(sm_requests_total{component=\"odds\"}[5m]) == 0\nand on() (sm_matches_open_total > 0)\n",
+   "hazard_modes": "M2,M3",
+   "witnesses": "witnesses/ra84104dbf9a4fa5/M2_j38;witnesses/ra84104dbf9a4fa5/M3_j64",
+   "valid_scenarios": "M1:14/150;M2:4/39;M3:8/65",
+   "mode_labels": "M1:N;M2:H;M3:H",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FN",
+   "stratum": "S5_unsupported",
+   "unit_id": "Ue1393db76c",
+   "key": "github/r1974992811d52f0",
+   "v162_exp": "unsupported",
+   "ref_declared": "OOM",
+   "engine": "H",
+   "expr": "histogram_quantile(0.95,\n  sum(rate({__name__=~\".*_operation_duration_seconds_bucket\"}[5m])) by (le, job, layer)\n) > 2.0\n",
+   "hazard_modes": "M1,M2,M3",
+   "witnesses": "witnesses/r1974992811d52f0/M1_j3;witnesses/r1974992811d52f0/M2_j15;witnesses/r1974992811d52f0/M3_j11",
+   "valid_scenarios": "M1:4/4;M2:8/16;M3:4/12",
+   "mode_labels": "M1:H;M2:H;M3:H",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FN",
+   "stratum": "S5_unsupported",
+   "unit_id": "U0b60fe47f4",
+   "key": "github/rb81fd9e543574a8",
+   "v162_exp": "unsupported",
+   "ref_declared": "H",
+   "engine": "H",
+   "expr": "increase(thorbis_schema_changes_total[5m]) > 0 and\non() thorbis_maintenance_mode == 0\n",
+   "hazard_modes": "M1,M2,M3",
+   "witnesses": "witnesses/rb81fd9e543574a8/M1_j56;witnesses/rb81fd9e543574a8/M2_j25;witnesses/rb81fd9e543574a8/M3_j17",
+   "valid_scenarios": "M1:7/57;M2:1/26;M3:1/18",
+   "mode_labels": "M1:H;M2:H;M3:H",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FN",
+   "stratum": "S5_unsupported",
+   "unit_id": "U2eca80e2a9",
+   "key": "pilot_mixins/r872644d575ca3b7",
+   "v162_exp": "unsupported",
+   "ref_declared": "OOM",
+   "engine": "H",
+   "expr": "count by(cluster) (count_values by(tag, cluster) (\"version\", cockroachdb_build_timestamp{job=\"cockroachdb-public\"})) > 1\n",
+   "hazard_modes": "M1,M2",
+   "witnesses": "witnesses/r872644d575ca3b7/M1_j1;witnesses/r872644d575ca3b7/M2_j1",
+   "valid_scenarios": "M1:2/2;M2:2/2;M3:0/150",
+   "mode_labels": "M1:H;M2:H;M3:NA",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FN",
+   "stratum": "S5_unsupported",
+   "unit_id": "U8e34e08790",
+   "key": "github/rc68098660fc6e0d",
+   "v162_exp": "unsupported",
+   "ref_declared": "OOM",
+   "engine": "H",
+   "expr": "(\n  (lms:slo_error_ratio:rate5m{slo=~\"login|learner_read\"} > 14.4 * 0.001)\nor (lms:slo_error_ratio:rate5m{slo=\"assessment_submit\"} > 14.4 * 0.005)\n)\nand on (slo)\n(\n  (sum by (slo) (lms:slo_errors:rate5m) / sum by (slo) (lms:slo_requests:rate5m)) > 0\n)\n",
+   "hazard_modes": "M1,M2,M3",
+   "witnesses": "witnesses/rc68098660fc6e0d/M1_j0;witnesses/rc68098660fc6e0d/M2_j4;witnesses/rc68098660fc6e0d/M3_j0",
+   "valid_scenarios": "M1:1/1;M2:5/5;M3:1/1",
+   "mode_labels": "M1:H;M2:H;M3:H",
+   "mechanism_category": ""
+  },
+  {
+   "cell": "FN",
+   "stratum": "S5_unsupported",
+   "unit_id": "U10f781b423",
+   "key": "github/r33b14e86435975b",
+   "v162_exp": "unsupported",
+   "ref_declared": "H",
+   "engine": "H",
+   "expr": "(\n  sum by (job) (rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))\n    / sum by (job) (rate(http_server_requests_seconds_count[5m]))\n) > 0.05\nor\n(\n  sum(rate(http_errors_total[5m])) / sum(rate(http_requests_total[5m]))\n) > 0.05\n",
+   "hazard_modes": "M1,M2,M3",
+   "witnesses": "witnesses/r33b14e86435975b/M1_j1;witnesses/r33b14e86435975b/M2_j6;witnesses/r33b14e86435975b/M3_j4",
+   "valid_scenarios": "M1:2/2;M2:7/7;M3:4/5",
+   "mode_labels": "M1:H;M2:H;M3:H",
+   "mechanism_category": ""
+  }
+ ],
+ "d4_low_coverage_strata": [
+  "S2_flagged_unconfirmed",
+  "S5_unsupported"
+ ],
+ "truncated_rule_modes": {
+  "count": 1,
+  "rules": 1,
+  "by_mode": {
+   "M1": 1
+  },
+  "list": [
+   {
+    "unit_id": "U4b1db91258",
+    "stratum": "S4_not_flagged",
+    "key": "github/r4f6393a223066e3",
+    "mode": "M1",
+    "mode_label": "V",
+    "rule_label": "V",
+    "scenarios_tried": 135,
+    "valid": 0
+   }
+  ]
+ },
+ "sensitivity_A2_M3_owned_as_hazard": {
+  "label": "SENSITIVITY (AMENDMENTS.md A2): M3 owned resolutions counted as hazards; not the primary analysis",
+  "confusion_unweighted": {
+   "TP": 41,
+   "FP": 3,
+   "FN": 37,
+   "TN": 38
+  },
+  "precision_KG": {
+   "p": 0.9505372892802931,
+   "lo": 0.8370433704074389,
+   "hi": 0.9934264393674193,
+   "n_domain": 44,
+   "se": 0.03291093950757518,
+   "n_eff": 43.40767369019253,
+   "n_star": 42.68613436447479,
+   "df": 145,
+   "weighted_domain_size": 996.98
+  },
+  "recall_KG": {
+   "p": 0.5018871521832002,
+   "lo": 0.38538793858152953,
+   "hi": 0.6182362508996564,
+   "n_domain": 78,
+   "se": 0.050009961580311645,
+   "n_eff": 78.0,
+   "n_star": 76.7034534997737,
+   "df": 145,
+   "weighted_domain_size": 1888.2066666666667
+  },
+  "supported_scope_recall_S1_S4_KG": {
+   "p": 0.5186990742599005,
+   "lo": 0.3940042568888076,
+   "hi": 0.6417096233435626,
+   "n_domain": 69,
+   "se": 0.05287584553924422,
+   "n_eff": 69.0,
+   "n_star": 67.85305501903059,
+   "df": 145,
+   "weighted_domain_size": 1827.0066666666667
+  },
+  "per_stratum": {
+   "S1_flagged_witnessed": {
+    "H": 26,
+    "N": 1,
+    "H_rate_among_HN": 0.9629629629629629,
+    "H_rate_cp95": [
+     0.8102943825869551,
+     0.9990627429080552
+    ],
+    "H_rate_upper_one_sided95": null
+   },
+   "S2_flagged_unconfirmed": {
+    "H": 15,
+    "N": 2,
+    "H_rate_among_HN": 0.8823529411764706,
+    "H_rate_cp95": [
+     0.6355908378987496,
+     0.9854206831596974
+    ],
+    "H_rate_upper_one_sided95": null
+   },
+   "S3_conditional": {
+    "H": 14,
+    "N": 4,
+    "H_rate_among_HN": 0.7777777777777778,
+    "H_rate_cp95": [
+     0.5236272342635198,
+     0.9359079522823335
+    ],
+    "H_rate_upper_one_sided95": null
+   },
+   "S4_not_flagged": {
+    "H": 14,
+    "N": 32,
+    "H_rate_among_HN": 0.30434782608695654,
+    "H_rate_cp95": [
+     0.17742681529594434,
+     0.4575486514301319
+    ],
+    "H_rate_upper_one_sided95": null
+   },
+   "S5_unsupported": {
+    "H": 9,
+    "N": 2,
+    "H_rate_among_HN": 0.8181818181818182,
+    "H_rate_cp95": [
+     0.48224414763982715,
+     0.9771688017000404
+    ],
+    "H_rate_upper_one_sided95": null
+   }
+  },
+  "units_changed_N_to_H": [
+   {
+    "unit_id": "U0d6b4a54ef",
+    "stratum": "S2_flagged_unconfirmed",
+    "key": "pilot_mixins/r2706aa382aad857",
+    "v162_exp": "L3",
+    "m3_owned_resolution_scenarios": 82,
+    "m3_first_owned": {
+     "first_missing_t": 1830,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.10:8080",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U5e4d7b6c5d",
+    "stratum": "S2_flagged_unconfirmed",
+    "key": "pilot/r127e86eef05cab4",
+    "v162_exp": "L3",
+    "m3_owned_resolution_scenarios": 38,
+    "m3_first_owned": {
+     "first_missing_t": 1830,
+     "j": 12,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "host-4:9100",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-4:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U3f9f86b8a6",
+    "stratum": "S2_flagged_unconfirmed",
+    "key": "pilot/r6a34ae02295c0ae",
+    "v162_exp": "L3",
+    "m3_owned_resolution_scenarios": 72,
+    "m3_first_owned": {
+     "first_missing_t": 1740,
+     "j": 2,
+     "key": {
+      "alertname": "E3_ALERT",
+      "iface": "iface-a",
+      "instance": "10.1.0.10:8080",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U1c057dd761",
+    "stratum": "S2_flagged_unconfirmed",
+    "key": "pilot/rf1160ce33dfe681",
+    "v162_exp": "L3",
+    "m3_owned_resolution_scenarios": 87,
+    "m3_first_owned": {
+     "first_missing_t": 2070,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "device": "device-a",
+      "instance": "host-2:9100",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 22,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-2:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U86a1ae1395",
+    "stratum": "S2_flagged_unconfirmed",
+    "key": "github/r1284a6c9a831ace",
+    "v162_exp": "L3",
+    "m3_owned_resolution_scenarios": 71,
+    "m3_first_owned": {
+     "first_missing_t": 45000,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.10:8080",
+      "service": "support-agent",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 3,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U009b27db0d",
+    "stratum": "S2_flagged_unconfirmed",
+    "key": "pilot_mixins/read8fc60c08e9d9",
+    "v162_exp": "L3",
+    "m3_owned_resolution_scenarios": 34,
+    "m3_first_owned": {
+     "first_missing_t": 1230,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.10:8080",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0"
+     ]
+    }
+   },
+   {
+    "unit_id": "Uda74024dd7",
+    "stratum": "S3_conditional",
+    "key": "github/rc9b340015e4b726",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 48,
+    "m3_first_owned": {
+     "first_missing_t": 2340,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U80a38b7017",
+    "stratum": "S3_conditional",
+    "key": "pilot_mixins/r3aaea62c8b8ec72",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 20,
+    "m3_first_owned": {
+     "first_missing_t": 1740,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "cluster": "cluster-a",
+      "instance": "host-2:9100",
+      "job": "node",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-2:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U5554459450",
+    "stratum": "S3_conditional",
+    "key": "pilot_mixins/r4dfe151905a30fc",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 65,
+    "m3_first_owned": {
+     "first_missing_t": 1890,
+     "j": 8,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "namespace": "prod",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U5e21d8c11a",
+    "stratum": "S3_conditional",
+    "key": "pilot_mixins/r5daa24858e2dd7a",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 66,
+    "m3_first_owned": {
+     "first_missing_t": 1740,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U277376830a",
+    "stratum": "S3_conditional",
+    "key": "github/r4bd4ac5e48fe7c6",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 73,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "env": "test-cluster",
+      "expr": "histogram_quantile(0.99, sum(rate(tikv_raftstore_apply_log_duration_seconds_bucket[1m])) by (le, instance, job)) > 1",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "level": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U128e15fabf",
+    "stratum": "S3_conditional",
+    "key": "pilot/r1158f4447380519",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 117,
+    "m3_first_owned": {
+     "first_missing_t": 2340,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "Ubbf644a771",
+    "stratum": "S3_conditional",
+    "key": "pilot_mixins/rad5785520d0ee15",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 39,
+    "m3_first_owned": {
+     "first_missing_t": 1440,
+     "j": 4,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "namespace": "prod",
+      "severity": "critical",
+      "type": "type-a"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "Ua409e2c8b2",
+    "stratum": "S3_conditional",
+    "key": "github/rd883c0eb170271e",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 9,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 8,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "custom_alert_interval": "solutions",
+      "endpoint": "http",
+      "instance": "gbp-tbl-01bec2-east19glassbeam0com:9182",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "Warning",
+      "volume": "E:"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "app-7f9c6d5b8-0",
+      "gbp-tbl-01bec2-east19glassbeam0com:9182",
+      "node-a"
+     ]
+    }
+   },
+   {
+    "unit_id": "U01d810a520",
+    "stratum": "S3_conditional",
+    "key": "github/r02905167872f800",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 107,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "host-1:9100",
+      "job": "node",
+      "server": "server-a",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-1:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U4e081891af",
+    "stratum": "S3_conditional",
+    "key": "github/r491f76d8ae5605e",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 78,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "env": "test-cluster",
+      "expr": "histogram_quantile(0.99, sum(rate(tikv_scheduler_latch_wait_duration_seconds_bucket[1m])) by (le, instance, job,type))  > 1",
+      "instance": "host-1:9100",
+      "job": "node",
+      "level": "critical",
+      "type": "type-a"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-1:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U8717e3b620",
+    "stratum": "S3_conditional",
+    "key": "pilot_mixins/r4b6d0423643735e",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 55,
+    "m3_first_owned": {
+     "first_missing_t": 1440,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "host-1:9100",
+      "job": "node",
+      "namespace": "namespace-a",
+      "severity": "critical",
+      "type": "type-a"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-1:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U1257783fd1",
+    "stratum": "S3_conditional",
+    "key": "github/r73d34ff9211321a",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 104,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U2ea95bd290",
+    "stratum": "S3_conditional",
+    "key": "pilot/r53b3020e4010f0a",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 96,
+    "m3_first_owned": {
+     "first_missing_t": 1890,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "host-0:9100",
+      "job": "node",
+      "namespace": "namespace-a",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-0:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "Ude9ddb4af4",
+    "stratum": "S3_conditional",
+    "key": "pilot_mixins/r6248dd91ad9673a",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 116,
+    "m3_first_owned": {
+     "first_missing_t": 1890,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080"
+     ]
+    }
+   },
+   {
+    "unit_id": "U969670fc3e",
+    "stratum": "S4_not_flagged",
+    "key": "github/rb0f414ff5565de1",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 80,
+    "m3_first_owned": {
+     "first_missing_t": 1230,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "outline",
+      "endpoint": "http",
+      "instance": "10.1.0.12:8080",
+      "job": "app",
+      "namespace": "outline",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-2",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.12:8080",
+      "app-7f9c6d5b8-2"
+     ]
+    }
+   },
+   {
+    "unit_id": "U0892473a90",
+    "stratum": "S4_not_flagged",
+    "key": "pilot/r5c355ce23da080f",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 48,
+    "m3_first_owned": {
+     "first_missing_t": 930,
+     "j": 2,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0",
+      "node-a"
+     ]
+    }
+   },
+   {
+    "unit_id": "U7565aa1dde",
+    "stratum": "S4_not_flagged",
+    "key": "pilot_mixins/r016c60e408f8dab",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 87,
+    "m3_first_owned": {
+     "first_missing_t": 2370,
+     "j": 3,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.10:8080",
+      "job": "prometheus",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 32,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0",
+      "node-a"
+     ]
+    }
+   },
+   {
+    "unit_id": "U0de935cd2d",
+    "stratum": "S4_not_flagged",
+    "key": "github/r20ad85092dd468b",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 140,
+    "m3_first_owned": {
+     "first_missing_t": 1230,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "component": "database",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-b",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1",
+      "node-b"
+     ]
+    }
+   },
+   {
+    "unit_id": "U6c92c58d45",
+    "stratum": "S4_not_flagged",
+    "key": "pilot/r950d773929fc77b",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 39,
+    "m3_first_owned": {
+     "first_missing_t": 930,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0",
+      "node-a"
+     ]
+    }
+   },
+   {
+    "unit_id": "U0009200d77",
+    "stratum": "S4_not_flagged",
+    "key": "github/r50d4b16ed5d58ed",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 85,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "area": "heap",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.11:8080",
+      "job": "keycloak",
+      "namespace": "prod",
+      "node": "node-b",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1"
+     ]
+    }
+   },
+   {
+    "unit_id": "Uf5a018a8a5",
+    "stratum": "S4_not_flagged",
+    "key": "github/r3d6d354874b5a4e",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 106,
+    "m3_first_owned": {
+     "first_missing_t": 1740,
+     "j": 0,
+     "key": {
+      "alert_type": "high_error_rate",
+      "alertname": "E3_ALERT",
+      "instance": "host-0:9100",
+      "job": "node",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-0:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U771360a53f",
+    "stratum": "S4_not_flagged",
+    "key": "pilot_mixins/r922c125dc066a20",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 85,
+    "m3_first_owned": {
+     "first_missing_t": 1740,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-b",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 33,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1"
+     ]
+    }
+   },
+   {
+    "unit_id": "Uf68de6452b",
+    "stratum": "S4_not_flagged",
+    "key": "github/r0d32fe299ddda5a",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 47,
+    "m3_first_owned": {
+     "first_missing_t": 1530,
+     "j": 1,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "fstype": "fstype-b",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-b",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "warning",
+      "team": "platform"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1"
+     ]
+    }
+   },
+   {
+    "unit_id": "Ucad4f43b52",
+    "stratum": "S4_not_flagged",
+    "key": "pilot/r13cca77e4bdd5f8",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 66,
+    "m3_first_owned": {
+     "first_missing_t": 930,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0"
+     ]
+    }
+   },
+   {
+    "unit_id": "Uc376b72819",
+    "stratum": "S4_not_flagged",
+    "key": "pilot/re890b7281b17ea9",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 72,
+    "m3_first_owned": {
+     "first_missing_t": 930,
+     "j": 2,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-b",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1",
+      "node-b"
+     ]
+    }
+   },
+   {
+    "unit_id": "U401e781d52",
+    "stratum": "S4_not_flagged",
+    "key": "pilot/rc607efd989624fd",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 131,
+    "m3_first_owned": {
+     "first_missing_t": 990,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "instance": "host-0:9100",
+      "job": "node",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-0:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U89f0d2fca9",
+    "stratum": "S4_not_flagged",
+    "key": "pilot_mixins/r89d7dc5a9832a26",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 11,
+    "m3_first_owned": {
+     "first_missing_t": 990,
+     "j": 11,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-b",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1",
+      "node-b"
+     ]
+    }
+   },
+   {
+    "unit_id": "U3acdf6c271",
+    "stratum": "S4_not_flagged",
+    "key": "github/rffd46a9fd1f9151",
+    "v162_exp": "L2-only",
+    "m3_owned_resolution_scenarios": 53,
+    "m3_first_owned": {
+     "first_missing_t": 1290,
+     "j": 2,
+     "key": {
+      "alertname": "E3_ALERT",
+      "device": "device-a",
+      "instance": "host-1:9100",
+      "job": "node",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "host-1:9100"
+     ]
+    }
+   },
+   {
+    "unit_id": "U453d7c342d",
+    "stratum": "S5_unsupported",
+    "key": "github/rd0da3e5ec92b7a2",
+    "v162_exp": "unsupported",
+    "m3_owned_resolution_scenarios": 141,
+    "m3_first_owned": {
+     "first_missing_t": 990,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.11:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-b",
+      "nodename": "nodename-a",
+      "pod": "app-7f9c6d5b8-1",
+      "service": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.11:8080",
+      "app-7f9c6d5b8-1"
+     ]
+    }
+   },
+   {
+    "unit_id": "Ufea5c2e768",
+    "stratum": "S5_unsupported",
+    "key": "github/r4a9e59f606439e5",
+    "v162_exp": "unsupported",
+    "m3_owned_resolution_scenarios": 1,
+    "m3_first_owned": {
+     "first_missing_t": 1050,
+     "j": 21,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "endpoint": "http",
+      "instance": "10.1.0.10:8080",
+      "job": "prometheus",
+      "namespace": "prod",
+      "node": "node-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "critical"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0",
+      "node-a"
+     ]
+    }
+   },
+   {
+    "unit_id": "Ua15d2f6381",
+    "stratum": "S5_unsupported",
+    "key": "github/rbc8055e1410bd89",
+    "v162_exp": "unsupported",
+    "m3_owned_resolution_scenarios": 150,
+    "m3_first_owned": {
+     "first_missing_t": 1230,
+     "j": 0,
+     "key": {
+      "alertname": "E3_ALERT",
+      "container": "app",
+      "device": "eno1",
+      "endpoint": "http",
+      "expected_mbps": "1000",
+      "instance": "10.1.0.10:8080",
+      "job": "app",
+      "namespace": "prod",
+      "node": "node-a",
+      "nodename": "nodename-a",
+      "pod": "app-7f9c6d5b8-0",
+      "service": "app",
+      "severity": "warning"
+     },
+     "missing_checkpoints": 40,
+     "not_firing_at_T_end": true,
+     "owned_values": [
+      "10.1.0.10:8080",
+      "app-7f9c6d5b8-0"
+     ]
+    }
+   }
+  ]
+ },
+ "units_total": 150,
+ "engine_labels": {
+  "H": 41,
+  "N": 78,
+  "V": 21,
+  "X": 10
+ }
+}

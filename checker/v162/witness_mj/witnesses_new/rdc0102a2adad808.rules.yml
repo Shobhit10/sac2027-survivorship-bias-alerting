@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrdc0102a2adad808
+    expr: (node_filesystem_files_free / node_filesystem_files < .10 and ON (instance, device, mountpoint) node_filesystem_readonly == 0) and node_filesystem_files > 0
+    for: 2m

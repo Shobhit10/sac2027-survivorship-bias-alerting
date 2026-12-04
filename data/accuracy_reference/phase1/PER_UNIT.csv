@@ -1,0 +1,502 @@
+unit_id,phase,stratum,key,repo_unit,m_unit,N_h,ref_declared,declared_reason,ref_original,original_reason,v161_exp,v161_exp_assurance,v161_def,v15,naive,pint,decl_first_tierA_world,decl_wdiff,decl_collision_world,expr
+U4e921f8e7c,1,S1_flagged_witnessed,github/r2bca28b56653531,lucylow/CreditCoin-CTC-Hackathon,1,937,H,,H,,L3,warn,L3,L3,True,False,31,False,False,[text withheld: licence]
+Uec88a2e106,1,S1_flagged_witnessed,github/r6da6968db0ca144,EyelessFloppy/scylladb-compose,4,937,H,,H,,L3,warn,L3,L3,True,True,4,False,False,"(sum(scylla_manager_scheduler_run_total{status=""ERROR"",type=~""backup""}) or vector(0)) - (sum(scylla_manager_scheduler_run_total{status=""ERROR"",type=~""backup""} offset 3m) or vector(0)) > 0"
+Ubaab16bb8b,1,S1_flagged_witnessed,github/r50f94a0ff2fe9ff,fanju1984/ddb,1,937,H,,H,,L3,warn,L3,L3,True,True,41,False,False,[text withheld: licence]
+U18f59d17a0,1,S1_flagged_witnessed,github/r8ff5cc3c70e3302,wrightpt/proxmox-k8s-public,1,937,H,,H,,L3,warn,L3,L3,True,True,11,True,True,[text withheld: licence]
+Ua7945d29f8,1,S1_flagged_witnessed,github/rb53f69b6d1cdf36,siddham-jain/guarded-gateway,1,937,H,,H,,L3,warn,L3,L3,True,False,12,False,False,[text withheld: licence]
+Ua65bbe05d2,1,S1_flagged_witnessed,github/r2b3e659bd25c30c,harishkamathuk/media-manager,1,937,H,,H,,L3,warn,L3,L3,True,False,77,False,False,"histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, path, method)) > 2"
+U66acb0dcd4,1,S1_flagged_witnessed,pilot/r1e3e8059dda880e,awesome:Observability / Thanos / thanos-store,1,937,H,,H,,L3,warn,L3,L3,True,False,5,False,False,"(histogram_quantile(0.99, sum by (job, le) (rate(thanos_bucket_store_series_gate_duration_seconds_bucket[5m]))) > 2 and sum by (job) (rate(thanos_bucket_store_series_gate_duration_seconds_count[5m])) > 0)"
+Uae689715b8,1,S1_flagged_witnessed,pilot_mixins/r0d664543693873b,mixins:istio,1,937,H,,H,,L3,warn,L3,L3,True,True,77,False,False,"sum by (job, cluster, source_canonical_service, destination_canonical_service) (increase(istio_request_duration_milliseconds_sum{reporter=""source"", }[5m]))
+/
+clamp_min(sum by (job, cluster, source_canonical_service, destination_canonical_service) (increase(istio_request_duration_milliseconds_count{r"
+Ud3769c9031,1,S1_flagged_witnessed,github/rfb17d3412372271,ThanhDodeurOdoo/o-sfu-telemetry,1,937,H,,H,,L3,warn,L3,L3,True,True,714,False,True,[text withheld: licence]
+Ud01fa0d131,1,S1_flagged_witnessed,github/rdfa510b5b9c20f9,KayronCalloway/uatp,1,937,H,,H,,L3,warn,L3,L3,True,True,3,True,True,"(
+  sum(rate(uatp_mobile_sync_failed_total[5m]))
+  /
+  sum(rate(uatp_mobile_sync_requests_total[5m]))
+) > 0.05
+"
+Ua742bd450e,1,S1_flagged_witnessed,github/re6a546f4f658961,surelockkey/bitcrm,1,937,H,,H,,L3,warn,L3,L3,True,False,5,False,False,[text withheld: licence]
+U3319630507,1,S1_flagged_witnessed,github/rd5f4765a348226b,jayant733/PaathShala-ai,1,937,H,,H,,L3,warn,L3,L3,True,True,2,False,False,[text withheld: licence]
+Uec087cb46c,1,S1_flagged_witnessed,github/r3447b29310d550e,openinfradev/helm-charts,1,937,H,,H,,L3,warn,L3,L3,True,True,15,False,True,[text withheld: licence]
+Udce6c3512e,1,S1_flagged_witnessed,github/r0053f001b9ecf15,yuvraj-shishodia/AuthCorp,1,937,H,,H,,L3,warn,L3,L3,True,True,6,False,False,[text withheld: licence]
+Uf585a7df68,1,S1_flagged_witnessed,pilot/r253884ada18a1bc,awesome:Message brokers / Pulsar / embedded-exporter,1,937,H,,H,,L3,warn,L3,L3,True,True,2,True,True,sum(bookie_ledger_dir__pulsar_data_bookkeeper_ledgers_usage) by (kubernetes_pod_name) > 75
+Ufa71783704,1,S1_flagged_witnessed,github/r365688de406bc1f,fmarrabal/openmiura,1,937,H,,H,,L3,warn,L3,L3,True,False,11,False,False,"histogram_quantile(0.95, sum by (le) (rate(openmiura_latency_seconds_bucket[5m]))) > 2.5"
+U1cfccb87ef,1,S1_flagged_witnessed,pilot/r60652544056aac5,awesome:Network and security / CoreDNS / embedded-exporter,1,937,H,,H,,L3,warn,L3,L3,True,True,49,False,False,"sum without (pod, instance) (rate(coredns_forward_healthcheck_failures_total[5m])) > 0"
+Ubff1bc21d3,1,S1_flagged_witnessed,github/rf799dba3781dca6,mdabuammar/Cognimend,1,937,H,,H,,L3,warn,L3,L3,True,True,259,False,False,[text withheld: licence]
+U4150f7541b,1,S1_flagged_witnessed,github/r77d19e31b52ef7a,beijixingdeyan/FluxLine,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,"sum(rate(fluxline_publish_failed_total[5m])) by (stream)
+/
+clamp_min(sum(rate(fluxline_publish_started_total[5m])) by (stream), 1)
+> 0.05
+"
+U6356eaf697,1,S1_flagged_witnessed,github/ra30558fe2bbeede,rainbow-brain/LLM_Embedding_Finetuning,1,937,H,,H,,L3,warn,L3,L3,True,True,14,False,False,[text withheld: licence]
+U96021dc790,1,S1_flagged_witnessed,github/r86a3940b87fe0d3,alliance-genome/agr_ansible_devops,2,937,H,,N,,L3,warn,L2-only,L2-only,False,False,1026,True,True,"(node_filesystem_avail_bytes * 100) / node_filesystem_size_bytes < 10 and ON (instance, device, mountpoint) node_filesystem_readonly == 0"
+Uf8b277c8bc,1,S1_flagged_witnessed,github/r4d7232fb362bbe7,krrishverma1805-web/invisible-variables-engine,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,"(
+  sum(rate(ive_phase_failed_total[15m]))
+  /
+  clamp_min(sum(rate(ive_phase_duration_seconds_count[15m])), 1)
+) > 0.05
+"
+U3bd0b36047,1,S1_flagged_witnessed,pilot/rae414dd9cb5016a,awesome:Message brokers / Pulsar / embedded-exporter,1,937,H,,H,,L3,warn,L3,L3,True,True,4,True,True,sum(rate(pulsar_function_user_exceptions_total[1m]) + rate(pulsar_function_system_exceptions_total[1m])) by (name) > 10
+U6c64b212db,1,S1_flagged_witnessed,github/r8e72988e6f26975,KeyserDSoze/Rystem,1,937,H,,H,,L3,warn,L3,L3,True,True,5,False,False,"sum(rate(playframework_llm_tokens_total[5m])) > 10000
+"
+U59b98b04e0,1,S1_flagged_witnessed,github/r9ee4058e12d0549,HL-Agent/firm,2,937,H,,H,,L3,warn,L3,L3,True,True,94,True,True,[text withheld: licence]
+U2e00a8166d,1,S1_flagged_witnessed,pilot/r24fba06a1c2217e,awesome:Observability / Thanos / thanos-store,1,937,H,,H,,L3,warn,L3,L3,True,False,14,True,True,"(histogram_quantile(0.99, sum by (job, le) (rate(thanos_objstore_bucket_operation_duration_seconds_bucket{job=~"".*thanos-store.*""}[5m]))) > 2 and  sum by (job) (rate(thanos_objstore_bucket_operation_duration_seconds_count{job=~"".*thanos-store.*""}[5m])) > 0)"
+Ufaca1a4945,1,S1_flagged_witnessed,github/rce6d1ea058cbcd8,AAH20/GRC_Claw,2,937,H,,H,,L3,warn,L3,L3,True,False,6,True,True,"histogram_quantile(0.99,
+  sum(rate(traces_spanmetrics_latency_bucket{service_name=""video-marketing""}[5m])) by (le)
+) > 1
+"
+U56eedd7378,1,S1_flagged_witnessed,pilot/r68fe06a0a754e6e,awesome:Databases / Elasticsearch / prometheus-community-elasticsearch-exporter,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,sum(rate(elasticsearch_indices_indexing_index_total[1m]))> 10000
+U36b091e89d,1,S1_flagged_witnessed,github/rbad3bdffc3eee2b,Otus-DevOps-2018-05/VlasovVO_microservices,1,937,H,,H,,L3,warn,L3,L3,True,False,14,True,True,"histogram_quantile(0.95, sum(rate(ui_request_latency_seconds_bucket[5m])) by (le)) > 0.05"
+U1dc71e2bcd,1,S1_flagged_witnessed,github/r6be8919e66955c8,solidDoWant/infra-mk3,1,937,H,,H,,L3,warn,L3,L3,True,True,134,False,False,[text withheld: licence]
+Uea172e09a0,1,S1_flagged_witnessed,github/rd10eb476222de83,munisp/ndsep,1,937,H,,H,,L3,warn,L3,L3,True,True,2,True,True,[text withheld: licence]
+U2ccb2596b0,1,S1_flagged_witnessed,github/r3b142bbb7b8dcfb,luisforni/nexus-settlement,1,937,H,,H,,L3,warn,L3,L3,True,True,6,True,True,"100 * sum(rate(fraud_decisions_total{decision=""BLOCK""}[10m]))
+    / sum(rate(fraud_decisions_total[10m])) > 15
+"
+Ubc923ca185,1,S1_flagged_witnessed,github/r785b3b0ac05c222,YauheniPo/popot-bot-2.0,1,937,H,,H,,L3,warn,L3,L3,True,False,7,False,True,hermes_route:availability:ratio1h < 0.9 and hermes_route:calls:increase1h >= 5
+Ue38a067000,1,S1_flagged_witnessed,github/r200dc6e4bc23746,pr0cf5/move-bytecode-llvm-compiler,1,937,H,,H,,L3,warn,L3,L3,True,True,56,True,True,[text withheld: licence]
+Ue403aec773,1,S1_flagged_witnessed,pilot/rd03c17fb42aae87,awesome:Network and security / CoreDNS / embedded-exporter,2,937,H,,H,,L3,warn,L3,L3,True,True,58,False,False,"sum without (pod, instance, rcode) (rate(coredns_forward_responses_total{rcode=""SERVFAIL""}[5m])) / sum without (pod, instance, rcode) (rate(coredns_forward_responses_total[5m])) > 0.01"
+Ua95af8cbba,1,S1_flagged_witnessed,github/rb835d1fc7b688b4,siddham-jain/guarded-gateway,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,[text withheld: licence]
+U263ce4ac31,1,S1_flagged_witnessed,github/rbe3a405c5dee8ac,bitlhk/employee-agent,1,937,H,,H,,L3,warn,L3,L3,True,False,3,True,True,"histogram_quantile(
+  0.95,
+  sum by (runtime, le) (rate(ea_chat_first_token_duration_seconds_bucket[10m]))
+) > 20
+and sum by (runtime) (rate(ea_chat_first_token_duration_seconds_count[10m])) > 0.01
+"
+U0c132af28b,1,S1_flagged_witnessed,github/r36fea1f49c3ed33,youshaojun/box,1,937,H,,H,,L3,warn,L3,L3,True,True,9,False,True,[text withheld: licence]
+Uf100c98825,1,S1_flagged_witnessed,github/ra3a6e2590f9fe04,youshaojun/box,1,937,H,,H,,L3,warn,L3,L3,True,True,3,False,False,[text withheld: licence]
+U1f133687d2,1,S1_flagged_witnessed,pilot_mixins/r256842a40f8890a,mixins:etcd,1,937,H,,H,,L3,warn,L3,L3,True,True,95,False,False,"max without (endpoint) (
+  sum without (instance) (up{job=~"".*etcd.*""} == bool 0)
+or
+  count without (To) (
+    sum without (instance) (rate(etcd_network_peer_sent_failures_total{job=~"".*etcd.*""}[120s])) > 0.01
+  )
+)
+> 0
+"
+U774f7242f5,1,S1_flagged_witnessed,github/rb9030dab0c9c6a0,AuthPlane/authserver,1,937,H,,H,,L3,warn,L3,L3,True,True,3,False,False,[text withheld: licence]
+U6023b54d43,1,S1_flagged_witnessed,github/r804eaa5fe711629,deepaucksharma/DStudio,1,937,H,,H,,L3,warn,L3,L3,True,False,3,False,True,[text withheld: licence]
+U3da1d32c5f,1,S1_flagged_witnessed,github/r11413396563a270,fmarrabal/openmiura,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,sum(rate(openmiura_errors_total[5m])) > 0.05
+U7a80affa14,1,S1_flagged_witnessed,github/r8d05df5d4fb7fb9,ShadowUser17/k8s-monitoring,1,937,H,,H,,L3,warn,L3,L3,True,True,12,False,False,[text withheld: licence]
+U6df9f87e19,1,S1_flagged_witnessed,github/rc04b5584dec6755,RaonJena99/multi-currency-ledger-service,1,937,H,,H,,L3,warn,L3,L3,True,True,16,False,False,[text withheld: licence]
+U46c5403f81,1,S1_flagged_witnessed,github/r4f130b7180412e2,infracritical/LIA-Assistant,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,[text withheld: licence]
+Ubad250698e,1,S1_flagged_witnessed,github/r2b8220bfb1b75fb,bitlhk/employee-agent,1,937,H,,H,,L3,warn,L3,L3,True,False,8,True,True,"histogram_quantile(
+  0.95,
+  sum by (le) (rate(ea_http_request_duration_seconds_bucket[10m]))
+) > 5
+and sum(rate(ea_http_request_duration_seconds_count[10m])) > 0.05
+"
+U27581f5963,1,S1_flagged_witnessed,github/ra4a3d3f6ada378b,Mathews-Tom/AgentCore,1,937,H,,H,,L3,warn,L3,L3,True,True,8,False,False,[text withheld: licence]
+U6721f8c44b,1,S1_flagged_witnessed,github/r5ad5fdd3ffe34c3,AdneneSouissi/product-recognition-backend,1,937,H,,H,,L3,warn,L3,L3,True,True,2,False,False,"sum(rate(requests_total{status=~""5..""}[5m])) > 0"
+Ue8edf3f3fe,1,S1_flagged_witnessed,github/r467139d3bf91379,Mateusz-Koczorowski/itsm-svcdesk,2,937,H,,H,,L3,warn,L3,L3,True,True,64,False,False,[text withheld: licence]
+U89ca25b59c,1,S1_flagged_witnessed,github/rd070b62329cb038,ianlintner/rust-oauth2-server,1,937,H,,H,,L3,warn,L3,L3,True,True,2,False,False,[text withheld: licence]
+Uedebbf8e4f,1,S1_flagged_witnessed,github/r4f02bd8359efbc4,erikwang2013/game-platform-php,1,937,H,,H,,L3,warn,L3,L3,True,False,9,False,False,[text withheld: licence]
+Ub573922bbf,1,S1_flagged_witnessed,github/r6c89099db3045f8,AuthPlane/authserver,1,937,H,,H,,L3,warn,L3,L3,True,True,36,False,False,[text withheld: licence]
+Uf783fa4dd3,1,S1_flagged_witnessed,github/rd82d74238a128bc,porter-dev/porter-charts,1,937,H,,H,,L3,warn,L3,L3,True,False,26,False,False,[text withheld: licence]
+U0f728a8eab,1,S1_flagged_witnessed,github/r70de40b355275ba,AAH20/recruitment-platform,1,937,H,,H,,L3,warn,L3,L3,True,True,10,False,True,[text withheld: licence]
+Uc9188fc861,1,S1_flagged_witnessed,pilot/r8ef6dd87c338ce6,awesome:Observability / Thanos / thanos-query,2,937,H,,H,,L3,warn,L3,L3,True,False,183,False,False,"(histogram_quantile(0.99, sum by (job, le) (rate(http_request_duration_seconds_bucket{job=~"".*thanos-query.*"", handler=""query_range""}[5m]))) > 90 and sum by (job) (rate(http_request_duration_seconds_count{job=~"".*thanos-query.*"", handler=""query_range""}[5m])) > 0)"
+Ube90f2d45f,1,S1_flagged_witnessed,pilot/r5f3b15320e3dc56,"awesome:Proxies, load balancers and service meshes / HaProxy / embedded-exporter-v2",1,937,H,,H,,L3,warn,L3,L3,True,True,4,True,True,(sum by (proxy) (rate(haproxy_backend_connection_errors_total[1m]))) > 100
+U441b6dffa1,1,S1_flagged_witnessed,pilot/r87d5115f7191f2b,"awesome:Proxies, load balancers and service meshes / Traefik / embedded-exporter-v1",2,937,H,,H,,L3,warn,L3,L3,True,True,5,False,False,"sum(rate(traefik_backend_requests_total{code=~""5.*""}[3m])) by (backend) / sum(rate(traefik_backend_requests_total[3m])) by (backend) * 100 > 5 and sum(rate(traefik_backend_requests_total[3m])) by (backend) > 0"
+Ud4614330d1,1,S1_flagged_witnessed,github/r49056ed9d2198c6,dimagi/commcare-prometheus,1,937,N,vacuous,N,vacuous,L3,warn,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U860a7a9681,1,S1_flagged_witnessed,github/r58b36bac28138b8,MinseongKim-dev/macro-invest-agent-system,1,937,H,,H,,L3,warn,L3,L3,True,True,30,False,False,[text withheld: licence]
+U3626e5f9cc,1,S1_flagged_witnessed,github/rcea4aefbaa014ad,Mathews-Tom/AgentCore,1,937,H,,H,,L3,warn,L3,L3,True,True,3,False,True,[text withheld: licence]
+U451c61241e,1,S1_flagged_witnessed,github/r66e79e21521150e,deba310984/trendforge_ai,1,937,H,,H,,L3,warn,L3,L3,True,True,1,True,True,[text withheld: licence]
+U2384562f61,1,S1_flagged_witnessed,github/r995d6b4e7b709c4,zlovtnik/ssl-proxy,1,937,H,,N,,L3,warn,L2-only,L2-only,False,True,10,True,True,[text withheld: licence]
+U6b87ecf03c,1,S1_flagged_witnessed,pilot_mixins/r86dc7128687140a,mixins:kubernetes-autoscaling,1,937,H,,H,,L3,warn,L3,L3,True,True,17,True,True,"(
+  avg (
+    cluster_autoscaler_node_group_target_count{
+      job=""cluster-autoscaler""
+    }
+  ) by (cluster, namespace, job, node_group) /
+  max (
+    cluster_autoscaler_node_group_max_count{
+      job=""cluster-autoscaler""
+    }
+  ) by (cluster, namespace, job, node_group)
+  * 100
+) >= 95
+"
+U2bb6fa988f,1,S1_flagged_witnessed,github/r08491d0a688f4e2,RaonJena99/multi-currency-ledger-service,1,937,H,,H,,L3,warn,L3,L3,True,True,1,False,False,[text withheld: licence]
+Uaa70be3278,1,S1_flagged_witnessed,github/ra18c7d2c91d19cb,aporkolab/Truholdem,1,937,H,,H,,L3,warn,L3,L3,True,True,0,True,True,[text withheld: licence]
+Uc2240f3bca,1,S1_flagged_witnessed,pilot/rde76ef35824051f,kube-prometheus:prometheus-operator-mixin,1,937,H,,H,,L3,warn,L3,L3,True,True,8,False,False,"(sum by (cluster,controller,namespace) (rate(prometheus_operator_status_update_errors_total{job=""prometheus-operator"",namespace=""monitoring""}[5m]))) / (sum by (cluster,controller,namespace) (rate(prometheus_operator_status_update_operations_total{job=""prometheus-operator"",namespace=""monitoring""}[5m]"
+U6a09615fd1,1,S1_flagged_witnessed,github/rd664bbedf2fb789,tonminhce/petproject,1,937,H,,H,,L3,warn,L3,L3,True,True,0,True,True,[text withheld: licence]
+U8c2fbac2a8,1,S1_flagged_witnessed,github/rbe02f4424138be2,tinamk/SpecLens-Public,1,937,H,,H,,L3,warn,L3,L3,True,True,15,False,False,[text withheld: licence]
+Uadc008f105,1,S1_flagged_witnessed,github/r07e55ea696b4dfd,ShadowUser17/k8s-monitoring,1,937,H,,H,,L3,warn,L3,L3,True,True,7,True,True,[text withheld: licence]
+U5295a20bd3,1,S1_flagged_witnessed,github/r6262531b2a70ce8,AndriyKostenko/React-FastAPI_E-Commerce_App,1,937,H,,H,,L3,warn,L3,L3,True,True,7,False,False,[text withheld: licence]
+Ue6f8298c7a,1,S1_flagged_witnessed,github/r23085367d41dcc3,o9nn/agi-os,2,937,H,,N,,L3,warn,L2-only,L2-only,False,False,247,True,True,[text withheld: licence]
+U7d26e5bf60,1,S1_flagged_witnessed,github/ra0d5fc1dee3847c,dimagi/commcare-prometheus,11,937,H,,N,,L3,warn,L2-only,L2-only,False,False,512,True,True,[text withheld: licence]
+U7c63a749b3,1,S1_flagged_witnessed,github/r20a78f313d31383,batush888/EXPO_GEO_AI,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,[text withheld: licence]
+Ua05cf9247a,1,S1_flagged_witnessed,github/r2139ee81edd05b1,heyitsblackbird/Document-rag-knowledge-base,1,937,H,,H,,L3,warn,L3,L3,True,True,1,True,True,[text withheld: licence]
+U2398d1e327,1,S1_flagged_witnessed,github/r679edf58f781224,zlovtnik/ssl-proxy,1,937,H,,N,,L3,warn,L2-only,L2-only,False,True,18,False,False,[text withheld: licence]
+U639320e88b,1,S1_flagged_witnessed,github/r2a2ea3723047892,ArunKumar-rmkec/IOB_Prefinals,1,937,H,,H,,L3,warn,L3,L3,True,True,1,True,True,[text withheld: licence]
+Ub3022fb52a,1,S1_flagged_witnessed,github/r41c2c3714891f3a,BCBP-SOLUTIONS-FZC-LLC/iam-token-service,1,937,H,,H,,L3,warn,L3,L3,True,False,14,False,False,[text withheld: licence]
+U65f1a2183d,1,S1_flagged_witnessed,github/reeaa83635871387,Hkayy47/MLGate,1,937,H,,H,,L3,warn,L3,L3,True,False,3,True,True,[text withheld: licence]
+Ud959e8f995,1,S1_flagged_witnessed,github/r3e75d18f5202933,NeomSense/Omniphi,2,937,N,,N,,L3,warn,L3,L3,True,True,,False,False,"(count by (region) (up{job=""validator-nodes""} == 0) / count by (region) (up{job=""validator-nodes""})) * 100 > 10"
+U22a19a77ce,1,S1_flagged_witnessed,github/rb1b4649082c49b1,perses/community-mixins,1,937,H,,H,,L3,warn,L3,L3,True,False,5,False,False,"  max_over_time(alertmanager_cluster_members{job=""alertmanager""}[5m])
+< on (job) group_left ()
+  count by (job) (max_over_time(alertmanager_cluster_members{job=""alertmanager""}[5m]))"
+U1e70d06d98,1,S1_flagged_witnessed,github/r535860b5b3a7a26,kdh949/deskseed,1,937,H,,H,,L3,warn,L3,L3,True,True,1,True,True,"sum(rate(http_server_requests_seconds_count{environment=""personal-staging"",status=~""5..""}[2m]))
+/
+clamp_min(sum(rate(http_server_requests_seconds_count{environment=""personal-staging""}[2m])), 0.001)
+> 0.01
+"
+U4c6393a7fc,1,S1_flagged_witnessed,github/rf85028a98961627,cukw/DiplomWork,1,937,H,,H,,L3,warn,L3,L3,True,False,25,False,False,[text withheld: licence]
+U38f9f334b2,1,S1_flagged_witnessed,github/rdb37556ad055456,ElliotLuque/event-driven-fraud-detection,1,937,H,,H,,L3,warn,L3,L3,True,True,2,False,False,[text withheld: licence]
+Udfd5c69a06,1,S1_flagged_witnessed,pilot/rec45c497c3dcd1a,awesome:Databases / PostgreSQL / postgres-exporter,1,937,H,,H,,L3,warn,L3,L3,True,True,15,False,False,"avg by (datname) (pg_stat_activity_max_tx_duration{datname!~""template.*|postgres""}) > 2 * 60"
+U078e993ef0,1,S1_flagged_witnessed,github/r9dce10ab663f3ad,sahumohnish07-beep/TRACEX,1,937,H,,H,,L3,warn,L3,L3,True,True,4,False,False,[text withheld: licence]
+U052834dc9f,1,S1_flagged_witnessed,pilot/rdd1ea40b75cd14f,awesome:Databases / PostgreSQL / postgres-exporter,1,937,H,,H,,L3,warn,L3,L3,False,False,3,False,False,pg_bloat_table_bloat_pct > 80 and on (relname) (pg_bloat_table_real_size > 200000000)
+U13084faf81,1,S1_flagged_witnessed,github/r02221f9e5e5e929,KayronCalloway/uatp,1,937,H,,H,,L3,warn,L3,L3,True,False,18,True,True,"histogram_quantile(0.95,
+  sum(rate(uatp_database_query_duration_seconds_bucket[5m])) by (le)
+) > 0.5
+"
+U9e10389855,1,S1_flagged_witnessed,github/rfbebbacd4c4decf,tinamk/SpecLens-Public,1,937,H,,H,,L3,warn,L3,L3,True,True,5,False,False,[text withheld: licence]
+Ud104e711a1,1,S1_flagged_witnessed,github/r060e17d3a672268,bintangjtobing/tht-iykra,1,937,H,,H,,L3,warn,L3,L3,True,False,2,False,True,[text withheld: licence]
+Ue2cc7e5938,1,S1_flagged_witnessed,github/rddaec0ff9d6966c,dankli/OspreyLoyalty,1,937,H,,H,,L3,warn,L3,L3,True,True,10,True,True,"sum(rate(http_request_duration_seconds_count{job=""gateway"",status=~""5..""}[5m]))
+  /
+sum(rate(http_request_duration_seconds_count{job=""gateway""}[5m]))
+  > 0.05
+"
+U44d5f2c586,1,S1_flagged_witnessed,pilot/rc93b13ba92b4178,awesome:Databases / Redis / oliver006-redis-exporter,1,937,H,,H,,L3,warn,L3,L3,True,True,19,False,True,"count without (instance, job) (redis_connected_slaves) - sum without (instance, job) (redis_connected_slaves) - 1 > 0"
+U21e6996eea,1,S1_flagged_witnessed,github/r4e462a4a1be19a5,choisungwook/portfolio,2,937,H,,H,,L3,warn,L3,L3,True,True,3,False,False,"100 * (
+  (
+    max(container_memory_working_set_bytes{container_label_com_docker_compose_service=""tmpfs-lab""})
+    or
+    max(container_memory_working_set_bytes{name=~"".*tmpfs-lab.*""})
+  ) / (
+    max(container_spec_memory_limit_bytes{container_label_com_docker_compose_service=""tmpfs-lab""})
+    or
+"
+Ubfbf9aa660,1,S1_flagged_witnessed,github/r4c9d03893ce792b,vietstacker/Viettel-Digital-Talent-Program-2022,2,937,H,,N,vacuous,L3,warn,L2-only,L2-only,False,False,1290,True,True,"100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=""idle""}[2m])) * 100) >= 80 and 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=""idle""}[2m])) * 100) < 90"
+Udb63f57ea2,1,S1_flagged_witnessed,github/r792c5acfbb54117,perses/community-mixins,1,937,H,,H,,L3,warn,L3,L3,True,True,154,True,True,"  min by (job, integration) (
+      rate(alertmanager_notifications_failed_total{integration=~"".*"",job=""alertmanager""}[15m])
+    / ignoring (reason) group_left ()
+      rate(alertmanager_notifications_total{integration=~"".*"",job=""alertmanager""}[15m]) > 0
+  )
+>
+  0.01"
+U8953185e94,1,S1_flagged_witnessed,github/r37297d34fcc8006,Invariants0/Vybe,1,937,H,,H,,L3,warn,L3,L3,True,True,24,False,False,"max(rate(container_cpu_usage_seconds_total{id=~""/docker/.+"",cpu=""total""}[1m]) * 100) > 80"
+U42227a7b61,1,S1_flagged_witnessed,pilot_mixins/r4f31150e8533309,mixins:istio,1,937,H,,N,,L3,warn,L2-only,L2-only,False,True,65,False,False,"sum by (job, cluster, pod) (increase(galley_validation_failed{pod=~""istiod.*"", }[5m])) > 0
+"
+Ub36f5eebc3,1,S1_flagged_witnessed,github/rb1dc271b8dea9ba,kirillank/Diplom_DOS25,1,937,H,,N,,L3,warn,L2-only,L2-only,False,False,899,True,True,[text withheld: licence]
+U15bf74f19a,1,S1_flagged_witnessed,github/r25116c2f20ddc4d,AuthPlane/authserver,1,937,H,,H,,L3,warn,L3,L3,True,True,2,True,True,[text withheld: licence]
+U1238aa75d7,1,S1_flagged_witnessed,github/r16bffe5dc5e300a,byronwade/local.thorbis.com,1,937,H,,H,,L3,warn,L3,L3,True,True,0,False,False,[text withheld: licence]
+U96ef919806,1,S2_flagged_unconfirmed,github/rac9bee40955ebdd,mecauchy/ft_transcendence,2,226,H,,H,,L3,warn,L3,L3,True,True,0,True,True,[text withheld: licence]
+U009b27db0d,1,S2_flagged_unconfirmed,pilot_mixins/read8fc60c08e9d9,mixins:apache-hadoop,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,2,True,True,"min without(job, name) (100 * hadoop_namenode_capacityremaining / clamp_min(hadoop_namenode_capacitytotal, 1)) < 20
+"
+Ua4c3295f29,1,S2_flagged_unconfirmed,pilot/r66debc28f657c18,awesome:Network and security / sip-exporter / aibudaevv-sip-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,26,True,True,"sum by (instance, carrier, direction) (rate(sip_exporter_rtp_packets_lost_total[5m])) / (sum by (instance, carrier, direction) (rate(sip_exporter_rtp_packets_total[5m])) + sum by (instance, carrier, direction) (rate(sip_exporter_rtp_packets_lost_total[5m]))) > 0.05 and on (instance, carrier, directi"
+U1c3f08e7de,1,S2_flagged_unconfirmed,github/r691ede567b327b4,Kavishka231/NextHire,1,226,H,,H,,L3,warn,L3,L3,True,True,13,False,False,[text withheld: licence]
+U117442e468,1,S2_flagged_unconfirmed,pilot/rcdb1bb649ad289c,awesome:Databases / OpenSearch / opensearch-project-opensearch-prometheus-exporter,2,226,H,,N,,L3,warn,L2-only,L2-only,False,False,26,True,True,"sum by (cluster, instance, node) (round((1 - (opensearch_fs_path_available_bytes / opensearch_fs_path_total_bytes)) * 100, 0.001)) > 85"
+U9da0e4cc96,1,S2_flagged_unconfirmed,pilot/r1fc594fb734d40a,awesome:Network and security / Keycloak / aerogear-keycloak-metrics-spi,1,226,H,,H,,L3,warn,L3,L3,True,True,945,True,True,sum by (realm) (rate(keycloak_logins_total[15m])) == 0 and (sum by (realm) (rate(keycloak_logins_total[15m])) + sum by (realm) (rate(keycloak_failed_login_attempts_total[15m]))) > 0
+U473523048e,1,S2_flagged_unconfirmed,pilot/r08d95ae8109e556,awesome:Runtimes / JVM / jvm-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,1,True,True,sum by (instance)(rate(jvm_gc_collection_seconds_sum[5m])) > 0.05
+U3c3bcd118d,1,S2_flagged_unconfirmed,github/r3fb1c0ff378c4f0,vhfba/beacon,1,226,N,,N,,L3,warn,L3,L2-only,False,False,,False,False,[text withheld: licence]
+U3177367bb1,1,S2_flagged_unconfirmed,github/rcad43fd1ed05013,MarketP25/Pulsco,1,226,H,,H,,L3,warn,L3,L3,False,False,25,False,True,[text withheld: licence]
+U7cfaa8ad01,1,S2_flagged_unconfirmed,github/rfe1ba9846120c9d,LABORA-INF-UFG/paper-GGAMECK-2023,1,226,N,vacuous,N,vacuous,L3,warn,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U34f4209626,1,S2_flagged_unconfirmed,github/r5508587c556637b,tym83/kyvernetria,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,False,,False,False,"histogram_quantile(0.99, sum by (le) (rate(apiserver_request_duration_seconds_bucket{verb!~""WATCH|CONNECT""}[5m])))
+  > 2 * histogram_quantile(0.99, sum by (le) (rate(apiserver_request_duration_seconds_bucket{verb!~""WATCH|CONNECT""}[5m] offset 1d)))
+"
+U0d6b4a54ef,1,S2_flagged_unconfirmed,pilot_mixins/r2706aa382aad857,mixins:apache-http,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,17,True,True,"(sum by (instance) (apache_workers{state=""busy""}) / sum by (instance) (apache_scoreboard) ) * 100 > 80
+"
+U21b32658ba,1,S2_flagged_unconfirmed,github/rb844a6b8bb5b668,jobelGolde12/suitora,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,False,,False,False,[text withheld: licence]
+U5e4d7b6c5d,1,S2_flagged_unconfirmed,pilot/r127e86eef05cab4,awesome:Data engineering / Hadoop / jmx_exporter,2,226,H,,N,,L3,warn,L2-only,L2-only,False,False,34,True,True,"max without(job,name)(100*hadoop_resourcemanager_allocatedvcores/clamp_min(hadoop_resourcemanager_availablevcores+hadoop_resourcemanager_allocatedvcores,1)) > 80"
+Uaff085fc09,1,S2_flagged_unconfirmed,github/r2f107d17c58445c,byronwade/local.thorbis.com,2,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,True,,False,False,[text withheld: licence]
+Ue1d79524e3,1,S2_flagged_unconfirmed,github/r14152f5b535bcd4,StudSec/Arcadia,4,226,H,,H,,L3,warn,L3,L3,True,True,178,False,False,"100 - (avg(irate(node_cpu_seconds_total{mode=""idle""}[1m]) * ON(instance) GROUP_LEFT(node_name) node_meta * 100) BY (node_name)) > 95"
+U248bb76cf5,1,S2_flagged_unconfirmed,pilot/r8f43f677e7427a2,awesome:Runtimes / PHP-FPM / bakins-fpm-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,47,True,True,"(sum(phpfpm_processes_total{state=""active""}) by (instance) * 100) / sum(phpfpm_processes_total) by (instance) > 80"
+U4a3c5ead54,1,S2_flagged_unconfirmed,pilot/r91a271968d1bea0,awesome:Observability / Grafana Mimir / embedded-exporter,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,True,,False,False,sum by (job) (cortex_runtime_config_last_reload_successful == 0) > 0
+Uf0393a3e7e,1,S2_flagged_unconfirmed,pilot/rf1d55b5538dbd9b,awesome:CI/CD / GitLab CI / gitlab-built-in-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,61,True,True,sum by (instance) (gitlab_ruby_threads_running_threads) > on(instance) gitlab_ruby_threads_max_expected_threads * 1.5
+U1c057dd761,1,S2_flagged_unconfirmed,pilot/rf1160ce33dfe681,awesome:Basic resource monitoring / S.M.A.R.T Device Monitoring / smartctl-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,182,True,True,"max_over_time(smartctl_device_temperature{temperature_type=""current""} [10m]) >= on(device, instance) (smartctl_device_temperature{temperature_type=""drive_trip""} * .80)"
+U8b52c78171,1,S2_flagged_unconfirmed,pilot_mixins/r1c50fc2070b23a6,mixins:aerospike,1,226,N,vacuous,N,vacuous,L3,warn,L2-only,L2-only,False,False,,False,False,"sum by(instance, aerospike_cluster, ns) (rate(aerospike_namespace_client_udf_error[5m])) / (clamp_min(sum by(instance, aerospike_cluster, ns) (rate(aerospike_namespace_client_udf_error[5m])) + sum by(instance, aerospike_cluster, ns) (rate(aerospike_namespace_client_udf_complete[5m])), 1)) > 25
+"
+Uf9638c871b,1,S2_flagged_unconfirmed,github/r0b194d75e5bf394,serwin35/devops-diploma-2026,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,12,True,True,[text withheld: licence]
+Uac34cd9e87,1,S2_flagged_unconfirmed,github/r605c61e4859d94b,timeseven/ob-template,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,True,,False,False,[text withheld: licence]
+Udb43b07f5a,1,S2_flagged_unconfirmed,github/r0a3a741ff71482d,Hkayy47/MLGate,1,226,H,,H,,L3,warn,L3,L3,True,True,8,True,True,[text withheld: licence]
+U12eea2e2b2,1,S2_flagged_unconfirmed,pilot/r6c6ed87a39b3e0b,awesome:Message brokers / Kafka / linkedin-kafka-exporter,1,226,H,,H,,L3,warn,L3,L3,False,False,19,False,False,"kafka_burrow_topic_partition_offset - on(partition, cluster, topic) group_right() kafka_burrow_partition_current_offset >= (kafka_burrow_topic_partition_offset offset 15m - on(partition, cluster, topic) group_right() kafka_burrow_partition_current_offset offset 15m) AND kafka_burrow_topic_partition_"
+Uac74251cd6,1,S2_flagged_unconfirmed,pilot/r70dfea6e79d9c3e,awesome:Cloud providers / AWS CloudWatch / prometheus-cloudwatch-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,32,True,True,"sum by (instance, namespace) (rate(cloudwatch_requests_total[5m])) * 60 > 100"
+U7eb5e05281,1,S2_flagged_unconfirmed,github/r9b141855b8c0880,RaonJena99/multi-currency-ledger-service,1,226,H,,H,,L3,warn,L3,L3,True,True,25,False,False,[text withheld: licence]
+U20f9be38dd,1,S2_flagged_unconfirmed,pilot/r050595333fb0f9a,"awesome:Proxies, load balancers and service meshes / Caddy / embedded-exporter",2,226,H,,N,,L3,warn,L2-only,L2-only,False,False,27,True,True,"sum(rate(caddy_http_request_duration_seconds_count{code=~""5..""}[3m])) by (instance) / sum(rate(caddy_http_request_duration_seconds_count[3m])) by (instance) * 100 > 5 and sum(rate(caddy_http_request_duration_seconds_count[3m])) by (instance) > 0"
+U2399491798,1,S2_flagged_unconfirmed,github/r03b681d6df11e48,aitra-ai/aitra-meter,1,226,N,,N,,L3,warn,L3,L2-only,False,False,,False,False,[text withheld: licence]
+U1c08c2898e,1,S2_flagged_unconfirmed,github/rc859b0dd09ae636,byronwade/local.thorbis.com,1,226,H,,H,,L3,warn,L3,L3,True,False,8,True,True,[text withheld: licence]
+Ub3143aba95,1,S2_flagged_unconfirmed,github/r8383c5308bb4d60,Aiya594/aitu-sre-asik4-5,1,226,H,,H,,L3,warn,L3,L3,True,True,18,False,False,[text withheld: licence]
+Ua5b2962776,1,S2_flagged_unconfirmed,github/rf95d4642a974759,haswanth-gangaraju/kubernetes-slo-reliability-toolkit,1,226,H,,H,,L3,warn,L3,L3,True,True,16,True,True,[text withheld: licence]
+Uc1ba35f712,1,S2_flagged_unconfirmed,pilot/rbc37e948af7b30f,awesome:Databases / Cassandra / instaclustr-cassandra-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,15,True,True,"sum by (cassandra_cluster,instance) (rate(cassandra_client_request_timeouts_total[5m])) > 5"
+Ub80c179ea7,1,S2_flagged_unconfirmed,github/r0d849432694843a,Abdulrahman-web-cyber/Arvdoul,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,False,,False,False,[text withheld: licence]
+U1ce17f0068,1,S2_flagged_unconfirmed,github/r1f9bb699747f3c4,openshift/cluster-network-operator,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,1,True,True,"count(ovn_northd_status != 1) BY (instance, name, namespace) > 0"
+Ubeb96a1649,1,S2_flagged_unconfirmed,pilot/r71e28cec0ef9fb6,awesome:Network and security / Hashicorp Vault / embedded-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,5,True,True,min(vault_autopilot_healthy) by (instance) == 0
+Uda90824aed,1,S2_flagged_unconfirmed,github/r2ca1b7c95e6dc0c,msr-central/cordillera,1,226,N,vacuous,N,vacuous,L3,warn,L2-only,L2-only,False,True,,False,False,[text withheld: licence]
+U3617541fd3,1,S2_flagged_unconfirmed,github/r884554395c8f025,bdossantos/prometheus-alert-rules,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,8,True,True,[text withheld: licence]
+U4d1203100e,1,S2_flagged_unconfirmed,pilot/r9358b92561b594b,awesome:Observability / Loki / embedded-exporter,1,226,N,,N,,L3,warn,L3,L3,True,True,,False,False,"min(time() - (loki_boltdb_shipper_compact_tables_operation_last_successful_run_timestamp_seconds > 0)) by (cluster, namespace) > 10800 or max(max_over_time(loki_boltdb_shipper_compact_tables_operation_last_successful_run_timestamp_seconds[3h])) by (cluster, namespace) == 0"
+U2453fe467c,1,S2_flagged_unconfirmed,github/rb59a8836020ace1,IanEff/ceph-lab,2,226,OOM,multiple_recording_definitions,OOM,multiple_recording_definitions,L3,warn,L3,L3,True,False,,False,False,[text withheld: licence]
+U0991264564,1,S2_flagged_unconfirmed,github/rf9e2fb0da5c2f7f,luisforni/nexus-settlement,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,False,,False,False,"rate(settlements_processed_total[10m]) == 0
+  and sum(kafka_consumer_group_lag{consumergroup=""nexus-settlement-processor"",topic=""nexus.settlements""}) > 0
+"
+U7c658dceb2,1,S2_flagged_unconfirmed,pilot_mixins/rd06acb3b262b25a,mixins:f5-bigip,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,True,,False,False,"max without(instance, job) (100 * rate(bigip_pool_tot_requests{}[10m]) / clamp_min(rate(bigip_pool_tot_requests{}[50m] offset 10m), 1)) > 150
+"
+U132046309e,1,S2_flagged_unconfirmed,github/rd82cc8a9671166d,YauheniPo/popot-bot-2.0,1,226,H,,H,,L3,warn,L3,L3,True,False,6,True,True,"(time() - hermes_api_last_success_timestamp_seconds) > 21600 and on (provider, model) sum by (provider, model) (increase(hermes_api_calls_total[6h])) > 0"
+U9384b61946,1,S2_flagged_unconfirmed,github/rae3176f3f2c2642,teamapps-org/ansible-collection-teamapps-general,1,226,H,,N,,L3,warn,L2-only,L2-only,True,False,45,False,False,"predict_linear(
+  netdata_disk_inodes_inodes_average{dimension=""avail"", filesystem!=""zfs"", family!~""/boot/efi|/dev/shm|/run|/dev|/run/.*|/var/lib/lxd.*"", filesystem!=""btrfs""}
+  [36h], 3600 * 72
+  )
+< 20000
+# filter out small partitions
+AND on(host,family) (
+  sum by(host,family) (netdata_disk_space_"
+Ue8c64fccae,1,S2_flagged_unconfirmed,github/r3e7282e429ec765,ewolters/synara_qms,1,226,H,,H,,L3,warn,L3,L3,True,True,129,False,False,[text withheld: licence]
+U6386f50d71,1,S2_flagged_unconfirmed,github/r6ad49fee1911c64,naveenankasadaddi/Projects,1,226,N,vacuous,N,vacuous,L3,warn,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U714f57f811,1,S2_flagged_unconfirmed,pilot_mixins/ra3492f45b01b82c,mixins:alertmanager,1,226,OOM,no_buildable_world,OOM,no_buildable_world,L3,warn,L3,L3,True,True,,False,False,"min by (job, integration) (
+  rate(alertmanager_notifications_failed_total{job=""alertmanager"", integration!~`.*`}[15m])
+/
+  ignoring (reason) group_left rate(alertmanager_notifications_total{job=""alertmanager"", integration!~`.*`}[15m]) > 0
+)
+> 0.01
+"
+U6a8e55bc1b,1,S2_flagged_unconfirmed,pilot/r4c5171f5bcba2fc,awesome:Databases / OpenSearch / opensearch-project-opensearch-prometheus-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,16,True,True,"sum by (cluster, instance, node) (opensearch_process_cpu_percent) > 90"
+U8353ef25c3,1,S2_flagged_unconfirmed,github/rfc543c2275bf1f3,ceph/ceph-mixins,2,226,H,,H,,L3,warn,L3,L3,False,False,80,False,False,[text withheld: licence]
+Ubd8f0e49c8,1,S2_flagged_unconfirmed,github/r8e2cb8c949fd48e,fminna/LLM-Helm-Fix,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,True,,False,False,"sum by (datname) (pg_stat_activity_count{datname!~""template.*|postgres""}) > pg_settings_max_connections * 0.9"
+U84018bbd55,1,S2_flagged_unconfirmed,github/rdcd0b819664beae,anaselhajjaji/learn-scylladb,1,226,H,,H,,L3,warn,L3,L3,True,False,3,False,False,[text withheld: licence]
+U587fddc9d7,1,S2_flagged_unconfirmed,github/r8b6db1481664168,infracritical/LIA-Assistant,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,False,,False,False,[text withheld: licence]
+U76dbab6024,1,S2_flagged_unconfirmed,github/r4785f4d302f834d,neacisu/cerniq_app_v0.0.1,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,False,,False,False,[text withheld: licence]
+U86a1ae1395,1,S2_flagged_unconfirmed,github/r1284a6c9a831ace,shagil786/support_engineer,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,32,True,True,[text withheld: licence]
+Uc930e16cea,1,S2_flagged_unconfirmed,pilot_mixins/ra4bbc50ecf0fd23,mixins:harbor,1,226,N,,N,,L3,warn,L3,L3,False,False,,False,False,"harbor_project_quota_usage_byte > harbor_project_quota_byte and on(harbor_project_quota_usage_byte) harbor_project_quota_byte != -1
+"
+Ubc0dc1519b,1,S2_flagged_unconfirmed,github/r50dd455d914d08a,deepaucksharma/DStudio,1,226,H,,H,,L3,warn,L3,L3,True,False,34,False,False,[text withheld: licence]
+Ub0167f8a77,1,S2_flagged_unconfirmed,pilot_mixins/rf43474e457ad78b,mixins:postgres-exporter,1,226,N,vacuous,N,vacuous,L3,warn,L3,L3,True,True,,False,False,"group without(pod, instance)(
+  timestamp(
+    pg_stat_user_tables_n_dead_tup{} >
+      pg_stat_user_tables_n_live_tup{}
+        * on(job, instance, server) group_left pg_settings_autovacuum_vacuum_scale_factor{}
+        + on(job, instance, server) group_left pg_settings_autovacuum_vacuum_threshold{"
+U3f9f86b8a6,1,S2_flagged_unconfirmed,pilot/r6a34ae02295c0ae,awesome:Network and security / sip-exporter / aibudaevv-sip-exporter,1,226,H,,N,,L3,warn,L2-only,L2-only,False,False,3,True,True,"sum by (instance, iface) (rate(sip_exporter_socket_packets_dropped_total[5m])) / sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0.01 and on (instance, iface) sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0"
+Ued16dddb76,1,S2_flagged_unconfirmed,github/rb3c63d48c43c7bf,Solutions-of-Security/Agat,1,226,N,,N,,L3,warn,L3,L3,False,False,,False,False,"(agat_decision_backend_ready{job=""agat-decision""} == 0) and on(job, instance) (up{job=""agat-decision""} == 1)"
+Ufc2535f825,1,S2_flagged_unconfirmed,pilot/r7b01d517583e523,awesome:Data engineering / Hadoop / jmx_exporter,2,226,H,,N,,L3,warn,L2-only,L2-only,False,False,3,True,True,"max without(job,name)(hadoop_namenode_volumefailurestotal) > 0"
+U3bfc05de97,1,S3_conditional,pilot/r191c2baa21a47ff,awesome:Observability / Promtail / embedded-exporter,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"100 * sum(rate(promtail_request_duration_seconds_count{status_code=~""5..|failed""}[1m])) by (namespace, job, route, instance) / sum(rate(promtail_request_duration_seconds_count[1m])) by (namespace, job, route, instance) > 10 and sum(rate(promtail_request_duration_seconds_count[1m])) by (namespace, jo"
+Ua353598e1e,1,S3_conditional,pilot_mixins/rda6e270c3d01433,mixins:kafka,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"(sum by (job,kafka_cluster,instance) (kafka_controller_controllerstats_uncleanleaderelectionspersec{job=""integrations/kafka""})) != 0"
+Ue9c7507fec,1,S3_conditional,pilot_mixins/rf3a16ab695630ca,mixins:apache-tomcat,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"sum by (job,cluster,instance) (jvm_process_cpu_load{}) > 80
+"
+Uc44deb86d8,1,S3_conditional,github/rceeee2dd520e320,naveenankasadaddi/Projects,1,145,N,vacuous,N,vacuous,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U1b029541c8,1,S3_conditional,pilot_mixins/rf6b32b7f6e63d9c,mixins:postgres-exporter,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"(pg_replication_lag{} > 3600) and on (job, instance, server) (pg_replication_is_replica{} == 1)
+"
+U2e7af80018,1,S3_conditional,pilot_mixins/rde5606e567b7955,mixins:apache-couchdb,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"sum by(job, instance) (increase(couchdb_couch_replicator_connection_worker_crashes_total{}[5m])) > 0
+"
+U13f2ef8558,1,S3_conditional,github/r219c998b058b220,OtowoOrg/Stellar-K8s,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,stellar:snapshot_integrity:failure_rate_24h > 20
+U4e2374e3fd,1,S3_conditional,pilot/r5b9e3a5b1058018,awesome:Observability / Jaeger / embedded-exporter-legacy,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"100 * sum(rate(jaeger_cassandra_errors_total[1m])) by (instance, job, namespace) / sum(rate(jaeger_cassandra_attempts_total[1m])) by (instance, job, namespace) > 1 and sum(rate(jaeger_cassandra_attempts_total[1m])) by (instance, job, namespace) > 0"
+U6183f05825,1,S3_conditional,github/r15d079706d4247b,naveenankasadaddi/Projects,1,145,N,vacuous,N,vacuous,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ue829708414,1,S3_conditional,pilot/r0345e4b9bdd427d,awesome:Observability / Jaeger / embedded-exporter,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"histogram_quantile(0.99, sum(rate(jaeger_storage_latency_seconds_bucket[5m])) by (le, instance, job, namespace, operation)) > 1"
+U211bff708e,1,S3_conditional,github/rba3e9ced0b4e758,mathianasj/idp-operator,2,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U1e93eda3bc,1,S3_conditional,pilot_mixins/r3592c42c881452c,mixins:kafka,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"sum by (job,kafka_cluster,instance) (kafka_cluster_partition_underreplicated{job=""integrations/kafka""}) > 0
+"
+Udbdecca84c,1,S3_conditional,pilot_mixins/r925d6257b6b36a4,mixins:kafka,1,145,N,vacuous,N,vacuous,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"avg by(job,kafka_cluster,instance) (rate(kafka_server_sessionexpirelistener_zookeepersyncconnectspersec{quantile=""0.95"",job=""integrations/kafka""}[5m])) < 0"
+U2ea95bd290,1,S3_conditional,pilot/r53b3020e4010f0a,awesome:Observability / Jaeger / embedded-exporter-legacy,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"100 * sum(rate(jaeger_cassandra_read_errors_total[1m])) by (instance, job, namespace) / sum(rate(jaeger_cassandra_read_attempts_total[1m])) by (instance, job, namespace) > 1 and sum(rate(jaeger_cassandra_read_attempts_total[1m])) by (instance, job, namespace) > 0"
+Ueb81ec8876,1,S3_conditional,pilot_mixins/r9756394ea20a80c,mixins:wildfly,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"sum by (deployment, instance, job) (increase(wildfly_undertow_rejected_sessions_total{}[5m])) > 20
+"
+U245d6039da,1,S3_conditional,github/r83f8d295a6c7c7e,Im-oldxu/kubernetes-prometheus,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ud9aed66289,1,S3_conditional,pilot/r7bc8a40cddbd1cd,awesome:Observability / Jaeger / embedded-exporter-legacy,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"100 * sum(rate(jaeger_agent_http_server_errors_total[1m])) by (instance, job, namespace) / sum(rate(jaeger_agent_http_server_total[1m])) by (instance, job, namespace) > 1 and sum(rate(jaeger_agent_http_server_total[1m])) by (instance, job, namespace) > 0"
+U46c1610cf8,1,S3_conditional,pilot/rb5be27e35b2654f,awesome:Observability / Thanos / thanos-ruler,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"(sum by (job, instance) (rate(prometheus_rule_evaluation_failures_total{job=~"".*thanos-rule.*""}[5m])) / sum by (job, instance) (rate(prometheus_rule_evaluations_total{job=~"".*thanos-rule.*""}[5m])) * 100 > 5) and sum by (job, instance) (rate(prometheus_rule_evaluations_total{job=~"".*thanos-rule.*""}[5"
+Uc693068b31,1,S3_conditional,pilot_mixins/r4155cab15579909,mixins:kafka,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"sum by (job,kafka_cluster,instance) (sum by (job,kafka_cluster,instance) (kafka_server_replicamanager_isrshrinkspersec{job=""integrations/kafka""})) != 0
+"
+U128e15fabf,1,S3_conditional,pilot/r1158f4447380519,awesome:Observability / Thanos / thanos-ruler,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"(sum by (job, instance) (rate(thanos_rule_alertmanagers_dns_failures_total[5m])) / sum by (job, instance) (rate(thanos_rule_alertmanagers_dns_lookups_total[5m])) * 100 > 1) and sum by (job, instance) (rate(thanos_rule_alertmanagers_dns_lookups_total[5m])) > 0"
+Uc4ccaaa670,1,S3_conditional,pilot_mixins/rfddbde095ba0bae,mixins:jaeger,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"100 * sum(rate(jaeger_agent_http_server_errors_total[1m])) by (instance, job, namespace) / sum(rate(jaeger_agent_http_server_total[1m])) by (instance, job, namespace)> 1"
+U01d810a520,1,S3_conditional,github/r02905167872f800,pando85/homelab,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Udc2bf39d40,1,S3_conditional,github/rd2e44a8d1834487,youshaojun/box,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U667175fdbd,1,S3_conditional,pilot/r976e3cc2b025a16,awesome:Observability / Thanos / thanos-ruler,1,145,N,,N,,L2-only,conditional,L2-only,L2-only,False,False,,False,False,"(sum by (job, instance) (rate(grpc_server_handled_total{grpc_code=~""Unknown|ResourceExhausted|Internal|Unavailable|DataLoss|DeadlineExceeded"", job=~"".*thanos-rule.*""}[5m]))/  sum by (job, instance) (rate(grpc_server_started_total{job=~"".*thanos-rule.*""}[5m])) * 100 > 5) and sum by (job, instance) (r"
+Uf9173867bd,1,S3_conditional,github/r03742518d930bd3,naveenankasadaddi/Projects,1,145,N,vacuous,N,vacuous,L2-only,conditional,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U4156e34884,1,S4_not_flagged,github/r176f31aaebabb99,Hona-Tahlil/Backend,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ud655376a3a,1,S4_not_flagged,pilot/rae48133157831ce,awesome:Observability / OpenTelemetry Collector / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(otelcol_receiver_refused_log_records[5m]) > 0.05
+U9d775c50b5,1,S4_not_flagged,github/rfa81d5772ded8f1,Sourabh-Kumar04/RasoSynth_CUTC,3,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U8669c1fed2,1,S4_not_flagged,github/r6db5128bcec729d,keithwegner/pq-fabric,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U638a900318,1,S4_not_flagged,github/r2116be881e2789f,ikermy/Bulk,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uffdd3b1446,1,S4_not_flagged,github/rbbc0190595d1d9e,neacisu/cerniq_app_v0.0.1,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U99aa05cf25,1,S4_not_flagged,github/r4aadf42b6600cba,SwapnilSP000/Observability_Platform_for-Real-Time_Market_Data,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,active_websocket_connections == 0
+U0d78bfc827,1,S4_not_flagged,github/rbe562d476dc4dbd,techwizard-platformlab/AI-RentalApp-Ledger,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U15cbb5a584,1,S4_not_flagged,github/r3e6f2320c23533a,vamsikrishna093/ocpcommandcenter,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U2bd20da2c5,1,S4_not_flagged,pilot_mixins/r0b10c54c209d4ae,mixins:openstack,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"openstack_glance_up{} == 0
+"
+U58b9f4eec1,1,S4_not_flagged,pilot/r25457ef825ab241,awesome:Basic resource monitoring / IPMI / ipmi-exporter,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,ipmi_voltage_state == 1
+U0b681ce5e6,1,S4_not_flagged,pilot_mixins/r493e5c6fe6f7d15,mixins:presto,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"increase(presto_QueryManager_FailedQueries_TotalCount[5m]) / clamp_min(increase(presto_QueryManager_FailedQueries_TotalCount[10m]), 1) * 100 > 30
+"
+U316e9fbbe2,1,S4_not_flagged,github/r61e28770cea3532,yuvraj-shishodia/AuthCorp,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ub0629b211b,1,S4_not_flagged,pilot/r17eefe50c2e83d3,awesome:CI/CD / ArgoCD / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,argocd_repo_pending_request_total > 50
+U396aea6975,1,S4_not_flagged,pilot/r2892d43238979d0,"awesome:Proxies, load balancers and service meshes / Envoy / embedded-exporter",1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,increase(envoy_listener_downstream_cx_overflow[5m]) > 5
+Ua8ca390fb4,1,S4_not_flagged,github/r8093667caf6e369,aniket2348823/vigilagent,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(vigilagent_scans_failed_total[5m]) > 0.5
+Ua4ab3e8dda,1,S4_not_flagged,github/r7908fa993fc975c,Tanner-Eischen/PublishingStrategist,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,increase(rollback_triggered_total[1m]) > 0
+Ufcc8a217fd,1,S4_not_flagged,pilot/ra694fc03604b162,awesome:Databases / Redis / oliver006-redis-exporter,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,increase(redis_rejected_connections_total[1m]) > 5
+Ud8b9f72618,1,S4_not_flagged,github/r520212dfde83291,AAH20/data-center-commander,3,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U4379fed743,1,S4_not_flagged,github/rac1384fdfdba704,samueljackson-collab/Portfolio-Project,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U424161c787,1,S4_not_flagged,pilot_mixins/r968d15479366096,mixins:kafka,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"(jvm_threads_deadlocked{job=""integrations/kafka""}) > 0"
+U3d7384dc75,1,S4_not_flagged,github/rd2eb4803520c931,hamza1587/telehealth-platform,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ue1812a6224,1,S4_not_flagged,pilot/re302aacfb830f77,awesome:Databases / MongoDB / percona-mongodb-exporter,1,2778,N,vacuous,N,vacuous,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"mongodb_ss_metrics_cursor_open{csr_type=""total""} > 10 * 1000"
+U36cb35882c,1,S4_not_flagged,github/r839b488c2c2956a,FIlox77250/BRcloud-FluxGate,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"rate(node_network_receive_bytes_total{device!=""lo""}[2m]) * 8 > 800000000"
+Uf5d895695e,1,S4_not_flagged,pilot/r8cc2de8a72cecd0,awesome:CI/CD / Spinnaker / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(queue_zombies_total[5m]) > 0.05
+U50db85fbbd,1,S4_not_flagged,github/r972dc437764eb86,ArunKumar-rmkec/IOB_Prefinals,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U6c3efdbf2e,1,S4_not_flagged,github/r0ee6571c804cb52,kabuto14pl/turbo-bot,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U2f5e758839,1,S4_not_flagged,github/r96ba8d89fe90df4,aniket2348823/vigilagent,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(vigilagent_circuit_breaker_trips_total[10m]) > 0
+U0663779401,1,S4_not_flagged,github/r8ff5f22ad01a2a5,AhmadRafiee/DevOps_Certification,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,probe_http_status_code <= 199 OR probe_http_status_code >= 402
+Ud5a4eab3f0,1,S4_not_flagged,github/r9fb9adcd826fbaa,rapkeb/OJT,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U230214665b,1,S4_not_flagged,github/r5e4ec06b2b6749a,proLmpa/Deliprac,3,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U7f8b0df278,1,S4_not_flagged,github/rdcc8f364f295d67,soroushdeimi/sync-or-swim,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U093b3bf6d6,1,S4_not_flagged,github/re2acf0565d8630a,o9nn/agi-os,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U5803d4a1c6,1,S4_not_flagged,github/r7589e91f5368dd0,AquilaXk/aquila-blog,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U7e9f5f4896,1,S4_not_flagged,pilot_mixins/re60f7a84f848333,mixins:sap-hana,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"sum without (database_name) (hanadb_cpu_busy_percent{}) > 80
+"
+U51113cc970,1,S4_not_flagged,github/r506c82aeef23d08,Hemanth-stack/soul,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U6e487c8a56,1,S4_not_flagged,github/r9b8d572624f81e1,ArunKumar-rmkec/IOB_Prefinals,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U0e9dfcaf53,1,S4_not_flagged,github/r56461a45f432df6,ahmz1833/CA-Project-GPU-Monitor,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U7a3bbad7ec,1,S4_not_flagged,github/r6d34dd0390f72d5,andersonzero0/casecellshop,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U2b0c71e474,1,S4_not_flagged,pilot_mixins/r3f2711672bbe744,mixins:rabbitmq,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"erlang_vm_dist_node_state{rabbitmq_cluster!=""""} < 3"
+Ufea1e9cd5f,1,S4_not_flagged,pilot/r060ec939ac2f4cf,awesome:Basic resource monitoring / Process Exporter / process-exporter,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,namedprocess_namegroup_worst_fd_ratio > 0.8
+U5680adabc0,1,S4_not_flagged,pilot/r45f9fa3ff7c00ac,awesome:Observability / Grafana Mimir / embedded-exporter,1,2778,N,,N,,deletion-safe,safe-under-declared-schema,deletion-safe,deletion-safe,True,True,,False,False,"min by (job) (cortex_ring_members{state=""Unhealthy"", name=""ingester""}) > 0"
+U8ef7430cc7,1,S4_not_flagged,github/rbb2cc15330a73a8,ctripcorp/homer,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ubcecb94219,1,S4_not_flagged,pilot/rdb560d971b7fcec,awesome:Basic resource monitoring / Process Exporter / process-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,changes(namedprocess_namegroup_oldest_start_time_seconds[5m]) > 0 and namedprocess_namegroup_num_procs > 0
+U42e6aa6a72,1,S4_not_flagged,pilot_mixins/r71a2cf99316349b,mixins:memcached,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"(memcached_current_connections / memcached_max_connections * 100) > 95
+"
+U12b4f95c02,1,S4_not_flagged,github/r4c5a76d0366189a,akhileshmishrabiz/k8s-may26,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,product_inventory_total < 10
+U4563385b20,1,S4_not_flagged,github/r85022b66b0e2cac,mateigabriela/production-eng,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ud6af443854,1,S4_not_flagged,github/raea4fd8d9bacdba,roberson-io/mattermost-ansible,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U947d106aee,1,S4_not_flagged,pilot_mixins/rf1da7039d8b700b,mixins:sap-hana,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"avg without (database_name, port, service, sql_type) (hanadb_sql_service_elap_per_exec_avg_ms{}) > 1000
+"
+U1b68321eb7,1,S4_not_flagged,pilot_mixins/r30e657ff0980ec1,mixins:celery,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"celery_worker_up{job=~"".*celery.*""} == 0
+"
+U781937fcff,1,S4_not_flagged,github/r803b5de7e3232b0,asdAet/Devil,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U0dc4a7ccdf,1,S4_not_flagged,github/r8dec8de38baf295,poojachiru04/tools-automation,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U70a2ef6959,1,S4_not_flagged,github/r3b742b61b239030,nathydre21/nepa,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ue902f9ad0f,1,S4_not_flagged,github/rd4b4c322e9f251b,anicetkeric/kafka-secure-cluster-capstone-demo,1,2778,N,,N,,deletion-safe,safe-under-declared-schema,deletion-safe,deletion-safe,True,True,,False,False,[text withheld: licence]
+U401e781d52,1,S4_not_flagged,pilot/rc607efd989624fd,awesome:Storage / Ceph / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,ceph_pg_total - ceph_pg_active > 0
+U943d257add,1,S4_not_flagged,pilot/r3d7461166494d4a,awesome:Databases / Clickhouse / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,increase(ClickHouseErrorMetric_TOO_FEW_LIVE_REPLICAS[5m]) > 0
+U1af6ec1988,1,S4_not_flagged,github/r4a94a3ce0270dfe,veerababumanyam/RawDrive102,1,2778,N,vacuous,N,vacuous,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U76596f4768,1,S4_not_flagged,pilot_mixins/r60d342db5825eee,mixins:rabbitmq,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rabbitmq_process_open_fds / rabbitmq_process_max_fds * 100 > 90
+Ud86f7a7efe,1,S4_not_flagged,pilot_mixins/rd4638ca527411e6,mixins:microsoft-iis,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"increase(windows_iis_rejected_async_io_requests_total{}[5m]) > 20
+"
+U44b449a634,1,S4_not_flagged,github/r6fed6fb9093f541,fixitdaddy/chronos,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U4e14adc9f6,1,S4_not_flagged,github/reeafeebddaf454b,strait-dev/strait,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,increase(strait_audit_siem_circuit_open_total[5m]) > 0
+U73c5fef79a,1,S4_not_flagged,github/rd2be8dd9a2ce716,AhmadRafiee/DevOps_Certification,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,probe_icmp_duration_seconds > 2
+U023693e5c0,1,S4_not_flagged,github/r7474ab451a7f87f,LamNguyen181198/DDM501_Final_Project_Repository,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ue1d93ed840,1,S4_not_flagged,github/r9c8cfdab5eb8d66,letuhao/lore-weave,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U276765e896,1,S4_not_flagged,pilot/rf5fed18b9cbb64b,awesome:Databases / MongoDB / percona-mongodb-exporter,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"mongodb_ss_wt_concurrentTransactions_available{txn_rw_type=""read""} < 50"
+U0fb5d98c9b,1,S4_not_flagged,pilot/r40de08ee35e28f0,kube-prometheus:node-mixin,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"rate(node_vmstat_pgmajfault{job=""node-exporter""}[5m]) > 500
+"
+U97b4d1be53,1,S4_not_flagged,github/r29ff5dc97c18cec,LitvinchukRoman/fantasm,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uf8e9ce7894,1,S4_not_flagged,github/r107809b63e8e8de,Whispered-End/web-application,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U05cc2776cd,1,S4_not_flagged,github/rb08907c3f9c76ca,IamTinashe/infrastructure,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U2b1e8a8362,1,S4_not_flagged,github/rcfda11f2a84471f,abezr/source.ai,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U0009200d77,1,S4_not_flagged,github/r50d4b16ed5d58ed,NguyenVu04/track-nest,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"jvm_memory_used_bytes{job=""keycloak"", area=""heap""}
+/
+jvm_memory_max_bytes{job=""keycloak"", area=""heap""}
+> 0.9
+"
+U3513ab1048,1,S4_not_flagged,github/r2b6e7e3ce8ea27a,neacisu/cerniq_app_v0.0.1,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U68b90fe624,1,S4_not_flagged,github/r71dd31e89c3fff0,Claidd/otziv_o,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U3434498a3e,1,S4_not_flagged,pilot/ra4ddc37d485c361,awesome:Databases / Clickhouse / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,ClickHouseMetrics_ZooKeeperSession != 1
+Uf40e7ae862,1,S4_not_flagged,github/rf770e37d2226f52,Rummy43/ai-microservices-platform,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U08b5b13668,1,S4_not_flagged,github/r47b2fefd071e1e1,serwin35/devops-diploma-2026,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U20030e54af,1,S4_not_flagged,github/r40efc7bec007905,kdh949/deskseed,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,increase(pyroscope_distributor_discarded_bytes_total[5m]) > 0
+U06b543f710,1,S4_not_flagged,github/r3217a5cf294f45f,d-panshu/The-Inference-Engine-,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U8e86b54c16,1,S4_not_flagged,github/r81bb46670d33f35,rozaydin/aocc-platform,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U6a2eadce9b,1,S4_not_flagged,github/rf327bef9a4c10d1,wessimpson/orderbook-rust,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U1977f3fa01,1,S4_not_flagged,github/rd6999260fbf3357,YauheniPo/popot-bot-2.0,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,(time() - hermes_analytics_snapshot_timestamp_seconds) > 900
+U289c1b4501,1,S4_not_flagged,github/r669e452a16e9d78,aniket2348823/vigilagent,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"histogram_quantile(0.95, rate(vigilagent_llm_latency_seconds_bucket[10m])) > 30"
+U9e782ac168,1,S4_not_flagged,github/readf6b40610875f,Kelvinoppong/Distributed-Event-Streaming-Platform,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,flink_jobmanager_job_lastCheckpointDuration > 60000
+U484c8fa73f,1,S4_not_flagged,pilot/rca5378fef29d6f8,awesome:Data engineering / Apache Flink / flink-prometheus-reporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,flink_taskmanager_job_task_backPressuredTimeMsPerSecond > 500
+U641b44a705,1,S4_not_flagged,github/ra04292d43816276,bioinformatics-lab-utm/upgrade,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U6d4a01cbc2,1,S4_not_flagged,pilot/r66697e53bced7a7,awesome:Databases / Clickhouse / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,ClickHouseAsyncMetrics_DiskAvailable_backups / (ClickHouseAsyncMetrics_DiskAvailable_backups + ClickHouseAsyncMetrics_DiskUsed_backups) * 100 < 20 and (ClickHouseAsyncMetrics_DiskAvailable_backups + ClickHouseAsyncMetrics_DiskUsed_backups) > 0
+U85d510d4fd,1,S4_not_flagged,github/r51363433022da2f,satyamsipah/ledger-core,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,ledger_saga_oldest_overdue_seconds > 300
+U578d74823c,1,S4_not_flagged,github/ra3e4883d9aa002c,cool-japan/oxirs,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,oxirs_cluster_replication_lag_seconds > 60
+U7df29ee717,1,S4_not_flagged,github/rca94101231e6c72,cool-japan/oxirs,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,(rate(oxirs_sparql_queries_failed_total[5m]) / rate(oxirs_sparql_queries_total[5m])) > 0.05
+Ueef64389f2,1,S4_not_flagged,github/r629f4062471f772,yasseresi/zawaj-api,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U480c57ecbc,1,S4_not_flagged,github/r5b00d95203472aa,BrainTease/Brain-Storm,1,2778,N,vacuous,N,vacuous,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ufa23cdbc4e,1,S4_not_flagged,github/rd00175baf21a2fc,polaterS/Autonomous-Leverage-Trading-Bot,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ua113585a64,1,S4_not_flagged,pilot/r6dfd07990eff0ab,awesome:Network and security / Freeswitch / znerol-freeswitch-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,freeswitch_up == 0
+U26ac4c4f3a,1,S4_not_flagged,pilot/r5fdfffabe5307ec,awesome:Databases / Clickhouse / embedded-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,ClickHouseMetrics_InterserverConnection > 50
+U2689499326,1,S4_not_flagged,github/rd86e525d537f8b8,keithwegner/pq-fabric,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uf29e59fcc7,1,S4_not_flagged,pilot/r8c4532947e7f053,awesome:Orchestrators / OpenStack / openstack-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,openstack_neutron_ports_no_ips > 0
+Ue8974639b2,1,S4_not_flagged,pilot_mixins/rd8439c974db4995,mixins:argocd,1,2778,N,vacuous,N,vacuous,absence-firing,safe-under-declared-schema,absence-firing,absence-firing,False,False,,False,False,absent(argocd_app_info)
+Uf672150480,1,S4_not_flagged,github/r12f020bf8e922e4,waseemnaseeven/x509-watch,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ucd1c9b09af,1,S4_not_flagged,pilot/r8d52a63d448ca53,awesome:Basic resource monitoring / Host and hardware / node-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"predict_linear(node_filesystem_avail_bytes{fstype!~""^(fuse.*|tmpfs|cifs|nfs)""}[3h], 86400) <= 0 and node_filesystem_avail_bytes > 0 and node_filesystem_readonly == 0"
+Uf2c44fd511,1,S4_not_flagged,pilot/r6cb8ffd6cbba28d,awesome:CI/CD / GitLab CI / gitlab-built-in-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"ruby_gc_stat_ext_heap_fragmentation{job=~"".*gitlab.*""} > 0.5"
+U019c9f48ea,1,S4_not_flagged,pilot_mixins/rd044f35aff1d9f9,mixins:apache-solr,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"100 * sum without(base_url, category, collection, item, replica, shard) (solr_metrics_core_searcher_cache_ratio{item=""hitratio"", type=~""documentCache|filterCache|queryResultCache"", }) < 75
+"
+U25cf6c824b,1,S4_not_flagged,github/r784e4d667405a33,cool-japan/oxirs,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(oxirs_rdf_store_triples_total[5m]) > 10000
+Ue499aa2ea6,1,S4_not_flagged,pilot/r4366388b149a81b,kube-prometheus:prometheus-mixin,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"increase(prometheus_tsdb_reloads_failures_total{job=""prometheus-k8s"",namespace=""monitoring""}[3h]) > 0
+"
+U2b7cad9f45,1,S4_not_flagged,github/rdb68f5bd27d46ba,rink-us/prometheus_rules,1,2778,N,vacuous,N,vacuous,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U771360a53f,1,S4_not_flagged,pilot_mixins/r922c125dc066a20,mixins:opensearch,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"sum without(context) (increase(opensearch_index_indexing_index_time_seconds{context=""total"", }[5m]) / clamp_min(increase(opensearch_index_indexing_index_count{context=""total""}[5m]), 1)) > 500 / 1000
+"
+U7b41636f26,1,S4_not_flagged,github/r6dd6811b16caf76,rahulmehta25/AI-Financial-Planner,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uf9f5a2dd08,1,S4_not_flagged,github/r9a592939bcae6fe,sumedhyete18-maker/24hrHakethon,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U68bde7d015,1,S4_not_flagged,github/r4b0752b5179773c,0bvim/ft_transcendence,4,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U90c80fce6c,1,S4_not_flagged,pilot_mixins/r3005ceddc565923,mixins:openldap,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"increase(openldap_bind{result!=""ok"", }[10m]) > 10
+"
+U4cf0ead87a,1,S4_not_flagged,github/ra6ade322509fe5a,munisp/tourismpay,2,2778,N,vacuous,N,vacuous,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ub54459a96d,1,S4_not_flagged,github/rbe7f51439981e35,apolope/projetinho-inf-postgres-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U175a512088,1,S4_not_flagged,github/r89e937929967681,yassine-devdev/growwithgrow,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U4db2218cd9,1,S4_not_flagged,pilot_mixins/r7105ce2ddfa51cc,mixins:openstack,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"openstack_cinder_up{} == 0
+"
+Uc991f4bfef,1,S4_not_flagged,pilot/rd47918d0e216ecf,awesome:Basic resource monitoring / S.M.A.R.T Device Monitoring / smartctl-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"(avg_over_time(smartctl_device_temperature{temperature_type=""current""} [5m]) unless on (instance, device) smartctl_device_temperature{temperature_type=""drive_trip""}) > 60"
+Ud45253e3c1,1,S4_not_flagged,github/r67a6349094267d3,yashlund05/aegis-cloud,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ud8af18c323,1,S4_not_flagged,github/ra9b09d560019251,Biswajeetray07/AI-Powered-Crop-Yield-Production-Advisory-System,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(ml_model_predictions_failed_total[10m]) > 0.1
+U4899bd9673,1,S4_not_flagged,github/r5abe0a8aa6df148,gorgomania/mini-ssp,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U1438eea563,1,S4_not_flagged,github/ra8d9fc429f0c7ab,Hemanth-stack/soul,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U5655657a3a,1,S4_not_flagged,github/r4d4d6b23e02d4d8,neo9/mongodb-backups,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ud7074b1e5b,1,S4_not_flagged,pilot_mixins/r9ec6b7d6ef10882,mixins:apache-cassandra,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"cassandra_threadpools_currentlyblockedtasks_count{threadpools=""CompactionExecutor"", path=""internal""} > 1
+"
+U3b5144e769,1,S4_not_flagged,github/r598481b1017b180,TheBlackBush/bambulab_metrics_exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U1c0d0962ea,1,S4_not_flagged,pilot/rf6046c1f5ecf05d,awesome:Databases / Cassandra / criteo-cassandra-exporter,10,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"cassandra_stats{name=""org:apache:cassandra:metrics:clientrequest:write:failures:oneminuterate""} > 0.05"
+Ued8ed494b8,1,S4_not_flagged,github/re54a71e29e0e1dd,ChainBench/OpenChainBench,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"(
+  rate(rest_api_latency_milliseconds_sum{aggregator=""mobula"",chain=""base""}[5m]) /
+  rate(rest_api_latency_milliseconds_count{aggregator=""mobula"",chain=""base""}[5m])
+) > 500
+"
+U912fdd0aeb,1,S4_not_flagged,github/r774d8c8eabf6f28,aporkolab/Truholdem,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U2996cd203f,1,S4_not_flagged,pilot/r9dc545eef7bad9d,awesome:Databases / Oracle Database / iamseth-oracledb-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(oracledb_activity_user_rollbacks[5m]) / (rate(oracledb_activity_user_commits[5m]) + rate(oracledb_activity_user_rollbacks[5m])) * 100 > 20 and (rate(oracledb_activity_user_commits[5m]) + rate(oracledb_activity_user_rollbacks[5m])) > 0
+Uf58269ce71,1,S4_not_flagged,pilot/r88f0cab38c9e493,awesome:Databases / PostgreSQL / postgres-exporter,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"increase(pg_stat_database_deadlocks{datname!~""template.*|postgres"",datid!=""0""}[1m]) > 5"
+U2ce649219b,1,S4_not_flagged,github/rb8ffe487f094321,TwinTrustMainstay/Mainstay,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Ua797e0d3ab,1,S4_not_flagged,github/r4acc8d7eb21c7e2,KayronCalloway/uatp,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"kube_deployment_status_replicas_available{namespace=""uatp-production"",deployment=""uatp-api""}
+!=
+kube_deployment_spec_replicas{namespace=""uatp-production"",deployment=""uatp-api""}
+"
+U13b19e2523,1,S4_not_flagged,github/r3d32c8626a919d6,batush888/EXPO_GEO_AI,1,2778,N,,N,,deletion-safe,safe-under-declared-schema,deletion-safe,deletion-safe,True,True,,False,False,[text withheld: licence]
+U7e78154a65,1,S4_not_flagged,github/r43061218778684d,LuanDev-Floripa/re-educa-store,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"rate(nginx_http_requests_total{status=~""5..""}[5m]) / rate(nginx_http_requests_total[5m]) * 100 > 5"
+Uc98b241a02,1,S4_not_flagged,github/r2eb2dd997d4265a,dimagi/commcare-prometheus,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U4c5477439c,1,S4_not_flagged,github/rd0ac27f92d40e43,kabuto14pl/turbo-bot,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U696b2fd64c,1,S4_not_flagged,github/r2a92128e2dab43a,alexandrec90/carameli,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uda52f4ac34,1,S4_not_flagged,github/r7ff9e0f982b335c,LamNguyen181198/DDM501_Final_Project_Repository,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U8ed5ffd834,1,S4_not_flagged,github/r79e5a59243c63de,Wenjix/SRE-Degrees,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uadef259b2f,1,S4_not_flagged,github/rfe61f50c91f14d5,halo-god/hermes-infi-webui,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U7dd28e0ac5,1,S4_not_flagged,pilot_mixins/r914b138607dc563,mixins:openstack,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"100 * openstack_nova_limits_memory_used{} / (openstack_nova_limits_memory_max{} > 0) > 80
+"
+U5895298988,1,S4_not_flagged,github/r73b303867f607f0,jaejungscene/triton-infer-server-handbook,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U7f9c0838ff,1,S4_not_flagged,github/ra26e44c95ce7742,jaybharuka/resilo,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,system_cpu_usage_percent < 10
+Ufd93500775,1,S4_not_flagged,github/r94062122d6f2cbe,HL-Agent/firm,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U37430869b4,1,S4_not_flagged,github/red7cebda697d164,anietieakpan/kazuq,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+U9b206141e6,1,S4_not_flagged,github/r8c3d91f85b73ad9,infracritical/LIA-Assistant,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uc22d28488f,1,S4_not_flagged,github/ra9d489438349b78,SerhiiGu/DevOpsTrainings,2,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,[text withheld: licence]
+Uf17f071130,1,S4_not_flagged,pilot/racf60318928df2e,kube-prometheus:prometheus-mixin,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,"avg_over_time(prometheus_engine_queries{job=""prometheus-k8s"",namespace=""monitoring""}[5m]) / max_over_time(prometheus_engine_queries_concurrent_max{job=""prometheus-k8s"",namespace=""monitoring""}[5m]) > 0.8
+"
+U560ea7ba5c,1,S4_not_flagged,github/r9910c352adbe81d,Sibbe1337/metadatatools,1,2778,N,,N,,L2-only,safe-under-declared-schema,L2-only,L2-only,False,False,,False,False,rate(queue_subscription_errors_total[5m]) > 0
+U9f277f90f6,1,S5_unsupported,github/r8af00ced19fe8eb,aitra-ai/aitra-meter,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,True,False,,False,False,[text withheld: licence]
+U6a96d6282f,1,S5_unsupported,github/rd6787610eb0fad1,operate-first/apps,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,True,True,,False,False,[text withheld: licence]
+U660fcc7a07,1,S5_unsupported,github/r4e2b28df37ebb51,alexGitSpace/i-serve,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,False,True,,False,False,max by (pod) (vllm:num_requests_waiting) >= 1
+U19d593ff10,1,S5_unsupported,github/rb4d755413f57f74,operate-first/apps,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,True,True,,False,False,[text withheld: licence]
+Uf15cbddd0a,1,S5_unsupported,github/rd45d533174280bd,EyelessFloppy/scylladb-compose,1,170,H,,H,,unsupported,unknown,unsupported,unsupported,True,True,2,False,False,sum(scylla_gossip_live) >= (count(scylla_node_operation_mode == 3) - 1) * count(scylla_gossip_live)
+U257813cc64,1,S5_unsupported,github/r47cb52397e45bcc,duynhlab/homelab,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]
+U49afb75639,1,S5_unsupported,github/r5d4761f786d546b,HL-Agent/firm,1,170,N,,N,,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]
+Ua5cd27606c,1,S5_unsupported,pilot_mixins/rc1ff3c80dc2cec0,mixins:velero,1,170,OOM,subquery,OOM,subquery,unsupported,unknown,unsupported,unsupported,True,False,,False,False,"histogram_quantile(0.5, sum(rate(velero_backup_duration_seconds_bucket{job=""integrations/velero""}[5m])) by (le, schedule)) > 1.2 * 1.2 * avg_over_time(histogram_quantile(0.5, sum(rate(velero_backup_duration_seconds_bucket{job=""integrations/velero""}[48h])) by (le, schedule))[5m:])
+"
+U46610bc757,1,S5_unsupported,github/r88bbd0399098dfc,msr-central/cordillera,1,170,OOM,aggregation_with_parameter,OOM,aggregation_with_parameter,unsupported,unknown,unsupported,unsupported,False,True,,False,False,[text withheld: licence]
+Ucd26d3e385,1,S5_unsupported,github/ra84104dbf9a4fa5,Aleksey05656/telegram-bot,1,170,H,,H,,unsupported,unknown,unsupported,unsupported,False,False,6,True,True,[text withheld: licence]
+U0b60fe47f4,1,S5_unsupported,github/rb81fd9e543574a8,byronwade/local.thorbis.com,1,170,H,,H,,unsupported,unknown,unsupported,unsupported,False,False,9,True,True,[text withheld: licence]
+U71975544dc,1,S5_unsupported,github/r07b3404150a38d5,alexandrec90/carameli,1,170,N,vacuous,N,vacuous,unsupported,unknown,unsupported,unsupported,True,True,,False,False,[text withheld: licence]
+Ud9e054f5b8,1,S5_unsupported,github/r8bb3f5ccf3d6bf5,dhomane/promstack,1,170,OOM,parse_error,OOM,parse_error,unsupported,unknown,unsupported,unsupported,False,False,,False,False,"sum by (cluster, job, pod) (count_over_time({namespace=""prod""} |~ ""http(s?)://(\\w+):(\\w+)@"" [5m]) > 0)"
+U7109a2d307,1,S5_unsupported,github/re19dc4fc585af09,yazhsab/qbitel-bridge,1,170,N,,N,,unsupported,unknown,unsupported,unsupported,False,False,,False,False,"(
+  absent(qbitel_explanations_generated_total) or
+  rate(qbitel_explanations_generated_total[1h]) == 0
+)
+"
+Ue44c545291,1,S5_unsupported,github/r919025f0129deea,demo-decapod10/c1v6birxe-manifests,1,170,N,,N,,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]
+U674e536d4e,1,S5_unsupported,github/r44b6fef371054ef,Negri234279/pi-infra,2,170,OOM,parse_error,OOM,parse_error,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]
+Uea52125657,1,S5_unsupported,github/r4c9cda357d4d3dc,nathydre21/nepa,1,170,OOM,subquery,OOM,subquery,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]
+Ud80ff60644,1,S5_unsupported,github/r3f552f3798edb08,zlovtnik/ssl-proxy,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]
+U550c8ed440,1,S5_unsupported,github/raae01d388495b3d,seznam/slo-exporter,1,170,OOM,undefined_recording_rule,OOM,undefined_recording_rule,unsupported,unknown,unsupported,unsupported,True,False,,False,False,"(1 - avg_over_time(
+    (clamp_max(sum(absent(slo:events_over_time
+    * on(slo_version, slo_domain, namespace) group_left(escalate, team) slo:stable_version{enabled!=""false""}))
+    AND sum(increase(prometheus_rule_evaluation_failures_total[5m]) > 0),0)
+    OR clamp_max(sum(slo:events_over_time
+    "
+U8b90f810ce,1,S5_unsupported,github/r0e2d04df468a9c9,cgtqwmwkhp-rgb/job-sheet-qa-auditor,1,170,OOM,parse_error,OOM,parse_error,unsupported,unknown,unsupported,unsupported,False,False,,False,False,[text withheld: licence]

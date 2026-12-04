@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: count by (job) (q or on() scrape_samples_scraped) < 1.1

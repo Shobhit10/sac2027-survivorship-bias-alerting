@@ -1,0 +1,58 @@
+# ceA38: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2055754 (generator seed 2055754, template idiom:vector_thr)
+# loss: gap of ['e2'] at 2010s; post-drain after 2670s (W* = 660s)
+# resolved key {'job': 'api'} at 2700s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: (sum by(job)(G) < on(job) group_left min by(job)(rate(C{m}[w])))
+rule_files:
+- ceA38.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 20x102
+  - series: req_total{code="500",instance="e2",job="api",pod="p2"}
+    values: 0+1500x102
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 20x102
+  - series: req_total{code="500",instance="e2",job="api",pod="p2"}
+    values: 0+1500x66
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 51m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (job) (g offset 5m)
+    eval_time: 45m
+    exp_samples:
+    - labels: '{job="api"}'
+      value: 20.0

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: max without (instance, pod, container) (rate(req_total{code=~"5.."}[5m]) + on(container, instance, job, pod) group_left() max_over_time(g[1m]))

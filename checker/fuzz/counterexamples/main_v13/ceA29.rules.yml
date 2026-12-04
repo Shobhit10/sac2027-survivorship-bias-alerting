@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: clamp_max(sum_over_time(scrape_samples_scraped[5m]) + 100, scalar(g)) > 0.375

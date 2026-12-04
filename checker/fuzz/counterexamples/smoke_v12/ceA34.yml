@@ -1,0 +1,68 @@
+# ceA34: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1014657 (generator seed 1014657, template idiom:rec_static)
+# loss: removal of ['e1'] at 1680s; post-drain after 2340s (W* = 660s)
+# resolved key {'job': 'api', 'team': 't1'} at 2370s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: max by(job,team)(rec[(UP or on() idelta(G[w])),static])
+rule_files:
+- ceA34.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 100x84
+  - series: up{instance="e1",job="api",pod="p1"}
+    values: 1x84
+  alert_rule_test:
+  - eval_time: 1650s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        team: t1
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        team: t1
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        team: t1
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 100x84
+  - series: up{instance="e1",job="api",pod="p1"}
+    values: 1x55 stale
+  alert_rule_test:
+  - eval_time: 1650s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+        team: t1
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+        team: t1
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+        team: t1
+  promql_expr_test:
+  - expr: max by (job, team) (fz:r1)
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{job="db",team="t1"}'
+      value: 0.0

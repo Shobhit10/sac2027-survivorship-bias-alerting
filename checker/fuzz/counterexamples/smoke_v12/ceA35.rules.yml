@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: q offset 1m * rate(x_total[2m])
+    labels:
+      instance: agg
+  - alert: A
+    expr: sum by (job) (fz:r1)

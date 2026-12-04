@@ -1,0 +1,1017 @@
+[
+ {
+  "id": "k01_ratio",
+  "expr": "sum(rate(err_total[5m])) / sum(rate(req_total[5m])) > 0.1",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 95,
+  "tierA": 9,
+  "tierB": 0,
+  "seconds": 0.3,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k01_ratio",
+  "expr": "sum(rate(err_total[5m])) / sum(rate(req_total[5m])) > 0.1",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 98,
+  "tierA": 20,
+  "tierB": 0,
+  "seconds": 0.3,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j1",
+     "e1"
+    ],
+    "e2": [
+     "j2",
+     "e1"
+    ],
+    "e3": [
+     "j3",
+     "e1"
+    ],
+    "e4": [
+     "j4",
+     "e1"
+    ],
+    "e5": [
+     "j5",
+     "e5"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "instance_collisions": {
+    "e1": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "key_instance_collides": null,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k02_l3b_count",
+  "expr": "count(up{job=\"a\"} == 0) > 1",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 100,
+  "tierA": 5,
+  "tierB": 4,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k02_l3b_count",
+  "expr": "count(up{job=\"a\"} == 0) > 1",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 82,
+  "tierA": 2,
+  "tierB": 2,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "a",
+     "e1"
+    ],
+    "e2": [
+     "a",
+     "e2"
+    ],
+    "e3": [
+     "a",
+     "e3"
+    ],
+    "e4": [
+     "j4",
+     "e4"
+    ],
+    "e5": [
+     "j5",
+     "e5"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k03_min_safe",
+  "expr": "min(x) > 5",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 514,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.9,
+  "facts": null
+ },
+ {
+  "id": "k03_min_safe",
+  "expr": "min(x) > 5",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 516,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.7,
+  "facts": null
+ },
+ {
+  "id": "k04_per_instance",
+  "expr": "max by (instance) (x) > 3",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 518,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.3,
+  "facts": null
+ },
+ {
+  "id": "k04_per_instance",
+  "expr": "max by (instance) (x) > 3",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 89,
+  "tierA": 1,
+  "tierB": 0,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "k",
+     "e1"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2"
+   ],
+   "instance_collisions": {
+    "e1": [
+     "e1",
+     "e2"
+    ]
+   },
+   "key_instance_collides": true,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k05_count_present",
+  "expr": "count(x) > 0",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 520,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.9,
+  "facts": null
+ },
+ {
+  "id": "k05_count_present",
+  "expr": "count(x) > 0",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 519,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.1,
+  "facts": null
+ },
+ {
+  "id": "k06_avg_low",
+  "expr": "avg(x) < 2",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 87,
+  "tierA": 1,
+  "tierB": 0,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k06_avg_low",
+  "expr": "avg(x) < 2",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 265,
+  "tierA": 4,
+  "tierB": 0,
+  "seconds": 0.6,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "k",
+     "e1"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2"
+   ],
+   "instance_collisions": {
+    "e1": [
+     "e1",
+     "e2"
+    ]
+   },
+   "key_instance_collides": null,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k07_absent",
+  "expr": "absent(x)",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 503,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.5,
+  "facts": null
+ },
+ {
+  "id": "k07_absent",
+  "expr": "absent(x)",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 521,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.7,
+  "facts": null
+ },
+ {
+  "id": "k08_gate",
+  "expr": "sum(rate(err_total[5m])) > 1 and on() count(up == 1) >= 3",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 100,
+  "tierA": 15,
+  "tierB": 1,
+  "seconds": 0.6,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k08_gate",
+  "expr": "sum(rate(err_total[5m])) > 1 and on() count(up == 1) >= 3",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 100,
+  "tierA": 14,
+  "tierB": 0,
+  "seconds": 0.4,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "j",
+     "e2"
+    ],
+    "e3": [
+     "j",
+     "e3"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k09_by_namespace",
+  "expr": "sum by (namespace) (kube_pod_status_phase{phase=\"Failed\"}) > 0",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 99,
+  "tierA": 5,
+  "tierB": 0,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k09_by_namespace",
+  "expr": "sum by (namespace) (kube_pod_status_phase{phase=\"Failed\"}) > 0",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 98,
+  "tierA": 5,
+  "tierB": 0,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "j",
+     "e2"
+    ],
+    "e3": [
+     "j",
+     "e3"
+    ],
+    "e4": [
+     "j",
+     "e4"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k10_by_node",
+  "expr": "sum by (node) (x) > 5",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 511,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.8,
+  "facts": null
+ },
+ {
+  "id": "k10_by_node",
+  "expr": "sum by (node) (x) > 5",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 87,
+  "tierA": 14,
+  "tierB": 0,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j1",
+     "e1"
+    ],
+    "e2": [
+     "j2",
+     "e1"
+    ],
+    "e3": [
+     "j3",
+     "e1"
+    ],
+    "e4": [
+     "j4",
+     "e1"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "instance_collisions": {
+    "e1": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "key_instance_collides": null,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k11_hist",
+  "expr": "histogram_quantile(0.99, sum by (le) (rate(lat_bucket[5m]))) > 1",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 86,
+  "tierA": 12,
+  "tierB": 0,
+  "seconds": 0.9,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k11_hist",
+  "expr": "histogram_quantile(0.99, sum by (le) (rate(lat_bucket[5m]))) > 1",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 85,
+  "tierA": 14,
+  "tierB": 0,
+  "seconds": 1.0,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "k",
+     "e1"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2"
+   ],
+   "instance_collisions": {
+    "e1": [
+     "e1",
+     "e2"
+    ]
+   },
+   "key_instance_collides": null,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k12_per_series",
+  "expr": "rate(x_total[5m]) > 1",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 528,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.2,
+  "facts": null
+ },
+ {
+  "id": "k12_per_series",
+  "expr": "rate(x_total[5m]) > 1",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 521,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.1,
+  "facts": null
+ },
+ {
+  "id": "k13_max_without",
+  "expr": "max without (instance) (x) > 3",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 77,
+  "tierA": 15,
+  "tierB": 0,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k13_max_without",
+  "expr": "max without (instance) (x) > 3",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 89,
+  "tierA": 10,
+  "tierB": 0,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "j",
+     "e2"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k14_staleness_min",
+  "expr": "time() - min(last_ok_timestamp) > 300",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 85,
+  "tierA": 9,
+  "tierB": 0,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k14_staleness_min",
+  "expr": "time() - min(last_ok_timestamp) > 300",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 87,
+  "tierA": 8,
+  "tierB": 0,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "j",
+     "e2"
+    ],
+    "e3": [
+     "j",
+     "e3"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k15_unless_up",
+  "expr": "sum(rate(err_total[5m])) > 1 unless on() count(up == 0) > 0",
+  "contract": "original",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 100,
+  "tierA": 7,
+  "tierB": 2,
+  "seconds": 0.4,
+  "facts": {
+   "contract": "original"
+  }
+ },
+ {
+  "id": "k15_unless_up",
+  "expr": "sum(rate(err_total[5m])) > 1 unless on() count(up == 0) > 0",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 100,
+  "tierA": 8,
+  "tierB": 0,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j",
+     "e1"
+    ],
+    "e2": [
+     "j",
+     "e2"
+    ],
+    "e3": [
+     "j",
+     "e3"
+    ],
+    "e4": [
+     "j",
+     "e4"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k16_staleness_max",
+  "expr": "time() - max(last_ok_timestamp) > 300",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 512,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.7,
+  "facts": null
+ },
+ {
+  "id": "k16_staleness_max",
+  "expr": "time() - max(last_ok_timestamp) > 300",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 522,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.4,
+  "facts": null
+ },
+ {
+  "id": "k17_one_job_instance",
+  "expr": "max by (instance) (x{job=\"a\"}) > 3",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 582,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.9,
+  "facts": null
+ },
+ {
+  "id": "k17_one_job_instance",
+  "expr": "max by (instance) (x{job=\"a\"}) > 3",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 415,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.0,
+  "facts": null
+ },
+ {
+  "id": "k18_fixed_instance",
+  "expr": "avg(x{instance=\"h:9101\"}) < 1",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 172,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 0.7,
+  "facts": null
+ },
+ {
+  "id": "k18_fixed_instance",
+  "expr": "avg(x{instance=\"h:9101\"}) < 1",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 75,
+  "tierA": 1,
+  "tierB": 0,
+  "seconds": 0.1,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j1",
+     "h:9101"
+    ],
+    "e2": [
+     "j2",
+     "h:9101"
+    ],
+    "e3": [
+     "j3",
+     "h:9101"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "instance_collisions": {
+    "h:9101": [
+     "e1",
+     "e2",
+     "e3"
+    ]
+   },
+   "key_instance_collides": null,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k19_n2_cross_job",
+  "expr": "(x{job=\"a\"} > 1) and on(instance) (y{job=\"b\"} > 0)",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 599,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 2.2,
+  "facts": null
+ },
+ {
+  "id": "k19_n2_cross_job",
+  "expr": "(x{job=\"a\"} > 1) and on(instance) (y{job=\"b\"} > 0)",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 163,
+  "tierA": 9,
+  "tierB": 5,
+  "seconds": 0.4,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "zz",
+     "e1"
+    ],
+    "e2": [
+     "zz",
+     "e2"
+    ],
+    "e3": [
+     "a",
+     "e1"
+    ],
+    "e4": [
+     "b",
+     "e2"
+    ],
+    "e5": [
+     "zz",
+     "e5"
+    ],
+    "e6": [
+     "b",
+     "e1"
+    ]
+   },
+   "relevant_targets": [
+    "e3",
+    "e4",
+    "e6"
+   ],
+   "instance_collisions": {
+    "e1": [
+     "e1",
+     "e3",
+     "e6"
+    ],
+    "e2": [
+     "e2",
+     "e4"
+    ]
+   },
+   "key_instance_collides": true,
+   "loss_splits_a_collision": true,
+   "collisions_identical_copies(W-dup)": false
+  }
+ },
+ {
+  "id": "k20_by_job_instance",
+  "expr": "sum by (job, instance) (x) > 5",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 503,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 2.8,
+  "facts": null
+ },
+ {
+  "id": "k20_by_job_instance",
+  "expr": "sum by (job, instance) (x) > 5",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 510,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 2.2,
+  "facts": null
+ },
+ {
+  "id": "k21_by_pod",
+  "expr": "sum by (pod) (x) > 5",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 504,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.7,
+  "facts": null
+ },
+ {
+  "id": "k21_by_pod",
+  "expr": "sum by (pod) (x) > 5",
+  "contract": "declared",
+  "expected": "H",
+  "got": "H",
+  "ok": true,
+  "worlds": 88,
+  "tierA": 19,
+  "tierB": 0,
+  "seconds": 0.2,
+  "facts": {
+   "contract": "declared",
+   "idents": {
+    "e1": [
+     "j1",
+     "e1"
+    ],
+    "e2": [
+     "j2",
+     "e2"
+    ],
+    "e3": [
+     "j3",
+     "e3"
+    ],
+    "e4": [
+     "j4",
+     "e4"
+    ]
+   },
+   "relevant_targets": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "instance_collisions": {},
+   "key_instance_collides": null,
+   "loss_splits_a_collision": false,
+   "collisions_identical_copies(W-dup)": null
+  }
+ },
+ {
+  "id": "k22_one_job_join",
+  "expr": "(x{job=\"a\"} > 1) and on(instance) (y{job=\"a\"} > 0)",
+  "contract": "original",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 600,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 2.4,
+  "facts": null
+ },
+ {
+  "id": "k22_one_job_join",
+  "expr": "(x{job=\"a\"} > 1) and on(instance) (y{job=\"a\"} > 0)",
+  "contract": "declared",
+  "expected": "N",
+  "got": "N",
+  "ok": true,
+  "worlds": 473,
+  "tierA": 0,
+  "tierB": 0,
+  "seconds": 1.2,
+  "facts": null
+ }
+]

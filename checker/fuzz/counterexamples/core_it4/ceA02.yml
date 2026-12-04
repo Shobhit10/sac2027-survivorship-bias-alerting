@@ -1,0 +1,54 @@
+# ceA02: fuzz counterexample to T2 against checker 0.1.4 (v1.4-it4)
+# source case s4110126 (generator seed 4110126, template idiom:fallback)
+# loss: removal of ['e2'] at 1605s; post-drain after 1935s (W* = 330s)
+# resolved key {} at 1950s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: (min without(pod)((sum by(pod)((increase(C[w]) > c)) or on() vector(c))) >= c)
+rule_files:
+- ceA02.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: lat_count{instance="e2",job="db",pod="p2"}
+    values: 0+15x142
+  - series: lat_count{instance="e3",job="api",pod="p3"}
+    values: 0+1.5x142
+  alert_rule_test:
+  - eval_time: 1590s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2130s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: lat_count{instance="e2",job="db",pod="p2"}
+    values: 0+15x106 stale
+  - series: lat_count{instance="e3",job="api",pod="p3"}
+    values: 0+1.5x142
+  alert_rule_test:
+  - eval_time: 1590s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2130s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min without (pod) (sum by (pod) (increase(lat_count[2m]) > 60) or on() vector(0))
+    eval_time: 1950s
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

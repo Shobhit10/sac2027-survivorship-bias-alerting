@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - record: fz:r1
+    expr: rate(req_total{code=~"5.."}[1m])
+    labels:
+      pod: all
+  - alert: A
+    expr: count by (pod) (max_over_time(fz:r1[2m])) > 1.8

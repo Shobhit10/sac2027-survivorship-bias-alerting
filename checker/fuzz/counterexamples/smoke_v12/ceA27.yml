@@ -1,0 +1,70 @@
+# ceA27: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1001170 (generator seed 1001170, template cond)
+# loss: gap of ['e2'] at 1590s; post-drain after 2220s (W* = 630s)
+# resolved key {'job': 'api', 'pod': 'p1', 'instance': 'e1'} at 2250s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (clamp_min(irate(C[w]),(scalar(count(G)) * c)) > c)
+rule_files:
+- ceA27.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 2x80
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 1x80
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+3x80
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 2250s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 2x80
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 1x52
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+3x80
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 2250s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: clamp_min(irate(x_total[2m]), scalar(count (q offset 5m)) * 10)
+    eval_time: 2250s
+    exp_samples:
+    - labels: '{instance="e1",job="api",pod="p1"}'
+      value: 10.0

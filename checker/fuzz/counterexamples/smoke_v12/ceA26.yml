@@ -1,0 +1,60 @@
+# ceA26: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1023835 (generator seed 1023835, template idiom:fallback)
+# loss: gap of ['e5'] at 1770s; post-drain after 2430s (W* = 660s)
+# resolved key {'job': 'api'} at 2460s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: sum by(job)((rate(C[w]) * G))
+rule_files:
+- ceA26.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e4",job="api",pod="p4"}
+    values: 0+150x94
+  - series: err_total{instance="e5",job="api",pod="p5"}
+    values: 0+0.3x94
+  - series: q{instance="e5",job="api",pod="p5"}
+    values: 1x94
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 41m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 47m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e4",job="api",pod="p4"}
+    values: 0+150x94
+  - series: err_total{instance="e5",job="api",pod="p5"}
+    values: 0+0.3x58
+  - series: q{instance="e5",job="api",pod="p5"}
+    values: 1x58
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 41m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 47m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (job) (rate(err_total[1m]) * q offset 5m)
+    eval_time: 41m
+    exp_samples: []

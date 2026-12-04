@@ -1,0 +1,10 @@
+oracle self-test: {"ok": true, "checks": {"exit_code_1": true, "t60_empty": true, "t120_two_keys": true, "t210_stale_key_gone": true, "g1_eval_error": true, "g2_no_failure": true, "stderr_crosscheck": true, "no_file_errors": true}, "promtool_seconds": 0.086}
+k1: H (expected H) PASS 4.0s M1=H[10sc,10v] M2=H[5sc,4v] M3=H[3sc,2v]
+k2: N (expected N) PASS 17.4s M1=N[150sc,96v] M2=N[150sc,93v] M3=NA[150sc,0v]
+k3: H (expected H) PASS 2.8s M1=H[5sc,5v] M2=H[3sc,2v] M3=H[9sc,7v]
+k4: H (expected H) PASS 1.8s M1=H[14sc,5v] M2=H[1sc,1v] M3=NA[150sc,0v]
+k5: N (expected N/V) PASS 12.0s M1=N[150sc,14v] M2=N[150sc,14v] M3=NA[150sc,0v]
+k6: V (expected N/V) PASS 8.8s M1=V[150sc,0v] M2=V[150sc,0v] M3=NA[150sc,0v]
+k7: N (expected N) PASS 23.1s M1=N[150sc,134v] M2=N[150sc,139v] M3=NA[150sc,0v]
+k8: H (expected H) PASS 1.8s M1=H[1sc,1v] M2=H[10sc,10v] M3=NA[150sc,0v]
+{"all_pass": true, "timing": {"kat_seconds_sum": 71.9, "worlds_run": 1881, "promtool_seconds": 61.86, "promtool_seconds_per_world": 0.0329, "promtool_calls": 219}}

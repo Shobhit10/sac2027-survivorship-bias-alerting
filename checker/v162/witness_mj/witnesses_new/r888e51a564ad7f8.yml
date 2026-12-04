@@ -1,0 +1,110 @@
+rule_files:
+- r888e51a564ad7f8.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_disk_written_bytes_total{instance="shared:80",job="a"}
+    values: 0+3774873600x40
+  - series: node_disk_written_bytes_total{instance="shared:80",job="b"}
+    values: 0+3774873600x40
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 38m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 39m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 40m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_disk_written_bytes_total{instance="shared:80",job="a"}
+    values: 0+3774873600x29 stale _x9
+  - series: node_disk_written_bytes_total{instance="shared:80",job="b"}
+    values: 0+3774873600x40
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 38m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts: []
+  - eval_time: 39m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts: []
+  - eval_time: 40m
+    alertname: Wr888e51a564ad7f8
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_disk_written_bytes_total", instance="shared:80", job=~"b"})
+    eval_time: 38m
+    exp_samples:
+    - labels: '{}'
+      value: 1

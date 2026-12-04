@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wraf25055c2e144de
+    expr: (sum(rate(container_cpu_usage_seconds_total{container="sbdb"}[5m])) BY (instance, name, namespace)) > 0.8
+    for: 15m

@@ -1,0 +1,112 @@
+# C6 otel-stack: own Prometheus v3.13.2 (= the main study's live engine version) with the OTLP receiver, and an own
+# kube-state-metrics v2.19.1 restricted to ps-otel (membership oracle kube_pod_status_ready; endpointslices).
+# The application evidence arrives ONLY by OTLP push (collector -> /api/v1/otlp). Scraped jobs: KSM (oracle, 30 s,
+# as in the main study), the collector's own telemetry and Prometheus itself (diagnostics/manipulation checks).
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prometheus-config, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      scrape_timeout: 10s
+      evaluation_interval: 30s
+    otlp:
+      promote_resource_attributes: [k8s.pod.name, k8s.node.name, k8s.namespace.name]
+    storage:
+      tsdb:
+        out_of_order_time_window: 0s
+    rule_files: ["/etc/prometheus/rules/*.yml"]
+    scrape_configs:
+    - job_name: kube-state-metrics
+      scrape_interval: 30s
+      static_configs: [{targets: ["kube-state-metrics:8080"]}]
+    - job_name: otelcol
+      scrape_interval: 15s
+      static_configs: [{targets: ["otel-collector:8888"]}]
+    - job_name: prometheus
+      scrape_interval: 15s
+      static_configs: [{targets: ["localhost:9090"]}]
+---
+# rules ConfigMap prometheus-rules is created by scripts/deploy.sh from locked/paper-s-otel.rules.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: prometheus}}
+  template:
+    metadata:
+      labels: {app: prometheus, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      securityContext: {runAsUser: 65534, runAsNonRoot: true, fsGroup: 65534}
+      containers:
+      - name: prometheus
+        image: quay.io/prometheus/prometheus@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e  # v3.13.2-distroless
+        args:
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        - --storage.tsdb.retention.time=2d
+        - --web.enable-otlp-receiver
+        - --web.enable-lifecycle
+        - --query.lookback-delta=5m
+        ports: [{containerPort: 9090, name: web}]
+        volumeMounts:
+        - {name: config, mountPath: /etc/prometheus/prometheus.yml, subPath: prometheus.yml}
+        - {name: rules, mountPath: /etc/prometheus/rules}
+        - {name: data, mountPath: /prometheus}
+        resources: {requests: {cpu: 50m, memory: 192Mi}, limits: {cpu: "1", memory: 768Mi}}
+      volumes:
+      - {name: config, configMap: {name: prometheus-config}}
+      - {name: rules, configMap: {name: prometheus-rules}}
+      - {name: data, emptyDir: {sizeLimit: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  selector: {app: prometheus}
+  ports: [{name: web, port: 9090, targetPort: 9090}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kube-state-metrics, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: kube-state-metrics}}
+  template:
+    metadata:
+      labels: {app: kube-state-metrics, sidecar.istio.io/inject: "false", app.kubernetes.io/part-of: paper-s-otel}
+    spec:
+      serviceAccountName: kube-state-metrics
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-08]
+      containers:
+      - name: ksm
+        image: registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:85108987d044b18a098126732f98602df408888c0f7d456241f5abefb9744bc1  # v2.19.1
+        args: ["--namespaces=ps-otel", "--resources=pods,endpointslices", "--port=8080", "--telemetry-port=8081"]
+        ports: [{containerPort: 8080, name: http}]
+        resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
+        securityContext: {allowPrivilegeEscalation: false, runAsNonRoot: true, runAsUser: 65534, capabilities: {drop: ["ALL"]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: kube-state-metrics, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+spec:
+  selector: {app: kube-state-metrics}
+  ports: [{name: http, port: 8080, targetPort: 8080}]

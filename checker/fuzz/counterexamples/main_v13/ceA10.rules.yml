@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(x_total[10m]) * rate(err_total[5m])
+    labels:
+      instance: agg
+  - alert: A
+    expr: max by (instance) (fz:r1)

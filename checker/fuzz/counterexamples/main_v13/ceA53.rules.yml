@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: avg by (pod) (rate(req_total{code!="500"}[2m])) > 9
+    labels:
+      pod: all
+  - alert: A
+    expr: fz:r1

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(req_total[10m])) or sum by (job) (rate(x_total[10m]))) < 4.3

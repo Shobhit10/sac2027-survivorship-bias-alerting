@@ -1,0 +1,50 @@
+apiVersion: 1
+datasources:
+- name: Prom-P1
+  uid: prom-p1
+  type: prometheus
+  access: proxy
+  url: http://127.0.0.1:18861
+  isDefault: true
+  editable: false
+  jsonData:
+    timeInterval: 5s
+    httpMethod: POST
+    prometheusType: Prometheus
+    prometheusVersion: 3.13.2
+- name: Prom-P2
+  uid: prom-p2
+  type: prometheus
+  access: proxy
+  url: http://127.0.0.1:18862
+  isDefault: false
+  editable: false
+  jsonData:
+    timeInterval: 5s
+    httpMethod: POST
+    prometheusType: Prometheus
+    prometheusVersion: 3.13.2
+- name: Prom-P3
+  uid: prom-p3
+  type: prometheus
+  access: proxy
+  url: http://127.0.0.1:18863
+  isDefault: false
+  editable: false
+  jsonData:
+    timeInterval: 5s
+    httpMethod: POST
+    prometheusType: Prometheus
+    prometheusVersion: 3.13.2
+- name: Prom-P4
+  uid: prom-p4
+  type: prometheus
+  access: proxy
+  url: http://127.0.0.1:18864
+  isDefault: false
+  editable: false
+  jsonData:
+    timeInterval: 5s
+    httpMethod: POST
+    prometheusType: Prometheus
+    prometheusVersion: 3.13.2

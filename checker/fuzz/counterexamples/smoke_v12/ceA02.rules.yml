@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: clamp_max(g, scalar(rate(req_total{job="db"}[10m]))) > 1.86

@@ -1,0 +1,50 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s7515112 (generator seed 7515112, template cond)
+# loss: gap of ['e1'] at 1665s; post-drain after 2025s (W* = 360s)
+# resolved key {} at 2040s: level L1, class H3, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: ((sum without(job)(min without(instance,pod)(increase(C[w]))) or vector(c)) > c)
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+750x160
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+750x110
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum without (job) (min without (instance, pod) (increase(y_total[5m]))) or vector(0)
+    eval_time: 34m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

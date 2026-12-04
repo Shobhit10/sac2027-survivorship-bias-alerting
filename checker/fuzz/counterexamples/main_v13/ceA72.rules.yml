@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: min by (container) (rate(y_total[2m]) or on(instance) increase(err_total[1m]))

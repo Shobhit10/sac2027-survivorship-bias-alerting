@@ -1,0 +1,50 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s0_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "llm_governance_violations_total{instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+30x300"
+      - series: "llm_governance_violations_total{instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+30x19 600+330x280"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x300"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x300"
+    alert_rule_test:
+      - eval_time: "5460s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              compliance: "True"
+              component: "llm-service"
+              security: "True"
+              severity: "critical"
+      - eval_time: "9000s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              compliance: "True"
+              component: "llm-service"
+              security: "True"
+              severity: "critical"
+  - name: "s0_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "llm_governance_violations_total{instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+30x300"
+      - series: "llm_governance_violations_total{instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+30x19 600+330x139 stale"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x300"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x159 stale"
+    alert_rule_test:
+      - eval_time: "5460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "9000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

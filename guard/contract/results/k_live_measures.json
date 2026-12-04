@@ -1,0 +1,40 @@
+{
+ "n_polls": 223,
+ "errors": 0,
+ "suff_to_cond_gap_ms": {
+  "median": 14.236688613891602,
+  "p95": 43.901920318603516,
+  "max": 1179.0080070495605
+ },
+ "suff_query_ms": {
+  "median": 14.190196990966797,
+  "p95": 43.901920318603516,
+  "max": 1179.0080070495605
+ },
+ "rereads": [
+  {
+   "expr": "count((\n  group by (service) (kube_pod_s",
+   "settle_s": 0.0,
+   "n": 223,
+   "changed": 0
+  },
+  {
+   "expr": "count((\n  group by (service) (kube_pod_s",
+   "settle_s": 5.0,
+   "n": 223,
+   "changed": 0
+  },
+  {
+   "expr": "sum(count_over_time(up{job=\"svc\"}[20s]))",
+   "settle_s": 0.0,
+   "n": 223,
+   "changed": 0
+  },
+  {
+   "expr": "sum(count_over_time(up{job=\"svc\"}[20s]))",
+   "settle_s": 5.0,
+   "n": 223,
+   "changed": 0
+  }
+ ]
+}

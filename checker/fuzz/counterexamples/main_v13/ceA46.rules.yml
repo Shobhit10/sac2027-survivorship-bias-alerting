@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: round(count without (instance) (rate(req_total[10m])), scalar(clamp_min(rate(x_total[10m] offset 5m), 0.1))) > 0.75

@@ -1,0 +1,24 @@
+rule_files: []
+evaluation_interval: 1m
+tests:
+  - name: lat__recover_half
+    interval: 1m
+    input_series:
+      - series: 'p99_latency_seconds{job="svc",pod="p1"}'
+        values: '0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 stale _ _ _ _ _ _ _ _ _ _ _ _ _ 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2'
+      - series: 'p99_latency_seconds{job="svc",pod="p2"}'
+        values: '0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 stale _ _ _ _ _ _ _ _ _ _ _ _ _ 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2'
+      - series: 'p99_latency_seconds{job="svc",pod="p3"}'
+        values: '0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2'
+      - series: 'p99_latency_seconds{job="svc",pod="p4"}'
+        values: '0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2'
+    promql_expr_test:
+      - expr: 'max(p99_latency_seconds{job="svc"})'
+        eval_time: 35m
+        exp_samples: []
+      - expr: 'avg(p99_latency_seconds{job="svc"})'
+        eval_time: 35m
+        exp_samples: []
+      - expr: 'absent(p99_latency_seconds{job="svc"})'
+        eval_time: 35m
+        exp_samples: []

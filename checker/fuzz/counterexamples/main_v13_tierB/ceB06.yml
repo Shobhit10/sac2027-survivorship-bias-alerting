@@ -1,0 +1,68 @@
+# ceB06: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2000867 (generator seed 2000867, template idiom:vector_thr)
+# loss: removal of ['e4'] at 1830s; post-drain after 2550s (W* = 720s)
+# resolved key {'job': 'api', 'code': '500', 'instance': 'agg', 'pod': 'p4'} at 2580s: level L3, class ?, manifestation M-vanish (tier B)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: (rec[increase(C{m}[w]),static] > on() group_left rate(B[w]))
+rule_files:
+- ceB06.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: req_total{code="500",instance="e4",job="api",pod="p4"}
+    values: 0+300x98
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+30x98
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: agg
+        job: api
+        pod: p4
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: agg
+        job: api
+        pod: p4
+  - eval_time: 49m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: agg
+        job: api
+        pod: p4
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: req_total{code="500",instance="e4",job="api",pod="p4"}
+    values: 0+300x60 stale
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+30x98
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: agg
+        job: api
+        pod: p4
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 49m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: fz:r1
+    eval_time: 43m
+    exp_samples: []

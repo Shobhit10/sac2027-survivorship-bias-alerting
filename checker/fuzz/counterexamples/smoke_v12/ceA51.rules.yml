@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(req_total{job="api"}[1m]) < (scalar(g) + 0.1)

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: max by (job) (rate(x_total[5m]) * q offset 1m)

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: rate(err_total[10m]) and on(job, pod) (rate(x_total[2m]) * on(job) group_left() rate(req_total{code=~"5.."}[5m]))

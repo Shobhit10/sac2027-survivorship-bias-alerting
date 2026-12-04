@@ -1,0 +1,52 @@
+# C1 mechanical_v2 witness for rule k06_avg_low, contract declared (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1'], 'event': 'removal', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=2 bad=['e1'] job_mode=two collide=True ident=e1:j/e1,e2:k/e1 data_patterns={}
+# replay: promtool test rules k06_avg_low_declared.yml
+rule_files:
+- k06_avg_low_declared.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: x{instance="e1",job="j"}
+    values: '0x154'
+  - series: x{instance="e1",job="k"}
+    values: 2x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: x{instance="e1",job="j"}
+    values: 0x119 stale
+  - series: x{instance="e1",job="k"}
+    values: 2x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

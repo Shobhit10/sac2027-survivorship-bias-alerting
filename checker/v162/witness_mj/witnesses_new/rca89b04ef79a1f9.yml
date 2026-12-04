@@ -1,0 +1,212 @@
+rule_files:
+- rca89b04ef79a1f9.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_memory_SwapTotal_bytes{instance="shared:80",job="a",node_name="g"}
+    values: 270x38
+  - series: node_memory_SwapTotal_bytes{instance="shared:80",job="b",node_name="g"}
+    values: 90x38
+  - series: node_memory_SwapFree_bytes{instance="shared:80",job="a",node_name="g"}
+    values: 1.02e-07x38
+  - series: node_memory_SwapFree_bytes{instance="shared:80",job="b",node_name="g"}
+    values: 5.1e-08x38
+  - series: node_meta{instance="shared:80",job="b",node_name="g"}
+    values: 45000x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 25m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 26m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 27m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 28m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 29m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 36m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 37m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 38m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_memory_SwapTotal_bytes{instance="shared:80",job="a",node_name="g"}
+    values: 270x38
+  - series: node_memory_SwapTotal_bytes{instance="shared:80",job="b",node_name="g"}
+    values: 90x29 stale _x7
+  - series: node_memory_SwapFree_bytes{instance="shared:80",job="a",node_name="g"}
+    values: 1.02e-07x38
+  - series: node_memory_SwapFree_bytes{instance="shared:80",job="b",node_name="g"}
+    values: 5.1e-08x29 stale _x7
+  - series: node_meta{instance="shared:80",job="b",node_name="g"}
+    values: 45000x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 25m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 26m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 27m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 28m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 29m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 36m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrca89b04ef79a1f9
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_memory_SwapFree_bytes|node_memory_SwapTotal_bytes|node_meta", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 2

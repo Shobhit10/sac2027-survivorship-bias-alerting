@@ -1,0 +1,54 @@
+# ceA08: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it1)
+# source case s3140881 (generator seed 3140881, template cond)
+# loss: removal of ['e3'] at 1620s; post-drain after 1980s (W* = 360s)
+# resolved key {} at 2040s: level L1, class H3, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: ((histogram_quantile(c,sum by(le)(rate(B[w]))) or vector(c)) >= c)
+rule_files:
+- ceA08.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: lat_bucket{instance="e3",job="db",le="2.5",pod="p3"}
+    values: 0+59.4x78
+  - series: lat_bucket{instance="e3",job="db",le="+Inf",pod="p3"}
+    values: 0+60x78
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: lat_bucket{instance="e3",job="db",le="2.5",pod="p3"}
+    values: 0+59.4x53 stale
+  - series: lat_bucket{instance="e3",job="db",le="+Inf",pod="p3"}
+    values: 0+60x53 stale
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: histogram_quantile(0.99, sum by (le) (rate(lat_bucket[2m]))) or vector(0)
+    eval_time: 34m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

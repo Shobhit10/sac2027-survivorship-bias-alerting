@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (info{version="v2"} offset 1m or on() vector(0)) > on(job) group_left() sum by (job) (rate(req_total{code="500"}[10m]))

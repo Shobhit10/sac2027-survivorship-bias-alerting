@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr8bb35e968fc8f9f
+    expr: sum by (instance) (tempodb_compaction_outstanding_blocks) > 100
+    for: 6h

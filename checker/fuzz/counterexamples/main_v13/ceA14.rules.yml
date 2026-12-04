@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(x_total[5m]) >= 0.05) or vector(1)) > 3.5

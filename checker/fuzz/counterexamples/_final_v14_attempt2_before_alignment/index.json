@@ -1,0 +1,172 @@
+{
+ "campaign": "final_v14",
+ "checker": {
+  "spec": "v1.4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 4,
+ "coarse_groups": 2,
+ "shrunk": 4,
+ "distinct": 4,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "(rate(x_total[5m]) and on(job) rate(lat_bucket[5m])) / q offset 5m",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e4"
+    ],
+    "event": "gap",
+    "at_ms": 1620000
+   },
+   "key": {
+    "pod": "p3",
+    "instance": "e3",
+    "container": "side",
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((rate(C[w]) and on(job) rate(B[w])) / G)",
+   "n_merged": 1,
+   "sources": [
+    "s6128116"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA01.yml"
+  },
+  {
+   "name": "ceA02",
+   "expr": "fz:r1 / on(pod) q",
+   "recs": [
+    {
+     "record": "fz:r1",
+     "expr": "last_over_time(scrape_samples_scraped[5m] offset 5m) and on(job) rate(req_total{code=~\"5..\"}[10m])",
+     "labels": {
+      "team": "t1"
+     }
+    }
+   ],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1755000
+   },
+   "key": {
+    "pod": "p2"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "(rec[(last_over_time(SS[w]) and on(job) rate(C{m}[w])),static] / on(pod) G)",
+   "n_merged": 1,
+   "sources": [
+    "s6171875"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA02.yml"
+  },
+  {
+   "name": "ceA03",
+   "expr": "(q and on(job) rate(lat_bucket[10m])) * rate(x_total[5m])",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 2010000
+   },
+   "key": {
+    "pod": "p2",
+    "job": "api",
+    "instance": "e2",
+    "container": "app"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((G and on(job) rate(B[w])) * rate(C[w]))",
+   "n_merged": 1,
+   "sources": [
+    "s6797723"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA03.yml"
+  },
+  {
+   "name": "ceA04",
+   "expr": "(count (rate(lat_bucket[10m])) and rate(y_total[5m])) or sum (deriv(q[5m]))",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e2"
+    ],
+    "event": "removal",
+    "at_ms": 1740000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "H2",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((count(rate(B[w])) and rate(C[w])) or sum(deriv(G[w])))",
+   "n_merged": 1,
+   "sources": [
+    "s6980385"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA04.yml"
+  }
+ ]
+}

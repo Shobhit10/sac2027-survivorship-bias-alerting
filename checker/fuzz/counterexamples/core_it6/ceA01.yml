@@ -1,0 +1,57 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4-it6)
+# source case s4797972 (generator seed 4797972, template cond_unless_gate)
+# loss: scrape_failure of ['e3'] at 2025s; post-drain after 2355s (W* = 330s)
+# resolved key {} at 2370s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: ((min(UP) > c) unless absent(C))
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e3",job="api",pod="p3"}
+    values: 0+75x170
+  - series: up{instance="e3",job="api",pod="p3"}
+    values: 1x170
+  alert_rule_test:
+  - eval_time: 2010s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2550s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e3",job="api",pod="p3"}
+    values: 0+75x134 stale
+  - series: up{instance="e3",job="api",pod="p3"}
+    values: 1x134 0x35
+  alert_rule_test:
+  - eval_time: 2010s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2550s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min (up)
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{}'
+      value: 0.0
+  - expr: min (up) > 0.75
+    eval_time: 2370s
+    exp_samples: []

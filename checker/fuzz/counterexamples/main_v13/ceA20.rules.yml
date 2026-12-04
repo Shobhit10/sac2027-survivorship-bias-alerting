@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (avg by () (rate(y_total{job="api"}[5m] offset 1m)) or on() g) < 5.51

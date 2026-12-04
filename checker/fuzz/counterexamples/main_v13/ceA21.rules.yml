@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (container) (info{version="v1"}) or on() rate(lat_bucket[10m])) > 0.75

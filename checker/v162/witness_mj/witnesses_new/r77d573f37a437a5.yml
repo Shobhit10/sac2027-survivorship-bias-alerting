@@ -1,0 +1,298 @@
+rule_files:
+- r77d573f37a437a5.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 4800x38
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="b",label="g",nodename="g",sensor="g"}
+    values: 14400x38
+  - series: node_hwmon_sensor_label{chip="g",instance="shared:80",job="b",label="Composite",nodename="g",sensor="g"}
+    values: 108x38
+  - series: node_uname_info{chip="g",cluster="k8s-prod",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 80.5x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 25m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 26m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 27m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 28m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 29m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 36m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 37m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 38m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 4800x38
+  - series: node_hwmon_temp_celsius{chip="g",instance="shared:80",job="b",label="g",nodename="g",sensor="g"}
+    values: 14400x29 stale _x7
+  - series: node_hwmon_sensor_label{chip="g",instance="shared:80",job="b",label="Composite",nodename="g",sensor="g"}
+    values: 108x29 stale _x7
+  - series: node_uname_info{chip="g",cluster="k8s-prod",instance="shared:80",job="a",label="g",nodename="g",sensor="g"}
+    values: 80.5x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 25m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 26m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 27m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 28m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 29m
+    alertname: Wr77d573f37a437a5
+    exp_alerts:
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: a
+        label: Composite
+        nodename: g
+        sensor: g
+    - exp_labels:
+        chip: g
+        instance: shared:80
+        job: b
+        label: Composite
+        nodename: g
+        sensor: g
+  - eval_time: 36m
+    alertname: Wr77d573f37a437a5
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wr77d573f37a437a5
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wr77d573f37a437a5
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_hwmon_sensor_label|node_hwmon_temp_celsius|node_uname_info", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 2

@@ -1,0 +1,540 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s13_control"
+    interval: "30s"
+    input_series:
+      - series: "hermes_api_calls_total{instance=\"host-0:9100\", job=\"node\", model=\"model-a\", provider=\"provider-b\"}"
+        values: "0+3x19 60+150x1490"
+      - series: "hermes_api_calls_total{instance=\"host-1:9100\", job=\"node\", model=\"model-b\", provider=\"provider-a\"}"
+        values: "0+3x19 60+150x1490"
+      - series: "hermes_api_calls_total{instance=\"host-2:9100\", job=\"node\", model=\"model-b\", provider=\"provider-b\"}"
+        values: "0+3x19 60+150x1490"
+      - series: "hermes_api_calls_total{instance=\"host-3:9100\", job=\"node\", model=\"model-a\", provider=\"provider-b\"}"
+        values: "0+3x19 60+150x1490"
+      - series: "hermes_api_calls_total{instance=\"host-4:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0+3x19 60+150x1490"
+      - series: "hermes_api_calls_total{instance=\"host-5:9100\", job=\"node\", model=\"model-b\", provider=\"provider-b\"}"
+        values: "0+3x1510"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-0:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x1490"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-1:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x1490"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-2:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x1490"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-3:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x1490"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-4:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x1490"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-5:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x1510"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x1510"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x1510"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x1510"
+      - series: "up{instance=\"host-3:9100\", job=\"node\"}"
+        values: "1+0x1510"
+      - series: "up{instance=\"host-4:9100\", job=\"node\"}"
+        values: "1+0x1510"
+      - series: "up{instance=\"host-5:9100\", job=\"node\"}"
+        values: "1+0x1510"
+    alert_rule_test:
+      - eval_time: "23040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "23100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "23400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "23700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "25200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "25500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "25800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "26100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "26400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "26700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "28200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "28500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "28800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "29100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "29400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "29700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "31200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "31500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "31800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "32100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "32400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "32700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "34200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "34500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "34800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "35100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "35400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "35700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "37200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "37500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "37800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "38100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "38400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "38700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "40200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "40500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "40800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "41100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "41400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "41700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "43200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "43500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "43800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "44100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "44400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "44700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "45000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "45300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+  - name: "s13_loss"
+    interval: "30s"
+    input_series:
+      - series: "hermes_api_calls_total{instance=\"host-0:9100\", job=\"node\", model=\"model-a\", provider=\"provider-b\"}"
+        values: "0+3x19 60+150x749 stale"
+      - series: "hermes_api_calls_total{instance=\"host-1:9100\", job=\"node\", model=\"model-b\", provider=\"provider-a\"}"
+        values: "0+3x19 60+150x749 stale"
+      - series: "hermes_api_calls_total{instance=\"host-2:9100\", job=\"node\", model=\"model-b\", provider=\"provider-b\"}"
+        values: "0+3x19 60+150x749 stale"
+      - series: "hermes_api_calls_total{instance=\"host-3:9100\", job=\"node\", model=\"model-a\", provider=\"provider-b\"}"
+        values: "0+3x19 60+150x749 stale"
+      - series: "hermes_api_calls_total{instance=\"host-4:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0+3x19 60+150x749 stale"
+      - series: "hermes_api_calls_total{instance=\"host-5:9100\", job=\"node\", model=\"model-b\", provider=\"provider-b\"}"
+        values: "0+3x1510"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-0:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x749 stale"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-1:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x749 stale"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-2:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x749 stale"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-3:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x749 stale"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-4:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x19 21601+0x749 stale"
+      - series: "hermes_api_last_success_timestamp_seconds{instance=\"host-5:9100\", job=\"node\", model=\"model-a\", provider=\"provider-a\"}"
+        values: "0.5+0x1510"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x769 stale"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x769 stale"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x769 stale"
+      - series: "up{instance=\"host-3:9100\", job=\"node\"}"
+        values: "1+0x769 stale"
+      - series: "up{instance=\"host-4:9100\", job=\"node\"}"
+        values: "1+0x769 stale"
+      - series: "up{instance=\"host-5:9100\", job=\"node\"}"
+        values: "1+0x1510"
+    alert_rule_test:
+      - eval_time: "23040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "23100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "23400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "23700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "24900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "25200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "25500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "25800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "26100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "26400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "26700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "27900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "28200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "28500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "28800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "29100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "29400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "29700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "30900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "31200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "31500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "31800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "32100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "32400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "32700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "33900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "34200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "34500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "34800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "35100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "35400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "35700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "36900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "37200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "37500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "37800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "38100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "38400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "38700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "39900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "40200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "40500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "40800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "41100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "41400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "41700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42600s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "42900s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "43200s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "43500s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "43800s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "44100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "44400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "44700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "45000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "45300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: clamp_max(rate(x_total[5m] offset 5m) + 2, 0.05)
+    labels:
+      instance: agg
+  - alert: A
+    expr: sum by (job, instance) (fz:r1) > 0.09

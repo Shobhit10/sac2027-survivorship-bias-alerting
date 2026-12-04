@@ -1,0 +1,81 @@
+# C1 mechanical_v2 witness for rule k09_by_namespace, contract declared (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1'], 'event': 'removal', 'at_ms': 1800000}; key {'namespace': 'a'}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=4 bad=['e1'] job_mode=one collide=True ident=e1:j/e1,e2:j/e2,e3:j/e3,e4:j/e4 data_patterns={}
+# replay: promtool test rules k09_by_namespace_declared.yml
+rule_files:
+- k09_by_namespace_declared.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: kube_pod_status_phase{instance="e1",job="j",namespace="a",phase="Failed"}
+    values: 50x154
+  - series: kube_pod_status_phase{instance="e2",job="j",namespace="a",phase="Failed"}
+    values: '0x154'
+  - series: kube_pod_status_phase{instance="e3",job="j",namespace="a",phase="Failed"}
+    values: '0x154'
+  - series: kube_pod_status_phase{instance="e4",job="j",namespace="a",phase="Failed"}
+    values: '0x154'
+  - series: kube_pod_status_phase{instance="e1",job="j",namespace="a",phase="zz"}
+    values: 50x154
+  - series: kube_pod_status_phase{instance="e2",job="j",namespace="a",phase="zz"}
+    values: 5x154
+  - series: kube_pod_status_phase{instance="e3",job="j",namespace="a",phase="zz"}
+    values: 5x154
+  - series: kube_pod_status_phase{instance="e4",job="j",namespace="a",phase="zz"}
+    values: 5x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        namespace: a
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        namespace: a
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        namespace: a
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        namespace: a
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: kube_pod_status_phase{instance="e1",job="j",namespace="a",phase="Failed"}
+    values: 50x119 stale
+  - series: kube_pod_status_phase{instance="e2",job="j",namespace="a",phase="Failed"}
+    values: '0x154'
+  - series: kube_pod_status_phase{instance="e3",job="j",namespace="a",phase="Failed"}
+    values: '0x154'
+  - series: kube_pod_status_phase{instance="e4",job="j",namespace="a",phase="Failed"}
+    values: '0x154'
+  - series: kube_pod_status_phase{instance="e1",job="j",namespace="a",phase="zz"}
+    values: 50x119 stale
+  - series: kube_pod_status_phase{instance="e2",job="j",namespace="a",phase="zz"}
+    values: 5x154
+  - series: kube_pod_status_phase{instance="e3",job="j",namespace="a",phase="zz"}
+    values: 5x154
+  - series: kube_pod_status_phase{instance="e4",job="j",namespace="a",phase="zz"}
+    values: 5x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        namespace: a
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

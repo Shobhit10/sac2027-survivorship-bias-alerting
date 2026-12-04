@@ -1,0 +1,213 @@
+{
+ "checker": "v161",
+ "version": "0.1.6.1",
+ "expr": "(x{job=\"a\"} > 1) and on(instance) (y{job=\"b\"} > 0)",
+ "classification": [
+  {
+   "config": "shipped default",
+   "level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "identity_config": {
+    "identity": [
+     "instance",
+     "job"
+    ],
+    "nonpinning": [
+     "job"
+    ],
+    "instance_relabelled": true,
+    "composite": {}
+   },
+   "assurance": "warn",
+   "conditions": []
+  },
+  {
+   "config": "explicit composite (job, instance)",
+   "level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "identity_config": {
+    "identity": [
+     "instance",
+     "job"
+    ],
+    "nonpinning": [
+     "job"
+    ],
+    "instance_relabelled": true,
+    "composite": {}
+   },
+   "assurance": "warn",
+   "conditions": []
+  }
+ ],
+ "engine": {
+  "control": [
+   {
+    "expr": 0,
+    "result": {
+     "r": [
+      {
+       "l": {
+        "__name__": "x",
+        "instance": "shared:80",
+        "job": "a"
+       },
+       "s": [
+        0,
+        1,
+        2
+       ],
+       "v": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "expr": 1,
+    "result": {
+     "r": [
+      {
+       "l": {
+        "__name__": "x",
+        "instance": "shared:80",
+        "job": "a"
+       },
+       "s": [
+        0,
+        1,
+        2
+       ],
+       "v": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "loss": [
+   {
+    "expr": 0,
+    "result": {
+     "r": []
+    }
+   },
+   {
+    "expr": 1,
+    "result": {
+     "r": [
+      {
+       "l": {
+        "__name__": "x",
+        "instance": "shared:80",
+        "job": "a"
+       },
+       "s": [
+        0,
+        1,
+        2
+       ],
+       "v": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "engine_raw": {
+  "control": {
+   "exprs": [
+    {
+     "r": [
+      {
+       "l": {
+        "__name__": "x",
+        "instance": "shared:80",
+        "job": "a"
+       },
+       "s": [
+        0,
+        1,
+        2
+       ],
+       "v": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "r": [
+      {
+       "l": {
+        "__name__": "x",
+        "instance": "shared:80",
+        "job": "a"
+       },
+       "s": [
+        0,
+        1,
+        2
+       ],
+       "v": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "loss": {
+   "exprs": [
+    {
+     "r": []
+    },
+    {
+     "r": [
+      {
+       "l": {
+        "__name__": "x",
+        "instance": "shared:80",
+        "job": "a"
+       },
+       "s": [
+        0,
+        1,
+        2
+       ],
+       "v": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

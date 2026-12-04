@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(req_total{code="500"}[2m])) or vector(0)) / (sum by (job) (rate(req_total[2m])) or vector(1))

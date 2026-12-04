@@ -1,0 +1,23 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 15s
+  external_labels:
+    e1_instance: Obc
+rule_files:
+  - /shared/rules/public.rules.yml
+  - /shared/rules/obc.rules.yml
+scrape_configs:
+  - job_name: istio-pods-by-annotation
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    http_sd_configs:
+      - url: http://127.0.0.1:19400/sd
+        refresh_interval: 5s
+  - job_name: kube-state-metrics
+    scrape_interval: 30s
+    scrape_timeout: 10s
+    honor_labels: true
+    metrics_path: /ksm
+    static_configs:
+      - targets: ['127.0.0.1:19400']

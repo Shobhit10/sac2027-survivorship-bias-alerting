@@ -1,0 +1,10 @@
+{
+ "global": {"mem_limit_mib": 1100, "reserve_mib": 150, "safety": 1.25, "limit_frac": 0.92, "linger_s": 7200,
+            "calibration": {"a": 89128960, "b": 4096, "q": {"B": 2000, "C": 20000}}},
+ "defaults": {"s": 30, "I": 30, "rd": 15, "od": 0, "grace": 20, "err": 0.001, "warm": 300, "soak": 600,
+              "shards": 1, "instances": ["A0", "A", "B", "C", "D"], "probe": false},
+ "cells": [
+  {"id": "P0a_shakedown_N50", "N": 50, "B": 20, "churn": 0.01, "seed": 900, "safety": 1.0, "force": true},
+  {"id": "P0b_shakedown_N200", "N": 200, "B": 20, "churn": 0.01, "seed": 901, "instances": ["A", "C"], "safety": 1.0, "force": true}
+ ]
+}

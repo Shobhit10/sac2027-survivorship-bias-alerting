@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (sum by (instance) (avg without (instance) (rate(x_total[5m]))) or vector(1)) > 2.5

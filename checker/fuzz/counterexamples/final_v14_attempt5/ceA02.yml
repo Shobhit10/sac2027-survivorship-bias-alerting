@@ -1,0 +1,70 @@
+# ceA02: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s9587696 (generator seed 9587696, template idiom:join_agg)
+# loss: scrape_failure of ['e1'] at 1695s; post-drain after 2025s (W* = 330s)
+# resolved key {'container': 'side'} at 2040s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: min by(container)((max_over_time(G[w]) / on(job) group_left count by(job)(G)))
+rule_files:
+- ceA02.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{container="side",instance="e1",job="api",pod="p1"}
+    values: 0.5x148
+  - series: g{container="app",instance="e2",job="api",pod="p2"}
+    values: 100x148
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{container="side",instance="e1",job="api",pod="p1"}
+    values: 0.5x112 stale
+  - series: g{container="app",instance="e2",job="api",pod="p2"}
+    values: 100x148
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  promql_expr_test:
+  - expr: min by (container) (max_over_time(g[2m]) / on(job) group_left() count by (job) (g))
+    eval_time: 34m
+    exp_samples:
+    - labels: '{container="app"}'
+      value: 100.0

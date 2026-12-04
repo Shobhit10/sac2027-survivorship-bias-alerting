@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: round(increase(req_total{code="500"}[10m]), scalar(q offset 5m)) < 111

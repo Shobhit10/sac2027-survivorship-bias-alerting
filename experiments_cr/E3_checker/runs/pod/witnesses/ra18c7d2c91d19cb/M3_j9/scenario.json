@@ -1,0 +1,1998 @@
+{
+ "R": 3,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  1
+ ],
+ "families": {
+  "http_server_requests_seconds_count": {
+   "data_labels": {
+    "status": {
+     "assign": [
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "status-a"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [],
+    [
+     [
+      "status",
+      "=~",
+      "5.."
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 9,
+ "k": 1,
+ "levels": {
+  "http_server_requests_seconds_count|": [
+   89.55,
+   1000.0
+  ],
+  "http_server_requests_seconds_count|status=~5..": [
+   0.001,
+   109.45
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "http_server_requests_seconds_count{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", status=\"5u8\"} stale"
+  ],
+  "m3_choice": {
+   "family": "http_server_requests_seconds_count",
+   "label": "status",
+   "value": "5u8"
+  },
+  "mode": "M3",
+  "na": null
+ },
+ "mode": "M3",
+ "n_series": 9,
+ "notes": [],
+ "observed": {
+  "control": {
+   "4740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5220": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5250": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5280": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5310": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5340": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5370": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5400": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5430": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5460": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5490": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5520": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5550": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5580": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5610": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5640": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5670": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5700": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5730": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5760": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5790": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5820": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5850": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5880": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5910": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5940": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5970": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6000": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6030": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6060": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6090": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6120": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6150": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6180": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6210": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6240": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6270": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6300": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6330": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6360": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6390": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6420": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6450": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6480": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6510": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6540": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6570": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6600": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6630": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6660": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6690": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6720": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6750": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6780": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6810": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6840": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6870": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6900": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6930": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6960": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6990": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7020": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7050": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7080": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7110": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7140": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7170": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7200": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7230": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7260": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7290": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7320": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7350": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7380": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7410": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7440": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7470": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7500": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7530": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7560": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7590": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7620": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7650": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7680": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7710": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8220": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8250": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8280": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8310": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8340": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8370": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8400": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8430": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8460": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8490": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8520": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8550": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8580": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8610": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8640": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8670": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8700": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8730": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8760": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8790": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8820": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8850": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8880": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8910": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8940": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8970": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "9000": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ]
+  },
+  "loss": {
+   "4740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "4980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5220": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5250": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5280": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5310": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5340": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5370": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5400": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5430": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5460": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5490": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5520": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5550": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5580": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5610": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5640": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5670": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5700": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5730": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5760": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5790": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5820": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5850": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5880": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5910": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5940": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "5970": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6000": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6030": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6060": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6090": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6120": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6150": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6180": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6210": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6240": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6270": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6300": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6330": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6360": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6390": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6420": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6450": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6480": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6510": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6540": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6570": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6600": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6630": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6660": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6690": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6720": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6750": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6780": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6810": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6840": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6870": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6900": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6930": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6960": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "6990": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7020": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7050": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7080": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7110": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7140": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7170": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7200": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7230": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7260": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7290": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7320": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7350": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7380": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7410": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7440": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7470": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7500": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7530": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7560": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7590": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7620": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7650": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7680": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7710": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "7980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    }
+   ],
+   "8220": [],
+   "8250": [],
+   "8280": [],
+   "8310": [],
+   "8340": [],
+   "8370": [],
+   "8400": [],
+   "8430": [],
+   "8460": [],
+   "8490": [],
+   "8520": [],
+   "8550": [],
+   "8580": [],
+   "8610": [],
+   "8640": [],
+   "8670": [],
+   "8700": [],
+   "8730": [],
+   "8760": [],
+   "8790": [],
+   "8820": [],
+   "8850": [],
+   "8880": [],
+   "8910": [],
+   "8940": [],
+   "8970": [],
+   "9000": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.11:8080",
+  "app-7f9c6d5b8-1",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.12:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-2",
+   "service": "app"
+  }
+ ],
+ "rule_id": "ra18c7d2c91d19cb",
+ "seed": "e3oom-20261124:ra18c7d2c91d19cb:M3:9",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 9000,
+  "T_f": 600,
+  "T_l": 4800,
+  "W": 3600.0,
+  "checkpoints": 143,
+  "for": 300.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 8220,
+    "key": {
+     "alertname": "E3_ALERT",
+     "service": "truholdem",
+     "severity": "critical"
+    },
+    "missing_checkpoints": 27,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

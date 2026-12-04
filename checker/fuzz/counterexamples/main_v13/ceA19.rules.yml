@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: ((sum (g) < 10) or sum without (job) (histogram_quantile(0.9, sum by (le, job) (rate(lat_bucket[10m] offset 1m))))) > 0.9

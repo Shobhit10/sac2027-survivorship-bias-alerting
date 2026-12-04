@@ -1,0 +1,56 @@
+# ceA04: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1000765 (generator seed 1000765, template idiom:time_fn)
+# loss: gap of ['e2'] at 1800s; post-drain after 2160s (W* = 360s)
+# resolved key {'job': 'api'} at 2220s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: month(count by(job)((max_over_time(G[w]) > c)))
+rule_files:
+- ceA04.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="api",pod="p2"}
+    values: 100x168
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 8x168
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="api",pod="p2"}
+    values: 100x119
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 8x168
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: month(count by (job) (max_over_time(q[5m]) > 50))
+    eval_time: 37m
+    exp_samples: []

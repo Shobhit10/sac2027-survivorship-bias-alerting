@@ -1,0 +1,12 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: changes(y_total[2m])
+  - record: fz:r2
+    expr: fz:r1 > on(instance) rate(y_total[5m])
+    labels:
+      instance: agg
+  - alert: A
+    expr: fz:r2

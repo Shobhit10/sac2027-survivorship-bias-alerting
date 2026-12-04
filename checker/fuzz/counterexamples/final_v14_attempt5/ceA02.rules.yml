@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: min by (container) (max_over_time(g[2m]) / on(job) group_left() count by (job) (g))

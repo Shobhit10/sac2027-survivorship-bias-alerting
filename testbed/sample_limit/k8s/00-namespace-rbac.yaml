@@ -1,0 +1,84 @@
+# C5 common-cause study (Paper S). Isolated namespace; nothing outside ps-cc is created or changed.
+# Sidecar injection exactly like sock-shop (namespace label istio.io/rev=default).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ps-cc
+  labels:
+    istio.io/rev: default
+    purpose: paper-s-c5-commoncause
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: cc-prometheus, namespace: ps-cc}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: cc-ksm, namespace: ps-cc}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: cc-driver, namespace: ps-cc}
+---
+# Prometheus service discovery, namespace-scoped only (kubernetes_sd_configs restricted to ps-cc)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: cc-prometheus, namespace: ps-cc}
+rules:
+- apiGroups: [""]
+  resources: [pods, services, endpoints]
+  verbs: [get, list, watch]
+- apiGroups: [discovery.k8s.io]
+  resources: [endpointslices]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: cc-prometheus, namespace: ps-cc}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: cc-prometheus}
+subjects: [{kind: ServiceAccount, name: cc-prometheus, namespace: ps-cc}]
+---
+# kube-state-metrics restricted to --namespaces=ps-cc --resources=pods
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: cc-ksm, namespace: ps-cc}
+rules:
+- apiGroups: [""]
+  resources: [pods]
+  verbs: [list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: cc-ksm, namespace: ps-cc}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: cc-ksm}
+subjects: [{kind: ServiceAccount, name: cc-ksm, namespace: ps-cc}]
+---
+# Driver: reads pods/logs/endpointslices; rewrites ONLY the cc-prom-config ConfigMap; restarts ONLY the catalogue
+# Deployment of ps-cc (pod-template annotation); no exec, no delete outside its own experiment objects.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: cc-driver, namespace: ps-cc}
+rules:
+- apiGroups: [""]
+  resources: [pods, pods/log, services, endpoints]
+  verbs: [get, list, watch]
+- apiGroups: [discovery.k8s.io]
+  resources: [endpointslices]
+  verbs: [get, list, watch]
+- apiGroups: [""]
+  resources: [configmaps]
+  resourceNames: [cc-prom-config]
+  verbs: [get, update, patch]
+- apiGroups: [apps]
+  resources: [deployments]
+  resourceNames: [catalogue]
+  verbs: [get, patch]
+- apiGroups: [apps]
+  resources: [deployments, replicasets]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: cc-driver, namespace: ps-cc}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: cc-driver}
+subjects: [{kind: ServiceAccount, name: cc-driver, namespace: ps-cc}]

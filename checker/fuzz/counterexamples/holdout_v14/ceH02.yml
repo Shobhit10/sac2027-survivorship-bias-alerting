@@ -1,0 +1,59 @@
+# ceH02: pre-registered holdout counterexample to T2 against the frozen checker 0.1.4 (v1.4)
+# source case s20963009 (generator seed 20963009, template idiom:fallback)
+# loss: removal of ['e3'] at 1665s; post-drain after 2385s
+# resolved key {'pod': 'p2'} at 2400s: level L3, exact class H2, manifestation M-vanish; walk ['H2:and conjunct@(increase(req_total[5m]) / on(job) group_left() count by (job) (irate(x_total[5m]))) and on(job) rate(lat_bucket[10m] of']
+# checker: level L3, Warn(r) = [('H2', 'M-persist'), ('H3', 'M-vanish')]
+rule_files:
+- ceH02.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e2",job="db",pod="p2"}
+    values: 0+150x184
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+750x184
+  - series: lat_bucket{instance="e3",job="db",le="+Inf",pod="p3"}
+    values: 0+7.5x184
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e2",job="db",pod="p2"}
+    values: 0+150x184
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+750x184
+  - series: lat_bucket{instance="e3",job="db",le="+Inf",pod="p3"}
+    values: 0+7.5x110 stale
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (pod) ((increase(req_total[5m]) / on(job) group_left() count by (job) (irate(x_total[5m]))) and on(job) rate(lat_bucket[10m] offset 1m))
+    eval_time: 40m
+    exp_samples: []

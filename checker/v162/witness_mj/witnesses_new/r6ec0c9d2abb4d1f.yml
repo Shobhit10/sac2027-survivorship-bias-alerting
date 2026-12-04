@@ -1,0 +1,140 @@
+rule_files:
+- r6ec0c9d2abb4d1f.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: container_cpu_usage_seconds_total{container="nbdb",instance="shared:80",job="a",name="g",namespace="g"}
+    values: 0+45x45
+  - series: container_cpu_usage_seconds_total{container="nbdb",instance="shared:80",job="b",name="g",namespace="g"}
+    values: 0+45x45
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 27m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 28m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 29m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 30m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 31m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 43m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 44m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 45m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: container_cpu_usage_seconds_total{container="nbdb",instance="shared:80",job="a",name="g",namespace="g"}
+    values: 0+45x45
+  - series: container_cpu_usage_seconds_total{container="nbdb",instance="shared:80",job="b",name="g",namespace="g"}
+    values: 0+45x31 stale _x12
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 27m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 28m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 29m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 30m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 31m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        name: g
+        namespace: g
+  - eval_time: 43m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: Wr6ec0c9d2abb4d1f
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"container_cpu_usage_seconds_total", instance="shared:80", job=~"a"})
+    eval_time: 43m
+    exp_samples:
+    - labels: '{}'
+      value: 1

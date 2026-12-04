@@ -1,0 +1,21 @@
+2026-10-13T08:23:57.464Z [sdremove] EVENT run_start {"mode": "sdremove", "detail": "service-discovery removal: the faulty pods vanish from file_sd (no up series at all)"}
+2026-10-13T08:24:42.743Z [sdremove] postgres up: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+2026-10-13T08:24:53.142Z [sdremove] EVENT stack_started {"postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit"}
+2026-10-13T08:27:05.007Z [sdremove] wait 'baseline evidence sufficient' satisfied after 132 s
+2026-10-13T08:27:05.010Z [sdremove] EVENT baseline_sufficient 
+2026-10-13T08:28:05.022Z [sdremove] EVENT fault_start {"pods": ["catalogue-7c9f8d6b5-a1b2c", "catalogue-7c9f8d6b5-k8s9x"], "note": "p99 400-900 ms on 2 of 4 pods; serving continues"}
+2026-10-13T08:30:35.221Z [sdremove] wait 'all five incidents open' satisfied after 150 s
+2026-10-13T08:30:35.227Z [sdremove] EVENT all_incidents_open 
+2026-10-13T08:30:40.956Z [sdremove] EVENT operator_ack {"result": {"paperS_H3q_dest": 200, "paperS_H2_gate": 200, "paperS_kff5m": 200, "paperS_latch": 200, "paperS_latch_hold": 200}}
+2026-10-13T08:31:36.017Z [sdremove] EVENT telemetry_loss {"mode": "sdremove", "pods": ["catalogue-7c9f8d6b5-a1b2c", "catalogue-7c9f8d6b5-k8s9x"], "detail": "service-discovery removal: the faulty pods vanish from file_sd (no up series at all)"}
+2026-10-13T08:39:05.357Z [sdremove] wait 'plain, gate and kff incidents closed' satisfied after 449 s
+2026-10-13T08:39:05.366Z [sdremove] EVENT non_latched_incidents_closed {"statuses": {"paperS_H3q_dest": "closed", "paperS_H2_gate": "closed", "paperS_kff5m": "closed", "paperS_latch": "ack", "paperS_latch_hold": "ack", "paperS_unknown": "open", "paperS_insufficient": "open"}}
+2026-10-13T08:41:05.633Z [sdremove] EVENT telemetry_restored {"pods": ["catalogue-7c9f8d6b5-a1b2c", "catalogue-7c9f8d6b5-k8s9x"]}
+2026-10-13T08:43:36.687Z [sdremove] wait 'plain incident re-opened' satisfied after 151 s
+2026-10-13T08:43:36.732Z [sdremove] EVENT plain_incident_reopened {"statuses": {"paperS_H3q_dest": "open", "paperS_H2_gate": "open", "paperS_kff5m": "open", "paperS_latch": "ack", "paperS_latch_hold": "ack", "paperS_unknown": "closed", "paperS_insufficient": "closed"}}
+2026-10-13T08:44:06.753Z [sdremove] EVENT fault_repaired {"pods": ["catalogue-7c9f8d6b5-a1b2c", "catalogue-7c9f8d6b5-k8s9x"]}
+2026-10-13T08:51:35.543Z [sdremove] wait 'all incidents closed' satisfied after 449 s
+2026-10-13T08:51:35.550Z [sdremove] EVENT all_incidents_closed {"statuses": {"paperS_H3q_dest": "closed", "paperS_H2_gate": "closed", "paperS_kff5m": null, "paperS_latch": "closed", "paperS_latch_hold": "closed", "paperS_unknown": "closed", "paperS_insufficient": "closed"}}
+2026-10-13T08:52:05.561Z [sdremove] EVENT end 
+2026-10-13T08:52:06.583Z [sdremove] dumped 7 Alerta alerts
+2026-10-13T08:52:08.383Z [sdremove] EVENT run_stop {"poll_gaps_over_6s": []}

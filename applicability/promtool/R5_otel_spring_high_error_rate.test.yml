@@ -1,0 +1,109 @@
+# promtool test rules R5_otel_spring_high_error_rate.test.yml
+rule_files:
+- R5_otel_spring_high_error_rate.rules.yml
+evaluation_interval: 1m
+tests:
+- name: healthy
+  interval: 1m
+  input_series:
+  - series: http_server_requests_seconds_count{exception="none",instance="5b0d0c8e-catalog-0",job="catalog-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="5b0d0c8e-catalog-0",job="catalog-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  - series: http_server_requests_seconds_count{exception="none",instance="a71f3c55-inventory-0",job="inventory-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="a71f3c55-inventory-0",job="inventory-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  - series: http_server_requests_seconds_count{exception="none",instance="c3e9d210-order-0",job="order-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="c3e9d210-order-0",job="order-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: HighErrorRate
+    exp_alerts: []
+  - eval_time: 30m
+    alertname: HighErrorRate
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: HighErrorRate
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: HighErrorRate
+    exp_alerts: []
+- name: faulty-no-loss
+  interval: 1m
+  input_series:
+  - series: http_server_requests_seconds_count{exception="none",instance="5b0d0c8e-catalog-0",job="catalog-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x10 6450+450x49
+  - series: http_server_requests_seconds_count{exception="none",instance="5b0d0c8e-catalog-0",job="catalog-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: 0x10 150+150x49
+  - series: http_server_requests_seconds_count{exception="none",instance="a71f3c55-inventory-0",job="inventory-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="a71f3c55-inventory-0",job="inventory-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  - series: http_server_requests_seconds_count{exception="none",instance="c3e9d210-order-0",job="order-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="c3e9d210-order-0",job="order-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: &id001
+        severity: critical
+  - eval_time: 28m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 40m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 50m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 58m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: *id001
+- name: faulty-with-loss
+  interval: 1m
+  input_series:
+  - series: http_server_requests_seconds_count{exception="none",instance="5b0d0c8e-catalog-0",job="catalog-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x10 6450+450x19 15000x4 stale
+  - series: http_server_requests_seconds_count{exception="none",instance="5b0d0c8e-catalog-0",job="catalog-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: 0x10 150+150x19 3000x4 stale
+  - series: http_server_requests_seconds_count{exception="none",instance="a71f3c55-inventory-0",job="inventory-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="a71f3c55-inventory-0",job="inventory-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  - series: http_server_requests_seconds_count{exception="none",instance="c3e9d210-order-0",job="order-service",method="GET",outcome="SUCCESS",status="200",uri="/api/items"}
+    values: 0+600x60
+  - series: http_server_requests_seconds_count{exception="none",instance="c3e9d210-order-0",job="order-service",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 28m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 40m
+    alertname: HighErrorRate
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: HighErrorRate
+    exp_alerts: []
+  - eval_time: 58m
+    alertname: HighErrorRate
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count(count by (job) (http_server_requests_seconds_count))
+    eval_time: 50m
+    exp_samples:
+    - labels: '{}'
+      value: 2

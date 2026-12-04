@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: max without (job) (max_over_time(q[5m]) / sum_over_time(up{job="api"}[1m]))
+    labels:
+      instance: agg
+  - alert: A
+    expr: min by (job) (fz:r1)

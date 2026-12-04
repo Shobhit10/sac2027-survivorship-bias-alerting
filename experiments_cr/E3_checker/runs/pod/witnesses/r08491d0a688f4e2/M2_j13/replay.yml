@@ -1,0 +1,52 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s13_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "ledger_integrity_mismatches{instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+0x19 100+0x50"
+      - series: "ledger_integrity_mismatches{instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "ledger_integrity_mismatches{instance=\"host-2:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x70"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x70"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x70"
+    alert_rule_test:
+      - eval_time: "930s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              severity: "critical"
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              severity: "critical"
+  - name: "s13_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "ledger_integrity_mismatches{instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+0x19 100+0x9 stale"
+      - series: "ledger_integrity_mismatches{instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "ledger_integrity_mismatches{instance=\"host-2:9100\", job=\"node\"}"
+        values: "0+0x70"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x29 stale"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x70"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x70"
+    alert_rule_test:
+      - eval_time: "930s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

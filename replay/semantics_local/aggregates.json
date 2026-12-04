@@ -1,0 +1,16 @@
+{
+ "agg_ErrRatio": "sum(rate(http_requests_total{job=\"svc\",code=~\"5..\"}[1m])) / sum(rate(http_requests_total{job=\"svc\"}[1m]))",
+ "agg_ErrRatio_by_pod": "sum by (pod) (rate(http_requests_total{job=\"svc\",code=~\"5..\"}[1m])) / sum by (pod) (rate(http_requests_total{job=\"svc\"}[1m]))",
+ "agg_MaxP99": "max(p99_latency_seconds{job=\"svc\"})",
+ "agg_Unhealthy_frac": "count(instance_healthy{job=\"svc\"} == 0) / count(instance_healthy{job=\"svc\"})",
+ "agg_Unhealthy_frac_grafana": "(count(instance_healthy{job=\"svc\"} == 0) or on() vector(0)) / count(instance_healthy{job=\"svc\"})",
+ "agg_Unhealthy_count": "count(instance_healthy{job=\"svc\"} == 0)",
+ "agg_Reporters": "count(instance_healthy{job=\"svc\"})",
+ "agg_Unhealthy_gate_query_grafana": "((count(instance_healthy{job=\"svc\"} == 0) or on() vector(0)) / count(instance_healthy{job=\"svc\"})) and on() (count(instance_healthy{job=\"svc\"}) >= 4)",
+ "agg_TargetDown": "100 * (count(up == 0) BY (cluster, job, namespace, service) / count(up) BY (cluster, job, namespace, service))",
+ "agg_absent_http": "absent(http_requests_total{job=\"svc\"})",
+ "agg_absent_up": "absent(up{job=\"svc\"})",
+ "agg_http_series": "count(http_requests_total{job=\"svc\"})",
+ "up": "up{job=\"svc\"}",
+ "scrape_duration": "scrape_duration_seconds{job=\"svc\"}"
+}

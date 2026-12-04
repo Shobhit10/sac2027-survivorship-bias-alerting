@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum (irate(x_total[5m] offset 5m) / on(pod) group_left() count by (pod) (changes(req_total[5m])))

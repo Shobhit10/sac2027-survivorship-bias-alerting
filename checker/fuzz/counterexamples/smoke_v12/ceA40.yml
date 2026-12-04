@@ -1,0 +1,71 @@
+# ceA40: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1035959 (generator seed 1035959, template idiom:fallback)
+# loss: removal of ['e5'] at 2010s; post-drain after 2340s (W* = 330s)
+# resolved key {'job': 'api', 'instance': 'e4', 'pod': 'p4'} at 2370s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (rate(C[w]) and on(job) (sum by(job)(deriv(G{m}[w])) or vector(c)))
+rule_files:
+- ceA40.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e5",job="api",pod="p5"}
+    values: 8x84
+  - series: y_total{instance="e4",job="api",pod="p4"}
+    values: 0+15x84
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e5",job="api",pod="p5"}
+    values: 8x66 stale
+  - series: y_total{instance="e4",job="api",pod="p4"}
+    values: 0+15x84
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(y_total[5m])
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{instance="e4",job="api",pod="p4"}'
+      value: 0.5
+  - expr: rate(y_total[5m])
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{instance="e4",job="api",pod="p4"}'
+      value: 0.5

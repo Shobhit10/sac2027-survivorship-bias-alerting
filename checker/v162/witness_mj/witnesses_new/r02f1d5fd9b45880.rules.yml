@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr02f1d5fd9b45880
+    expr: sum by (instance) (rate(node_network_transmit_bytes_total[10m])) / 1024 / 1024 > 100
+    for: 10m

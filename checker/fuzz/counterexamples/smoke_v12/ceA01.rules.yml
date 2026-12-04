@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: q
+    labels:
+      team: t1
+  - alert: A
+    expr: clamp_min(avg_over_time(up[10m]), scalar(fz:r1)) < 11

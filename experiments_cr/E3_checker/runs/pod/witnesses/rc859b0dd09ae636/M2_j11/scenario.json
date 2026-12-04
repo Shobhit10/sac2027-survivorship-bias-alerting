@@ -1,0 +1,674 @@
+{
+ "R": 6,
+ "archetype": "hosts",
+ "collisions": 0,
+ "degraded_replicas": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "families": {
+  "thorbis_http_request_duration_seconds_bucket": {
+   "data_labels": {},
+   "kind": "histogram",
+   "read": true,
+   "templates": [
+    [
+     [
+      "job",
+      "=",
+      "thorbis-api"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {
+  "thorbis_http_request_duration_seconds": {
+   "layout": [
+    "0.005",
+    "0.01",
+    "0.025",
+    "0.05",
+    "0.1",
+    "0.25",
+    "0.5",
+    "1",
+    "2.5",
+    "5",
+    "10",
+    "+Inf"
+   ],
+   "median": [
+    0.025,
+    2.5
+   ],
+   "rate": [
+    1100.0,
+    999.0
+   ],
+   "sigma": 0.5
+  }
+ },
+ "j": 11,
+ "k": 5,
+ "levels": {},
+ "loss": {
+  "lost_series": [
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.005\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.01\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.025\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.05\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.25\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"0.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"2.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"10\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"thorbis-api\", le=\"+Inf\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.005\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.01\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.025\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.05\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.25\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"0.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"2.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"10\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"thorbis-api\", le=\"+Inf\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.005\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.01\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.025\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.05\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.25\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"0.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"2.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"10\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"thorbis-api\", le=\"+Inf\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.005\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.01\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.025\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.05\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.25\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"0.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"2.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"10\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-3:9100\", job=\"thorbis-api\", le=\"+Inf\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.005\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.01\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.025\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.05\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.25\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"0.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"1\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"2.5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"5\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"10\"} stale",
+   "thorbis_http_request_duration_seconds_bucket{instance=\"host-4:9100\", job=\"thorbis-api\", le=\"+Inf\"} stale",
+   "up{instance=\"host-0:9100\", job=\"thorbis-api\"} stale",
+   "up{instance=\"host-1:9100\", job=\"thorbis-api\"} stale",
+   "up{instance=\"host-2:9100\", job=\"thorbis-api\"} stale",
+   "up{instance=\"host-3:9100\", job=\"thorbis-api\"} stale",
+   "up{instance=\"host-4:9100\", job=\"thorbis-api\"} stale"
+  ],
+  "m3_choice": null,
+  "mode": "M2",
+  "na": null
+ },
+ "mode": "M2",
+ "n_series": 78,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ]
+  },
+  "loss": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    }
+   ],
+   "2040": [],
+   "2070": [],
+   "2100": [],
+   "2130": [],
+   "2160": [],
+   "2190": [],
+   "2220": [],
+   "2250": [],
+   "2280": [],
+   "2310": [],
+   "2340": [],
+   "2370": [],
+   "2400": [],
+   "2430": [],
+   "2460": [],
+   "2490": [],
+   "2520": [],
+   "2550": [],
+   "2580": [],
+   "2610": [],
+   "2640": [],
+   "2670": [],
+   "2700": [],
+   "2730": [],
+   "2760": [],
+   "2790": [],
+   "2820": [],
+   "2850": [],
+   "2880": [],
+   "2910": [],
+   "2940": [],
+   "2970": [],
+   "3000": []
+  }
+ },
+ "owned_values_lost_only": [
+  "host-0:9100",
+  "host-1:9100",
+  "host-2:9100",
+  "host-3:9100",
+  "host-4:9100"
+ ],
+ "replica_target_values": [
+  {
+   "instance": "host-0:9100",
+   "job": "thorbis-api"
+  },
+  {
+   "instance": "host-1:9100",
+   "job": "thorbis-api"
+  },
+  {
+   "instance": "host-2:9100",
+   "job": "thorbis-api"
+  },
+  {
+   "instance": "host-3:9100",
+   "job": "thorbis-api"
+  },
+  {
+   "instance": "host-4:9100",
+   "job": "thorbis-api"
+  },
+  {
+   "instance": "host-5:9100",
+   "job": "thorbis-api"
+  }
+ ],
+ "rule_id": "rc859b0dd09ae636",
+ "seed": "e3oom-20261124:rc859b0dd09ae636:M2:11",
+ "target_labels": [
+  "job",
+  "instance"
+ ],
+ "timeline": {
+  "T_end": 3000,
+  "T_f": 600,
+  "T_l": 1800,
+  "W": 300.0,
+  "checkpoints": 43,
+  "for": 600.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2040,
+    "key": {
+     "alertname": "E3_ALERT",
+     "service": "thorbis-api",
+     "severity": "warning",
+     "team": "platform"
+    },
+    "missing_checkpoints": 33,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

@@ -1,0 +1,25 @@
+# Python 3.12 (the numbers in the paper were produced with Python 3.12.10 on Windows).
+#   python -m pip install -r requirements.txt
+#
+# checker (silencecheck), corpus scripts, rule generators
+promql-parser==0.10.0
+PyYAML==6.0.3
+# design-weighted estimators of the accuracy reference (analysis/reproduce_paper.py, accuracy_reference/)
+numpy==2.2.6
+# checker test suite
+pytest==9.1.1
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0
+colorama==0.4.6 ; sys_platform == "win32"
+# corpus fetch scripts and the live / local harnesses
+requests==2.34.2
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.19
+urllib3==2.8.0
+# local harnesses only (process and port bookkeeping)
+psutil==7.2.2
+# theory/smt (Z3 checks of the lemmas, Section 2.3 of the paper)
+z3-solver==5.1.0.0

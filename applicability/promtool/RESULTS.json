@@ -1,0 +1,25 @@
+{
+ "promtool": "3.15.0 (local Windows binary)",
+ "results": {
+  "R1_kubeprom_am_failed_to_send.test.yml": {
+   "exit": 0,
+   "success": true
+  },
+  "R2_mixin_am_failed_to_send.test.yml": {
+   "exit": 0,
+   "success": true
+  },
+  "R3_mixin_am_members_inconsistent.test.yml": {
+   "exit": 0,
+   "success": true
+  },
+  "R4_kubeprom_apiserver_burnrate.test.yml": {
+   "exit": 0,
+   "success": true
+  },
+  "R5_otel_spring_high_error_rate.test.yml": {
+   "exit": 0,
+   "success": true
+  }
+ }
+}

@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 1m
+  rules:
+  - alert: C2
+    expr: (app_z + on(job) group_left() sum by (job) (app_x))

@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr26359a279f01d5d
+    expr: (avg(irate(node_cpu_seconds_total{mode="iowait"}[5m])) BY (instance) * 100) * ON(instance) GROUP_LEFT(node_name) node_meta > 30
+    for: 10m

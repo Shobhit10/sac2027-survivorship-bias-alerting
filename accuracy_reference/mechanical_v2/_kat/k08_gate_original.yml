@@ -1,0 +1,68 @@
+# C1 mechanical_v2 witness for rule k08_gate, contract original (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2'], 'event': 'removal', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=3 bad=['e1', 'e2'] split=[]
+# replay: promtool test rules k08_gate_original.yml
+rule_files:
+- k08_gate_original.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j"}
+    values: 0+450x154
+  - series: err_total{instance="e2",job="j"}
+    values: 0+450x154
+  - series: err_total{instance="e3",job="j"}
+    values: 1000x154
+  - series: up{instance="e1",job="j"}
+    values: 1x154
+  - series: up{instance="e2",job="j"}
+    values: 1x154
+  - series: up{instance="e3",job="j"}
+    values: 1x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="j"}
+    values: 0+450x119 stale
+  - series: err_total{instance="e2",job="j"}
+    values: 0+450x119 stale
+  - series: err_total{instance="e3",job="j"}
+    values: 1000x154
+  - series: up{instance="e1",job="j"}
+    values: 1x119 stale
+  - series: up{instance="e2",job="j"}
+    values: 1x119 stale
+  - series: up{instance="e3",job="j"}
+    values: 1x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

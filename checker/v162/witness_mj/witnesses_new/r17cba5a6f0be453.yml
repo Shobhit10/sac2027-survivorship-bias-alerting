@@ -1,0 +1,110 @@
+rule_files:
+- r17cba5a6f0be453.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_network_receive_bytes_total{device="zz_other",instance="shared:80",job="a"}
+    values: 0+3686400000x43
+  - series: node_network_receive_bytes_total{device="zz_other",instance="shared:80",job="b"}
+    values: 0+3686400000x43
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 41m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 42m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 43m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_network_receive_bytes_total{device="zz_other",instance="shared:80",job="a"}
+    values: 0+3686400000x29 stale _x12
+  - series: node_network_receive_bytes_total{device="zz_other",instance="shared:80",job="b"}
+    values: 0+3686400000x43
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 41m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: Wr17cba5a6f0be453
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_network_receive_bytes_total", instance="shared:80", job=~"b"})
+    eval_time: 41m
+    exp_samples:
+    - labels: '{}'
+      value: 1

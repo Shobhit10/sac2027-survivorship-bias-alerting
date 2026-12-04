@@ -1,0 +1,10 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0"
+        for: "60s"
+        labels:
+          env: "test-cluster"
+          expr: "count( (sum(tikv_store_size_bytes{type=\"available\"}) by (job) / sum(tikv_store_size_bytes{type=\"capacity\"}) by (job) < 0.2) and (sum(tikv_raftstore_snapshot_traffic_total{type=\"applying\"}) by (job) > 0 ) ) > 0"
+          level: "warning"

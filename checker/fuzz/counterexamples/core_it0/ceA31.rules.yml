@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: avg_over_time(g{job!="api"}[1m]) and (rate(y_total[5m]) * on(job) group_left() avg_over_time(q[2m]))

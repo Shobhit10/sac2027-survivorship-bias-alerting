@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: count without (instance, pod, container) (q offset 5m or on() vector(0)) >= 1.5

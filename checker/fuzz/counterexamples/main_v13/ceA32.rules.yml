@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by () (min_over_time(g[5m])) < on() group_left() min by () (increase(y_total[5m] offset 5m))

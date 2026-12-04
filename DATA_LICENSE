@@ -1,0 +1,30 @@
+Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Shobhit Gupta and Suchi Kumari
+
+The data measured and produced by the authors in this repository are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Licence summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code:  https://creativecommons.org/licenses/by/4.0/legalcode
+
+This licence covers:
+  - data/**                         (per-trial and per-unit results of the live studies, the local drills, the
+                                     cost study, the replays, the accuracy reference and the configuration sample,
+                                     and the per-rule checker verdicts), except the third-party material named below
+  - applicability/c4/sample.csv, evidence.jsonl, frame.csv.gz, sample_sizes.json, frame_summary.json, pilot.csv
+                                    (the configuration-sample frame and the authors' classifications)
+  - accuracy_reference/*/frame/, sample/, plan/ (sampling frames, plans and samples of the accuracy reference)
+  - corpus/*/MANIFEST.sha256, corpus/*/sources.json, corpus/github/files.jsonl.gz, repo_meta.jsonl.gz,
+    combined_union.jsonl.gz, corpus/WITHHELD_RULES.tsv.gz (the authors' provenance records of the rule corpus)
+
+You may share and adapt these data for any purpose, provided you give appropriate credit,
+for example by citing the paper (see CITATION.cff), and indicate if changes were made.
+
+Not covered: the text of third-party alerting and recording rules. The rule records in corpus/*/rules.jsonl.gz and
+corpus/*/recording_rules.jsonl.gz carry the text of a rule only when its source licence permits redistribution; that
+text remains under the licence of its source (corpus/LICENCES.md, THIRD_PARTY_NOTICES.md). The same applies to rule
+expressions quoted in per-unit tables (column `expr`) and to the five promtool reconstructions in
+applicability/promtool/. Repository names, paths and metric names in the data identify public third-party sources.
+
+The code in this repository (Python, shell and PowerShell scripts, Go sources, Prometheus rule files written by the
+authors, Kubernetes manifests) is licensed separately under the MIT licence; see LICENSE.

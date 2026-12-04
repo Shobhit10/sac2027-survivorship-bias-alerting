@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum without (instance, pod) (present_over_time(info[5m]) or on() vector(1)) > 1

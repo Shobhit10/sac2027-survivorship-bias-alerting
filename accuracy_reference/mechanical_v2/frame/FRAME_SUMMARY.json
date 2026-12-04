@@ -1,0 +1,59 @@
+{
+ "union_rules": 8311,
+ "excluded": {
+  "repository_of_an_original_evaluation_rule": 2491,
+  "F1_family_of_an_original_evaluation_rule": 399,
+  "original_evaluation_rule": 200
+ },
+ "frame_rules": 5221,
+ "frame_units": 4256,
+ "original_eval": {
+  "rules": 200,
+  "repo_units": 148,
+  "F1_families": 189
+ },
+ "frame_repo_units": 781,
+ "strata": {
+  "S1_flagged_witnessed": {
+   "units": 937,
+   "rules": 1112,
+   "max_unit_size": 22,
+   "units_size1": 826
+  },
+  "S2_flagged_unconfirmed": {
+   "units": 226,
+   "rules": 260,
+   "max_unit_size": 4,
+   "units_size1": 197
+  },
+  "S3_conditional": {
+   "units": 145,
+   "rules": 158,
+   "max_unit_size": 2,
+   "units_size1": 132
+  },
+  "S4_not_flagged": {
+   "units": 2778,
+   "rules": 3493,
+   "max_unit_size": 37,
+   "units_size1": 2367
+  },
+  "S5_unsupported": {
+   "units": 170,
+   "rules": 198,
+   "max_unit_size": 4,
+   "units_size1": 145
+  }
+ },
+ "F1_families_spanning_k_strata": {
+  "1": 4240,
+  "2": 8
+ },
+ "corpus_strata_all_8311": {
+  "S4_not_flagged": 5186,
+  "S1_flagged_witnessed": 1802,
+  "S2_flagged_unconfirmed": 440,
+  "S5_unsupported": 686,
+  "S3_conditional": 197
+ }
+}

@@ -1,0 +1,60 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1000082 (generator seed 1000082, template idiom:clamp_param)
+# loss: scrape_failure of ['e3'] at 1980s; post-drain after 2700s (W* = 720s)
+# resolved key {'job': 'db', 'instance': 'e4', 'pod': 'p4'} at 2760s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (clamp_min(avg_over_time(UP[w]),scalar(rec[G,static])) < c)
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: q{container="app",instance="e3",job="db",pod="p3"}
+    values: 0.5x51
+  - series: up{instance="e4",job="db",pod="p4"}
+    values: 1x51
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: db
+        pod: p4
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: db
+        pod: p4
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: db
+        pod: p4
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: q{container="app",instance="e3",job="db",pod="p3"}
+    values: 0.5x32 stale
+  - series: up{instance="e4",job="db",pod="p4"}
+    values: 1x51
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: db
+        pod: p4
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 51m
+    alertname: A
+    exp_alerts: []

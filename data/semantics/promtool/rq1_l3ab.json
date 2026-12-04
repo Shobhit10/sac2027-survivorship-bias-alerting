@@ -1,0 +1,632 @@
+[
+ {
+  "test": "health__control",
+  "rule": "Fraction",
+  "pre_threshold_present": true,
+  "pre_value": "{} 7.5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__control",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 4E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_k1",
+  "rule": "Fraction",
+  "pre_threshold_present": true,
+  "pre_value": "{} 6.666666666666666E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_k1",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_half",
+  "rule": "Fraction",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_half",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_mixed",
+  "rule": "Fraction",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_mixed",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_n-1",
+  "rule": "Fraction",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_n-1",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__gap_half",
+  "rule": "Fraction",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__gap_half",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__stale_all",
+  "rule": "Fraction",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "health__stale_all",
+  "rule": "GateCount",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "health__gap_all",
+  "rule": "Fraction",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "health__gap_all",
+  "rule": "GateCount",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "health__recover_half",
+  "rule": "Fraction",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "health__recover_half",
+  "rule": "GateCount",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__control",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 4.92E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__stale_k1",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 4.88E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__stale_half",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 9.9E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__stale_mixed",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 4.92E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__stale_n-1",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 9.9E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__gap_half",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 9.9E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "hist__stale_all",
+  "rule": "HistQ",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "hist__gap_all",
+  "rule": "HistQ",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "hist__recover_half",
+  "rule": "HistQ",
+  "pre_threshold_present": true,
+  "pre_value": "{} 9.9E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__control",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__control",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E+01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__control",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_k1",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3.333333333333333E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_k1",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1E+01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_k1",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3.333333333333333E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_half",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_half",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_half",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_mixed",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_mixed",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1E+01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_mixed",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 5E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_n-1",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_n-1",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_n-1",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__gap_half",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__gap_half",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__gap_half",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__stale_all",
+  "rule": "ErrRatio",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "http__stale_all",
+  "rule": "ErrSum",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "http__stale_all",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": true
+ },
+ {
+  "test": "http__gap_all",
+  "rule": "ErrRatio",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "http__gap_all",
+  "rule": "ErrSum",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "http__gap_all",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": true
+ },
+ {
+  "test": "http__recover_half",
+  "rule": "ErrRatio",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__recover_half",
+  "rule": "ErrSum",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "http__recover_half",
+  "rule": "ErrRatioFallback",
+  "pre_threshold_present": true,
+  "pre_value": "{} 0E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__control",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__control",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1.6E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_k1",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_k1",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1.1333333333333333E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_half",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_half",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_mixed",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_mixed",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 1.6E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_n-1",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_n-1",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__gap_half",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__gap_half",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__stale_all",
+  "rule": "MaxLat",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "lat__stale_all",
+  "rule": "AvgLat",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "lat__gap_all",
+  "rule": "MaxLat",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "lat__gap_all",
+  "rule": "AvgLat",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "lat__recover_half",
+  "rule": "MaxLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat__recover_half",
+  "rule": "AvgLat",
+  "pre_threshold_present": true,
+  "pre_value": "{} 2E-01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__control",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__stale_k1",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__stale_half",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__stale_mixed",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__stale_n-1",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__gap_half",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "lat_all__stale_all",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "lat_all__gap_all",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "lat_all__recover_half",
+  "rule": "MinLat_safe",
+  "pre_threshold_present": true,
+  "pre_value": "{} 3E+00",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__control",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": true,
+  "pre_value": "{cluster=\"c1\", job=\"svc\", namespace=\"ns\", service=\"svc\"} 5E+01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__stale_k1",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": true,
+  "pre_value": "{cluster=\"c1\", job=\"svc\", namespace=\"ns\", service=\"svc\"} 3.333333333333333E+01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__stale_half",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__stale_mixed",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": true,
+  "pre_value": "{cluster=\"c1\", job=\"svc\", namespace=\"ns\", service=\"svc\"} 5E+01",
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__stale_n-1",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__gap_half",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": false
+ },
+ {
+  "test": "up__stale_all",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "up__gap_all",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": true
+ },
+ {
+  "test": "up__recover_half",
+  "rule": "TargetDownStock",
+  "pre_threshold_present": false,
+  "pre_value": null,
+  "inputs_all_absent": false
+ }
+]

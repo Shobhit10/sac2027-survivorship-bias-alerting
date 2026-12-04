@@ -1,0 +1,120 @@
+# promtool test rules R1_kubeprom_am_failed_to_send.test.yml
+rule_files:
+- R1_kubeprom_am_failed_to_send.rules.yml
+evaluation_interval: 1m
+tests:
+- name: healthy
+  interval: 1m
+  input_series:
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.10:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-0",service="alertmanager-main"}
+    values: 0+6x60
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.10:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-0",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.11:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-1",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.11:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-1",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.12:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-2",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.12:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-2",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 30m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+- name: faulty-no-loss
+  interval: 1m
+  input_series:
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.10:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-0",service="alertmanager-main"}
+    values: 0+6x60
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.10:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-0",reason="other",service="alertmanager-main"}
+    values: 0x10 6+6x49
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.11:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-1",service="alertmanager-main"}
+    values: 0x10 6+6x49
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.11:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-1",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.12:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-2",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.12:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-2",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: &id001
+        integration: webhook
+        namespace: monitoring
+        service: alertmanager-main
+        severity: critical
+  - eval_time: 30m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 45m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 52m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 55m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 58m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+- name: faulty-with-loss
+  interval: 1m
+  input_series:
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.10:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-0",service="alertmanager-main"}
+    values: 0+6x35 stale
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.10:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-0",reason="other",service="alertmanager-main"}
+    values: 0x10 6+6x24 stale
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.11:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-1",service="alertmanager-main"}
+    values: 0x10 6+6x49
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.11:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-1",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_total{container="alertmanager",endpoint="web",instance="198.51.100.12:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-2",service="alertmanager-main"}
+    values: '0x60'
+  - series: alertmanager_notifications_failed_total{container="alertmanager",endpoint="web",instance="198.51.100.12:9093",integration="webhook",job="alertmanager-main",namespace="monitoring",pod="alertmanager-main-2",reason="other",service="alertmanager-main"}
+    values: '0x60'
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 30m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 45m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts:
+    - exp_labels: *id001
+  - eval_time: 52m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 55m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  - eval_time: 58m
+    alertname: AlertmanagerClusterFailedToSendAlerts
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count(alertmanager_notifications_total{job="alertmanager-main"})
+    eval_time: 55m
+    exp_samples:
+    - labels: '{}'
+      value: 2

@@ -1,0 +1,438 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s12_control"
+    interval: "30s"
+    input_series:
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.005\"}"
+        values: "0+0.00000000000008005263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.01\"}"
+        values: "0+0.00000000190069136263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.025\"}"
+        values: "0+0.00006460117046377112x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.05\"}"
+        values: "0+0.020172816254850724x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.1\"}"
+        values: "0+1.0481063171195453x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.25\"}"
+        values: "0+15.674999999999999x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.5\"}"
+        values: "0+28.75332592929675x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"1\"}"
+        values: "0+31.262827630016595x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"2.5\"}"
+        values: "0+31.349935398829537x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"5\"}"
+        values: "0+31.34999996740232x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"10\"}"
+        values: "0+31.349999999997472x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"+Inf\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.005\"}"
+        values: "0+0.00000000000008005263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.01\"}"
+        values: "0+0.00000000190069136263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.025\"}"
+        values: "0+0.00006460117046377112x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.05\"}"
+        values: "0+0.020172816254850724x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.1\"}"
+        values: "0+1.0481063171195453x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.25\"}"
+        values: "0+15.674999999999999x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.5\"}"
+        values: "0+28.75332592929675x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"1\"}"
+        values: "0+31.262827630016595x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"2.5\"}"
+        values: "0+31.349935398829537x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"5\"}"
+        values: "0+31.34999996740232x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"10\"}"
+        values: "0+31.349999999997472x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"+Inf\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.005\"}"
+        values: "0+0.00000000000008005263x19 0.00000000000160105262+0x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.01\"}"
+        values: "0+0.00000000190069136263x19 0.00000003801382725266+0x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.025\"}"
+        values: "0+0.00006460117046377112x19 0.0012920234092754224+0x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.05\"}"
+        values: "0+0.020172816254850724x19 0.40345632509701446+0x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.1\"}"
+        values: "0+1.0481063171195453x19 20.962126342390906+0x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.25\"}"
+        values: "0+15.674999999999999x19 313.5+0.00000000241473507856x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.5\"}"
+        values: "0+28.75332592929675x19 575.066518585935+0.00003119394909045781x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"1\"}"
+        values: "0+31.262827630016595x19 625.2565526003319+0.06181930187920681x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"2.5\"}"
+        values: "0+31.349935398829537x19 626.9987079765907+83.41853586928627x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"5\"}"
+        values: "0+31.34999996740232x19 626.9999993480463+2484.8555700509523x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"10\"}"
+        values: "0+31.349999999997472x19 626.9999999999494+15000x90"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"+Inf\"}"
+        values: "0+31.349999999999998x19 627+30000x90"
+      - series: "ea_http_request_duration_seconds_count{instance=\"host-0:9100\", job=\"node\", le=\"le-a\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_count{instance=\"host-1:9100\", job=\"node\", le=\"le-a\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_count{instance=\"host-2:9100\", job=\"node\", le=\"le-a\"}"
+        values: "0+31.349999999999998x19 627+30000x90"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x110"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x110"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x110"
+    alert_rule_test:
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2130s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2160s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2190s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2250s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2280s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2310s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2370s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2430s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2490s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2520s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2550s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2580s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2610s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2730s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2760s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2790s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2820s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2850s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2880s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2910s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2940s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2970s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3030s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3060s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3090s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3120s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3150s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3180s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3210s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3240s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3270s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+  - name: "s12_loss"
+    interval: "30s"
+    input_series:
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.005\"}"
+        values: "0+0.00000000000008005263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.01\"}"
+        values: "0+0.00000000190069136263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.025\"}"
+        values: "0+0.00006460117046377112x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.05\"}"
+        values: "0+0.020172816254850724x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.1\"}"
+        values: "0+1.0481063171195453x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.25\"}"
+        values: "0+15.674999999999999x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"0.5\"}"
+        values: "0+28.75332592929675x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"1\"}"
+        values: "0+31.262827630016595x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"2.5\"}"
+        values: "0+31.349935398829537x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"5\"}"
+        values: "0+31.34999996740232x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"10\"}"
+        values: "0+31.349999999997472x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-0:9100\", job=\"node\", le=\"+Inf\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.005\"}"
+        values: "0+0.00000000000008005263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.01\"}"
+        values: "0+0.00000000190069136263x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.025\"}"
+        values: "0+0.00006460117046377112x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.05\"}"
+        values: "0+0.020172816254850724x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.1\"}"
+        values: "0+1.0481063171195453x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.25\"}"
+        values: "0+15.674999999999999x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"0.5\"}"
+        values: "0+28.75332592929675x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"1\"}"
+        values: "0+31.262827630016595x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"2.5\"}"
+        values: "0+31.349935398829537x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"5\"}"
+        values: "0+31.34999996740232x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"10\"}"
+        values: "0+31.349999999997472x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-1:9100\", job=\"node\", le=\"+Inf\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.005\"}"
+        values: "0+0.00000000000008005263x19 0.00000000000160105262+0x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.01\"}"
+        values: "0+0.00000000190069136263x19 0.00000003801382725266+0x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.025\"}"
+        values: "0+0.00006460117046377112x19 0.0012920234092754224+0x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.05\"}"
+        values: "0+0.020172816254850724x19 0.40345632509701446+0x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.1\"}"
+        values: "0+1.0481063171195453x19 20.962126342390906+0x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.25\"}"
+        values: "0+15.674999999999999x19 313.5+0.00000000241473507856x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"0.5\"}"
+        values: "0+28.75332592929675x19 575.066518585935+0.00003119394909045781x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"1\"}"
+        values: "0+31.262827630016595x19 625.2565526003319+0.06181930187920681x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"2.5\"}"
+        values: "0+31.349935398829537x19 626.9987079765907+83.41853586928627x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"5\"}"
+        values: "0+31.34999996740232x19 626.9999993480463+2484.8555700509523x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"10\"}"
+        values: "0+31.349999999997472x19 626.9999999999494+15000x49 stale"
+      - series: "ea_http_request_duration_seconds_bucket{instance=\"host-2:9100\", job=\"node\", le=\"+Inf\"}"
+        values: "0+31.349999999999998x19 627+30000x49 stale"
+      - series: "ea_http_request_duration_seconds_count{instance=\"host-0:9100\", job=\"node\", le=\"le-a\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_count{instance=\"host-1:9100\", job=\"node\", le=\"le-a\"}"
+        values: "0+31.349999999999998x110"
+      - series: "ea_http_request_duration_seconds_count{instance=\"host-2:9100\", job=\"node\", le=\"le-a\"}"
+        values: "0+31.349999999999998x19 627+30000x49 stale"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x110"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x110"
+      - series: "up{instance=\"host-2:9100\", job=\"node\"}"
+        values: "1+0x69 stale"
+    alert_rule_test:
+      - eval_time: "2040s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2070s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2100s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2130s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2160s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2190s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2250s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2280s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2310s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2370s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2430s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2460s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2490s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2520s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2550s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2580s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2610s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2640s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2670s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2700s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2730s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2760s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2790s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2820s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2850s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2880s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2910s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2940s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2970s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3000s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3030s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3060s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3090s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3120s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3150s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3180s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3210s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3240s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3270s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "3300s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

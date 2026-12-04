@@ -1,0 +1,646 @@
+{
+ "R": 6,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "families": {
+  "container_cpu_usage_seconds_total": {
+   "data_labels": {},
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [
+     [
+      "container",
+      "=~",
+      "synara.*"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 48,
+ "k": 5,
+ "levels": {
+  "container_cpu_usage_seconds_total|container=~synara.*": [
+   1.0,
+   0.01
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "container_cpu_usage_seconds_total{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"} stale",
+   "container_cpu_usage_seconds_total{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} stale",
+   "container_cpu_usage_seconds_total{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"} stale",
+   "container_cpu_usage_seconds_total{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\"} stale",
+   "container_cpu_usage_seconds_total{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.14:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-4\", service=\"app\"} stale",
+   "up{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"} stale",
+   "up{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} stale",
+   "up{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"} stale",
+   "up{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\"} stale",
+   "up{container=\"synarar\", endpoint=\"http\", instance=\"10.1.0.14:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-4\", service=\"app\"} stale"
+  ],
+  "m3_choice": null,
+  "mode": "M2",
+  "na": null
+ },
+ "mode": "M2",
+ "n_series": 12,
+ "notes": [],
+ "observed": {
+  "control": {
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3030": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3060": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3090": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3120": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3150": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3180": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3210": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3240": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3270": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "3300": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ]
+  },
+  "loss": {
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    }
+   ],
+   "2340": [],
+   "2370": [],
+   "2400": [],
+   "2430": [],
+   "2460": [],
+   "2490": [],
+   "2520": [],
+   "2550": [],
+   "2580": [],
+   "2610": [],
+   "2640": [],
+   "2670": [],
+   "2700": [],
+   "2730": [],
+   "2760": [],
+   "2790": [],
+   "2820": [],
+   "2850": [],
+   "2880": [],
+   "2910": [],
+   "2940": [],
+   "2970": [],
+   "3000": [],
+   "3030": [],
+   "3060": [],
+   "3090": [],
+   "3120": [],
+   "3150": [],
+   "3180": [],
+   "3210": [],
+   "3240": [],
+   "3270": [],
+   "3300": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.10:8080",
+  "10.1.0.11:8080",
+  "10.1.0.12:8080",
+  "10.1.0.13:8080",
+  "10.1.0.14:8080",
+  "app-7f9c6d5b8-0",
+  "app-7f9c6d5b8-1",
+  "app-7f9c6d5b8-2",
+  "app-7f9c6d5b8-3",
+  "app-7f9c6d5b8-4",
+  "node-a"
+ ],
+ "replica_target_values": [
+  {
+   "container": "synarar",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "synarar",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  },
+  {
+   "container": "synarar",
+   "endpoint": "http",
+   "instance": "10.1.0.12:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-2",
+   "service": "app"
+  },
+  {
+   "container": "synarar",
+   "endpoint": "http",
+   "instance": "10.1.0.13:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-3",
+   "service": "app"
+  },
+  {
+   "container": "synarar",
+   "endpoint": "http",
+   "instance": "10.1.0.14:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-4",
+   "service": "app"
+  },
+  {
+   "container": "synarar",
+   "endpoint": "http",
+   "instance": "10.1.0.15:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-5",
+   "service": "app"
+  }
+ ],
+ "rule_id": "r3e7282e429ec765",
+ "seed": "e3oom-20261124:r3e7282e429ec765:M2:48",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 3300,
+  "T_f": 600,
+  "T_l": 2100,
+  "W": 300.0,
+  "checkpoints": 43,
+  "for": 900.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2340,
+    "key": {
+     "alertname": "E3_ALERT",
+     "component": "infrastructure",
+     "container": "synarar",
+     "severity": "warning"
+    },
+    "missing_checkpoints": 33,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

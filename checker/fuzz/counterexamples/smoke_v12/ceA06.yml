@@ -1,0 +1,59 @@
+# ceA06: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1001371 (generator seed 1001371, template gate_first)
+# loss: removal of ['e1'] at 1800s; post-drain after 2190s (W* = 390s)
+# resolved key {} at 2220s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (vector(c) and on() (G == c))
+rule_files:
+- ceA06.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 3x79
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 1x79
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 3x59 stale
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 1x79
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: vector(1)
+    eval_time: 37m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0
+  - expr: vector(1)
+    eval_time: 37m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0

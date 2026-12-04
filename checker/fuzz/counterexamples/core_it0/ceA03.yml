@@ -1,0 +1,56 @@
+# ceA03: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3004102 (generator seed 3004102, template idiom:join_agg)
+# loss: removal of ['e4'] at 1920s; post-drain after 2280s (W* = 360s)
+# resolved key {} at 2340s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: count by()((rate(C{m}[w]) / on(container,instance,job) rate(C[w])))
+rule_files:
+- ceA03.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{container="app",instance="e2",job="db",pod="p2"}
+    values: '0x88'
+  - series: err_total{container="side",instance="e4",job="db",pod="p4"}
+    values: 0+15x88
+  - series: x_total{container="side",instance="e4",job="db",pod="p4"}
+    values: 0+300x88
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{container="app",instance="e2",job="db",pod="p2"}
+    values: '0x88'
+  - series: err_total{container="side",instance="e4",job="db",pod="p4"}
+    values: 0+15x63 stale
+  - series: x_total{container="side",instance="e4",job="db",pod="p4"}
+    values: 0+300x63 stale
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count by () (rate(err_total{job="db"}[5m]) / on(container, instance, job) rate(x_total[2m]))
+    eval_time: 39m
+    exp_samples: []

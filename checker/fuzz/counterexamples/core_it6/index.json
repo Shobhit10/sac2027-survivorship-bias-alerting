@@ -1,0 +1,50 @@
+{
+ "campaign": "core_it6",
+ "checker": {
+  "spec": "v1.4-it6",
+  "path": "checker\\fuzz\\_snapshots\\v1.4-it6",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 1,
+ "coarse_groups": 1,
+ "shrunk": 1,
+ "distinct": 1,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "(min (up) > 0.75) unless absent(req_total)",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 2025000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "H3",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((min(UP) > c) unless absent(C))",
+   "n_merged": 1,
+   "sources": [
+    "s4797972"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 1,
+   "file": "ceA01.yml"
+  }
+ ]
+}

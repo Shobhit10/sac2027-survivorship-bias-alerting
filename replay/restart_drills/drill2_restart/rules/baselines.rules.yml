@@ -1,0 +1,54 @@
+# C7 rule set (d): matched-information baselines (source SLI, count gate at ceil(0.75 N), keep_firing_for 5m verbatim from the v2c file; oracle-aware gap alert; per-target coverage alert; coverage-gated keep-firing)
+groups:
+- name: baselines
+  interval: 30s
+  rules:
+  - alert: paperS_H3q_src
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="source"}[2m]))) > 150
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: sock-shop
+      rule_id: R-H3q-src
+  - alert: paperS_H2_gate
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 150)
+      and on() (count(up{job="istio-pods-by-annotation",namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"} == 1) >= 3)
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: sock-shop
+      rule_id: R-H2
+  - alert: paperS_kff5m
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 150
+    for: 2m
+    keep_firing_for: 5m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: sock-shop
+      rule_id: R-kff
+  - alert: Bl_oracle_gap
+    expr: count((kube_pod_status_ready{namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) unless on(pod) (up{job="istio-pods-by-annotation",namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"} == 1)) > 0
+    for: 1m
+    labels:
+      severity: info
+      rule_id: B-oracle-gap
+  - alert: Bl_coverage_low
+    expr: (kube_pod_status_ready{namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) unless on(pod) (min by (pod) (count_over_time(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}[2m])) >= 3)
+    labels:
+      severity: info
+      rule_id: B-coverage
+  - alert: Bl_cov_latch
+    expr: |-
+      (histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 150)
+      or on() (
+        max(ALERTS{alertname="Bl_cov_latch",alertstate="firing"})
+        and on() (count((kube_pod_status_ready{namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1) unless on(pod) (up{job="istio-pods-by-annotation",namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"} == 1)) > 0)
+      )
+    for: 2m
+    labels:
+      severity: none
+      rule_id: B-cov-latch

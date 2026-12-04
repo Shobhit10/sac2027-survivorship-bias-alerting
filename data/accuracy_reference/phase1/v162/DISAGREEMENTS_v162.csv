@@ -1,0 +1,92 @@
+cell,type,unit_id,stratum,key,system_level,assurance,ref_label,vacuous,fired,other_ref_label,expr
+v162_exp|declared,FP,Ud4614330d1,S1_flagged_witnessed,github/r49056ed9d2198c6,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,Ud959e8f995,S1_flagged_witnessed,github/r3e75d18f5202933,L3,warn,N,False,1614,N,"(count by (region) (up{job=""validator-nodes""} == 0) / count by (region) (up{job=""validator-nodes""})) * 100 > 10"
+v162_exp|declared,FP,U3c3bcd118d,S2_flagged_unconfirmed,github/r3fb1c0ff378c4f0,L3,warn,N,False,544,N,[text withheld: licence]
+v162_exp|declared,FP,U7cfaa8ad01,S2_flagged_unconfirmed,github/rfe1ba9846120c9d,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,U34f4209626,S2_flagged_unconfirmed,github/r5508587c556637b,L3,warn,N,True,0,N,"histogram_quantile(0.99, sum by (le) (rate(apiserver_request_duration_seconds_bucket{verb!~""WATCH|CONNECT""}[5m])))
+  > 2 * histogram_quantile(0.99, sum by (le) (rate(apiserver_request_duration_seconds_bucket{verb!~""WATCH|CONNECT""}[5m] offset 1d)))
+"
+v162_exp|declared,FP,U21b32658ba,S2_flagged_unconfirmed,github/rb844a6b8bb5b668,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,Uaff085fc09,S2_flagged_unconfirmed,github/r2f107d17c58445c,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,U4a3c5ead54,S2_flagged_unconfirmed,pilot/r91a271968d1bea0,L3,warn,N,True,0,N,sum by (job) (cortex_runtime_config_last_reload_successful == 0) > 0
+v162_exp|declared,FP,U8b52c78171,S2_flagged_unconfirmed,pilot_mixins/r1c50fc2070b23a6,L3,warn,N,True,0,N,"sum by(instance, aerospike_cluster, ns) (rate(aerospike_namespace_client_udf_error[5m])) / (clamp_min(sum by(instance, aerospike_cluster, ns) (rate(aerospike_namespace_client_udf_error[5m])) + sum by(instance, aerospike_cluster, ns) (rate(aerospike_namespace_client_udf_complete[5m])), 1)) > 25
+"
+v162_exp|declared,FP,Uac34cd9e87,S2_flagged_unconfirmed,github/r605c61e4859d94b,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,U2399491798,S2_flagged_unconfirmed,github/r03b681d6df11e48,L3,warn,N,False,268,N,[text withheld: licence]
+v162_exp|declared,FP,Ub80c179ea7,S2_flagged_unconfirmed,github/r0d849432694843a,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,Uda90824aed,S2_flagged_unconfirmed,github/r2ca1b7c95e6dc0c,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,U4d1203100e,S2_flagged_unconfirmed,pilot/r9358b92561b594b,L3,warn,N,False,1556,N,"min(time() - (loki_boltdb_shipper_compact_tables_operation_last_successful_run_timestamp_seconds > 0)) by (cluster, namespace) > 10800 or max(max_over_time(loki_boltdb_shipper_compact_tables_operation_last_successful_run_timestamp_seconds[3h])) by (cluster, namespace) == 0"
+v162_exp|declared,FP,U0991264564,S2_flagged_unconfirmed,github/rf9e2fb0da5c2f7f,L3,warn,N,True,0,N,"rate(settlements_processed_total[10m]) == 0
+  and sum(kafka_consumer_group_lag{consumergroup=""nexus-settlement-processor"",topic=""nexus.settlements""}) > 0
+"
+v162_exp|declared,FP,U7c658dceb2,S2_flagged_unconfirmed,pilot_mixins/rd06acb3b262b25a,L3,warn,N,True,0,N,"max without(instance, job) (100 * rate(bigip_pool_tot_requests{}[10m]) / clamp_min(rate(bigip_pool_tot_requests{}[50m] offset 10m), 1)) > 150
+"
+v162_exp|declared,FP,U6386f50d71,S2_flagged_unconfirmed,github/r6ad49fee1911c64,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,Ubd8f0e49c8,S2_flagged_unconfirmed,github/r8e2cb8c949fd48e,L3,warn,N,True,0,N,"sum by (datname) (pg_stat_activity_count{datname!~""template.*|postgres""}) > pg_settings_max_connections * 0.9"
+v162_exp|declared,FP,U587fddc9d7,S2_flagged_unconfirmed,github/r8b6db1481664168,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,U76dbab6024,S2_flagged_unconfirmed,github/r4785f4d302f834d,L3,warn,N,True,0,N,[text withheld: licence]
+v162_exp|declared,FP,Uc930e16cea,S2_flagged_unconfirmed,pilot_mixins/ra4bbc50ecf0fd23,L3,warn,N,False,2189,N,"harbor_project_quota_usage_byte > harbor_project_quota_byte and on(harbor_project_quota_usage_byte) harbor_project_quota_byte != -1
+"
+v162_exp|declared,FP,Ub0167f8a77,S2_flagged_unconfirmed,pilot_mixins/rf43474e457ad78b,L3,warn,N,True,0,N,"group without(pod, instance)(
+  timestamp(
+    pg_stat_user_tables_n_dead_tup{} >
+      pg_stat_user_tables_n_live_tup{}
+        * on(job, instance, server) group_left pg_settings_autovacuum_vacuum_scale_factor{}
+        + on(job, instance, server) group_left pg_settings_autovacuum_vacuum_threshold{}
+  )
+  < time() - 36000
+)
+"
+v162_exp|declared,FP,Ued16dddb76,S2_flagged_unconfirmed,github/rb3c63d48c43c7bf,L3,warn,N,False,143,N,"(agat_decision_backend_ready{job=""agat-decision""} == 0) and on(job, instance) (up{job=""agat-decision""} == 1)"
+v162_exp|declared,FN,Uf15cbddd0a,S5_unsupported,github/rd45d533174280bd,unsupported,unknown,H,False,8,H,sum(scylla_gossip_live) >= (count(scylla_node_operation_mode == 3) - 1) * count(scylla_gossip_live)
+v162_exp|declared,FN,Ucd26d3e385,S5_unsupported,github/ra84104dbf9a4fa5,unsupported,unknown,H,False,43,H,[text withheld: licence]
+v162_exp|declared,FN,U0b60fe47f4,S5_unsupported,github/rb81fd9e543574a8,unsupported,unknown,H,False,15,H,[text withheld: licence]
+v162_def|original,FP,U2384562f61,S1_flagged_witnessed,github/r995d6b4e7b709c4,L3,warn,N,False,1309,H,[text withheld: licence]
+v162_def|original,FP,U2398d1e327,S1_flagged_witnessed,github/r679edf58f781224,L3,warn,N,False,1163,H,[text withheld: licence]
+v162_def|original,FP,Ud959e8f995,S1_flagged_witnessed,github/r3e75d18f5202933,L3,warn,N,False,1487,N,"(count by (region) (up{job=""validator-nodes""} == 0) / count by (region) (up{job=""validator-nodes""})) * 100 > 10"
+v162_def|original,FP,U3c3bcd118d,S2_flagged_unconfirmed,github/r3fb1c0ff378c4f0,L3,warn,N,False,539,N,[text withheld: licence]
+v162_def|original,FP,U34f4209626,S2_flagged_unconfirmed,github/r5508587c556637b,L3,warn,N,True,0,N,"histogram_quantile(0.99, sum by (le) (rate(apiserver_request_duration_seconds_bucket{verb!~""WATCH|CONNECT""}[5m])))
+  > 2 * histogram_quantile(0.99, sum by (le) (rate(apiserver_request_duration_seconds_bucket{verb!~""WATCH|CONNECT""}[5m] offset 1d)))
+"
+v162_def|original,FP,U21b32658ba,S2_flagged_unconfirmed,github/rb844a6b8bb5b668,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,Uaff085fc09,S2_flagged_unconfirmed,github/r2f107d17c58445c,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,U4a3c5ead54,S2_flagged_unconfirmed,pilot/r91a271968d1bea0,L3,warn,N,True,0,N,sum by (job) (cortex_runtime_config_last_reload_successful == 0) > 0
+v162_def|original,FP,Uac34cd9e87,S2_flagged_unconfirmed,github/r605c61e4859d94b,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,U2399491798,S2_flagged_unconfirmed,github/r03b681d6df11e48,L3,warn,N,False,30,N,[text withheld: licence]
+v162_def|original,FP,Ub80c179ea7,S2_flagged_unconfirmed,github/r0d849432694843a,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,Uda90824aed,S2_flagged_unconfirmed,github/r2ca1b7c95e6dc0c,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,U4d1203100e,S2_flagged_unconfirmed,pilot/r9358b92561b594b,L3,warn,N,False,602,N,"min(time() - (loki_boltdb_shipper_compact_tables_operation_last_successful_run_timestamp_seconds > 0)) by (cluster, namespace) > 10800 or max(max_over_time(loki_boltdb_shipper_compact_tables_operation_last_successful_run_timestamp_seconds[3h])) by (cluster, namespace) == 0"
+v162_def|original,FP,U0991264564,S2_flagged_unconfirmed,github/rf9e2fb0da5c2f7f,L3,warn,N,True,0,N,"rate(settlements_processed_total[10m]) == 0
+  and sum(kafka_consumer_group_lag{consumergroup=""nexus-settlement-processor"",topic=""nexus.settlements""}) > 0
+"
+v162_def|original,FP,U7c658dceb2,S2_flagged_unconfirmed,pilot_mixins/rd06acb3b262b25a,L3,warn,N,True,0,N,"max without(instance, job) (100 * rate(bigip_pool_tot_requests{}[10m]) / clamp_min(rate(bigip_pool_tot_requests{}[50m] offset 10m), 1)) > 150
+"
+v162_def|original,FP,U9384b61946,S2_flagged_unconfirmed,github/rae3176f3f2c2642,L3,warn,N,False,1079,H,"predict_linear(
+  netdata_disk_inodes_inodes_average{dimension=""avail"", filesystem!=""zfs"", family!~""/boot/efi|/dev/shm|/run|/dev|/run/.*|/var/lib/lxd.*"", filesystem!=""btrfs""}
+  [36h], 3600 * 72
+  )
+< 20000
+# filter out small partitions
+AND on(host,family) (
+  sum by(host,family) (netdata_disk_space_GiB_average{}) > 20
+)
+"
+v162_def|original,FP,Ubd8f0e49c8,S2_flagged_unconfirmed,github/r8e2cb8c949fd48e,L3,warn,N,True,0,N,"sum by (datname) (pg_stat_activity_count{datname!~""template.*|postgres""}) > pg_settings_max_connections * 0.9"
+v162_def|original,FP,U587fddc9d7,S2_flagged_unconfirmed,github/r8b6db1481664168,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,U76dbab6024,S2_flagged_unconfirmed,github/r4785f4d302f834d,L3,warn,N,True,0,N,[text withheld: licence]
+v162_def|original,FP,Uc930e16cea,S2_flagged_unconfirmed,pilot_mixins/ra4bbc50ecf0fd23,L3,warn,N,False,1107,N,"harbor_project_quota_usage_byte > harbor_project_quota_byte and on(harbor_project_quota_usage_byte) harbor_project_quota_byte != -1
+"
+v162_def|original,FP,Ub0167f8a77,S2_flagged_unconfirmed,pilot_mixins/rf43474e457ad78b,L3,warn,N,True,0,N,"group without(pod, instance)(
+  timestamp(
+    pg_stat_user_tables_n_dead_tup{} >
+      pg_stat_user_tables_n_live_tup{}
+        * on(job, instance, server) group_left pg_settings_autovacuum_vacuum_scale_factor{}
+        + on(job, instance, server) group_left pg_settings_autovacuum_vacuum_threshold{}
+  )
+  < time() - 36000
+)
+"
+v162_def|original,FP,Ued16dddb76,S2_flagged_unconfirmed,github/rb3c63d48c43c7bf,L3,warn,N,False,167,N,"(agat_decision_backend_ready{job=""agat-decision""} == 0) and on(job, instance) (up{job=""agat-decision""} == 1)"
+v162_def|original,FN,Uf15cbddd0a,S5_unsupported,github/rd45d533174280bd,unsupported,unknown,H,False,4,H,sum(scylla_gossip_live) >= (count(scylla_node_operation_mode == 3) - 1) * count(scylla_gossip_live)
+v162_def|original,FN,Ucd26d3e385,S5_unsupported,github/ra84104dbf9a4fa5,unsupported,unknown,H,False,64,H,[text withheld: licence]
+v162_def|original,FN,U0b60fe47f4,S5_unsupported,github/rb81fd9e543574a8,unsupported,unknown,H,False,14,H,[text withheld: licence]

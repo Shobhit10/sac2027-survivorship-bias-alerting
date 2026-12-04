@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: ((rate(err_total[5m]) unless on(job) rate(lat_count[5m])) or rate(y_total[5m])) > 4.5

@@ -1,0 +1,204 @@
+rule_files:
+- rb770815295e2ff3.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_boot_time_seconds{instance="shared:80",job="a",node_name="g"}
+    values: 10x38
+  - series: node_boot_time_seconds{instance="shared:80",job="b",node_name="g"}
+    values: 20x38
+  - series: node_meta{instance="shared:80",job="b",node_name="g"}
+    values: 0.05x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 25m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 26m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 27m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 28m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 29m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 36m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 37m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 38m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_boot_time_seconds{instance="shared:80",job="a",node_name="g"}
+    values: 10x38
+  - series: node_boot_time_seconds{instance="shared:80",job="b",node_name="g"}
+    values: 20x29 stale _x7
+  - series: node_meta{instance="shared:80",job="b",node_name="g"}
+    values: 0.05x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 25m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 26m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 27m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 28m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 29m
+    alertname: Wrb770815295e2ff3
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+        job: a
+        node_name: g
+    - exp_labels:
+        instance: shared:80
+        job: b
+        node_name: g
+  - eval_time: 36m
+    alertname: Wrb770815295e2ff3
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrb770815295e2ff3
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrb770815295e2ff3
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_boot_time_seconds|node_meta", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

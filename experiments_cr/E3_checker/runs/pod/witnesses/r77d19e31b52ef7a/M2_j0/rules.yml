@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "sum(rate(fluxline_publish_failed_total[5m])) by (stream)\n/\nclamp_min(sum(rate(fluxline_publish_started_total[5m])) by (stream), 1)\n> 0.05\n"
+        for: "300s"
+        labels:
+          severity: "warning"

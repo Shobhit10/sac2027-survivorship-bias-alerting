@@ -1,0 +1,6648 @@
+{
+ "cells": {
+  "D4T_UnhFB_v2clatch|fallback": {
+   "firing_at_L": "4/4",
+   "held": "4/4",
+   "release_after_E_s": [
+    120.8,
+    122.7,
+    138.4,
+    146.3
+   ]
+  },
+  "D4T_UnhFB_v2clatch|total": {
+   "firing_at_L": "4/4",
+   "held": "4/4"
+  },
+  "D4T_Unh_v2clatch|empties": {
+   "firing_at_L": "4/4",
+   "held": "4/4",
+   "release_after_E_s": [
+    120.8,
+    122.7,
+    138.4,
+    146.3
+   ]
+  },
+  "D4T_Unh_v2clatch|total": {
+   "firing_at_L": "4/4",
+   "held": "4/4"
+  },
+  "D4_AbsentOut_P99|partial": {
+   "fired_during_fault": "0/4",
+   "firing_at_L": "0/4"
+  },
+  "D4_AbsentOut_P99|total": {
+   "fired_during_fault": "4/4",
+   "firing_at_L": "0/4"
+  },
+  "D4_AbsentOut_UnhFB|partial": {
+   "fired_during_fault": "0/4",
+   "firing_at_L": "0/4"
+  },
+  "D4_AbsentOut_UnhFB|total": {
+   "fired_during_fault": "4/4",
+   "firing_at_L": "0/4"
+  },
+  "D4_AbsentOut_Unh|partial": {
+   "fired_during_fault": "4/4",
+   "firing_at_L": "0/4"
+  },
+  "D4_AbsentOut_Unh|total": {
+   "fired_during_fault": "4/4",
+   "firing_at_L": "0/4"
+  },
+  "absent_in|empties": {
+   "companions": [
+    "D4_AbsentIn_Bucket",
+    "D4_AbsentIn_Health"
+   ],
+   "fired_during_fault": "0/8",
+   "onset_after_L_s": []
+  },
+  "absent_in|fallback": {
+   "companions": [
+    "D4_AbsentIn_Bucket",
+    "D4_AbsentIn_Health"
+   ],
+   "fired_during_fault": "0/8",
+   "onset_after_L_s": []
+  },
+  "absent_in|persists": {
+   "companions": [
+    "D4_AbsentIn_Bucket"
+   ],
+   "fired_during_fault": "0/4",
+   "onset_after_L_s": []
+  },
+  "absent_in|total": {
+   "companions": [
+    "D4_AbsentIn_Bucket",
+    "D4_AbsentIn_Health"
+   ],
+   "fired_during_fault": "8/8",
+   "onset_after_L_s": [
+    74.0,
+    74.0,
+    79.3,
+    79.3,
+    82.0,
+    82.0,
+    90.4,
+    90.4
+   ]
+  },
+  "grafana_Empty_a": {
+   "alerting_at_L": "4/4",
+   "column": "empties",
+   "first_missing_data_s": [
+    7.0,
+    12.9,
+    13.2,
+    13.6
+   ],
+   "first_normal_s": [],
+   "noticed_missing_data": "4/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "0/4"
+  },
+  "grafana_Empty_b": {
+   "alerting_at_L": "4/4",
+   "column": "empties",
+   "first_missing_data_s": [
+    7.0,
+    12.9,
+    13.2,
+    18.6
+   ],
+   "first_normal_s": [],
+   "noticed_missing_data": "4/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "0/4"
+  },
+  "grafana_Fallback_a": {
+   "alerting_at_L": "4/4",
+   "column": "fallback",
+   "first_missing_data_s": [],
+   "first_normal_s": [
+    7.0,
+    12.9,
+    13.2,
+    18.6
+   ],
+   "noticed_missing_data": "0/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "4/4"
+  },
+  "grafana_Fallback_b": {
+   "alerting_at_L": "4/4",
+   "column": "fallback",
+   "first_missing_data_s": [],
+   "first_normal_s": [
+    12.0,
+    12.9,
+    18.6,
+    26.2
+   ],
+   "noticed_missing_data": "0/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "4/4"
+  },
+  "grafana_GateQ_a": {
+   "alerting_at_L": "4/4",
+   "column": "empties (gate inside query)",
+   "first_missing_data_s": [
+    8.6,
+    12.0,
+    17.9,
+    26.2
+   ],
+   "first_normal_s": [],
+   "noticed_missing_data": "4/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "0/4"
+  },
+  "grafana_GateQ_b": {
+   "alerting_at_L": "4/4",
+   "column": "empties (gate inside query)",
+   "first_missing_data_s": [
+    12.0,
+    13.6,
+    17.9,
+    26.2
+   ],
+   "first_normal_s": [],
+   "noticed_missing_data": "4/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "0/4"
+  },
+  "grafana_P99_a": {
+   "alerting_at_L": "4/4",
+   "column": "persists",
+   "first_missing_data_s": [],
+   "first_normal_s": [
+    125.0,
+    126.0,
+    131.2,
+    133.6
+   ],
+   "noticed_missing_data": "0/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "4/4"
+  },
+  "grafana_P99_b": {
+   "alerting_at_L": "4/4",
+   "column": "persists",
+   "first_missing_data_s": [],
+   "first_normal_s": [
+    125.0,
+    131.0,
+    131.2,
+    133.6
+   ],
+   "noticed_missing_data": "0/4",
+   "stays_alerting": "0/4",
+   "unnoticed_normal": "4/4"
+  },
+  "kff0|empties": {
+   "extra_delay_vs_kff0_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    5.8,
+    16.3,
+    27.1,
+    29.7,
+    117.1,
+    119.7,
+    125.8,
+    136.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "Unh",
+    "Slow"
+   ]
+  },
+  "kff0|fallback": {
+   "extra_delay_vs_kff0_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    5.8,
+    16.3,
+    27.1,
+    29.7,
+    117.1,
+    119.7,
+    125.8,
+    136.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "UnhFB",
+    "SlowFB"
+   ]
+  },
+  "kff0|persists": {
+   "extra_delay_vs_kff0_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    117.1,
+    119.7,
+    125.8,
+    136.3
+   ],
+   "resolved_during_fault": "4/4",
+   "shapes": [
+    "P99"
+   ]
+  },
+  "kff0|shape:P99|partial": {
+   "resolve_after_L_s": [
+    117.1,
+    119.7,
+    125.8,
+    136.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:P99|total": {
+   "resolve_after_L_s": [
+    120.4,
+    134.0,
+    139.3,
+    142.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:SlowFB|partial": {
+   "resolve_after_L_s": [
+    117.1,
+    119.7,
+    125.8,
+    136.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:SlowFB|total": {
+   "resolve_after_L_s": [
+    120.4,
+    134.0,
+    139.3,
+    142.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:Slow|partial": {
+   "resolve_after_L_s": [
+    117.1,
+    119.7,
+    125.8,
+    136.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:Slow|total": {
+   "resolve_after_L_s": [
+    120.4,
+    134.0,
+    139.3,
+    142.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:UnhFB|partial": {
+   "resolve_after_L_s": [
+    5.8,
+    16.3,
+    27.1,
+    29.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:UnhFB|total": {
+   "resolve_after_L_s": [
+    14.0,
+    19.3,
+    22.0,
+    30.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:Unh|partial": {
+   "resolve_after_L_s": [
+    5.8,
+    16.3,
+    27.1,
+    29.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|shape:Unh|total": {
+   "resolve_after_L_s": [
+    14.0,
+    19.3,
+    22.0,
+    30.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff0|total": {
+   "extra_delay_vs_kff0_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    14.0,
+    14.0,
+    19.3,
+    19.3,
+    22.0,
+    22.0,
+    30.4,
+    30.4,
+    120.4,
+    120.4,
+    120.4,
+    134.0,
+    134.0,
+    134.0,
+    139.3,
+    139.3,
+    139.3,
+    142.0,
+    142.0,
+    142.0
+   ],
+   "resolved_during_fault": "20/20",
+   "shapes": [
+    "P99",
+    "Unh",
+    "UnhFB",
+    "Slow",
+    "SlowFB"
+   ]
+  },
+  "kff15m|empties": {
+   "extra_delay_vs_kff0_s": [
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    905.8,
+    916.3,
+    927.1,
+    929.7,
+    1017.1,
+    1019.7,
+    1025.8,
+    1036.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "Unh",
+    "Slow"
+   ]
+  },
+  "kff15m|fallback": {
+   "extra_delay_vs_kff0_s": [
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    905.8,
+    916.3,
+    927.1,
+    929.7,
+    1017.1,
+    1019.7,
+    1025.8,
+    1036.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "UnhFB",
+    "SlowFB"
+   ]
+  },
+  "kff15m|persists": {
+   "extra_delay_vs_kff0_s": [
+    900.0,
+    900.0,
+    900.0,
+    900.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    1017.1,
+    1019.7,
+    1025.8,
+    1036.3
+   ],
+   "resolved_during_fault": "4/4",
+   "shapes": [
+    "P99"
+   ]
+  },
+  "kff15m|shape:P99|partial": {
+   "resolve_after_L_s": [
+    1017.1,
+    1019.7,
+    1025.8,
+    1036.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:P99|total": {
+   "resolve_after_L_s": [
+    1020.4,
+    1034.0,
+    1039.3,
+    1042.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:SlowFB|partial": {
+   "resolve_after_L_s": [
+    1017.1,
+    1019.7,
+    1025.8,
+    1036.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:SlowFB|total": {
+   "resolve_after_L_s": [
+    1020.4,
+    1034.0,
+    1039.3,
+    1042.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:Slow|partial": {
+   "resolve_after_L_s": [
+    1017.1,
+    1019.7,
+    1025.8,
+    1036.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:Slow|total": {
+   "resolve_after_L_s": [
+    1020.4,
+    1034.0,
+    1039.3,
+    1042.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:UnhFB|partial": {
+   "resolve_after_L_s": [
+    905.8,
+    916.3,
+    927.1,
+    929.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:UnhFB|total": {
+   "resolve_after_L_s": [
+    914.0,
+    919.3,
+    922.0,
+    930.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:Unh|partial": {
+   "resolve_after_L_s": [
+    905.8,
+    916.3,
+    927.1,
+    929.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|shape:Unh|total": {
+   "resolve_after_L_s": [
+    914.0,
+    919.3,
+    922.0,
+    930.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff15m|total": {
+   "extra_delay_vs_kff0_s": [
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0,
+    900.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    914.0,
+    914.0,
+    919.3,
+    919.3,
+    922.0,
+    922.0,
+    930.4,
+    930.4,
+    1020.4,
+    1020.4,
+    1020.4,
+    1034.0,
+    1034.0,
+    1034.0,
+    1039.3,
+    1039.3,
+    1039.3,
+    1042.0,
+    1042.0,
+    1042.0
+   ],
+   "resolved_during_fault": "20/20",
+   "shapes": [
+    "P99",
+    "Unh",
+    "UnhFB",
+    "Slow",
+    "SlowFB"
+   ]
+  },
+  "kff1m|empties": {
+   "extra_delay_vs_kff0_s": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    65.8,
+    76.3,
+    87.1,
+    89.7,
+    177.1,
+    179.7,
+    185.8,
+    196.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "Unh",
+    "Slow"
+   ]
+  },
+  "kff1m|fallback": {
+   "extra_delay_vs_kff0_s": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    65.8,
+    76.3,
+    87.1,
+    89.7,
+    177.1,
+    179.7,
+    185.8,
+    196.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "UnhFB",
+    "SlowFB"
+   ]
+  },
+  "kff1m|persists": {
+   "extra_delay_vs_kff0_s": [
+    60.0,
+    60.0,
+    60.0,
+    60.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    177.1,
+    179.7,
+    185.8,
+    196.3
+   ],
+   "resolved_during_fault": "4/4",
+   "shapes": [
+    "P99"
+   ]
+  },
+  "kff1m|shape:P99|partial": {
+   "resolve_after_L_s": [
+    177.1,
+    179.7,
+    185.8,
+    196.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:P99|total": {
+   "resolve_after_L_s": [
+    180.4,
+    194.0,
+    199.3,
+    202.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:SlowFB|partial": {
+   "resolve_after_L_s": [
+    177.1,
+    179.7,
+    185.8,
+    196.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:SlowFB|total": {
+   "resolve_after_L_s": [
+    180.4,
+    194.0,
+    199.3,
+    202.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:Slow|partial": {
+   "resolve_after_L_s": [
+    177.1,
+    179.7,
+    185.8,
+    196.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:Slow|total": {
+   "resolve_after_L_s": [
+    180.4,
+    194.0,
+    199.3,
+    202.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:UnhFB|partial": {
+   "resolve_after_L_s": [
+    65.8,
+    76.3,
+    87.1,
+    89.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:UnhFB|total": {
+   "resolve_after_L_s": [
+    74.0,
+    79.3,
+    82.0,
+    90.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:Unh|partial": {
+   "resolve_after_L_s": [
+    65.8,
+    76.3,
+    87.1,
+    89.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|shape:Unh|total": {
+   "resolve_after_L_s": [
+    74.0,
+    79.3,
+    82.0,
+    90.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff1m|total": {
+   "extra_delay_vs_kff0_s": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    74.0,
+    74.0,
+    79.3,
+    79.3,
+    82.0,
+    82.0,
+    90.4,
+    90.4,
+    180.4,
+    180.4,
+    180.4,
+    194.0,
+    194.0,
+    194.0,
+    199.3,
+    199.3,
+    199.3,
+    202.0,
+    202.0,
+    202.0
+   ],
+   "resolved_during_fault": "20/20",
+   "shapes": [
+    "P99",
+    "Unh",
+    "UnhFB",
+    "Slow",
+    "SlowFB"
+   ]
+  },
+  "kff5m|empties": {
+   "extra_delay_vs_kff0_s": [
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    305.8,
+    316.3,
+    327.1,
+    329.7,
+    417.1,
+    419.7,
+    425.8,
+    436.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "Unh",
+    "Slow"
+   ]
+  },
+  "kff5m|fallback": {
+   "extra_delay_vs_kff0_s": [
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    305.8,
+    316.3,
+    327.1,
+    329.7,
+    417.1,
+    419.7,
+    425.8,
+    436.3
+   ],
+   "resolved_during_fault": "8/8",
+   "shapes": [
+    "UnhFB",
+    "SlowFB"
+   ]
+  },
+  "kff5m|persists": {
+   "extra_delay_vs_kff0_s": [
+    300.0,
+    300.0,
+    300.0,
+    300.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    417.1,
+    419.7,
+    425.8,
+    436.3
+   ],
+   "resolved_during_fault": "4/4",
+   "shapes": [
+    "P99"
+   ]
+  },
+  "kff5m|shape:P99|partial": {
+   "resolve_after_L_s": [
+    417.1,
+    419.7,
+    425.8,
+    436.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:P99|total": {
+   "resolve_after_L_s": [
+    420.4,
+    434.0,
+    439.3,
+    442.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:SlowFB|partial": {
+   "resolve_after_L_s": [
+    417.1,
+    419.7,
+    425.8,
+    436.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:SlowFB|total": {
+   "resolve_after_L_s": [
+    420.4,
+    434.0,
+    439.3,
+    442.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:Slow|partial": {
+   "resolve_after_L_s": [
+    417.1,
+    419.7,
+    425.8,
+    436.3
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:Slow|total": {
+   "resolve_after_L_s": [
+    420.4,
+    434.0,
+    439.3,
+    442.0
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:UnhFB|partial": {
+   "resolve_after_L_s": [
+    305.8,
+    316.3,
+    327.1,
+    329.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:UnhFB|total": {
+   "resolve_after_L_s": [
+    314.0,
+    319.3,
+    322.0,
+    330.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:Unh|partial": {
+   "resolve_after_L_s": [
+    305.8,
+    316.3,
+    327.1,
+    329.7
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|shape:Unh|total": {
+   "resolve_after_L_s": [
+    314.0,
+    319.3,
+    322.0,
+    330.4
+   ],
+   "resolved_during_fault": "4/4"
+  },
+  "kff5m|total": {
+   "extra_delay_vs_kff0_s": [
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0
+   ],
+   "n_lanes": 4,
+   "not_firing_at_L": 0,
+   "resolve_after_L_s": [
+    314.0,
+    314.0,
+    319.3,
+    319.3,
+    322.0,
+    322.0,
+    330.4,
+    330.4,
+    420.4,
+    420.4,
+    420.4,
+    434.0,
+    434.0,
+    434.0,
+    439.3,
+    439.3,
+    439.3,
+    442.0,
+    442.0,
+    442.0
+   ],
+   "resolved_during_fault": "20/20",
+   "shapes": [
+    "P99",
+    "Unh",
+    "UnhFB",
+    "Slow",
+    "SlowFB"
+   ]
+  },
+  "paperS_latch_hold|persists": {
+   "firing_at_L": "4/4",
+   "held": "4/4",
+   "release_after_E_s": [
+    181.5,
+    189.2,
+    192.2,
+    195.7
+   ]
+  },
+  "paperS_latch_hold|total": {
+   "firing_at_L": "4/4",
+   "held": "4/4",
+   "release_after_E_s": [
+    182.9,
+    188.2,
+    197.4,
+    202.3
+   ]
+  },
+  "paperS_latch|persists": {
+   "firing_at_L": "4/4",
+   "held": "4/4",
+   "release_after_E_s": [
+    121.5,
+    129.2,
+    132.2,
+    135.7
+   ]
+  },
+  "paperS_latch|total": {
+   "firing_at_L": "4/4",
+   "held": "4/4",
+   "release_after_E_s": [
+    122.9,
+    128.2,
+    137.4,
+    142.3
+   ]
+  },
+  "paperS_unknown|persists": {
+   "fired_during_fault": "4/4",
+   "onset_after_L_s": [
+    3.7,
+    8.1,
+    9.0,
+    13.1
+   ]
+  },
+  "paperS_unknown|total": {
+   "fired_during_fault": "4/4",
+   "onset_after_L_s": [
+    11.7,
+    16.0,
+    23.5,
+    23.7
+   ]
+  },
+  "v2c_suff_witness|partial": {
+   "max_value": 0.0,
+   "present_ticks": "152/152"
+  },
+  "v2c_suff_witness|total": {
+   "max_value": 0.0,
+   "present_ticks": "151/151"
+  },
+  "v2c_trigger_witness|partial": {
+   "max_value_ms": 91.1667,
+   "present_ticks": "128/128"
+  },
+  "v2c_trigger_witness|total": {
+   "max_value_ms": null,
+   "present_ticks": "0/127"
+  }
+ },
+ "lanes": [
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 8.3,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 120.8,
+     "ticks_during": 37
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 8.3,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 120.8,
+     "ticks_during": 37
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 5.8,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 5.8,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 5.8,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 5.8,
+     "first_on_s": 65.8,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 5.8,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 125.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1025.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 185.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 425.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 125.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1025.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 185.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 425.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 125.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1025.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 185.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 425.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 5.8,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 905.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 65.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 305.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 5.8,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 905.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 65.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 305.8,
+     "first_on_s": 5.8,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 9.0,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 129.0,
+     "first_on_s": 9.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 9.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 121.5,
+     "ticks_during": 37
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 429.0,
+     "first_on_s": 9.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 9.0,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 121.5,
+     "ticks_during": 37
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 9.0,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 181.5,
+     "ticks_during": 37
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 9.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 121.5,
+     "ticks_during": 37
+    }
+   },
+   "complete": true,
+   "grafana": {
+    "G_Empty_a_P1": {
+     "first_missing_data_s": 12.9,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "220/220",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Empty_b_P1": {
+     "first_missing_data_s": 12.9,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "220/220",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Fallback_a_P1": {
+     "first_missing_data_s": null,
+     "first_normal_s": 12.9,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 3.7,
+     "outcome": "unnoticed_normal",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_Fallback_b_P1": {
+     "first_missing_data_s": null,
+     "first_normal_s": 12.9,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 3.7,
+     "outcome": "unnoticed_normal",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_GateQ_a_P1": {
+     "first_missing_data_s": 17.9,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "219/219",
+     "normal_after_E_s": 8.7,
+     "outcome": "noticed_missing_data",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_GateQ_b_P1": {
+     "first_missing_data_s": 17.9,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "219/219",
+     "normal_after_E_s": 8.7,
+     "outcome": "noticed_missing_data",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_P99_a_P1": {
+     "first_missing_data_s": null,
+     "first_normal_s": 126.0,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 3.7,
+     "outcome": "unnoticed_normal",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_P99_b_P1": {
+     "first_missing_data_s": null,
+     "first_normal_s": 131.0,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 3.7,
+     "outcome": "unnoticed_normal",
+     "polls_during": 222,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    }
+   },
+   "grafana_polls": 343,
+   "kind": "partial",
+   "lane": "P1",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 156.3,
+    "fault_to_loss_s": 202.7,
+    "j1_s": 24.3,
+    "j2_s": 46.4,
+    "loss_to_end_s": 1117.5,
+    "n_faulty": 2,
+    "n_lost": 2,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 130.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": 93.25,
+      "min": 48.49,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 977.5218,
+      "min": 48.49,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 969.1538,
+      "min": 955.2248,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": 91.1667,
+      "min": 49.4348,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 970.3586,
+      "min": 49.4348,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 976.4062,
+      "min": 960.8594,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 17.8,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 146.3,
+     "ticks_during": 39
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 17.8,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 146.3,
+     "ticks_during": 39
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 27.1,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 27.1,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 27.1,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 27.1,
+     "first_on_s": 87.1,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 27.1,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 117.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 33,
+     "first_off_s": 1017.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 5,
+     "first_off_s": 177.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 417.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 117.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 33,
+     "first_off_s": 1017.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 5,
+     "first_off_s": 177.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 417.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 117.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 33,
+     "first_off_s": 1017.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 5,
+     "first_off_s": 177.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 417.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 27.1,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 927.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 87.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 327.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 27.1,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 927.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 87.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 327.1,
+     "first_on_s": 27.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 1,
+     "first_off_s": 33.7,
+     "first_on_s": 3.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 39
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 123.7,
+     "first_on_s": 3.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 39
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 3.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 132.2,
+     "ticks_during": 39
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 423.7,
+     "first_on_s": 3.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 39
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 3.7,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 132.2,
+     "ticks_during": 39
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 3.7,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 192.2,
+     "ticks_during": 39
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 3.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 132.2,
+     "ticks_during": 39
+    }
+   },
+   "complete": true,
+   "grafana": {
+    "G_Empty_a_P2": {
+     "first_missing_data_s": 13.2,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "229/229",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Empty_b_P2": {
+     "first_missing_data_s": 13.2,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "229/229",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Fallback_a_P2": {
+     "first_missing_data_s": null,
+     "first_normal_s": 13.2,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_Fallback_b_P2": {
+     "first_missing_data_s": null,
+     "first_normal_s": 26.2,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_GateQ_a_P2": {
+     "first_missing_data_s": 26.2,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "228/228",
+     "normal_after_E_s": 14.9,
+     "outcome": "noticed_missing_data",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_GateQ_b_P2": {
+     "first_missing_data_s": 26.2,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "228/228",
+     "normal_after_E_s": 19.9,
+     "outcome": "noticed_missing_data",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_P99_a_P2": {
+     "first_missing_data_s": null,
+     "first_normal_s": 131.2,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_P99_b_P2": {
+     "first_missing_data_s": null,
+     "first_normal_s": 131.2,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 231,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    }
+   },
+   "grafana_polls": 354,
+   "kind": "partial",
+   "lane": "P2",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 151.2,
+    "fault_to_loss_s": 181.9,
+    "j1_s": 19.8,
+    "j2_s": 30.7,
+    "loss_to_end_s": 1161.5,
+    "n_faulty": 2,
+    "n_lost": 2,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 155.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": 73.3333,
+      "min": 48.9286,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 963.4434,
+      "min": 48.9286,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 955.5738,
+      "min": 954.8322,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 3,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 33,
+      "ticks": 33
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 1.0,
+      "present": 39,
+      "ticks": 39
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": 70.0,
+      "min": 48.9286,
+      "present": 33,
+      "ticks": 33
+     },
+     "loss_all": {
+      "max": 965.1469,
+      "min": 48.9286,
+      "present": 39,
+      "ticks": 39
+     },
+     "pre_loss_60s": {
+      "max": 949.0466,
+      "min": 948.3106,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 33,
+      "ticks": 33
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 39,
+      "ticks": 39
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 15.8,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 138.4,
+     "ticks_during": 38
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 15.8,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 138.4,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.3,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.3,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.3,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 16.3,
+     "first_on_s": 76.3,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.3,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 136.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1036.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 196.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 436.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 136.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1036.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 196.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 436.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 136.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1036.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 196.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 436.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.3,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 916.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 76.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 316.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.3,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 916.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 76.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 316.3,
+     "first_on_s": 16.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 13.1,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 133.1,
+     "first_on_s": 13.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 13.1,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 135.7,
+     "ticks_during": 38
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 433.1,
+     "first_on_s": 13.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 13.1,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 135.7,
+     "ticks_during": 38
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 13.1,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 195.7,
+     "ticks_during": 38
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 13.1,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 135.7,
+     "ticks_during": 38
+    }
+   },
+   "complete": true,
+   "grafana": {
+    "G_Empty_a_P3": {
+     "first_missing_data_s": 7.0,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "225/225",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Empty_b_P3": {
+     "first_missing_data_s": 7.0,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "225/225",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Fallback_a_P3": {
+     "first_missing_data_s": null,
+     "first_normal_s": 7.0,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 2.8,
+     "outcome": "unnoticed_normal",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_Fallback_b_P3": {
+     "first_missing_data_s": null,
+     "first_normal_s": 12.0,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 2.8,
+     "outcome": "unnoticed_normal",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_GateQ_a_P3": {
+     "first_missing_data_s": 12.0,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "224/224",
+     "normal_after_E_s": 12.8,
+     "outcome": "noticed_missing_data",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_GateQ_b_P3": {
+     "first_missing_data_s": 12.0,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "224/224",
+     "normal_after_E_s": 17.8,
+     "outcome": "noticed_missing_data",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_P99_a_P3": {
+     "first_missing_data_s": null,
+     "first_normal_s": 125.0,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 2.8,
+     "outcome": "unnoticed_normal",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_P99_b_P3": {
+     "first_missing_data_s": null,
+     "first_normal_s": 125.0,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 2.8,
+     "outcome": "unnoticed_normal",
+     "polls_during": 226,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    }
+   },
+   "grafana_polls": 345,
+   "kind": "partial",
+   "lane": "P3",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 136.2,
+    "fault_to_loss_s": 179.0,
+    "j1_s": 13.9,
+    "j2_s": 42.8,
+    "loss_to_end_s": 1137.4,
+    "n_faulty": 2,
+    "n_lost": 2,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 140.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": 72.2858,
+      "min": 48.6324,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 929.6277,
+      "min": 48.6324,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 934.8927,
+      "min": 928.6971,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": 71.2,
+      "min": 49.2984,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 931.299,
+      "min": 49.2984,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 934.7863,
+      "min": 928.5982,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 1.6,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 122.7,
+     "ticks_during": 38
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 1.6,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 122.7,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 29.7,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 29.7,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 29.7,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 35,
+     "first_off_s": 29.7,
+     "first_on_s": 89.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 29.7,
+     "first_on_s": null,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 119.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 33,
+     "first_off_s": 1019.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 5,
+     "first_off_s": 179.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 419.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 119.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 33,
+     "first_off_s": 1019.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 5,
+     "first_off_s": 179.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 419.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 119.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 33,
+     "first_off_s": 1019.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 5,
+     "first_off_s": 179.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 419.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 29.7,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 929.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 89.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 329.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 29.7,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 929.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 89.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 329.7,
+     "first_on_s": 29.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 8.1,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 128.1,
+     "first_on_s": 8.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 8.1,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 129.2,
+     "ticks_during": 38
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 428.1,
+     "first_on_s": 8.1,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 8.1,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 129.2,
+     "ticks_during": 38
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 8.1,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 189.2,
+     "ticks_during": 38
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 8.1,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 129.2,
+     "ticks_during": 38
+    }
+   },
+   "complete": true,
+   "grafana": {
+    "G_Empty_a_P4": {
+     "first_missing_data_s": 13.6,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "226/226",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Empty_b_P4": {
+     "first_missing_data_s": 18.6,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "225/225",
+     "normal_after_E_s": null,
+     "outcome": "noticed_missing_data",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_Fallback_a_P4": {
+     "first_missing_data_s": null,
+     "first_normal_s": 18.6,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_Fallback_b_P4": {
+     "first_missing_data_s": null,
+     "first_normal_s": 18.6,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_GateQ_a_P4": {
+     "first_missing_data_s": 8.6,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "227/227",
+     "normal_after_E_s": 9.9,
+     "outcome": "noticed_missing_data",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_GateQ_b_P4": {
+     "first_missing_data_s": 13.6,
+     "first_normal_s": null,
+     "nonnormal_polls_after_first_missing_data": "226/226",
+     "normal_after_E_s": 14.9,
+     "outcome": "noticed_missing_data",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "missing_data"
+     ]
+    },
+    "G_P99_a_P4": {
+     "first_missing_data_s": null,
+     "first_normal_s": 133.6,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    },
+    "G_P99_b_P4": {
+     "first_missing_data_s": null,
+     "first_normal_s": 133.6,
+     "nonnormal_polls_after_first_missing_data": null,
+     "normal_after_E_s": 4.9,
+     "outcome": "unnoticed_normal",
+     "polls_during": 228,
+     "state_at_L": "alerting",
+     "states_during": [
+      "alerting",
+      "normal"
+     ]
+    }
+   },
+   "grafana_polls": 352,
+   "kind": "partial",
+   "lane": "P4",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 153.2,
+    "fault_to_loss_s": 207.2,
+    "j1_s": 21.1,
+    "j2_s": 54.0,
+    "loss_to_end_s": 1138.9,
+    "n_faulty": 2,
+    "n_lost": 2,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 146.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": 87.0,
+      "min": 49.75,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 978.7822,
+      "min": 49.75,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 963.5956,
+      "min": 958.0106,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 3,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 52.0,
+      "min": 52.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2.0,
+      "min": 2.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": 83.875,
+      "min": 48.8241,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 971.715,
+      "min": 48.8241,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 969.7536,
+      "min": 969.6951,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 27.8,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 127.1,
+     "ticks_during": 37
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 27.8,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 127.1,
+     "ticks_during": 37
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 14.0,
+     "first_on_s": 74.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 14.0,
+     "first_on_s": 74.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 32,
+     "first_off_s": 14.0,
+     "first_on_s": 194.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 14.0,
+     "first_on_s": 74.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 14.0,
+     "first_on_s": 74.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 134.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1034.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 194.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 434.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 134.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1034.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 194.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 434.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 134.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1034.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 194.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 434.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 14.0,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 914.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 74.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 314.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 14.0,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 914.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 74.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 314.0,
+     "first_on_s": 14.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 23.5,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 113.5,
+     "first_on_s": 23.5,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.5,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 122.9,
+     "ticks_during": 37
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 13,
+     "first_off_s": 413.5,
+     "first_on_s": 23.5,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.5,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 122.9,
+     "ticks_during": 37
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.5,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 182.9,
+     "ticks_during": 37
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.5,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 122.9,
+     "ticks_during": 37
+    }
+   },
+   "complete": true,
+   "kind": "total",
+   "lane": "T1",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 155.3,
+    "fault_to_loss_s": 198.3,
+    "j1_s": 14.7,
+    "j2_s": 43.1,
+    "loss_to_end_s": 1130.6,
+    "n_faulty": 2,
+    "n_lost": 4,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 155.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 957.7676,
+      "min": 904.3371,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 962.6601,
+      "min": 932.3956,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.75,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.75,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 970.5068,
+      "min": 923.1342,
+      "present": 3,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 951.0891,
+      "min": 948.8636,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 19.4,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 131.6,
+     "ticks_during": 38
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 19.4,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 131.6,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 19.3,
+     "first_on_s": 79.3,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 19.3,
+     "first_on_s": 79.3,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 32,
+     "first_off_s": 19.3,
+     "first_on_s": 199.3,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 19.3,
+     "first_on_s": 79.3,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 19.3,
+     "first_on_s": 79.3,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 139.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1039.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 199.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 439.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 139.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1039.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 199.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 439.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 139.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1039.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 199.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 439.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 19.3,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 919.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 79.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 319.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 19.3,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 919.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 79.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 319.3,
+     "first_on_s": 19.3,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 16.0,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 136.0,
+     "first_on_s": 16.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 16.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 128.2,
+     "ticks_during": 38
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 436.0,
+     "first_on_s": 16.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 16.0,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 128.2,
+     "ticks_during": 38
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 16.0,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 188.2,
+     "ticks_during": 38
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 16.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 128.2,
+     "ticks_during": 38
+    }
+   },
+   "complete": true,
+   "kind": "total",
+   "lane": "T2",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 159.3,
+    "fault_to_loss_s": 168.4,
+    "j1_s": 20.0,
+    "j2_s": 9.1,
+    "loss_to_end_s": 1147.8,
+    "n_faulty": 2,
+    "n_lost": 4,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 136.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2082.9647,
+      "min": 955.8464,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 965.0,
+      "min": 957.9597,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 996.5017,
+      "min": 962.3269,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 964.8694,
+      "min": 957.4667,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 32,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 38,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 21.1,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 121.7,
+     "ticks_during": 38
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 38,
+     "first_off_s": null,
+     "first_on_s": 21.1,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 121.7,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 22.0,
+     "first_on_s": 82.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 22.0,
+     "first_on_s": 82.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 32,
+     "first_off_s": 22.0,
+     "first_on_s": 202.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": 32.5,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 22.0,
+     "first_on_s": 82.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 36,
+     "first_off_s": 22.0,
+     "first_on_s": 82.0,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 142.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1042.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 202.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 442.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 142.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1042.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 202.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 442.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 142.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1042.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 202.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 442.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 22.0,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 922.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 82.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 322.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 22.0,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 30,
+     "first_off_s": 922.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 2,
+     "first_off_s": 82.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 10,
+     "first_off_s": 322.0,
+     "first_on_s": 22.0,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 11.7,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 39
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 131.7,
+     "first_on_s": 11.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 39
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 11.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 142.3,
+     "ticks_during": 39
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 431.7,
+     "first_on_s": 11.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 39
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 11.7,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 142.3,
+     "ticks_during": 39
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 11.7,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 202.3,
+     "ticks_during": 39
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 39,
+     "first_off_s": null,
+     "first_on_s": 11.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 142.3,
+     "ticks_during": 39
+    }
+   },
+   "complete": true,
+   "kind": "total",
+   "lane": "T3",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 154.3,
+    "fault_to_loss_s": 201.6,
+    "j1_s": 25.9,
+    "j2_s": 47.3,
+    "loss_to_end_s": 1159.5,
+    "n_faulty": 2,
+    "n_lost": 4,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 130.2,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 2172.8852,
+      "min": 959.9556,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 973.5672,
+      "min": 958.625,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 33,
+      "ticks": 33
+     },
+     "loss_all": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 39,
+      "ticks": 39
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 33
+     },
+     "loss_all": {
+      "max": 1242.3821,
+      "min": 958.8462,
+      "present": 4,
+      "ticks": 39
+     },
+     "pre_loss_60s": {
+      "max": 972.4636,
+      "min": 965.8696,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 33,
+      "ticks": 33
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 39,
+      "ticks": 39
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  },
+  {
+   "alerts": {
+    "D4T_UnhFB_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 19.3,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 133.0,
+     "ticks_during": 37
+    },
+    "D4T_Unh_v2clatch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 19.3,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 133.0,
+     "ticks_during": 37
+    },
+    "D4_AbsentIn_Bucket": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 35,
+     "first_off_s": 0.4,
+     "first_on_s": 90.4,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentIn_Health": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 35,
+     "first_off_s": 0.4,
+     "first_on_s": 90.4,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_P99": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 32,
+     "first_off_s": 0.4,
+     "first_on_s": 180.4,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_Unh": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 35,
+     "first_off_s": 0.4,
+     "first_on_s": 90.4,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_AbsentOut_UnhFB": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 35,
+     "first_off_s": 0.4,
+     "first_on_s": 90.4,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": true,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 120.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1020.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 180.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_P99_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 420.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 120.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1020.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 180.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_SlowFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 420.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 120.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 34,
+     "first_off_s": 1020.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 6,
+     "first_off_s": 180.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Slow_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 420.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 1,
+     "first_off_s": 30.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 31,
+     "first_off_s": 930.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 90.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_UnhFB_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 11,
+     "first_off_s": 330.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff0": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 1,
+     "first_off_s": 30.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff15m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 31,
+     "first_off_s": 930.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff1m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 3,
+     "first_off_s": 90.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "D4_Unh_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 11,
+     "first_off_s": 330.4,
+     "first_on_s": 0.4,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 38
+    },
+    "paperS_H2_gate": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 0,
+     "first_off_s": 23.7,
+     "first_on_s": null,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_H3q_dest": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 4,
+     "first_off_s": 143.7,
+     "first_on_s": 23.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_insufficient": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 137.4,
+     "ticks_during": 37
+    },
+    "paperS_kff5m": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": false,
+     "firing_last_tick_before_E": false,
+     "firing_ticks_during": 14,
+     "first_off_s": 443.7,
+     "first_on_s": 23.7,
+     "outcome": "resolved_during_fault",
+     "refired_before_E": false,
+     "release_after_E_s": null,
+     "ticks_during": 37
+    },
+    "paperS_latch": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.7,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 137.4,
+     "ticks_during": 37
+    },
+    "paperS_latch_hold": {
+     "firing_at_L": true,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.7,
+     "outcome": "held",
+     "refired_before_E": false,
+     "release_after_E_s": 197.4,
+     "ticks_during": 37
+    },
+    "paperS_unknown": {
+     "firing_at_L": false,
+     "firing_first_tick_at_or_after_E": true,
+     "firing_last_tick_before_E": true,
+     "firing_ticks_during": 37,
+     "first_off_s": null,
+     "first_on_s": 23.7,
+     "outcome": "not_firing_at_L",
+     "refired_before_E": false,
+     "release_after_E_s": 137.4,
+     "ticks_during": 37
+    }
+   },
+   "complete": true,
+   "kind": "total",
+   "lane": "T4",
+   "timing": {
+    "all_firing_ok": true,
+    "fault_to_all_firing_s": 142.2,
+    "fault_to_loss_s": 167.6,
+    "j1_s": 17.3,
+    "j2_s": 25.3,
+    "loss_to_end_s": 1116.3,
+    "n_faulty": 2,
+    "n_lost": 4,
+    "not_firing_at_check": [],
+    "pre_ok_after_setup_s": 141.1,
+    "settled_ok": true
+   },
+   "witness": {
+    "d4:agg_P99": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 1236.537,
+      "min": 964.0791,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 947.7273,
+      "min": 944.2702,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Slow": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_SlowFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 4,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_Unh": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.3333,
+      "min": 0.3333,
+      "present": 1,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:agg_UnhFB": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 0.3333,
+      "min": 0.3333,
+      "present": 1,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 0.5,
+      "min": 0.5,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_bucket_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 78.0,
+      "min": 78.0,
+      "present": 1,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 104.0,
+      "min": 104.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "d4:inputs_health_series": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 32
+     },
+     "loss_all": {
+      "max": 3.0,
+      "min": 3.0,
+      "present": 1,
+      "ticks": 38
+     },
+     "pre_loss_60s": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_missing_count": {
+     "loss_after_drain": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 4.0,
+      "min": 4.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_p99_dest_ms": {
+     "loss_after_drain": {
+      "max": null,
+      "min": null,
+      "present": 0,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 2241.5321,
+      "min": 934.9853,
+      "present": 4,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 963.3578,
+      "min": 962.8775,
+      "present": 2,
+      "ticks": 2
+     }
+    },
+    "paperS:catalogue_suff": {
+     "loss_after_drain": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 31,
+      "ticks": 31
+     },
+     "loss_all": {
+      "max": 0.0,
+      "min": 0.0,
+      "present": 37,
+      "ticks": 37
+     },
+     "pre_loss_60s": {
+      "max": 1.0,
+      "min": 1.0,
+      "present": 2,
+      "ticks": 2
+     }
+    }
+   }
+  }
+ ]
+}

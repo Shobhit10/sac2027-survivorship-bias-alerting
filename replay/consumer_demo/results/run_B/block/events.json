@@ -1,0 +1,129 @@
+[
+ {
+  "t": 1791890905.0872822,
+  "utc": "2026-10-13T11:28:25.087Z",
+  "event": "run_start",
+  "mode": "block",
+  "detail": "scrape blocked: the faulty pods' metrics port silently drops scrapes (up = 0, series stale)"
+ },
+ {
+  "t": 1791890927.1270108,
+  "utc": "2026-10-13T11:28:47.127Z",
+  "event": "stack_started",
+  "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit"
+ },
+ {
+  "t": 1791891065.4591064,
+  "utc": "2026-10-13T11:31:05.459Z",
+  "event": "baseline_sufficient"
+ },
+ {
+  "t": 1791891125.4679053,
+  "utc": "2026-10-13T11:32:05.467Z",
+  "event": "fault_start",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ],
+  "note": "p99 400-900 ms on 2 of 4 pods; serving continues"
+ },
+ {
+  "t": 1791891276.802517,
+  "utc": "2026-10-13T11:34:36.802Z",
+  "event": "all_incidents_open"
+ },
+ {
+  "t": 1791891282.7526066,
+  "utc": "2026-10-13T11:34:42.752Z",
+  "event": "operator_ack",
+  "result": {
+   "paperS_H3q_dest": 200,
+   "paperS_H2_gate": 200,
+   "paperS_kff5m": 200,
+   "paperS_latch": 200,
+   "paperS_latch_hold": 200
+  }
+ },
+ {
+  "t": 1791891337.7603948,
+  "utc": "2026-10-13T11:35:37.760Z",
+  "event": "telemetry_loss",
+  "mode": "block",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ],
+  "detail": "scrape blocked: the faulty pods' metrics port silently drops scrapes (up = 0, series stale)"
+ },
+ {
+  "t": 1791891786.3316882,
+  "utc": "2026-10-13T11:43:06.331Z",
+  "event": "non_latched_incidents_closed",
+  "statuses": {
+   "paperS_H3q_dest": "closed",
+   "paperS_H2_gate": "closed",
+   "paperS_kff5m": "closed",
+   "paperS_latch": "ack",
+   "paperS_latch_hold": "ack",
+   "paperS_unknown": "open",
+   "paperS_insufficient": "open"
+  }
+ },
+ {
+  "t": 1791891906.3474545,
+  "utc": "2026-10-13T11:45:06.347Z",
+  "event": "telemetry_restored",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ]
+ },
+ {
+  "t": 1791892056.508319,
+  "utc": "2026-10-13T11:47:36.508Z",
+  "event": "plain_incident_reopened",
+  "statuses": {
+   "paperS_H3q_dest": "open",
+   "paperS_H2_gate": "open",
+   "paperS_kff5m": "open",
+   "paperS_latch": "ack",
+   "paperS_latch_hold": "ack",
+   "paperS_unknown": "closed",
+   "paperS_insufficient": "closed"
+  }
+ },
+ {
+  "t": 1791892086.528258,
+  "utc": "2026-10-13T11:48:06.528Z",
+  "event": "fault_repaired",
+  "pods": [
+   "catalogue-7c9f8d6b5-a1b2c",
+   "catalogue-7c9f8d6b5-k8s9x"
+  ]
+ },
+ {
+  "t": 1791892535.9655423,
+  "utc": "2026-10-13T11:55:35.965Z",
+  "event": "all_incidents_closed",
+  "statuses": {
+   "paperS_H3q_dest": "closed",
+   "paperS_H2_gate": "closed",
+   "paperS_kff5m": "closed",
+   "paperS_latch": "closed",
+   "paperS_latch_hold": "closed",
+   "paperS_unknown": "closed",
+   "paperS_insufficient": "closed"
+  }
+ },
+ {
+  "t": 1791892565.9724958,
+  "utc": "2026-10-13T11:56:05.972Z",
+  "event": "end"
+ },
+ {
+  "t": 1791892567.7792776,
+  "utc": "2026-10-13T11:56:07.779Z",
+  "event": "run_stop",
+  "poll_gaps_over_6s": []
+ }
+]

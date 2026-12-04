@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrca89b04ef79a1f9
+    expr: ((node_memory_SwapTotal_bytes - node_memory_SwapFree_bytes) / node_memory_SwapTotal_bytes * 100) * ON(instance) GROUP_LEFT(node_name) node_meta > 50
+    for: 5m

@@ -1,0 +1,11 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "sum(rate(llm_governance_violations_total[1h])) > 10\n"
+        for: "300s"
+        labels:
+          compliance: "True"
+          component: "llm-service"
+          security: "True"
+          severity: "critical"

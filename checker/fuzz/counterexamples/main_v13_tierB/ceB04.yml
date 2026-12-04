@@ -1,0 +1,64 @@
+# ceB04: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2000176 (generator seed 2000176, template idiom:scalar_thr)
+# loss: scrape_failure of ['e1'] at 1860s; post-drain after 2220s (W* = 360s)
+# resolved key {'job': 'api', 'pod': 'p1', 'instance': 'e1'} at 2280s: level L3, class ?, manifestation M-vanish (tier B)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: (increase(C[w]) > scalar(G))
+rule_files:
+- ceB04.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+150x86
+  - series: q{instance="e2",job="api",pod="p2"}
+    values: 0.5x86
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+150x61 stale
+  - series: q{instance="e2",job="api",pod="p2"}
+    values: 0.5x86
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: increase(err_total[5m])
+    eval_time: 38m
+    exp_samples: []

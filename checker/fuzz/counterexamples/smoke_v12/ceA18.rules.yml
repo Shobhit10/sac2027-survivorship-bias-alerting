@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: avg by () (increase(req_total{code="500"}[5m]) / on(instance, pod) group_left() q)

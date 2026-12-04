@@ -1,0 +1,110 @@
+rule_files:
+- r3924c093558d06f.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: node_disk_io_time_seconds_total{instance="shared:80",job="a"}
+    values: 0+33750000x156
+  - series: node_disk_io_time_seconds_total{instance="shared:80",job="b"}
+    values: '0x156'
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 37m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 38m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 39m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: node_disk_io_time_seconds_total{instance="shared:80",job="a"}
+    values: 0+33750000x119 stale _x35
+  - series: node_disk_io_time_seconds_total{instance="shared:80",job="b"}
+    values: '0x156'
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wr3924c093558d06f
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 37m
+    alertname: Wr3924c093558d06f
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wr3924c093558d06f
+    exp_alerts: []
+  - eval_time: 39m
+    alertname: Wr3924c093558d06f
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_disk_io_time_seconds_total", instance="shared:80", job=~"b"})
+    eval_time: 37m
+    exp_samples:
+    - labels: '{}'
+      value: 1

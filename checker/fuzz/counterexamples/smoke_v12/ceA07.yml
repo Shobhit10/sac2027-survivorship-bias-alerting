@@ -1,0 +1,58 @@
+# ceA07: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1001118 (generator seed 1001118, template idiom:rec_static)
+# loss: removal of ['e5'] at 1935s; post-drain after 2595s (W* = 660s)
+# resolved key {'instance': 'agg'} at 2610s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (min by(instance)(rec[max_over_time(G[w]),static]) < c)
+rule_files:
+- ceA07.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 50x186
+  - series: q{instance="e5",job="db",pod="p5"}
+    values: 8x186
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 2610s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 2790s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 50x186
+  - series: q{instance="e5",job="db",pod="p5"}
+    values: 8x128 stale
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 2610s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2790s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min by (instance) (fz:r1)
+    eval_time: 2610s
+    exp_samples:
+    - labels: '{instance="agg"}'
+      value: 50.0

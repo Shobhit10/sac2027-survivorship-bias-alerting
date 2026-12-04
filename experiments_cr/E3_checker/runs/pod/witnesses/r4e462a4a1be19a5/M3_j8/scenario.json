@@ -1,0 +1,503 @@
+{
+ "R": 2,
+ "archetype": "hosts",
+ "collisions": 4,
+ "degraded_replicas": [
+  1
+ ],
+ "families": {
+  "container_memory_working_set_bytes": {
+   "data_labels": {
+    "container_label_com_docker_compose_service": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "tmpfs-lab"
+     ]
+    },
+    "name": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "s0tmpfs-labi"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    [
+     [
+      "container_label_com_docker_compose_service",
+      "=",
+      "tmpfs-lab"
+     ]
+    ],
+    [
+     [
+      "name",
+      "=~",
+      ".*tmpfs-lab.*"
+     ]
+    ]
+   ]
+  },
+  "container_spec_memory_limit_bytes": {
+   "data_labels": {
+    "container_label_com_docker_compose_service": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "tmpfs-lab"
+     ]
+    },
+    "name": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "lftmpfs-labwyv"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    [
+     [
+      "container_label_com_docker_compose_service",
+      "=",
+      "tmpfs-lab"
+     ]
+    ],
+    [
+     [
+      "name",
+      "=~",
+      ".*tmpfs-lab.*"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 8,
+ "k": 1,
+ "levels": {
+  "container_memory_working_set_bytes|container_label_com_docker_compose_service=tmpfs-lab": [
+   0.01,
+   104.50000000000001
+  ],
+  "container_memory_working_set_bytes|name=~.*tmpfs-lab.*": [
+   100.0,
+   50.0
+  ],
+  "container_spec_memory_limit_bytes|container_label_com_docker_compose_service=tmpfs-lab": [
+   0.0,
+   1.0
+  ],
+  "container_spec_memory_limit_bytes|name=~.*tmpfs-lab.*": [
+   2.0,
+   96.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "container_memory_working_set_bytes{container_label_com_docker_compose_service=\"tmpfs-lab\", instance=\"host-1:9100\", job=\"node\", name=\"s0tmpfs-labi\"} stale"
+  ],
+  "m3_choice": {
+   "families": [
+    "container_memory_working_set_bytes"
+   ]
+  },
+  "mode": "M3",
+  "na": null
+ },
+ "mode": "M3",
+ "n_series": 6,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1020": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1050": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1080": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1110": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1140": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1170": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1200": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1230": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1260": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1290": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1320": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1350": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1380": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1410": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1680": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1710": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "960": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "990": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ]
+  },
+  "loss": {
+   "1020": [],
+   "1050": [],
+   "1080": [],
+   "1110": [],
+   "1140": [],
+   "1170": [],
+   "1200": [],
+   "1230": [],
+   "1260": [],
+   "1290": [],
+   "1320": [],
+   "1350": [],
+   "1380": [],
+   "1410": [],
+   "1440": [],
+   "1470": [],
+   "1500": [],
+   "1530": [],
+   "1560": [],
+   "1590": [],
+   "1620": [],
+   "1650": [],
+   "1680": [],
+   "1710": [],
+   "1740": [],
+   "1770": [],
+   "1800": [],
+   "1830": [],
+   "1860": [],
+   "1890": [],
+   "1920": [],
+   "1950": [],
+   "1980": [],
+   "2010": [],
+   "2040": [],
+   "2070": [],
+   "2100": [],
+   "2130": [],
+   "2160": [],
+   "2190": [],
+   "2220": [],
+   "960": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ],
+   "990": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    }
+   ]
+  }
+ },
+ "owned_values_lost_only": [
+  "host-1:9100"
+ ],
+ "replica_target_values": [
+  {
+   "instance": "host-0:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-1:9100",
+   "job": "node"
+  }
+ ],
+ "rule_id": "r4e462a4a1be19a5",
+ "seed": "e3oom-20261124:r4e462a4a1be19a5:M3:8",
+ "target_labels": [
+  "job",
+  "instance"
+ ],
+ "timeline": {
+  "T_end": 2220,
+  "T_f": 600,
+  "T_l": 1020,
+  "W": 0.0,
+  "checkpoints": 43,
+  "for": 120.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 1050,
+    "key": {
+     "alertname": "E3_ALERT",
+     "severity": "critical"
+    },
+    "missing_checkpoints": 40,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

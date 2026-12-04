@@ -1,0 +1,64 @@
+# ceA30: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3031361 (generator seed 3031361, template idiom:fallback)
+# loss: removal of ['e4'] at 1710s; post-drain after 2040s (W* = 330s)
+# resolved key {'code': '500', 'job': 'api'} at 2070s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: max without(instance,pod,container)((rate(C{m}[w]) + on(container,instance,job,pod) group_left max_over_time(G[w])))
+rule_files:
+- ceA30.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{container="side",instance="e4",job="api",pod="p4"}
+    values: 20x74
+  - series: req_total{code="500",container="app",instance="e1",job="api",pod="p1"}
+    values: 0+1500x74
+  - series: req_total{code="500",container="side",instance="e4",job="api",pod="p4"}
+    values: 0+15x74
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 2070s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{container="side",instance="e4",job="api",pod="p4"}
+    values: 20x56 stale
+  - series: req_total{code="500",container="app",instance="e1",job="api",pod="p1"}
+    values: 0+1500x74
+  - series: req_total{code="500",container="side",instance="e4",job="api",pod="p4"}
+    values: 0+15x56 stale
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        job: api
+  - eval_time: 2070s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: max without (instance, pod, container) (rate(req_total{code=~"5.."}[5m]) + on(container, instance, job, pod) group_left() max_over_time(g[1m]))
+    eval_time: 2070s
+    exp_samples: []

@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: increase(y_total{job="api"}[5m])
+    labels:
+      team: t1
+  - alert: A
+    expr: clamp_min(fz:r1, scalar(idelta(up{job="db"}[5m]))) < 3.76

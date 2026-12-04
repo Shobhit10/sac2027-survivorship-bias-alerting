@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "avg by (datname) (pg_stat_activity_max_tx_duration{datname!~\"template.*|postgres\"}) > 2 * 60"
+        for: "120s"
+        labels:
+          severity: "warning"

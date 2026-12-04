@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(y_total[5m]) / rate(err_total[5m] offset 5m)
+    labels:
+      team: t1
+  - alert: A
+    expr: sum by (team) (fz:r1)

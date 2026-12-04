@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (count without (instance, pod) (g or vector(0)) * 5) > 10

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: clamp_max(sum (max_over_time(g[5m])) or vector(0), scalar(g offset 5m)) < 110

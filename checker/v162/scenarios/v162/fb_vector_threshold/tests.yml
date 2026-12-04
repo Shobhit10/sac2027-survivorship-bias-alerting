@@ -1,0 +1,37 @@
+# Removal of target i1 (the only target with x) at 20m; 60m is post-drain. y of i2 is 0 and keeps reporting.
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - name: control
+    interval: 1m
+    input_series:
+      - {series: 'x{instance="i1",job="a"}', values: '1x90'}
+      - {series: 'y{instance="i1",job="a"}', values: '5x90'}
+      - {series: 'y{instance="i2",job="a"}', values: '0x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbVecThr, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbVecThr, exp_alerts: [{exp_labels: {}}]}
+  - name: loss_of_i1
+    interval: 1m
+    input_series:
+      - {series: 'x{instance="i1",job="a"}', values: '1x20 _x70'}
+      - {series: 'y{instance="i1",job="a"}', values: '5x20 _x70'}
+      - {series: 'y{instance="i2",job="a"}', values: '0x90'}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FbVecThr, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbVecThr, exp_alerts: []}
+      - {eval_time: 10m, alertname: FbVecThrLe, exp_alerts: [{exp_labels: {}}]}
+      - {eval_time: 60m, alertname: FbVecThrLe, exp_alerts: [{exp_labels: {}}]}
+    promql_expr_test:
+      # the pre-threshold element exists only through the fallback (0); the threshold fell to 0; i2 still reports
+      - expr: sum(x) or vector(0)
+        eval_time: 60m
+        exp_samples:
+          - {labels: '{}', value: 0}
+      - expr: sum(x)
+        eval_time: 60m
+        exp_samples: []
+      - expr: y
+        eval_time: 60m
+        exp_samples:
+          - {labels: 'y{instance="i2",job="a"}', value: 0}

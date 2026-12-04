@@ -1,0 +1,3282 @@
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g08-churn10",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g08-churn10"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g08-churn10"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G08_churn10",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G08_churn10",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
+---
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g09-i15",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g09-i15"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g09-i15"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G09_I15",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G09_I15",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
+---
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g10-maxstatic",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g10-maxstatic"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g10-maxstatic"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G10_maxstatic",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G10_maxstatic",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
+---
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g11-maxstress",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g11-maxstress"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g11-maxstress"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G11_maxstress",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G11_maxstress",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
+---
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g12-study5s",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g12-study5s"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g12-study5s"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G12_study5s",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G12_study5s",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
+---
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g13-oracledelay",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g13-oracledelay"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g13-oracledelay"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G13_oracledelay",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G13_oracledelay",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
+---
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "name": "e1-g14-n200",
+  "namespace": "sac-e1",
+  "labels": {
+   "app.kubernetes.io/part-of": "sac-cr-e1",
+   "e1-cell": "g14-n200"
+  }
+ },
+ "spec": {
+  "backoffLimit": 0,
+  "activeDeadlineSeconds": 36000,
+  "template": {
+   "metadata": {
+    "labels": {
+     "app.kubernetes.io/part-of": "sac-cr-e1",
+     "e1-cell": "g14-n200"
+    },
+    "annotations": {
+     "sidecar.istio.io/inject": "false"
+    }
+   },
+   "spec": {
+    "restartPolicy": "Never",
+    "shareProcessNamespace": true,
+    "automountServiceAccountToken": false,
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "key": "track",
+      "operator": "Equal",
+      "value": "sac",
+      "effect": "NoSchedule"
+     }
+    ],
+    "nodeSelector": {
+     "sacpool": "sace1"
+    },
+    "securityContext": {
+     "runAsNonRoot": true,
+     "runAsUser": 65534,
+     "runAsGroup": 65534,
+     "fsGroup": 65534
+    },
+    "initContainers": [
+     {
+      "name": "init",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "init",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G14_N200",
+       "--shared",
+       "/shared"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       }
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+      "command": [
+       "python3",
+       "-B",
+       "/cfg/bench_e1.py",
+       "run",
+       "--plan",
+       "/cfg/plan_e1.json",
+       "--cell",
+       "G14_N200",
+       "--shared",
+       "/shared",
+       "--results",
+       "/results"
+      ],
+      "env": [
+       {
+        "name": "C7_SRC_RULES",
+        "value": "/cfg"
+       },
+       {
+        "name": "HOME",
+        "value": "/tmp"
+       }
+      ],
+      "volumeMounts": [
+       {
+        "name": "cfg",
+        "mountPath": "/cfg"
+       },
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       },
+       {
+        "name": "results",
+        "mountPath": "/results"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "300m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+       }
+      }
+     },
+     {
+      "name": "prom-a",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A/prometheus.yml",
+       "--storage.tsdb.path=/shared/A/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19501",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-a2",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/A2/prometheus.yml",
+       "--storage.tsdb.path=/shared/A2/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19502",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-c",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/C/prometheus.yml",
+       "--storage.tsdb.path=/shared/C/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19503",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-cs",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Cs/prometheus.yml",
+       "--storage.tsdb.path=/shared/Cs/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19504",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-od",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Od/prometheus.yml",
+       "--storage.tsdb.path=/shared/Od/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19505",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-ob",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Ob/prometheus.yml",
+       "--storage.tsdb.path=/shared/Ob/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19506",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-oc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Oc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Oc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19507",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     },
+     {
+      "name": "prom-obc",
+      "image": "quay.io/prometheus/prometheus:v3.13.2-distroless@sha256:64f71bb84e03c855948418b0fc5dea53e9543d8e3fc9931598f583805507f05e",
+      "args": [
+       "--config.file=/shared/Obc/prometheus.yml",
+       "--storage.tsdb.path=/shared/Obc/data",
+       "--storage.tsdb.retention.time=2d",
+       "--web.listen-address=:19508",
+       "--web.enable-lifecycle"
+      ],
+      "volumeMounts": [
+       {
+        "name": "shared",
+        "mountPath": "/shared"
+       }
+      ],
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1536Mi"
+       }
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "name": "cfg",
+      "configMap": {
+       "name": "e1-harness"
+      }
+     },
+     {
+      "name": "shared",
+      "emptyDir": {
+       "sizeLimit": "8Gi"
+      }
+     },
+     {
+      "name": "results",
+      "emptyDir": {
+       "sizeLimit": "4Gi"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

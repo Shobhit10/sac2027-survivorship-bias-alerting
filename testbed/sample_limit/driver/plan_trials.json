@@ -1,0 +1,102 @@
+{
+ "rule": "blocks {A,A,A,B,C,D} x2, Random(20261015), max run 2; A: 6 distinct pairs; B/C/D: one matching each",
+ "max_run": 2,
+ "trials": [
+  {
+   "id": "CC01-A",
+   "cond": "A",
+   "ranks": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "CC02-A",
+   "cond": "A",
+   "ranks": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "CC03-C",
+   "cond": "C",
+   "ranks": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "CC04-B",
+   "cond": "B",
+   "ranks": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "CC05-D",
+   "cond": "D",
+   "ranks": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "CC06-A",
+   "cond": "A",
+   "ranks": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "CC07-C",
+   "cond": "C",
+   "ranks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "CC08-B",
+   "cond": "B",
+   "ranks": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "CC09-A",
+   "cond": "A",
+   "ranks": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "CC10-A",
+   "cond": "A",
+   "ranks": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "CC11-D",
+   "cond": "D",
+   "ranks": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "CC12-A",
+   "cond": "A",
+   "ranks": [
+    1,
+    2
+   ]
+  }
+ ]
+}

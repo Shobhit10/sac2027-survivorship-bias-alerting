@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by (le) (rate(lat_bucket[5m])) < on() group_left() min by () (rate(err_total[5m]))

@@ -1,0 +1,418 @@
+rule_files:
+- paper-s-rq4.rules.yml
+evaluation_interval: 30s
+tests:
+- interval: 5s
+  input_series:
+  - series: kube_pod_status_ready{namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1",condition="true",job="kube-state-metrics"}
+    values: 1x432
+  - series: kube_pod_status_ready{namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2",condition="true",job="kube-state-metrics"}
+    values: 1x432
+  - series: kube_pod_status_ready{namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3",condition="true",job="kube-state-metrics"}
+    values: 1x432
+  - series: kube_pod_status_ready{namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4",condition="true",job="kube-state-metrics"}
+    values: 1x432
+  - series: kube_pod_status_ready{namespace="sock-shop",pod="catalogue-db-5d4f7c9b8-bbbb1",condition="true",job="kube-state-metrics"}
+    values: 1x432
+  - series: up{job="kube-state-metrics",namespace="monitoring"}
+    values: 1+0x17 0+0x11 1+0x402
+  - series: up{job="istio-pods-by-annotation",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1"}
+    values: 1+0x143 0+0x143 1+0x144
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1",le="50"}
+    values: 0+5x59 295+0x83 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 295+0x23 300+5x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1",le="100"}
+    values: 0+5x59 295+0x83 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 295+0x23 300+5x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1",le="500"}
+    values: 0+5x59 295+0x83 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 295+0x23 300+5x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1",le="1000"}
+    values: 0+5x143 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 1440+5x144
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa1",le="+Inf"}
+    values: 0+5x143 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 1440+5x144
+  - series: up{job="istio-pods-by-annotation",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2"}
+    values: 1+0x143 0+0x143 1+0x144
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2",le="50"}
+    values: 0+5x59 295+0x83 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 295+0x23 300+5x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2",le="100"}
+    values: 0+5x59 295+0x83 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 295+0x23 300+5x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2",le="500"}
+    values: 0+5x59 295+0x83 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 295+0x23 300+5x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2",le="1000"}
+    values: 0+5x143 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 1440+5x144
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa2",le="+Inf"}
+    values: 0+5x143 stale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 1440+5x144
+  - series: up{job="istio-pods-by-annotation",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3"}
+    values: 1+0x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3",le="50"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3",le="100"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3",le="500"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3",le="1000"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa3",le="+Inf"}
+    values: 0+5x432
+  - series: up{job="istio-pods-by-annotation",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4"}
+    values: 1+0x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4",le="50"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4",le="100"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4",le="500"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4",le="1000"}
+    values: 0+5x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod="catalogue-6b7c8d9f4c-aaaa4",le="+Inf"}
+    values: 0+5x432
+  - series: up{job="istio-pods-by-annotation",namespace="sock-shop",pod="catalogue-db-5d4f7c9b8-bbbb1"}
+    values: '0x432'
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="source",namespace="sock-shop",pod="front-end-7f9c6d5b4-ccc11",le="50"}
+    values: 0+20x59 1190+10x251 3720+20x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="source",namespace="sock-shop",pod="front-end-7f9c6d5b4-ccc11",le="100"}
+    values: 0+20x59 1190+10x251 3720+20x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="source",namespace="sock-shop",pod="front-end-7f9c6d5b4-ccc11",le="500"}
+    values: 0+20x59 1190+10x251 3720+20x120
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="source",namespace="sock-shop",pod="front-end-7f9c6d5b4-ccc11",le="1000"}
+    values: 0+20x432
+  - series: istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="source",namespace="sock-shop",pod="front-end-7f9c6d5b4-ccc11",le="+Inf"}
+    values: 0+20x432
+  alert_rule_test:
+  - eval_time: 4m
+    alertname: paperS_H3q_dest
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_H3q_src
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_H2_gate
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_kff5m
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_latch
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_latch_hold
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_unknown
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: paperS_insufficient
+    exp_alerts: []
+  - eval_time: 11m
+    alertname: paperS_H3q_dest
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-H3q-dest
+        app: sock-shop
+  - eval_time: 11m
+    alertname: paperS_H3q_src
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-H3q-src
+        app: sock-shop
+  - eval_time: 11m
+    alertname: paperS_H2_gate
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-H2
+        app: sock-shop
+  - eval_time: 11m
+    alertname: paperS_kff5m
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-kff
+        app: sock-shop
+  - eval_time: 11m
+    alertname: paperS_latch
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-latch
+        app: sock-shop
+  - eval_time: 11m
+    alertname: paperS_latch_hold
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-hold
+        app: sock-shop
+  - eval_time: 11m
+    alertname: paperS_unknown
+    exp_alerts: []
+  - eval_time: 11m
+    alertname: paperS_insufficient
+    exp_alerts: []
+  - eval_time: 16m
+    alertname: paperS_H3q_dest
+    exp_alerts: []
+  - eval_time: 16m
+    alertname: paperS_H3q_src
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-H3q-src
+        app: sock-shop
+  - eval_time: 16m
+    alertname: paperS_H2_gate
+    exp_alerts: []
+  - eval_time: 16m
+    alertname: paperS_kff5m
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-kff
+        app: sock-shop
+  - eval_time: 16m
+    alertname: paperS_latch
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-latch
+        app: sock-shop
+  - eval_time: 16m
+    alertname: paperS_latch_hold
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-hold
+        app: sock-shop
+  - eval_time: 16m
+    alertname: paperS_unknown
+    exp_alerts:
+    - exp_labels:
+        severity: info
+        experiment: paper-s-rq4
+        rule_id: R-unk
+        app: sock-shop
+  - eval_time: 16m
+    alertname: paperS_insufficient
+    exp_alerts:
+    - exp_labels:
+        severity: info
+        experiment: paper-s-rq4
+        rule_id: R-insuff
+        app: sock-shop
+  - eval_time: 21m
+    alertname: paperS_H3q_dest
+    exp_alerts: []
+  - eval_time: 21m
+    alertname: paperS_H3q_src
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-H3q-src
+        app: sock-shop
+  - eval_time: 21m
+    alertname: paperS_H2_gate
+    exp_alerts: []
+  - eval_time: 21m
+    alertname: paperS_kff5m
+    exp_alerts: []
+  - eval_time: 21m
+    alertname: paperS_latch
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-latch
+        app: sock-shop
+  - eval_time: 21m
+    alertname: paperS_latch_hold
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-hold
+        app: sock-shop
+  - eval_time: 21m
+    alertname: paperS_unknown
+    exp_alerts:
+    - exp_labels:
+        severity: info
+        experiment: paper-s-rq4
+        rule_id: R-unk
+        app: sock-shop
+  - eval_time: 21m
+    alertname: paperS_insufficient
+    exp_alerts:
+    - exp_labels:
+        severity: info
+        experiment: paper-s-rq4
+        rule_id: R-insuff
+        app: sock-shop
+  - eval_time: 25m
+    alertname: paperS_H3q_dest
+    exp_alerts: []
+  - eval_time: 25m
+    alertname: paperS_H3q_src
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-H3q-src
+        app: sock-shop
+  - eval_time: 25m
+    alertname: paperS_H2_gate
+    exp_alerts: []
+  - eval_time: 25m
+    alertname: paperS_kff5m
+    exp_alerts: []
+  - eval_time: 25m
+    alertname: paperS_latch
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-latch
+        app: sock-shop
+  - eval_time: 25m
+    alertname: paperS_latch_hold
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-hold
+        app: sock-shop
+  - eval_time: 25m
+    alertname: paperS_unknown
+    exp_alerts:
+    - exp_labels:
+        severity: info
+        experiment: paper-s-rq4
+        rule_id: R-unk
+        app: sock-shop
+  - eval_time: 25m
+    alertname: paperS_insufficient
+    exp_alerts:
+    - exp_labels:
+        severity: info
+        experiment: paper-s-rq4
+        rule_id: R-insuff
+        app: sock-shop
+  - eval_time: 31m
+    alertname: paperS_H3q_dest
+    exp_alerts: []
+  - eval_time: 31m
+    alertname: paperS_H3q_src
+    exp_alerts: []
+  - eval_time: 31m
+    alertname: paperS_H2_gate
+    exp_alerts: []
+  - eval_time: 31m
+    alertname: paperS_kff5m
+    exp_alerts:
+    - exp_labels:
+        severity: none
+        experiment: paper-s-rq4
+        rule_id: R-kff
+        app: sock-shop
+  - eval_time: 31m
+    alertname: paperS_latch
+    exp_alerts: []
+  - eval_time: 31m
+    alertname: paperS_latch_hold
+    exp_alerts: []
+  - eval_time: 31m
+    alertname: paperS_unknown
+    exp_alerts: []
+  - eval_time: 31m
+    alertname: paperS_insufficient
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_H3q_dest
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_H3q_src
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_H2_gate
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_kff5m
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_latch
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_latch_hold
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_unknown
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: paperS_insufficient
+    exp_alerts: []
+  promql_expr_test:
+  - expr: paperS:catalogue_suff
+    eval_time: 2m
+    exp_samples:
+    - labels: paperS:catalogue_suff
+      value: 0
+  - expr: paperS:catalogue_suff
+    eval_time: 4m
+    exp_samples:
+    - labels: paperS:catalogue_suff
+      value: 1
+  - expr: paperS:catalogue_suff
+    eval_time: 16m
+    exp_samples:
+    - labels: paperS:catalogue_suff
+      value: 0
+  - expr: paperS:catalogue_missing_count
+    eval_time: 16m
+    exp_samples:
+    - labels: paperS:catalogue_missing_count
+      value: 2
+  - expr: paperS:catalogue_expected_count
+    eval_time: 16m
+    exp_samples:
+    - labels: paperS:catalogue_expected_count
+      value: 4
+  - expr: paperS:catalogue_up_count
+    eval_time: 16m
+    exp_samples:
+    - labels: paperS:catalogue_up_count
+      value: 2
+  - expr: paperS:catalogue_suff
+    eval_time: 25m
+    exp_samples:
+    - labels: paperS:catalogue_suff
+      value: 0
+  - expr: paperS:catalogue_suff
+    eval_time: 25m30s
+    exp_samples:
+    - labels: paperS:catalogue_suff
+      value: 0
+  - expr: paperS:catalogue_suff
+    eval_time: 26m
+    exp_samples:
+    - labels: paperS:catalogue_suff
+      value: 1
+  - expr: paperS:catalogue_ok_suff
+    eval_time: 11m
+    exp_samples:
+    - labels: paperS:catalogue_ok_suff
+      value: 0
+  - expr: paperS:catalogue_ok_suff
+    eval_time: 31m
+    exp_samples:
+    - labels: paperS:catalogue_ok_suff
+      value: 1

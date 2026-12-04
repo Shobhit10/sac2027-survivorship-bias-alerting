@@ -1,0 +1,75 @@
+# ceA32: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3035194 (generator seed 3035194, template idiom:gate_join)
+# loss: removal of ['e1'] at 2010s; post-drain after 2670s (W* = 660s)
+# resolved key {'instance': 'e4', 'pod': 'p4', 'job': 'api'} at 2700s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (rate(C[w]) and on(job,pod) (rate(C[w]) * on(job) group_left rate(C{m}[w])))
+rule_files:
+- ceA32.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e4",job="api",pod="p4"}
+    values: 0+150x102
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+1.5x102
+  - series: x_total{instance="e4",job="api",pod="p4"}
+    values: '0x102'
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: err_total{instance="e4",job="api",pod="p4"}
+    values: 0+150x102
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0+1.5x66 stale
+  - series: x_total{instance="e4",job="api",pod="p4"}
+    values: '0x102'
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e4
+        job: api
+        pod: p4
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 51m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(err_total[10m])
+    eval_time: 45m
+    exp_samples:
+    - labels: '{instance="e4",job="api",pod="p4"}'
+      value: 4.999999999999999
+  - expr: rate(err_total[10m])
+    eval_time: 45m
+    exp_samples:
+    - labels: '{instance="e4",job="api",pod="p4"}'
+      value: 4.999999999999999

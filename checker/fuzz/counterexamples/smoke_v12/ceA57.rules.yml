@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(x_total[10m]) / on(job) group_left() histogram_quantile(0.9, rate(lat_bucket[2m]))) or vector(1)) < 4.4

@@ -1,0 +1,48 @@
+# ceA50: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2137006 (generator seed 2137006, template cond)
+# loss: scrape_failure of ['e1'] at 1920s; post-drain after 2250s (W* = 330s)
+# resolved key {} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (clamp_max(count(G{m}),scalar(count(rate(C{m}[w])))) > c)
+rule_files:
+- ceA50.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 50x81
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: '0x81'
+  alert_rule_test:
+  - eval_time: 1890s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2430s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 50x81
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0x63 stale
+  alert_rule_test:
+  - eval_time: 1890s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2430s
+    alertname: A
+    exp_alerts: []

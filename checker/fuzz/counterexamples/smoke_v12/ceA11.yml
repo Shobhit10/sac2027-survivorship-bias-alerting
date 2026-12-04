@@ -1,0 +1,58 @@
+# ceA11: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1003625 (generator seed 1003625, template idiom:two_branch_or)
+# loss: scrape_failure of ['e2'] at 1920s; post-drain after 2280s (W* = 360s)
+# resolved key {'job': 'api'} at 2340s: level L3, class H3, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: ((sum by(job)(rate(C[w])) or sum by(job)(rate(C[w]))) > c)
+rule_files:
+- ceA11.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+1.5x88
+  - series: y_total{instance="e2",job="api",pod="p2"}
+    values: 0+150x88
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+1.5x88
+  - series: y_total{instance="e2",job="api",pod="p2"}
+    values: 0+150x63 stale
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (job) (rate(y_total[5m])) or sum by (job) (rate(x_total[5m]))
+    eval_time: 39m
+    exp_samples:
+    - labels: '{job="api"}'
+      value: 0.05

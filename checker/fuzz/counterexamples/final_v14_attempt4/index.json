@@ -1,0 +1,55 @@
+{
+ "campaign": "final_v14_attempt4",
+ "checker": {
+  "spec": "v1.4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 1,
+ "coarse_groups": 1,
+ "shrunk": 1,
+ "distinct": 1,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "(max_over_time(q[5m]) + (g and on(job) rate(lat_bucket[5m]))) unless on(container, instance, pod) increase(err_total[10m])",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "gap",
+    "at_ms": 1740000
+   },
+   "key": {
+    "job": "api",
+    "instance": "e3",
+    "container": "side",
+    "pod": "p3"
+   },
+   "level": "L3",
+   "class": "?",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H2",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((max_over_time(G[w]) + (G and on(job) rate(B[w]))) unless on(container,instance,pod) increase(C[w]))",
+   "n_merged": 1,
+   "sources": [
+    "s8274775"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 2,
+   "file": "ceA01.yml"
+  }
+ ]
+}

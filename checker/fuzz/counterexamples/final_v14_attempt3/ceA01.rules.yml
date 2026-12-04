@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum without (job) (min without (instance, pod) (increase(y_total[5m]))) or vector(0)) > 10

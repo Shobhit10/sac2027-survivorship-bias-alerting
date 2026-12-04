@@ -1,0 +1,53 @@
+# G0 mechanism pilot: alert rules under test (Prometheus 3.15.0, promtool)
+# Synthetic service "svc" with several replicas (pods). No annotations, so tests compare labels only.
+groups:
+  - name: g0_h3_error_ratio
+    rules:
+      # H3 survivorship: error ratio aggregated over all replicas.
+      - alert: ErrRatio_kff0
+        expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) / sum(rate(http_requests_total{job="svc"}[5m])) > 0.05
+        for: 2m
+        labels: {severity: page}
+      - alert: ErrRatio_kff10
+        expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[5m])) / sum(rate(http_requests_total{job="svc"}[5m])) > 0.05
+        for: 2m
+        keep_firing_for: 10m
+        labels: {severity: page}
+      # L1 companion: fires only when every series of the service is gone.
+      - alert: SvcMetricsAbsent
+        expr: absent(http_requests_total{job="svc"})
+        for: 1m
+        labels: {severity: page}
+
+  - name: g0_h3_max_latency
+    rules:
+      # H3 survivorship with max: worst replica latency.
+      - alert: MaxP99_kff0
+        expr: max(p99_latency_seconds{job="svc"}) > 1
+        for: 2m
+        labels: {severity: page}
+
+  - name: g0_h2_gate
+    rules:
+      # H2 gate: unhealthy fraction, only when at least 4 replicas report.
+      - alert: Unhealthy_gate
+        expr: (count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"}) > 0.5) and on() (count(instance_healthy{job="svc"}) >= 4)
+        for: 2m
+        labels: {severity: page}
+      # Same condition without the gate (isolates the gate's effect).
+      - alert: Unhealthy_nogate
+        expr: count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"}) > 0.5
+        for: 2m
+        labels: {severity: page}
+
+  - name: g0_up_control
+    rules:
+      # Per-target down alert (output label = pod): L2 when the target leaves service discovery.
+      - alert: TargetDown_per_pod
+        expr: up{job="svc"} == 0
+        for: 1m
+        labels: {severity: page}
+      - alert: AllTargetsAbsent
+        expr: absent(up{job="svc"})
+        for: 1m
+        labels: {severity: page}

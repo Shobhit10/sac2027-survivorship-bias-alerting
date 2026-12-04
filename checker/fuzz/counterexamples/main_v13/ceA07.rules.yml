@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: count by (job) (avg_over_time(g[10m] offset 5m) * rate(y_total{job="api"}[2m]))

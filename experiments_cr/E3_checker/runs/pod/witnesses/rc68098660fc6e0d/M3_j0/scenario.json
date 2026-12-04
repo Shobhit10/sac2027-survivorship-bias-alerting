@@ -1,0 +1,1266 @@
+{
+ "R": 4,
+ "archetype": "hosts",
+ "collisions": 0,
+ "degraded_replicas": [
+  0,
+  2
+ ],
+ "families": {
+  "lms_http_requests_total": {
+   "data_labels": {
+    "method": {
+     "assign": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "method-a"
+     ]
+    },
+    "route": {
+     "assign": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "route-a"
+     ]
+    },
+    "slo": {
+     "assign": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "policy": "constrained",
+     "values": [
+      "learner_read"
+     ]
+    },
+    "status_code": {
+     "assign": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "status_code-a"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [
+     [
+      "method",
+      "=",
+      "GET"
+     ],
+     [
+      "route",
+      "=~",
+      "/api/v1/(courses|lessons|assignments|progress|assessments)(/.*)?"
+     ]
+    ],
+    [
+     [
+      "method",
+      "=",
+      "GET"
+     ],
+     [
+      "route",
+      "=~",
+      "/api/v1/(courses|lessons|assignments|progress|assessments)(/.*)?"
+     ],
+     [
+      "status_code",
+      "=~",
+      "5.."
+     ]
+    ],
+    [
+     [
+      "method",
+      "=",
+      "POST"
+     ],
+     [
+      "route",
+      "=",
+      "/api/v1/assessments/:id/attempts"
+     ]
+    ],
+    [
+     [
+      "method",
+      "=",
+      "POST"
+     ],
+     [
+      "route",
+      "=",
+      "/api/v1/assessments/:id/attempts"
+     ],
+     [
+      "status_code",
+      "=~",
+      "5.."
+     ]
+    ],
+    [
+     [
+      "method",
+      "=",
+      "POST"
+     ],
+     [
+      "route",
+      "=",
+      "/api/v1/auth/login"
+     ]
+    ],
+    [
+     [
+      "method",
+      "=",
+      "POST"
+     ],
+     [
+      "route",
+      "=",
+      "/api/v1/auth/login"
+     ],
+     [
+      "status_code",
+      "=~",
+      "5.."
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 0,
+ "k": 2,
+ "levels": {
+  "lms_http_requests_total|method=GET,route=~/api/v1/(courses|lessons|assignments|progress|assessments)(/.*)?": [
+   0.0045000000000000005,
+   13.4
+  ],
+  "lms_http_requests_total|method=GET,route=~/api/v1/(courses|lessons|assignments|progress|assessments)(/.*)?,status_code=~5..": [
+   0.001,
+   0.5
+  ],
+  "lms_http_requests_total|method=POST,route=/api/v1/assessments/:id/attempts": [
+   1.001,
+   0.0005
+  ],
+  "lms_http_requests_total|method=POST,route=/api/v1/assessments/:id/attempts,status_code=~5..": [
+   5.0,
+   100.0
+  ],
+  "lms_http_requests_total|method=POST,route=/api/v1/auth/login": [
+   1000000.0,
+   0.99
+  ],
+  "lms_http_requests_total|method=POST,route=/api/v1/auth/login,status_code=~5..": [
+   1000.0,
+   15.4
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "lms_http_requests_total{instance=\"host-0:9100\", job=\"node\", method=\"GET\", route=\"/api/v1/assessments/vne\", slo=\"learner_read\", status_code=\"5qc\"} stale",
+   "lms_http_requests_total{instance=\"host-2:9100\", job=\"node\", method=\"GET\", route=\"/api/v1/assessments/vne\", slo=\"learner_read\", status_code=\"5qc\"} stale"
+  ],
+  "m3_choice": {
+   "family": "lms_http_requests_total",
+   "label": "route",
+   "value": "/api/v1/assessments/vne"
+  },
+  "mode": "M3",
+  "na": null
+ },
+ "mode": "M3",
+ "n_series": 28,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1680": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1710": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ]
+  },
+  "loss": {
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    }
+   ],
+   "1680": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1710": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "assessment_submit"
+    }
+   ]
+  }
+ },
+ "owned_values_lost_only": [
+  "host-0:9100",
+  "host-2:9100"
+ ],
+ "replica_target_values": [
+  {
+   "instance": "host-0:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-1:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-2:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-3:9100",
+   "job": "node"
+  }
+ ],
+ "rule_id": "rc68098660fc6e0d",
+ "seed": "e3oom-20261124:rc68098660fc6e0d:M3:0",
+ "target_labels": [
+  "job",
+  "instance"
+ ],
+ "timeline": {
+  "T_end": 2700,
+  "T_f": 600,
+  "T_l": 1500,
+  "W": 300.0,
+  "checkpoints": 43,
+  "for": 300.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 1680,
+    "key": {
+     "alertname": "E3_ALERT",
+     "owner": "platform",
+     "severity": "critical",
+     "slo": "learner_read"
+    },
+    "missing_checkpoints": 35,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 2,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

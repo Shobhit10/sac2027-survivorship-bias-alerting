@@ -1,0 +1,42 @@
+"cell","stratum","unit_id","key","v162_exp","ref_declared","engine","hazard_modes","witnesses","valid_scenarios","mode_labels","mechanism_category","expr"
+"FP","S1_flagged_witnessed","Ue6f8298c7a","github/r23085367d41dcc3","L3","H","N","","","M1:55/150;M2:46/150;M3:0/150","M1:N;M2:N;M3:NA","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","(100 - (avg by (instance) (irate(node_cpu_seconds_total{mode=""idle""}[5m])) * 100)) > 80"
+"FP","S2_flagged_unconfirmed","U0d6b4a54ef","pilot_mixins/r2706aa382aad857","L3","H","N","","","M1:116/150;M2:125/150;M3:121/150","M1:N;M2:N;M3:N","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","(sum by (instance) (apache_workers{state=""busy""}) / sum by (instance) (apache_scoreboard) ) * 100 > 80
+"
+"FP","S2_flagged_unconfirmed","U5e4d7b6c5d","pilot/r127e86eef05cab4","L3","H","N","","","M1:61/150;M2:58/150;M3:62/150","M1:N;M2:N;M3:N","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","max without(job,name)(100*hadoop_resourcemanager_allocatedvcores/clamp_min(hadoop_resourcemanager_availablevcores+hadoop_resourcemanager_allocatedvcores,1)) > 80"
+"FP","S2_flagged_unconfirmed","U3f9f86b8a6","pilot/r6a34ae02295c0ae","L3","H","N","","","M1:116/150;M2:117/150;M3:116/150","M1:N;M2:N;M3:N","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","sum by (instance, iface) (rate(sip_exporter_socket_packets_dropped_total[5m])) / sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0.01 and on (instance, iface) sum by (instance, iface) (rate(sip_exporter_socket_packets_received_total[5m])) > 0"
+"FP","S2_flagged_unconfirmed","U1c057dd761","pilot/rf1160ce33dfe681","L3","H","N","","","M1:121/150;M2:123/150;M3:122/150","M1:N;M2:N;M3:N","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","max_over_time(smartctl_device_temperature{temperature_type=""current""} [10m]) >= on(device, instance) (smartctl_device_temperature{temperature_type=""drive_trip""} * .80)"
+"FP","S2_flagged_unconfirmed","U86a1ae1395","github/r1284a6c9a831ace","L3","H","N","","","M1:106/150;M2:103/150;M3:106/150","M1:N;M2:N;M3:N","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","(sum by (instance) (increase(support_agent_review_retries_total{outcome=""recovered""}[6h])) / clamp_min(sum by (instance) (increase(support_agent_review_retries_total{outcome=""retried""}[6h])), 1) < 0.8) and on (instance) (sum by (instance) (increase(support_agent_review_retries_total{outcome=""retried""}[6h])) > 3)"
+"FP","S2_flagged_unconfirmed","U6a8e55bc1b","pilot/r4c5171f5bcba2fc","L3","H","N","","","M1:75/150;M2:75/150;M3:0/150","M1:N;M2:N;M3:NA","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","sum by (cluster, instance, node) (opensearch_process_cpu_percent) > 90"
+"FP","S2_flagged_unconfirmed","U473523048e","pilot/r08d95ae8109e556","L3","H","N","","","M1:138/150;M2:139/150;M3:0/150","M1:N;M2:N;M3:NA","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","sum by (instance)(rate(jvm_gc_collection_seconds_sum[5m])) > 0.05"
+"FP","S2_flagged_unconfirmed","U009b27db0d","pilot_mixins/read8fc60c08e9d9","L3","H","N","","","M1:70/150;M2:81/150;M3:70/150","M1:N;M2:N;M3:N","flag rests on two jobs sharing an instance value (declared contract: instance unique only within a job); the generator never shares instance across jobs","min without(job, name) (100 * hadoop_namenode_capacityremaining / clamp_min(hadoop_namenode_capacitytotal, 1)) < 20
+"
+"FN","S5_unsupported","Ucd26d3e385","github/ra84104dbf9a4fa5","unsupported","H","H","M2,M3","witnesses/ra84104dbf9a4fa5/M2_j38;witnesses/ra84104dbf9a4fa5/M3_j64","M1:14/150;M2:4/39;M3:8/65","M1:N;M2:H;M3:H","checker abstains (unsupported): and on() gate","rate(sm_requests_total{component=""odds""}[5m]) == 0
+and on() (sm_matches_open_total > 0)
+"
+"FN","S5_unsupported","Ue1393db76c","github/r1974992811d52f0","unsupported","OOM","H","M1,M2,M3","witnesses/r1974992811d52f0/M1_j3;witnesses/r1974992811d52f0/M2_j15;witnesses/r1974992811d52f0/M3_j11","M1:4/4;M2:8/16;M3:4/12","M1:H;M2:H;M3:H","checker abstains (unsupported): __name__ regex selector","histogram_quantile(0.95,
+  sum(rate({__name__=~"".*_operation_duration_seconds_bucket""}[5m])) by (le, job, layer)
+) > 2.0
+"
+"FN","S5_unsupported","U0b60fe47f4","github/rb81fd9e543574a8","unsupported","H","H","M1,M2,M3","witnesses/rb81fd9e543574a8/M1_j56;witnesses/rb81fd9e543574a8/M2_j25;witnesses/rb81fd9e543574a8/M3_j17","M1:7/57;M2:1/26;M3:1/18","M1:H;M2:H;M3:H","checker abstains (unsupported): and on() gate","increase(thorbis_schema_changes_total[5m]) > 0 and
+on() thorbis_maintenance_mode == 0
+"
+"FN","S5_unsupported","U2eca80e2a9","pilot_mixins/r872644d575ca3b7","unsupported","OOM","H","M1,M2","witnesses/r872644d575ca3b7/M1_j1;witnesses/r872644d575ca3b7/M2_j1","M1:2/2;M2:2/2;M3:0/150","M1:H;M2:H;M3:NA","checker abstains (unsupported): count_values","count by(cluster) (count_values by(tag, cluster) (""version"", cockroachdb_build_timestamp{job=""cockroachdb-public""})) > 1
+"
+"FN","S5_unsupported","U8e34e08790","github/rc68098660fc6e0d","unsupported","OOM","H","M1,M2,M3","witnesses/rc68098660fc6e0d/M1_j0;witnesses/rc68098660fc6e0d/M2_j4;witnesses/rc68098660fc6e0d/M3_j0","M1:1/1;M2:5/5;M3:1/1","M1:H;M2:H;M3:H","checker abstains (unsupported): or of expressions with different label sets","(
+  (lms:slo_error_ratio:rate5m{slo=~""login|learner_read""} > 14.4 * 0.001)
+or (lms:slo_error_ratio:rate5m{slo=""assessment_submit""} > 14.4 * 0.005)
+)
+and on (slo)
+(
+  (sum by (slo) (lms:slo_errors:rate5m) / sum by (slo) (lms:slo_requests:rate5m)) > 0
+)
+"
+"FN","S5_unsupported","U10f781b423","github/r33b14e86435975b","unsupported","H","H","M1,M2,M3","witnesses/r33b14e86435975b/M1_j1;witnesses/r33b14e86435975b/M2_j6;witnesses/r33b14e86435975b/M3_j4","M1:2/2;M2:7/7;M3:4/5","M1:H;M2:H;M3:H","checker abstains (unsupported): or of expressions with different label sets","(
+  sum by (job) (rate(http_server_requests_seconds_count{status=~""5..""}[5m]))
+    / sum by (job) (rate(http_server_requests_seconds_count[5m]))
+) > 0.05
+or
+(
+  sum(rate(http_errors_total[5m])) / sum(rate(http_requests_total[5m]))
+) > 0.05
+"

@@ -1,0 +1,62 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s2_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", proxy=\"proxy-b\", service=\"app\"}"
+        values: "0+1500x19 30000+2970x54"
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", proxy=\"proxy-a\", service=\"app\"}"
+        values: "0+1500x74"
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", proxy=\"proxy-a\", service=\"app\"}"
+        values: "0+1500x19 30000+2970x54"
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", proxy=\"proxy-a\", service=\"app\"}"
+        values: "0+1500x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\"}"
+        values: "1+0x74"
+    alert_rule_test:
+      - eval_time: "1050s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              proxy: "proxy-a"
+              severity: "critical"
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              proxy: "proxy-a"
+              severity: "critical"
+  - name: "s2_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", proxy=\"proxy-b\", service=\"app\"}"
+        values: "0+1500x19 30000+2970x13 stale"
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", proxy=\"proxy-a\", service=\"app\"}"
+        values: "0+1500x74"
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", proxy=\"proxy-a\", service=\"app\"}"
+        values: "0+1500x19 30000+2970x13 stale"
+      - series: "haproxy_backend_connection_errors_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", proxy=\"proxy-a\", service=\"app\"}"
+        values: "0+1500x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x33 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x33 0+0x40"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\"}"
+        values: "1+0x74"
+    alert_rule_test:
+      - eval_time: "1050s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

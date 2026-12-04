@@ -1,0 +1,129 @@
+{
+ "K": 150,
+ "batch": 10,
+ "detail": null,
+ "finished_utc": "2026-11-23T20:33:05Z",
+ "harness_version": "e3-harness-1.1",
+ "host": "e3-run",
+ "key": "kat/k2",
+ "label": "N",
+ "max_mode_seconds": 1800,
+ "modes": {
+  "M1": {
+   "cap_seconds": 1800,
+   "control_errors": 0,
+   "control_invalid": 54,
+   "crosscheck_fail": 0,
+   "error_examples": [],
+   "first_owned": {
+    "first_missing_t": 930,
+    "j": 0,
+    "key": {
+     "alertname": "E3_ALERT",
+     "instance": "10.1.0.10:8080"
+    },
+    "missing_checkpoints": 40,
+    "not_firing_at_T_end": true,
+    "owned_values": [
+     "10.1.0.10:8080"
+    ]
+   },
+   "hazard": null,
+   "label": "N",
+   "loss_errors": 0,
+   "na": 0,
+   "na_reasons": {},
+   "owned_resolution_scenarios": 55,
+   "pre_loss_mismatch": 0,
+   "promtool_calls": 30,
+   "promtool_seconds": 7.959,
+   "replay_failed": 0,
+   "scenarios": 150,
+   "scenarios_tried": 150,
+   "seconds": 8.731,
+   "truncated": false,
+   "valid": 96,
+   "worlds_run": 246
+  },
+  "M2": {
+   "cap_seconds": 1800,
+   "control_errors": 0,
+   "control_invalid": 57,
+   "crosscheck_fail": 0,
+   "error_examples": [],
+   "first_owned": {
+    "first_missing_t": 930,
+    "j": 0,
+    "key": {
+     "alertname": "E3_ALERT",
+     "instance": "host-0:9100"
+    },
+    "missing_checkpoints": 40,
+    "not_firing_at_T_end": true,
+    "owned_values": [
+     "host-0:9100"
+    ]
+   },
+   "hazard": null,
+   "label": "N",
+   "loss_errors": 0,
+   "na": 0,
+   "na_reasons": {},
+   "owned_resolution_scenarios": 62,
+   "pre_loss_mismatch": 0,
+   "promtool_calls": 30,
+   "promtool_seconds": 7.864,
+   "replay_failed": 0,
+   "scenarios": 150,
+   "scenarios_tried": 150,
+   "seconds": 8.65,
+   "truncated": false,
+   "valid": 93,
+   "worlds_run": 243
+  },
+  "M3": {
+   "cap_seconds": 1800,
+   "control_errors": 0,
+   "control_invalid": 0,
+   "crosscheck_fail": 0,
+   "error_examples": [],
+   "first_owned": null,
+   "hazard": null,
+   "label": "NA",
+   "loss_errors": 0,
+   "na": 150,
+   "na_reasons": {
+    "one series per replica": 150
+   },
+   "owned_resolution_scenarios": 0,
+   "pre_loss_mismatch": 0,
+   "promtool_calls": 0,
+   "promtool_seconds": 0.0,
+   "replay_failed": 0,
+   "scenarios": 150,
+   "scenarios_tried": 150,
+   "seconds": 0.022,
+   "truncated": false,
+   "valid": 0,
+   "worlds_run": 0
+  }
+ },
+ "promtool_version": "promtool, version 3.15.0 (branch: HEAD, revision: 5241a27fe3c6983549fccc32f6e65917408c63cd)",
+ "reason": null,
+ "rule_id": "kat_k2",
+ "seconds": 17.448,
+ "stratum": null,
+ "timeline": {
+  "T_end": 2100,
+  "T_l": 900,
+  "W_s": 0.0,
+  "checkpoints": 43,
+  "for_s": 0.0,
+  "keep_firing_for_s": 0.0,
+  "raw_families": 1,
+  "recording_rules": 0
+ },
+ "truncated": false,
+ "truncated_modes": [],
+ "unit_id": null
+}

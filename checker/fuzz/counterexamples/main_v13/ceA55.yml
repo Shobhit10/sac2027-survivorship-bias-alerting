@@ -1,0 +1,56 @@
+# ceA55: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2024283 (generator seed 2024283, template cond_or_cond)
+# loss: scrape_failure of ['e1'] at 1950s; post-drain after 2610s (W* = 660s)
+# resolved key {} at 2640s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: max by()((rate(C[w]) atan2 irate(C[w])))
+rule_files:
+- ceA55.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+1.5x200
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+150x200
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+150x200
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 50m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+1.5x129 stale
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+150x200
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+150x129 stale
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: max by () (rate(x_total[5m]) atan2 irate(y_total[2m] offset 5m))
+    eval_time: 44m
+    exp_samples: []

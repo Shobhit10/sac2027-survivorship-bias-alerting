@@ -1,0 +1,95 @@
+# ceA62: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2126353 (generator seed 2126353, template gate_first)
+# loss: scrape_failure of ['e1'] at 1560s; post-drain after 1920s (W* = 360s)
+# resolved key {'job': 'db', 'instance': 'e2', 'container': 'app', 'pod': 'p2'} at 1980s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (predict_linear(G[w],c) and on() (min by(job)((G / c)) > c))
+rule_files:
+- ceA62.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{container="app",instance="e1",job="api",pod="p1"}
+    values: 5x9 20x66
+  - series: g{container="app",instance="e2",job="db",pod="p2"}
+    values: 5x76
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e1
+        job: api
+        pod: p1
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e1
+        job: api
+        pod: p1
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e1
+        job: api
+        pod: p1
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        pod: p2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{container="app",instance="e1",job="api",pod="p1"}
+    values: 5x9 20x41 stale
+  - series: g{container="app",instance="e2",job="db",pod="p2"}
+    values: 5x76
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e1
+        job: api
+        pod: p1
+    - exp_labels:
+        container: app
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 33m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: predict_linear(g[5m], 300)
+    eval_time: 33m
+    exp_samples:
+    - labels: '{container="app",instance="e2",job="db",pod="p2"}'
+      value: 5.0
+  - expr: predict_linear(g[5m], 300)
+    eval_time: 33m
+    exp_samples:
+    - labels: '{container="app",instance="e2",job="db",pod="p2"}'
+      value: 5.0

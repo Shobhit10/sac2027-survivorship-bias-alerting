@@ -1,0 +1,56 @@
+# C1 mechanical_v2 witness for rule k14_staleness_min, contract declared (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2'], 'event': 'removal', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=3 bad=['e1', 'e2'] job_mode=one collide=False ident=e1:j/e1,e2:j/e2,e3:j/e3 data_patterns={}
+# replay: promtool test rules k14_staleness_min_declared.yml
+rule_files:
+- k14_staleness_min_declared.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: last_ok_timestamp{instance="e1",job="j"}
+    values: 100x154
+  - series: last_ok_timestamp{instance="e2",job="j"}
+    values: 100x154
+  - series: last_ok_timestamp{instance="e3",job="j"}
+    values: 0+15x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: last_ok_timestamp{instance="e1",job="j"}
+    values: 100x119 stale
+  - series: last_ok_timestamp{instance="e2",job="j"}
+    values: 100x119 stale
+  - series: last_ok_timestamp{instance="e3",job="j"}
+    values: 0+15x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

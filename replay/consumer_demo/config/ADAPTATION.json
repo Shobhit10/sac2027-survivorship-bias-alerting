@@ -1,0 +1,43 @@
+{
+ "locked_file": "<repo>/testbed\\main\\locked\\paper-s-rq4.rules.yml",
+ "locked_sha256": "dbe9540b01d889fbc67d53f1becdcd0e0f395d74de28023ba3c7c8ffec856262",
+ "output": "<demo>\\config\\paper-s-rq4.consumer.rules.yml",
+ "changes": [
+  {
+   "rule": "paperS:catalogue_p99_src_ms",
+   "change": "dropped (no source-reporter telemetry in the synthetic service)"
+  },
+  {
+   "rule": "paperS_H3q_dest",
+   "change": "labels.severity none -> critical; annotations.summary added"
+  },
+  {
+   "rule": "paperS_H3q_src",
+   "change": "dropped (no source-reporter telemetry in the synthetic service)"
+  },
+  {
+   "rule": "paperS_H2_gate",
+   "change": "labels.severity none -> critical; annotations.summary added"
+  },
+  {
+   "rule": "paperS_kff5m",
+   "change": "labels.severity none -> critical; annotations.summary added"
+  },
+  {
+   "rule": "paperS_latch",
+   "change": "labels.severity none -> critical; annotations.summary added"
+  },
+  {
+   "rule": "paperS_latch_hold",
+   "change": "labels.severity none -> critical; annotations.summary added"
+  },
+  {
+   "rule": "paperS_unknown",
+   "change": "labels.severity info -> informational; annotations.summary added"
+  },
+  {
+   "rule": "paperS_insufficient",
+   "change": "labels.severity info -> informational; annotations.summary added"
+  }
+ ]
+}

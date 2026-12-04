@@ -1,0 +1,68 @@
+# ceA34: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2015069 (generator seed 2015069, template idiom:fallback)
+# loss: removal of ['e3'] at 1845s; post-drain after 2505s (W* = 660s)
+# resolved key {'job': 'db'} at 2520s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: ((sum by(job)((G and rate(C[w]))) or vector(c)) > c)
+rule_files:
+- ceA34.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 0.5x192
+  - series: g{instance="e3",job="db",pod="p3"}
+    values: 50x192
+  - series: lat_count{instance="e3",job="db",pod="p3"}
+    values: 0+30x192
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+  - eval_time: 48m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 0.5x192
+  - series: g{instance="e3",job="db",pod="p3"}
+    values: 50x122 stale
+  - series: lat_count{instance="e3",job="db",pod="p3"}
+    values: 0+30x122 stale
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 48m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  promql_expr_test:
+  - expr: sum by (job) (g and rate(lat_count[1m] offset 5m)) or vector(1)
+    eval_time: 42m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0

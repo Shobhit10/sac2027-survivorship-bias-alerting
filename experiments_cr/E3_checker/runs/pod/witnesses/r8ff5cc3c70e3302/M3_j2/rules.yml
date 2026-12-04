@@ -1,0 +1,9 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "sum(rate(tron_api_calls_total{status=\"error\"}[5m]))\n/ sum(rate(tron_api_calls_total[5m]))\n> 0.2\n"
+        for: "600s"
+        labels:
+          component: "tron-api"
+          severity: "warning"

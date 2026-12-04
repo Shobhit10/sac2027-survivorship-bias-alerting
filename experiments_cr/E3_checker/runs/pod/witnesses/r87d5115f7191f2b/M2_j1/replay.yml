@@ -1,0 +1,54 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s1_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"code-a\", instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+15x78"
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"code-a\", instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+15x19 300+3000x58"
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"58c\", instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+0x78"
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"58c\", instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+0x19 0+180x58"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x78"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x78"
+    alert_rule_test:
+      - eval_time: "1260s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              backend: "backend-a"
+              severity: "critical"
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              backend: "backend-a"
+              severity: "critical"
+  - name: "s1_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"code-a\", instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+15x78"
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"code-a\", instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+15x19 300+3000x17 stale"
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"58c\", instance=\"host-0:9100\", job=\"node\"}"
+        values: "0+0x78"
+      - series: "traefik_backend_requests_total{backend=\"backend-a\", code=\"58c\", instance=\"host-1:9100\", job=\"node\"}"
+        values: "0+0x19 0+180x17 stale"
+      - series: "up{instance=\"host-0:9100\", job=\"node\"}"
+        values: "1+0x78"
+      - series: "up{instance=\"host-1:9100\", job=\"node\"}"
+        values: "1+0x37 stale"
+    alert_rule_test:
+      - eval_time: "1260s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2340s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

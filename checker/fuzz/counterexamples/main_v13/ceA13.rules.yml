@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(lat_count[5m]) > 0.3) or vector(0)) > 0.9

@@ -1,0 +1,9 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "increase(thorbis_schema_changes_total[5m]) > 0 and\non() thorbis_maintenance_mode == 0\n"
+        labels:
+          service: "thorbis-database"
+          severity: "critical"
+          team: "security"

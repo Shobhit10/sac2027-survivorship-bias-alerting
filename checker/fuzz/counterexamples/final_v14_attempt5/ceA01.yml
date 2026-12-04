@@ -1,0 +1,75 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s9507276 (generator seed 9507276, template bare)
+# loss: scrape_failure of ['e5'] at 1575s; post-drain after 2235s (W* = 660s)
+# resolved key {'job': 'api', 'instance': 'e1', 'pod': 'p1'} at 2280s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level absence-firing, Warn(r) = []
+# skeleton: (rate(C[w]) unless on(job) (stddev_over_time(UP{m}[w]) unless on(instance) changes(C[w])))
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e5",job="api",pod="p5"}
+    values: 0+0.15x176
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.75x176
+  - series: up{instance="e5",job="api",pod="p5"}
+    values: 1x176
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="200",instance="e5",job="api",pod="p5"}
+    values: 0+0.15x104 stale
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.75x176
+  - series: up{instance="e5",job="api",pod="p5"}
+    values: 1x104 0x71
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(x_total[2m])
+    eval_time: 38m
+    exp_samples:
+    - labels: '{instance="e1",job="api",pod="p1"}'
+      value: 0.049999999999999996
+  - expr: rate(x_total[2m])
+    eval_time: 38m
+    exp_samples:
+    - labels: '{instance="e1",job="api",pod="p1"}'
+      value: 0.049999999999999996

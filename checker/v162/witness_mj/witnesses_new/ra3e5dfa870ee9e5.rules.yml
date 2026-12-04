@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wra3e5dfa870ee9e5
+    expr: (sum(rate(container_cpu_usage_seconds_total{name!=""}[5m])) BY (instance, name) * 100) > 700
+    for: 5m

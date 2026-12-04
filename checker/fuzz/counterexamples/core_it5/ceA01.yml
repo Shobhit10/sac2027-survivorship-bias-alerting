@@ -1,0 +1,54 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4-it5)
+# source case s4427458 (generator seed 4427458, template idiom:fallback)
+# loss: scrape_failure of ['e3'] at 1860s; post-drain after 2220s (W* = 360s)
+# resolved key {} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: ((((rate(C[w]) or on() vector(c)) unless on(job) rate(B[w])) or on() vector(c)) > c)
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: y_total{container="app",instance="e3",job="api",pod="p3"}
+    values: 0+6x86
+  - series: lat_bucket{container="app",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+60x86
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: y_total{container="app",instance="e3",job="api",pod="p3"}
+    values: 0+6x61 stale
+  - series: lat_bucket{container="app",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+60x86
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: ((rate(y_total[1m]) or on() vector(0)) unless on(job) rate(lat_bucket[5m])) or on() vector(1)
+    eval_time: 38m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

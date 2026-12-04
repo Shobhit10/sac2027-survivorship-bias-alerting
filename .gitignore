@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+*-env/
+.conda/
+
+# Credentials and cluster access (never commit)
+*.kubeconfig
+kubeconfig*
+.kube/
+.env
+.env.*
+*.pem
+*.key
+
+# Unpacked corpus (corpus/unpack_corpus.py writes these from the *.jsonl.gz / *.tsv.gz files)
+corpus/*.jsonl
+corpus/*.tsv
+corpus/*/*.jsonl
+applicability/c4/frame.csv
+# Downloads of corpus/refetch_corpus.py
+corpus/*/raw/
+corpus/_refetch/
+
+# Binaries built or downloaded locally (engine oracle, Prometheus, Alertmanager, Grafana)
+checker/fuzz/oracle/oracle
+checker/fuzz/oracle/oracle.exe
+tools/
+replay/restart_drills/*/tools/
+*.exe
+
+# Re-run outputs (analysis/reproduce_paper.py, rendered manifests, local drill runs)
+outputs/
+testbed/*/infra/out*/
+testbed/*/infra/snap/
+replay/*/run/
+replay/*/logs/
+replay/restart_drills/*/runs/
+replay/semantics_local/run/
+replay/semantics_local/results/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

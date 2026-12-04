@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "(sum(rate(request_predict_seconds_count{code!~\"2..\"}[5m])) by (model_name)) / (sum(rate(request_predict_seconds_count[5m])) by (model_name)) > 0.05\n"
+        for: "300s"
+        labels:
+          severity: "warning"

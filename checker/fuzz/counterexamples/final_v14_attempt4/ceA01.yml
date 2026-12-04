@@ -1,0 +1,75 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s8274775 (generator seed 8274775, template bare)
+# loss: gap of ['e1'] at 1740s; post-drain after 2400s (W* = 660s)
+# resolved key {'job': 'api', 'instance': 'e3', 'container': 'side', 'pod': 'p3'} at 2460s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: ((max_over_time(G[w]) + (G and on(job) rate(B[w]))) unless on(container,instance,pod) increase(C[w]))
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: g{container="side",instance="e3",job="api",pod="p3"}
+    values: 2x46
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: 10x46
+  - series: lat_bucket{container="side",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+30x46
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 41m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: g{container="side",instance="e3",job="api",pod="p3"}
+    values: 2x46
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: 10x46
+  - series: lat_bucket{container="side",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+30x28
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 41m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: max_over_time(q[5m]) + (g and on(job) rate(lat_bucket[5m]))
+    eval_time: 41m
+    exp_samples: []
+  - expr: max_over_time(q[5m]) + (g and on(job) rate(lat_bucket[5m]))
+    eval_time: 41m
+    exp_samples: []

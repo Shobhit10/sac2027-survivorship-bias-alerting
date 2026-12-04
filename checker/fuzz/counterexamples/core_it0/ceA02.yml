@@ -1,0 +1,56 @@
+# ceA02: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3002188 (generator seed 3002188, template idiom:join_agg)
+# loss: scrape_failure of ['e1'] at 1560s; post-drain after 1980s (W* = 420s)
+# resolved key {} at 2040s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: count((rate(C[w]) + min_over_time(G[w])))
+rule_files:
+- ceA02.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 8x39
+  - series: lat_count{instance="e1",job="api",pod="p1"}
+    values: 0+6x39
+  - series: lat_count{instance="e3",job="api",pod="p3"}
+    values: 0+30x39
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 8x25 stale
+  - series: lat_count{instance="e1",job="api",pod="p1"}
+    values: 0+6x25 stale
+  - series: lat_count{instance="e3",job="api",pod="p3"}
+    values: 0+30x39
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 34m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count (rate(lat_count[5m]) + min_over_time(q[5m] offset 1m))
+    eval_time: 34m
+    exp_samples: []

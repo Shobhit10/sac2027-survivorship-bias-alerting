@@ -1,0 +1,237 @@
+# C5 isolated Sock Shop catalogue copy (ps-cc). Images pinned to the live imageIDs of the ORIGINAL sock-shop pods
+# (ro\ro_images.txt, read-only capture 14 Oct 2026). Differences from the original are listed in PROTOCOL.md section 3.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: cc-toxiproxy, namespace: ps-cc}
+data:
+  toxiproxy.json: |
+    [
+      {"name": "catalogue-db", "listen": "127.0.0.1:3307", "upstream": "catalogue-db:3306", "enabled": true},
+      {"name": "ready", "listen": "127.0.0.1:3399", "upstream": "127.0.0.1:1", "enabled": true}
+    ]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: catalogue-db, namespace: ps-cc, labels: {name: catalogue-db}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {name: catalogue-db}}
+  template:
+    metadata:
+      labels: {name: catalogue-db}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-07, node-08]
+      containers:
+      - name: catalogue-db
+        image: docker.io/weaveworksdemos/catalogue-db@sha256:7ba74ec9adf88f6625b8d85d3323d1ee5232b39877e1590021ea485cf9457251
+        env:
+        - {name: MYSQL_ROOT_PASSWORD, value: fake_password}
+        - {name: MYSQL_DATABASE, value: socksdb}
+        ports: [{containerPort: 3306, name: mysql}]
+        resources:
+          requests: {cpu: 50m, memory: 256Mi}
+          limits: {cpu: "1", memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: catalogue-db, namespace: ps-cc, labels: {name: catalogue-db}}
+spec:
+  ports: [{port: 3306, targetPort: 3306}]
+  selector: {name: catalogue-db}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: catalogue, namespace: ps-cc, labels: {name: catalogue}}
+spec:
+  replicas: 4
+  selector: {matchLabels: {name: catalogue}}
+  template:
+    metadata:
+      labels: {name: catalogue}
+      annotations:
+        traffic.sidecar.istio.io/excludeInboundPorts: "8474"   # fault-control API of the in-pod DB proxy: never in the mesh stats
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values: [node-06, node-01, node-04, node-0a, node-00, node-02, node-09]
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector: {matchLabels: {name: catalogue}}
+              topologyKey: kubernetes.io/hostname
+      containers:
+      - name: catalogue
+        image: docker.io/weaveworksdemos/catalogue@sha256:0147a65b7116569439eefb1a6dbed455fe022464ef70e0c3cab75bc4a226b39b
+        command: [/app]
+        args: ["-port=80", "-DSN=catalogue_user:default_password@tcp(127.0.0.1:3307)/socksdb"]
+        ports: [{containerPort: 80}]
+        resources:
+          requests: {cpu: 20m, memory: 32Mi}
+          limits: {cpu: "1", memory: 256Mi}
+        securityContext:
+          capabilities: {add: [NET_BIND_SERVICE], drop: [all]}
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+      - name: toxiproxy
+        # in-pod DB proxy (Shopify toxiproxy): the dependency path catalogue -> catalogue-db; fault = toxics on it
+        image: ghcr.io/shopify/toxiproxy@sha256:9378ed52a28bc50edc1350f936f518f31fa95f0d15917d6eb40b8e376d1a214e
+        args: ["-host=0.0.0.0", "-port=8474", "-config=/config/toxiproxy.json"]
+        ports: [{containerPort: 8474, name: toxi-api}]
+        readinessProbe:   # passes while the dummy proxy "ready" exists (used only by the D-cc withdrawal control)
+          httpGet: {path: /proxies/ready, port: 8474}
+          periodSeconds: 5
+          failureThreshold: 2
+          timeoutSeconds: 2
+        resources:
+          requests: {cpu: 10m, memory: 16Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10002
+        volumeMounts: [{name: toxi, mountPath: /config}]
+      volumes:
+      - name: toxi
+        configMap: {name: cc-toxiproxy}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue
+  namespace: ps-cc
+  labels: {name: catalogue}
+  annotations: {prometheus.io/scrape: "true"}
+spec:
+  ports: [{port: 80, targetPort: 80}]
+  selector: {name: catalogue}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: front-end, namespace: ps-cc, labels: {name: front-end}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {name: front-end}}
+  template:
+    metadata:
+      labels: {name: front-end}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-07, node-08]
+      containers:
+      - name: front-end
+        image: docker.io/weaveworksdemos/front-end@sha256:26a2d9b6b291dee2dca32fca3f5bff6c2fa07bb5954359afcbc8001cc70eac71
+        ports: [{containerPort: 8079}]
+        resources:
+          requests: {cpu: 50m, memory: 128Mi}
+          limits: {cpu: "1", memory: 512Mi}
+        securityContext:
+          capabilities: {drop: [all]}
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-end
+  namespace: ps-cc
+  labels: {name: front-end}
+  annotations: {prometheus.io/scrape: "true"}
+spec:
+  ports: [{port: 80, targetPort: 8079}]
+  selector: {name: front-end}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: loadgen-sockshop, namespace: ps-cc, labels: {name: loadgen-sockshop}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {name: loadgen-sockshop}}
+  template:
+    metadata:
+      labels: {name: loadgen-sockshop}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-07, node-08]
+      containers:
+      - name: load-test
+        image: docker.io/weaveworksdemos/load-test@sha256:536d46f8c867e4ff4c3ed69848955b487f9bec060539c169f190fe522650e5cd
+        command: [/bin/sh]
+        args: ["-c", "while true; do locust --host http://front-end.ps-cc.svc.cluster.local -f /config/locustfile.py --clients 5 --hatch-rate 5 --num-request 100 --no-web; done"]
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: "1", memory: 256Mi}
+---
+# Independent prober: identical to testbed\main\locked\prober.yaml except namespace, URL (front-end of ps-cc) and one
+# extra logged field "sz" (bytes received; front-end answers HTTP 200 with a short error body when catalogue fails)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: paper-s-prober
+  namespace: ps-cc
+  labels: {app: paper-s-prober, sidecar.istio.io/inject: "false"}
+  annotations: {sidecar.istio.io/inject: "false"}
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/hostname
+            operator: In
+            values: [node-07, node-08]
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 2
+  containers:
+  - name: prober
+    image: curlimages/curl:8.11.1@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69
+    imagePullPolicy: IfNotPresent
+    command: ["/bin/sh", "-c"]
+    args:
+    - |
+      URL="http://front-end.ps-cc.svc.cluster.local/catalogue"
+      echo "{\"start\":$(date +%s),\"url\":\"$URL\"}"
+      while true; do
+        s=$(date +%s)
+        r=$(curl -s -o /dev/null -m 10 -w '%{http_code} %{time_total} %{time_starttransfer} %{size_download}' "$URL")
+        [ -z "$r" ] && r="000 -1 -1 -1"
+        set -- $r
+        echo "{\"ts\":$s,\"code\":\"$1\",\"t\":$2,\"ttfb\":$3,\"sz\":$4}"
+        sleep 1
+      done
+    resources:
+      requests: {cpu: 10m, memory: 16Mi}
+      limits: {cpu: 200m, memory: 64Mi}
+    securityContext:
+      allowPrivilegeEscalation: false
+      runAsNonRoot: true
+      runAsUser: 100
+      capabilities: {drop: ["ALL"]}

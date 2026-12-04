@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr2a75002fa4d6123
+    expr: (node_md_disks_required - on(device, instance) node_md_disks{state="active"}) > 0
+    for: 0m

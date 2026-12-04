@@ -1,0 +1,1201 @@
+{
+ "S0": {
+  "prom": {
+   "ErrRatio_kff0": "stays firing",
+   "ErrRatio_kff1m": "stays firing",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "stays firing",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "stays firing",
+   "TargetDown_per_pod": "never active",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "stays inactive",
+   "TargetDown_for15s": "stays inactive"
+  },
+  "graf": {
+   "ErrRatio_a": "stays Alerting",
+   "ErrRatio_b": "stays Alerting",
+   "ErrRatio_c": "stays Alerting",
+   "ErrRatio_a_range": "stays Alerting",
+   "MaxP99_a": "stays Alerting",
+   "MaxP99_b": "stays Alerting",
+   "MaxP99_c": "stays Alerting",
+   "MaxP99_a_range": "stays Alerting",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "stays Alerting",
+   "ErrRatioByPod_b": "stays Alerting",
+   "ErrRatioByPod_c": "stays Alerting",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.1",
+    "+10": "0.1",
+    "+60": "0.1",
+    "+120": "0.0997",
+    "end": "0.1",
+    "present": "36/36"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "2.5",
+    "+60": "2.5",
+    "+120": "2.5",
+    "end": "2.5",
+    "present": "36/36"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.333",
+    "+10": "0.333",
+    "+60": "0.333",
+    "+120": "0.333",
+    "end": "0.333",
+    "present": "36/36"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.333",
+    "+10": "0.333",
+    "+60": "0.333",
+    "+120": "0.333",
+    "end": "0.333",
+    "present": "36/36"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "6",
+    "+60": "6",
+    "+120": "6",
+    "end": "6",
+    "present": "36/36"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.333",
+    "+10": "0.333",
+    "+60": "0.333",
+    "+120": "0.333",
+    "end": "0.333",
+    "present": "36/36"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/36"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "12",
+    "+60": "12",
+    "+120": "12",
+    "end": "12",
+    "present": "36/36"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/36"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/36"
+   }
+  }
+ },
+ "S1": {
+  "prom": {
+   "ErrRatio_kff0": "firing -> inactive @+60s",
+   "ErrRatio_kff1m": "firing -> inactive @+120s",
+   "SvcMetricsAbsent": "inactive -> pending @+10s -> firing @+25s",
+   "MaxP99_kff0": "firing -> inactive @+10s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+60s",
+   "TargetDown_per_pod": "inactive -> pending @+10s -> firing @+25s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "inactive -> pending @+5s",
+   "TargetDown_for15s": "inactive -> pending @+5s -> firing @+20s",
+   "TargetDown_per_pod[p2]": "inactive -> pending @+5s -> firing @+20s"
+  },
+  "graf": {
+   "ErrRatio_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+67s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+60s -> NoData @+80s",
+   "ErrRatio_b": "Alerting -> Alerting(NoData) @+60s",
+   "ErrRatio_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+107s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+60s -> NoData @+80s",
+   "ErrRatio_a_range": "Alerting -> Normal @+60s",
+   "MaxP99_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+17s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+15s -> NoData @+35s",
+   "MaxP99_b": "Alerting -> Alerting(NoData) @+15s",
+   "MaxP99_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+57s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+15s -> NoData @+35s",
+   "MaxP99_a_range": "Alerting -> Normal @+15s",
+   "UnhealthyGate_a": "Normal -> unlisted @+25s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+15s -> NoData @+35s",
+   "UnhealthyGate_b": "Normal -> Pending(NoData) @+15s -> Alerting(NoData) @+35s",
+   "UnhealthyGate_c": "Normal -> unlisted @+65s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+15s -> NoData @+35s",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "Normal -> unlisted @+30s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+20s -> NoData @+40s",
+   "UnhealthyGateMath_b": "Normal -> Pending(NoData) @+20s -> Alerting(NoData) @+40s",
+   "UnhealthyGateMath_c": "Normal -> unlisted @+70s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+20s -> NoData @+40s",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+67s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+60s -> NoData @+80s",
+   "ErrRatioByPod_b": "Alerting -> Alerting(NoData) @+60s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+107s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+65s -> NoData @+85s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.1",
+    "+10": "0.099",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "12/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "2/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "2/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "2/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "100",
+    "+60": "100",
+    "+120": "100",
+    "end": "100",
+    "present": "47/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "2/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "1",
+    "+60": "1",
+    "+120": "1",
+    "end": "1",
+    "present": "46/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S2": {
+  "prom": {
+   "ErrRatio_kff0": "firing -> inactive @+40s",
+   "ErrRatio_kff1m": "firing -> inactive @+100s",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "firing -> inactive @+10s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+60s",
+   "TargetDown_per_pod": "inactive -> pending @+10s -> firing @+25s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "inactive -> pending @+5s",
+   "TargetDown_for15s": "inactive -> pending @+5s -> firing @+20s",
+   "TargetDown_per_pod[p2]": "inactive -> pending @+5s -> firing @+20s"
+  },
+  "graf": {
+   "ErrRatio_a": "Alerting -> Normal @+40s",
+   "ErrRatio_b": "Alerting -> Normal @+40s",
+   "ErrRatio_c": "Alerting -> Normal @+40s",
+   "ErrRatio_a_range": "Alerting -> Normal @+40s",
+   "MaxP99_a": "Alerting -> Normal @+15s",
+   "MaxP99_b": "Alerting -> Normal @+15s",
+   "MaxP99_c": "Alerting -> Normal @+15s",
+   "MaxP99_a_range": "Alerting -> Normal @+15s",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+66s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+66s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+106s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.1",
+    "+10": "0.0816",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "4",
+    "+60": "4",
+    "+120": "4",
+    "end": "4",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "33.3",
+    "+60": "33.3",
+    "+120": "33.3",
+    "end": "33.3",
+    "present": "47/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "8",
+    "+60": "8",
+    "+120": "8",
+    "end": "8",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S8": {
+  "prom": {
+   "ErrRatio_kff0": "stays inactive",
+   "ErrRatio_kff1m": "stays inactive",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "stays inactive",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "stays inactive",
+   "TargetDown_per_pod": "firing -> inactive @+10s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "pending -> inactive @+5s",
+   "TargetDown_for15s": "firing -> inactive @+5s",
+   "TargetDown_per_pod[p2]": "firing -> inactive @+5s"
+  },
+  "graf": {
+   "ErrRatio_a": "stays Normal",
+   "ErrRatio_b": "stays Normal",
+   "ErrRatio_c": "stays Normal",
+   "ErrRatio_a_range": "stays Normal",
+   "MaxP99_a": "stays Normal",
+   "MaxP99_b": "stays Normal",
+   "MaxP99_c": "stays Normal",
+   "MaxP99_a_range": "stays Normal",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "unlisted -> Normal @+20s",
+   "ErrRatioByPod_b": "unlisted -> Normal @+20s",
+   "ErrRatioByPod_c": "unlisted -> Normal @+20s",
+   "ErrRatioByPod_a_range": "Alerting -> Normal @+20s"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "36/36"
+   },
+   "agg_MaxP99": {
+    "pre": "0.2",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "36/36"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/36"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "36/36"
+   },
+   "agg_Reporters": {
+    "pre": "4",
+    "+10": "6",
+    "+60": "6",
+    "+120": "6",
+    "end": "6",
+    "present": "36/36"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "36/36"
+   },
+   "agg_TargetDown": {
+    "pre": "33.3",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/36"
+   },
+   "agg_http_series": {
+    "pre": "8",
+    "+10": "12",
+    "+60": "12",
+    "+120": "12",
+    "end": "12",
+    "present": "36/36"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/36"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/36"
+   }
+  }
+ },
+ "S3": {
+  "prom": {
+   "ErrRatio_kff0": "firing -> inactive @+45s",
+   "ErrRatio_kff1m": "firing -> inactive @+105s",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "firing -> inactive @+15s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+60s",
+   "TargetDown_per_pod": "inactive -> pending @+15s -> firing @+30s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "inactive -> pending @+10s",
+   "TargetDown_for15s": "inactive -> pending @+10s -> firing @+25s",
+   "TargetDown_per_pod[p2]": "inactive -> pending @+15s -> firing @+30s"
+  },
+  "graf": {
+   "ErrRatio_a": "Alerting -> Normal @+50s",
+   "ErrRatio_b": "Alerting -> Normal @+50s",
+   "ErrRatio_c": "Alerting -> Normal @+50s",
+   "ErrRatio_a_range": "Alerting -> Normal @+50s",
+   "MaxP99_a": "Alerting -> Normal @+10s",
+   "MaxP99_b": "Alerting -> Normal @+15s",
+   "MaxP99_c": "Alerting -> Normal @+15s",
+   "MaxP99_a_range": "Alerting -> Normal @+15s",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+66s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+66s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+106s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.0998",
+    "+10": "0.084",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "2/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "4",
+    "+60": "4",
+    "+120": "4",
+    "end": "4",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "33.3",
+    "+60": "33.3",
+    "+120": "33.3",
+    "end": "33.3",
+    "present": "46/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "8",
+    "+60": "8",
+    "+120": "8",
+    "end": "8",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S4": {
+  "prom": {
+   "ErrRatio_kff0": "firing -> inactive @+45s",
+   "ErrRatio_kff1m": "firing -> inactive @+105s",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "firing -> inactive @+10s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+60s",
+   "TargetDown_per_pod": "inactive -> pending @+10s -> firing @+25s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "inactive -> pending @+5s",
+   "TargetDown_for15s": "inactive -> pending @+5s -> firing @+20s",
+   "TargetDown_per_pod[p2]": "inactive -> pending @+10s -> firing @+25s"
+  },
+  "graf": {
+   "ErrRatio_a": "Alerting -> Normal @+50s",
+   "ErrRatio_b": "Alerting -> Normal @+50s",
+   "ErrRatio_c": "Alerting -> Normal @+50s",
+   "ErrRatio_a_range": "Alerting -> Normal @+50s",
+   "MaxP99_a": "Alerting -> Normal @+10s",
+   "MaxP99_b": "Alerting -> Normal @+15s",
+   "MaxP99_c": "Alerting -> Normal @+15s",
+   "MaxP99_a_range": "Alerting -> Normal @+10s",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+65s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+65s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+105s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.1",
+    "+10": "0.0829",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "4",
+    "+60": "4",
+    "+120": "4",
+    "end": "4",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "33.3",
+    "+60": "33.3",
+    "+120": "33.3",
+    "end": "33.3",
+    "present": "47/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "8",
+    "+60": "8",
+    "+120": "8",
+    "end": "8",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S5": {
+  "prom": {
+   "ErrRatio_kff0": "firing -> inactive @+45s",
+   "ErrRatio_kff1m": "firing -> inactive @+105s",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "firing -> inactive @+20s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+65s",
+   "TargetDown_per_pod": "never active",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "stays inactive",
+   "TargetDown_for15s": "stays inactive",
+   "TargetDown_per_pod[p2]": "never active"
+  },
+  "graf": {
+   "ErrRatio_a": "Alerting -> Normal @+40s",
+   "ErrRatio_b": "Alerting -> Normal @+45s",
+   "ErrRatio_c": "Alerting -> Normal @+45s",
+   "ErrRatio_a_range": "Alerting -> Normal @+45s",
+   "MaxP99_a": "Alerting -> Normal @+15s",
+   "MaxP99_b": "Alerting -> Normal @+15s",
+   "MaxP99_c": "Alerting -> Normal @+20s",
+   "MaxP99_a_range": "Alerting -> Normal @+15s",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+70s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+70s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+110s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.1",
+    "+10": "0.0859",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.333",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "3/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "4",
+    "+60": "4",
+    "+120": "4",
+    "end": "4",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.333",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "8",
+    "+60": "8",
+    "+120": "8",
+    "end": "8",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S6": {
+  "prom": {
+   "ErrRatio_kff0": "stays firing",
+   "ErrRatio_kff1m": "stays firing",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "stays firing",
+   "Unhealthy_gate": "firing -> inactive @+5s",
+   "Unhealthy_nogate": "stays firing",
+   "ErrRatio_by_pod": "firing -> inactive @+60s",
+   "TargetDown_per_pod": "inactive -> pending @+10s -> firing @+25s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "inactive -> pending @+5s",
+   "TargetDown_for15s": "inactive -> pending @+5s -> firing @+20s",
+   "TargetDown_per_pod[p2]": "inactive -> pending @+10s -> firing @+25s"
+  },
+  "graf": {
+   "ErrRatio_a": "stays Alerting",
+   "ErrRatio_b": "stays Alerting",
+   "ErrRatio_c": "stays Alerting",
+   "ErrRatio_a_range": "stays Alerting",
+   "MaxP99_a": "stays Alerting",
+   "MaxP99_b": "stays Alerting",
+   "MaxP99_c": "stays Alerting",
+   "MaxP99_a_range": "stays Alerting",
+   "UnhealthyGate_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+15s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+15s -> NoData @+35s",
+   "UnhealthyGate_b": "Alerting -> Alerting(NoData) @+15s",
+   "UnhealthyGate_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+55s<br>[NoData/Error instance] unlisted -> Pending(NoData) @+15s -> NoData @+35s",
+   "UnhealthyGate_a_range": "stays Alerting",
+   "UnhealthyGateMath_a": "Alerting -> Normal @+15s",
+   "UnhealthyGateMath_b": "Alerting -> Normal @+15s",
+   "UnhealthyGateMath_c": "Alerting -> Normal @+15s",
+   "UnhealthyGateMath_a_range": "Alerting -> Normal @+15s",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+65s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+65s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+105s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.2",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "2.5",
+    "+60": "2.5",
+    "+120": "2.5",
+    "end": "2.5",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.667",
+    "+10": "0.667",
+    "+60": "0.667",
+    "+120": "0.667",
+    "end": "0.667",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.667",
+    "+10": "0.667",
+    "+60": "0.667",
+    "+120": "0.667",
+    "end": "0.667",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "3",
+    "+60": "3",
+    "+120": "3",
+    "end": "3",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.667",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "50",
+    "+60": "50",
+    "+120": "50",
+    "end": "50",
+    "present": "47/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "6",
+    "+60": "6",
+    "+120": "6",
+    "end": "6",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S7a": {
+  "prom": {
+   "ErrRatio_kff0": "stays inactive",
+   "ErrRatio_kff1m": "stays inactive",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "firing -> inactive @+10s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+55s",
+   "TargetDown_per_pod": "inactive -> pending @+5s -> firing @+20s",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "inactive -> pending @+5s",
+   "TargetDown_for15s": "inactive -> pending @+5s -> firing @+20s",
+   "TargetDown_per_pod[p2]": "never active"
+  },
+  "graf": {
+   "ErrRatio_a": "stays Normal",
+   "ErrRatio_b": "stays Normal",
+   "ErrRatio_c": "stays Normal",
+   "ErrRatio_a_range": "stays Normal",
+   "MaxP99_a": "Alerting -> Normal @+10s",
+   "MaxP99_b": "Alerting -> Normal @+10s",
+   "MaxP99_c": "Alerting -> Normal @+10s",
+   "MaxP99_a_range": "Alerting -> Normal @+10s",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+64s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+64s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+104s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.05",
+    "+10": "0.0384",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.167",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "1/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.167",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "5",
+    "+60": "5",
+    "+120": "5",
+    "end": "5",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.167",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "16.7",
+    "+60": "16.7",
+    "+120": "16.7",
+    "end": "16.7",
+    "present": "47/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "10",
+    "+60": "10",
+    "+120": "10",
+    "end": "10",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ },
+ "S7b": {
+  "prom": {
+   "ErrRatio_kff0": "firing -> inactive @+10s",
+   "ErrRatio_kff1m": "firing -> inactive @+70s",
+   "SvcMetricsAbsent": "stays inactive",
+   "MaxP99_kff0": "firing -> inactive @+20s",
+   "Unhealthy_gate": "stays inactive",
+   "Unhealthy_nogate": "stays inactive",
+   "ErrRatio_by_pod": "firing -> inactive @+60s",
+   "TargetDown_per_pod": "never active",
+   "AllTargetsAbsent": "stays inactive",
+   "TargetDown": "stays inactive",
+   "TargetDown_for15s": "stays inactive",
+   "TargetDown_per_pod[p2]": "never active"
+  },
+  "graf": {
+   "ErrRatio_a": "Alerting -> Normal @+20s",
+   "ErrRatio_b": "Alerting -> Normal @+20s",
+   "ErrRatio_c": "Alerting -> Normal @+20s",
+   "ErrRatio_a_range": "Alerting -> Normal @+20s",
+   "MaxP99_a": "Alerting -> Normal @+20s",
+   "MaxP99_b": "Alerting -> Normal @+20s",
+   "MaxP99_c": "Alerting -> Normal @+20s",
+   "MaxP99_a_range": "Alerting -> Normal @+20s",
+   "UnhealthyGate_a": "stays Normal",
+   "UnhealthyGate_b": "stays Normal",
+   "UnhealthyGate_c": "stays Normal",
+   "UnhealthyGate_a_range": "stays Normal",
+   "UnhealthyGateMath_a": "stays Normal",
+   "UnhealthyGateMath_b": "stays Normal",
+   "UnhealthyGateMath_c": "stays Normal",
+   "UnhealthyGateMath_a_range": "stays Normal",
+   "ErrRatioByPod_a": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+74s",
+   "ErrRatioByPod_b": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+74s",
+   "ErrRatioByPod_c": "Alerting -> Normal(MissingSeries)[hist; then evicted] @+114s",
+   "ErrRatioByPod_a_range": "stays Alerting"
+  },
+  "agg": {
+   "agg_ErrRatio": {
+    "pre": "0.0505",
+    "+10": "0.0423",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_MaxP99": {
+    "pre": "2.5",
+    "+10": "0.2",
+    "+60": "0.2",
+    "+120": "0.2",
+    "end": "0.2",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_frac": {
+    "pre": "0.167",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "3/48"
+   },
+   "agg_Unhealthy_frac_grafana": {
+    "pre": "0.167",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_Reporters": {
+    "pre": "6",
+    "+10": "5",
+    "+60": "5",
+    "+120": "5",
+    "end": "5",
+    "present": "48/48"
+   },
+   "agg_Unhealthy_gate_query_grafana": {
+    "pre": "0.167",
+    "+10": "0",
+    "+60": "0",
+    "+120": "0",
+    "end": "0",
+    "present": "48/48"
+   },
+   "agg_TargetDown": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_http_series": {
+    "pre": "12",
+    "+10": "10",
+    "+60": "10",
+    "+120": "10",
+    "end": "10",
+    "present": "48/48"
+   },
+   "agg_absent_http": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   },
+   "agg_absent_up": {
+    "pre": "empty",
+    "+10": "empty",
+    "+60": "empty",
+    "+120": "empty",
+    "end": "empty",
+    "present": "0/48"
+   }
+  }
+ }
+}

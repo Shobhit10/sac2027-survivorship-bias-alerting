@@ -1,0 +1,71 @@
+groups:
+- name: live_err_ratio
+  rules:
+  - alert: ErrRatio_kff0
+    expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum(rate(http_requests_total{job="svc"}[1m])) > 0.05
+    for: 15s
+    labels:
+      severity: page
+  - alert: ErrRatio_kff1m
+    expr: sum(rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum(rate(http_requests_total{job="svc"}[1m])) > 0.05
+    for: 15s
+    keep_firing_for: 1m
+    labels:
+      severity: page
+  - alert: SvcMetricsAbsent
+    expr: absent(http_requests_total{job="svc"})
+    for: 15s
+    labels:
+      severity: page
+  - alert: ErrRatio_by_pod
+    expr: sum by (pod) (rate(http_requests_total{job="svc",code=~"5.."}[1m])) / sum by (pod) (rate(http_requests_total{job="svc"}[1m])) > 0.05
+    for: 15s
+    labels:
+      severity: page
+- name: live_max_latency
+  rules:
+  - alert: MaxP99_kff0
+    expr: max(p99_latency_seconds{job="svc"}) > 1
+    for: 15s
+    labels:
+      severity: page
+- name: live_gate
+  rules:
+  - alert: Unhealthy_gate
+    expr: (count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"}) > 0.5) and on() (count(instance_healthy{job="svc"}) >= 4)
+    for: 15s
+    labels:
+      severity: page
+  - alert: Unhealthy_nogate
+    expr: count(instance_healthy{job="svc"} == 0) / count(instance_healthy{job="svc"}) > 0.5
+    for: 15s
+    labels:
+      severity: page
+- name: live_up
+  rules:
+  - alert: TargetDown_per_pod
+    expr: up{job="svc"} == 0
+    for: 15s
+    labels:
+      severity: page
+  - alert: AllTargetsAbsent
+    expr: absent(up{job="svc"})
+    for: 15s
+    labels:
+      severity: page
+- name: live_stock_kube_prometheus
+  rules:
+  - alert: TargetDown
+    annotations: &id001
+      description: '{{ printf "%.4g" $value }}% of the {{ $labels.job }}/{{ $labels.service }} targets in {{ $labels.namespace }} namespace are down.'
+      runbook_url: https://runbooks.prometheus-operator.dev/runbooks/general/targetdown
+      summary: One or more targets are unreachable.
+    expr: 100 * (count(up == 0) BY (cluster, job, namespace, service) / count(up) BY (cluster, job, namespace, service)) > 10
+    for: 10m
+    labels: &id002
+      severity: warning
+  - alert: TargetDown_for15s
+    annotations: *id001
+    expr: 100 * (count(up == 0) BY (cluster, job, namespace, service) / count(up) BY (cluster, job, namespace, service)) > 10
+    for: 15s
+    labels: *id002

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: sum by (code) (rate(req_total[2m])) / on() group_left() sum by () (rate(req_total[2m]))

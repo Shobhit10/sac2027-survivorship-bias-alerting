@@ -1,0 +1,52 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3000074 (generator seed 3000074, template idiom:join_agg)
+# loss: removal of ['e1'] at 1845s; post-drain after 2205s (W* = 360s)
+# resolved key {} at 2220s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: sum((G{m} / G))
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 2x172
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 100x172
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 2x122 stale
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 100x172
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum (q{job!="db"} / q)
+    eval_time: 37m
+    exp_samples: []

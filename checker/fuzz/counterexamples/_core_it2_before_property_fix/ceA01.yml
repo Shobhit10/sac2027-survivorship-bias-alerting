@@ -1,0 +1,50 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it2)
+# source case s3400542 (generator seed 3400542, template idiom:fallback)
+# loss: removal of ['e2'] at 1965s; post-drain after 2325s (W* = 360s)
+# resolved key {} at 2340s: level L1, class H3, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: ((sum by(job)(max without(job)(last_over_time(G{m}[w]))) or vector(c)) > c)
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 2x180
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="db",pod="p2"}
+    values: 2x130 stale
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (job) (max without (job) (last_over_time(q{job="db"}[5m]))) or vector(0)
+    eval_time: 39m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

@@ -1,0 +1,110 @@
+rule_files:
+- r78c1f727806ffa2.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: cilium_bpf_map_pressure{instance="shared:80",job="a",map_name="cilium_policy_",pod="g"}
+    values: 0.5x38
+  - series: cilium_bpf_map_pressure{instance="shared:80",job="b",map_name="cilium_policy_",pod="g"}
+    values: 0.5x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 25m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 26m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 27m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 28m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 29m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 36m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 37m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 38m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: cilium_bpf_map_pressure{instance="shared:80",job="a",map_name="cilium_policy_",pod="g"}
+    values: 0.5x29 stale _x7
+  - series: cilium_bpf_map_pressure{instance="shared:80",job="b",map_name="cilium_policy_",pod="g"}
+    values: 0.5x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 25m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 26m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 27m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 28m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 29m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts:
+    - exp_labels:
+        pod: g
+  - eval_time: 36m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wr78c1f727806ffa2
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"cilium_bpf_map_pressure", instance="shared:80", job=~"b"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

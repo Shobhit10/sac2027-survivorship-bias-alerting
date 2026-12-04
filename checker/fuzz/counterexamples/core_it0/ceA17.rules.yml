@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: count by (job) (rate(y_total[5m]) / on(instance) group_left() g offset 5m)

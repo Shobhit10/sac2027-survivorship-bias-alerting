@@ -1,0 +1,6 @@
+{
+ "qualified": true,
+ "variant": "S1",
+ "factor": 1.25,
+ "rule": "v* = the least severe of S1, S2, S3 with a qualifying level; f* = the largest grid factor that qualifies in every episode of v* with margin (every target's post-relabel count >= limit + 0.02 H); trials only if one exists"
+}

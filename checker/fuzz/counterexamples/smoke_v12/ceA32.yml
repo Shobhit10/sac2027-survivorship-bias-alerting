@@ -1,0 +1,58 @@
+# ceA32: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1012503 (generator seed 1012503, template cond)
+# loss: scrape_failure of ['e2'] at 1875s; post-drain after 2265s (W* = 390s)
+# resolved key {'job': 'db'} at 2280s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: (sum without(instance,pod)(count_over_time(SS[w])) < min by(job)(G))
+rule_files:
+- ceA32.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 100x164
+  - series: scrape_samples_scraped{instance="e2",job="db",pod="p2"}
+    values: 1x164
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 41m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 100x124 stale
+  - series: scrape_samples_scraped{instance="e2",job="db",pod="p2"}
+    values: 1x124 0x39
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 41m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum without (instance, pod) (count_over_time(scrape_samples_scraped[2m] offset 1m))
+    eval_time: 38m
+    exp_samples:
+    - labels: '{job="db"}'
+      value: 8.0

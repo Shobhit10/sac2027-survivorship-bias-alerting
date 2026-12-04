@@ -1,0 +1,72 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s6128116 (generator seed 6128116, template bare)
+# loss: gap of ['e4'] at 1620s; post-drain after 2280s (W* = 660s)
+# resolved key {'pod': 'p3', 'instance': 'e3', 'container': 'side', 'job': 'api'} at 2340s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: ((rate(C[w]) and on(job) rate(B[w])) / G)
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: 1x44
+  - series: x_total{container="side",instance="e3",job="api",pod="p3"}
+    values: 0+300x44
+  - series: lat_bucket{container="side",instance="e4",job="api",le="+Inf",pod="p4"}
+    values: 0+60x44
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: 1x44
+  - series: x_total{container="side",instance="e3",job="api",pod="p3"}
+    values: 0+300x44
+  - series: lat_bucket{container="side",instance="e4",job="api",le="+Inf",pod="p4"}
+    values: 0+60x26
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: (rate(x_total[5m]) and on(job) rate(lat_bucket[5m])) / q offset 5m
+    eval_time: 39m
+    exp_samples: []

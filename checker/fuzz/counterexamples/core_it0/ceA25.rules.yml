@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(err_total[2m]) > 2) or vector(0)) < 62.5

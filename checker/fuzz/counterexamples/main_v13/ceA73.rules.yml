@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (rate(x_total[5m]) or ignoring(version) info{version="v2"}) > scalar(rate(x_total[1m]) * on(instance, job) group_right() info{version="v2"})

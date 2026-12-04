@@ -1,0 +1,70 @@
+# ceA08: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1001440 (generator seed 1001440, template idiom:rec_static)
+# loss: removal of ['e3'] at 2010s; post-drain after 3030s (W* = 1020s)
+# resolved key {'instance': 'agg'} at 3060s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (count by(instance)(rec[rate(C[w]),static]) > c)
+rule_files:
+- ceA08.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+75x228
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+75x228
+  - series: err_total{instance="e3",job="db",pod="p3"}
+    values: 0+7.5x228
+  - series: err_total{instance="e4",job="db",pod="p4"}
+    values: 0+30x228
+  - series: err_total{instance="e5",job="api",pod="p5"}
+    values: 0+15x228
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 57m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e1",job="api",pod="p1"}
+    values: 0+75x228
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+75x228
+  - series: err_total{instance="e3",job="db",pod="p3"}
+    values: 0+7.5x133 stale
+  - series: err_total{instance="e4",job="db",pod="p4"}
+    values: 0+30x228
+  - series: err_total{instance="e5",job="api",pod="p5"}
+    values: 0+15x228
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 51m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 57m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count by (instance) (fz:r1)
+    eval_time: 51m
+    exp_samples:
+    - labels: '{instance="agg"}'
+      value: 4.0

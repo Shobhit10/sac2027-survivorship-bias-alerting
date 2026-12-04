@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) ((g / 100) / on() group_left() (histogram_quantile(0.9, rate(lat_bucket[2m])) + on() group_left() rate(err_total[5m]))) or vector(0)) < 0.0104

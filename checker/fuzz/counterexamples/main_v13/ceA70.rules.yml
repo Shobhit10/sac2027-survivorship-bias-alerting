@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (g + on(job) group_left() count by (job) (min_over_time(info[10m] offset 5m))) < scalar(avg_over_time(q[5m]))

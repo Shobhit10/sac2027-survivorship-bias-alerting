@@ -1,0 +1,60 @@
+# ceA56: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1031405 (generator seed 1031405, template idiom:bool_avg)
+# loss: removal of ['e2'] at 1695s; post-drain after 2025s (W* = 330s)
+# resolved key {'job': 'db'} at 2040s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: max by(job)((avg_over_time(G{m}[w]) / on(instance,job,pod) group_left rate(C{m}[w])))
+rule_files:
+- ceA56.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 50x148
+  - series: req_total{code="200",instance="e2",job="db",pod="p2"}
+    values: 0+0.15x148
+  - series: req_total{code="200",instance="e5",job="db",pod="p5"}
+    values: 0+0.15x148
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 34m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 50x112 stale
+  - series: req_total{code="200",instance="e2",job="db",pod="p2"}
+    values: 0+0.15x112 stale
+  - series: req_total{code="200",instance="e5",job="db",pod="p5"}
+    values: 0+0.15x148
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 34m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: max by (job) (avg_over_time(g{job="db"}[1m]) / on(instance, job, pod) group_left() rate(req_total{code!="500"}[5m]))
+    eval_time: 34m
+    exp_samples: []

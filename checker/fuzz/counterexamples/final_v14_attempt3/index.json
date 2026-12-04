@@ -1,0 +1,87 @@
+{
+ "campaign": "final_v14_attempt3",
+ "checker": {
+  "spec": "v1.4",
+  "path": "checker\\fuzz\\_snapshots\\v1.4",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 3,
+ "coarse_groups": 3,
+ "shrunk": 2,
+ "distinct": 2,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "(sum without (job) (min without (instance, pod) (increase(y_total[5m]))) or vector(0)) > 10",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1"
+    ],
+    "event": "gap",
+    "at_ms": 1665000
+   },
+   "key": {},
+   "level": "L1",
+   "class": "H3",
+   "m": "M-fallback",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((sum without(job)(min without(instance,pod)(increase(C[w]))) or vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s7515112"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 1,
+   "targets": 1,
+   "file": "ceA01.yml"
+  },
+  {
+   "name": "ceA02",
+   "expr": "((avg by (job) (rate(err_total{job=\"api\"}[2m] offset 1m)) < 4.39) or vector(0)) * 100",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e1",
+     "e2"
+    ],
+    "event": "gap",
+    "at_ms": 1815000
+   },
+   "key": {
+    "job": "api"
+   },
+   "level": "L3",
+   "class": "H3",
+   "m": "M-vanish",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-persist"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "(((avg by(job)(rate(C{m}[w])) < c) or vector(c)) * c)",
+   "n_merged": 1,
+   "sources": [
+    "s7885976"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 3,
+   "targets": 3,
+   "file": "ceA02.yml"
+  }
+ ]
+}

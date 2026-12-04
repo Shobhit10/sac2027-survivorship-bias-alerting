@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: max_over_time(q[2m]) or on() rate(err_total[1m] offset 5m)
+    labels:
+      team: t1
+  - alert: A
+    expr: count by (job, team) (fz:r1)

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: sum by (container) (rate(x_total[5m]) + on(instance) group_left() q)

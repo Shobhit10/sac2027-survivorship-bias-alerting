@@ -1,0 +1,6 @@
+groups:
+- name: c2
+  interval: 30s
+  rules:
+  - alert: C2
+    expr: (count by (pod) (app_y) >= 1.5)

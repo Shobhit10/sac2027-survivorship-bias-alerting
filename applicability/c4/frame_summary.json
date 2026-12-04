@@ -1,0 +1,50 @@
+{
+ "n": 1802,
+ "by_stratum": {
+  "S2-github": 1223,
+  "S1-N2": 150,
+  "S3-apa": 230,
+  "S5-kube-prometheus": 30,
+  "S4-mixins": 169
+ },
+ "by_stratum_shape": {
+  "S1-N2|avg": 74,
+  "S1-N2|other": 12,
+  "S1-N2|ratio": 33,
+  "S1-N2|sum": 31,
+  "S2-github|avg": 31,
+  "S2-github|count": 35,
+  "S2-github|other": 163,
+  "S2-github|quantile": 228,
+  "S2-github|ratio": 395,
+  "S2-github|sum": 371,
+  "S3-apa|avg": 5,
+  "S3-apa|count": 13,
+  "S3-apa|other": 15,
+  "S3-apa|quantile": 24,
+  "S3-apa|ratio": 81,
+  "S3-apa|sum": 92,
+  "S4-mixins|avg": 6,
+  "S4-mixins|count": 12,
+  "S4-mixins|other": 13,
+  "S4-mixins|quantile": 9,
+  "S4-mixins|ratio": 64,
+  "S4-mixins|sum": 65,
+  "S5-kube-prometheus|count": 3,
+  "S5-kube-prometheus|other": 7,
+  "S5-kube-prometheus|ratio": 15,
+  "S5-kube-prometheus|sum": 5
+ },
+ "by_witness": {
+  "v1.5": 1514,
+  "v1.6.1-mj-W-dup": 31,
+  "v1.6-contract": 138,
+  "v1.6.1-mj-W-diff": 119
+ },
+ "accessible": {
+  "yes": 1776,
+  "no": 26
+ },
+ "repo_commit_pairs": 387,
+ "clusters": 479
+}

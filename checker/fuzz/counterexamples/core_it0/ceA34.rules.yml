@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: max (rate(y_total[5m] offset 1m) / increase(err_total[10m]))

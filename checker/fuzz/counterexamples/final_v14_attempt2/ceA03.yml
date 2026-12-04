@@ -1,0 +1,72 @@
+# ceA03: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s6797723 (generator seed 6797723, template bare)
+# loss: scrape_failure of ['e1'] at 2010s; post-drain after 2640s (W* = 630s)
+# resolved key {'container': 'app', 'job': 'api', 'instance': 'e2', 'pod': 'p2'} at 2670s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: ((G and on(job) rate(B[w])) * rate(C[w]))
+rule_files:
+- ceA03.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{container="app",instance="e2",job="api",pod="p2"}
+    values: 3x94
+  - series: x_total{container="app",instance="e2",job="api",pod="p2"}
+    values: 0+30x94
+  - series: lat_bucket{container="app",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+3x94
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 2670s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 47m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: api
+        pod: p2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{container="app",instance="e2",job="api",pod="p2"}
+    values: 3x94
+  - series: x_total{container="app",instance="e2",job="api",pod="p2"}
+    values: 0+30x94
+  - series: lat_bucket{container="app",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+3x66 stale
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 2670s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 47m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: (q and on(job) rate(lat_bucket[10m])) * rate(x_total[5m])
+    eval_time: 2670s
+    exp_samples: []

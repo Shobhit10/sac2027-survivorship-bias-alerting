@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: avg_over_time(up{job="api"}[5m]) and on(job) (sum by (job) (count_over_time(q[5m])) or vector(0))

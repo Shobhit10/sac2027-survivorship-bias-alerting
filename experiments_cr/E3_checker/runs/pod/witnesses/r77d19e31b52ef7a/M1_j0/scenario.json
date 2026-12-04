@@ -1,0 +1,586 @@
+{
+ "R": 4,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  1,
+  2,
+  3
+ ],
+ "families": {
+  "fluxline_publish_failed_total": {
+   "data_labels": {
+    "stream": {
+     "assign": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "policy": "split",
+     "values": [
+      "stream-a",
+      "stream-b"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "fluxline_publish_started_total": {
+   "data_labels": {
+    "stream": {
+     "assign": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "stream-a"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 0,
+ "k": 3,
+ "levels": {
+  "fluxline_publish_failed_total|": [
+   0.025,
+   0.99
+  ],
+  "fluxline_publish_started_total|": [
+   10.0,
+   5.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "fluxline_publish_failed_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", stream=\"stream-a\"} stale",
+   "fluxline_publish_failed_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\", stream=\"stream-b\"} stale",
+   "fluxline_publish_failed_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\", stream=\"stream-a\"} stale",
+   "fluxline_publish_started_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", stream=\"stream-a\"} stale",
+   "fluxline_publish_started_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\", stream=\"stream-a\"} stale",
+   "fluxline_publish_started_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\", stream=\"stream-a\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} zero",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"} zero",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.13:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-3\", service=\"app\"} zero"
+  ],
+  "m3_choice": null,
+  "mode": "M1",
+  "na": null
+ },
+ "mode": "M1",
+ "n_series": 12,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1680": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1710": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ]
+  },
+  "loss": {
+   "1440": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1470": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1500": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1530": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1560": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1590": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1620": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1650": [
+    {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    }
+   ],
+   "1680": [],
+   "1710": [],
+   "1740": [],
+   "1770": [],
+   "1800": [],
+   "1830": [],
+   "1860": [],
+   "1890": [],
+   "1920": [],
+   "1950": [],
+   "1980": [],
+   "2010": [],
+   "2040": [],
+   "2070": [],
+   "2100": [],
+   "2130": [],
+   "2160": [],
+   "2190": [],
+   "2220": [],
+   "2250": [],
+   "2280": [],
+   "2310": [],
+   "2340": [],
+   "2370": [],
+   "2400": [],
+   "2430": [],
+   "2460": [],
+   "2490": [],
+   "2520": [],
+   "2550": [],
+   "2580": [],
+   "2610": [],
+   "2640": [],
+   "2670": [],
+   "2700": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.11:8080",
+  "10.1.0.12:8080",
+  "10.1.0.13:8080",
+  "app-7f9c6d5b8-1",
+  "app-7f9c6d5b8-2",
+  "app-7f9c6d5b8-3",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.12:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-2",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.13:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-3",
+   "service": "app"
+  }
+ ],
+ "rule_id": "r77d19e31b52ef7a",
+ "seed": "e3oom-20261124:r77d19e31b52ef7a:M1:0",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 2700,
+  "T_f": 600,
+  "T_l": 1500,
+  "W": 300.0,
+  "checkpoints": 43,
+  "for": 300.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 1680,
+    "key": {
+     "alertname": "E3_ALERT",
+     "severity": "warning",
+     "stream": "stream-a"
+    },
+    "missing_checkpoints": 35,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

@@ -1,0 +1,381 @@
+# C1 mechanical_v2 witness for rule k11_hist, contract original (original rule text; alert renamed A; for = 0)
+# loss {'targets': ['e1', 'e2', 'e3', 'e4', 'e5'], 'event': 'scrape_failure', 'at_ms': 1800000}; key {}; level L3 tier A m M-persist; selector-hidden True; C3-admissible True; K=6 bad=['e1', 'e2', 'e3', 'e4', 'e5'] split=['job']
+# replay: promtool test rules k11_hist_original.yml
+rule_files:
+- k11_hist_original.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: lat_bucket{instance="e1",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="0.01"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="0.1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="0.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="2.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="10"}
+    values: '0x154'
+  - series: lat_bucket{instance="e1",job="j",le="60"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e1",job="j",le="100"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e1",job="j",le="1000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e1",job="j",le="10000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e1",job="j",le="100000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e1",job="j",le="+Inf"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e2",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="0.01"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="0.1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="0.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="2.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="10"}
+    values: '0x154'
+  - series: lat_bucket{instance="e2",job="j",le="60"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e2",job="j",le="100"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e2",job="j",le="1000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e2",job="j",le="10000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e2",job="j",le="100000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e2",job="j",le="+Inf"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e3",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="0.01"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="0.1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="0.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="2.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="10"}
+    values: '0x154'
+  - series: lat_bucket{instance="e3",job="j",le="60"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e3",job="j",le="100"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e3",job="j",le="1000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e3",job="j",le="10000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e3",job="j",le="100000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e3",job="j",le="+Inf"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e4",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="0.01"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="0.1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="0.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="2.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="10"}
+    values: '0x154'
+  - series: lat_bucket{instance="e4",job="j",le="60"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e4",job="j",le="100"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e4",job="j",le="1000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e4",job="j",le="10000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e4",job="j",le="100000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e4",job="j",le="+Inf"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e5",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="0.01"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="0.1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="0.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="1"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="2.5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="5"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="10"}
+    values: '0x154'
+  - series: lat_bucket{instance="e5",job="j",le="60"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e5",job="j",le="100"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e5",job="j",le="1000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e5",job="j",le="10000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e5",job="j",le="100000"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e5",job="j",le="+Inf"}
+    values: 0+14.85x154
+  - series: lat_bucket{instance="e6",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e6",job="j",le="0.01"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="0.1"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="0.5"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="1"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="2.5"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="5"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="10"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="60"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="100"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="1000"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="10000"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="100000"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="+Inf"}
+    values: 0+1.485x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: lat_bucket{instance="e1",job="j",le="0.001"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="0.01"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="0.1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="0.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="2.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="10"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="60"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="100"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="1000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="10000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="100000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e1",job="j",le="+Inf"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="0.001"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="0.01"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="0.1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="0.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="2.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="10"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="60"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="100"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="1000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="10000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="100000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e2",job="j",le="+Inf"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="0.001"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="0.01"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="0.1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="0.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="2.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="10"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="60"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="100"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="1000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="10000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="100000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e3",job="j",le="+Inf"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="0.001"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="0.01"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="0.1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="0.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="2.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="10"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="60"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="100"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="1000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="10000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="100000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e4",job="j",le="+Inf"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="0.001"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="0.01"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="0.1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="0.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="1"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="2.5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="5"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="10"}
+    values: 0x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="60"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="100"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="1000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="10000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="100000"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e5",job="j",le="+Inf"}
+    values: 0+14.85x119 stale
+  - series: lat_bucket{instance="e6",job="j",le="0.001"}
+    values: '0x154'
+  - series: lat_bucket{instance="e6",job="j",le="0.01"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="0.1"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="0.5"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="1"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="2.5"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="5"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="10"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="60"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="100"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="1000"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="10000"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="100000"}
+    values: 0+1.485x154
+  - series: lat_bucket{instance="e6",job="j",le="+Inf"}
+    values: 0+1.485x154
+  alert_rule_test:
+  - eval_time: 1770s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 1950s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts: []

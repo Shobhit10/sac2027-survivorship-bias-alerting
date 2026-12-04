@@ -1,0 +1,64 @@
+# ceA08: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2046661 (generator seed 2046661, template cond)
+# loss: removal of ['e1'] at 1830s; post-drain after 2460s (W* = 630s)
+# resolved key {'job': 'api', 'container': 'side'} at 2490s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: count without(instance,pod)((increase(C[w]) * sum_over_time(G{m}[w])))
+rule_files:
+- ceA08.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{container="side",instance="e1",job="api",pod="p1"}
+    values: 3x88
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: '0x88'
+  - series: x_total{container="side",instance="e1",job="api",pod="p1"}
+    values: 0+150x88
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        job: api
+  - eval_time: 2490s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        job: api
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{container="side",instance="e1",job="api",pod="p1"}
+    values: 3x60 stale
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: '0x88'
+  - series: x_total{container="side",instance="e1",job="api",pod="p1"}
+    values: 0+150x60 stale
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+        job: api
+  - eval_time: 2490s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count without (instance, pod) (increase(x_total[1m]) * sum_over_time(q{job="api"}[10m]))
+    eval_time: 2490s
+    exp_samples: []

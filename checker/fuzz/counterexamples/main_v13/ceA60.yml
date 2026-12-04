@@ -1,0 +1,58 @@
+# ceA60: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2073596 (generator seed 2073596, template idiom:gated)
+# loss: removal of ['e3'] at 1710s; post-drain after 2370s (W* = 660s)
+# resolved key {'le': '+Inf'} at 2400s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-fallback'), ('H3', 'M-persist')]
+# skeleton: ((sum by(le)(rate(B[w])) or on() I) > c)
+rule_files:
+- ceA60.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: info{instance="e1",job="api",pod="p1",version="v1"}
+    values: 1x184
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+30x184
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: info{instance="e1",job="api",pod="p1",version="v1"}
+    values: 1x184
+  - series: lat_bucket{instance="e3",job="api",le="+Inf",pod="p3"}
+    values: 0+30x113 stale
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        le: +Inf
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (le) (rate(lat_bucket[10m])) or on() info
+    eval_time: 40m
+    exp_samples:
+    - labels: info{instance="e1",job="api",pod="p1",version="v1"}
+      value: 1.0

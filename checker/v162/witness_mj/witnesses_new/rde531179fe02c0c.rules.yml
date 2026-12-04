@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrde531179fe02c0c
+    expr: "(\n  node_hwmon_temp_celsius\n  * on (instance, chip, sensor) group_left (label)\n    node_hwmon_sensor_label{label=\"Composite\"}\n  * on (instance) group_left (nodename) node_uname_info{cluster=\"k8s-prod\"}\n) > 75\n"
+    for: 15m

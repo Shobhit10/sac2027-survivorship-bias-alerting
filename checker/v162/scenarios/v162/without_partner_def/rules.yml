@@ -1,0 +1,10 @@
+groups:
+  - name: without_partner_def
+    interval: 1m
+    rules:
+      # D2 (original/legacy contract only): partner pooled per job by `without (instance, pod)`
+      - alert: WithoutPartner
+        expr: (x + on(job) group_left() max without (instance, pod) (g)) > 1
+      # control: the same partner written `by (job)`; v1.6.1 classifies both paths H3 under every contract
+      - alert: ByPartner
+        expr: (x + on(job) group_left() max by (job) (g)) > 1

@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: sum (rate(req_total{code="500"}[2m]) * on(instance) increase(err_total[2m]))

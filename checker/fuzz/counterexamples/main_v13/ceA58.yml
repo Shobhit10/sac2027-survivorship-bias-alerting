@@ -1,0 +1,54 @@
+# ceA58: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2064523 (generator seed 2064523, template idiom:ratio)
+# loss: removal of ['e4'] at 1860s; post-drain after 2190s (W* = 330s)
+# resolved key {} at 2220s: level L3, class ?, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: (((sum by()(rate(C[w])) or vector(c)) / (sum by()(rate(C[w])) or vector(c))) < c)
+rule_files:
+- ceA58.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.75x158
+  - series: y_total{instance="e4",job="api",pod="p4"}
+    values: 0+150x158
+  alert_rule_test:
+  - eval_time: 1830s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: x_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.75x158
+  - series: y_total{instance="e4",job="api",pod="p4"}
+    values: 0+150x123 stale
+  alert_rule_test:
+  - eval_time: 1830s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: (sum by () (rate(x_total[5m])) or vector(0)) / (sum by () (rate(y_total[5m])) or vector(1))
+    eval_time: 37m
+    exp_samples:
+    - labels: '{}'
+      value: 0.049999999999999996

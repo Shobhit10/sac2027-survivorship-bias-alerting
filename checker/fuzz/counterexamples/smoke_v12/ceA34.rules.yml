@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - record: fz:r1
+    expr: up or on() idelta(q[5m])
+    labels:
+      team: t1
+  - alert: A
+    expr: max by (job, team) (fz:r1)

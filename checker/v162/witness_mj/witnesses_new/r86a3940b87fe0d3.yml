@@ -1,0 +1,246 @@
+rule_files:
+- r86a3940b87fe0d3.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: node_filesystem_avail_bytes{device="g",instance="shared:80",job="a",mountpoint="g"}
+    values: 0.05x38
+  - series: node_filesystem_avail_bytes{device="g",instance="shared:80",job="b",mountpoint="g"}
+    values: 0.075x38
+  - series: node_filesystem_size_bytes{device="g",instance="shared:80",job="a",mountpoint="g"}
+    values: 50.25x38
+  - series: node_filesystem_size_bytes{device="g",instance="shared:80",job="b",mountpoint="g"}
+    values: 25.125x38
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="a",mountpoint="g"}
+    values: 1.01x38
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="b",mountpoint="g"}
+    values: '0x38'
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 25m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 26m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 27m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 28m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 29m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 36m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 37m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 38m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: node_filesystem_avail_bytes{device="g",instance="shared:80",job="a",mountpoint="g"}
+    values: 0.05x38
+  - series: node_filesystem_avail_bytes{device="g",instance="shared:80",job="b",mountpoint="g"}
+    values: 0.075x29 stale _x7
+  - series: node_filesystem_size_bytes{device="g",instance="shared:80",job="a",mountpoint="g"}
+    values: 50.25x38
+  - series: node_filesystem_size_bytes{device="g",instance="shared:80",job="b",mountpoint="g"}
+    values: 25.125x29 stale _x7
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="a",mountpoint="g"}
+    values: 1.01x38
+  - series: node_filesystem_readonly{device="g",instance="shared:80",job="b",mountpoint="g"}
+    values: 0x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 25m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 26m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 27m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 28m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 29m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts:
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: a
+        mountpoint: g
+    - exp_labels:
+        device: g
+        instance: shared:80
+        job: b
+        mountpoint: g
+  - eval_time: 36m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wr86a3940b87fe0d3
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"node_filesystem_avail_bytes|node_filesystem_readonly|node_filesystem_size_bytes", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 3

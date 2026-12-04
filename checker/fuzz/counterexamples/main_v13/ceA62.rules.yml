@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: predict_linear(g[5m], 300) and on() (min by (job) (g / 60) > 0.167)

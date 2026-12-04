@@ -1,0 +1,62 @@
+# ceA20: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2061061 (generator seed 2061061, template cond)
+# loss: scrape_failure of ['e1'] at 1740s; post-drain after 2130s (W* = 390s)
+# resolved key {} at 2160s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-fallback'), ('H3', 'M-persist')]
+# skeleton: ((avg by()(rate(C{m}[w])) or on() G) < c)
+rule_files:
+- ceA20.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 2x154
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.15x154
+  alert_rule_test:
+  - eval_time: 1710s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 2x154
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+0.15x115 stale
+  alert_rule_test:
+  - eval_time: 1710s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 2310s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  promql_expr_test:
+  - expr: avg by () (rate(y_total{job="api"}[5m] offset 1m)) or on() g
+    eval_time: 36m
+    exp_samples:
+    - labels: g{instance="e2",job="db",pod="p2"}
+      value: 2.0

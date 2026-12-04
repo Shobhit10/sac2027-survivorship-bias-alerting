@@ -1,0 +1,75 @@
+# ceA52: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1024648 (generator seed 1024648, template idiom:fallback)
+# loss: scrape_failure of ['e3'] at 1680s; post-drain after 2400s (W* = 720s)
+# resolved key {'job': 'api', 'pod': 'p1', 'instance': 'e1', 'team': 't1'} at 2460s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (rec[min_over_time(G[w]),static] and on(job) (sum by(job)(rate(C[w])) or vector(c)))
+rule_files:
+- ceA52.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 3x46
+  - series: y_total{instance="e3",job="api",pod="p3"}
+    values: 0+3x46
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+        team: t1
+  - eval_time: 41m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+        team: t1
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+        team: t1
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 3x46
+  - series: y_total{instance="e3",job="api",pod="p3"}
+    values: 0+3x27 stale
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e1
+        job: api
+        pod: p1
+        team: t1
+  - eval_time: 41m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: min_over_time(g[5m])
+    eval_time: 41m
+    exp_samples:
+    - labels: '{instance="e1",job="api",pod="p1"}'
+      value: 3.0
+  - expr: min_over_time(g[5m])
+    eval_time: 41m
+    exp_samples:
+    - labels: '{instance="e1",job="api",pod="p1"}'
+      value: 3.0

@@ -1,0 +1,113 @@
+# promtool test rules R3_mixin_am_members_inconsistent.test.yml
+rule_files:
+- R3_mixin_am_members_inconsistent.rules.yml
+evaluation_interval: 1m
+tests:
+- name: healthy
+  interval: 1m
+  input_series:
+  - series: alertmanager_cluster_members{instance="alertmanager-0:9093",job="alertmanager"}
+    values: 3x60
+  - series: alertmanager_cluster_members{instance="alertmanager-1:9093",job="alertmanager"}
+    values: 3x60
+  - series: alertmanager_cluster_members{instance="alertmanager-2:9093",job="alertmanager"}
+    values: 3x60
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+  - eval_time: 35m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+  - eval_time: 58m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+- name: faulty-no-loss
+  interval: 1m
+  input_series:
+  - series: alertmanager_cluster_members{instance="alertmanager-0:9093",job="alertmanager"}
+    values: 3x9 2x50
+  - series: alertmanager_cluster_members{instance="alertmanager-1:9093",job="alertmanager"}
+    values: 3x9 2x50
+  - series: alertmanager_cluster_members{instance="alertmanager-2:9093",job="alertmanager"}
+    values: 3x9 1x50
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: &id001
+        instance: alertmanager-0:9093
+        job: alertmanager
+        severity: critical
+    - exp_labels: &id002
+        instance: alertmanager-1:9093
+        job: alertmanager
+        severity: critical
+    - exp_labels: &id003
+        instance: alertmanager-2:9093
+        job: alertmanager
+        severity: critical
+  - eval_time: 35m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: *id001
+    - exp_labels: *id002
+    - exp_labels: *id003
+  - eval_time: 45m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: *id001
+    - exp_labels: *id002
+    - exp_labels: *id003
+  - eval_time: 50m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: *id001
+    - exp_labels: *id002
+    - exp_labels: *id003
+  - eval_time: 58m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: *id001
+    - exp_labels: *id002
+    - exp_labels: *id003
+- name: faulty-with-loss
+  interval: 1m
+  input_series:
+  - series: alertmanager_cluster_members{instance="alertmanager-0:9093",job="alertmanager"}
+    values: 3x9 2x25 stale
+  - series: alertmanager_cluster_members{instance="alertmanager-1:9093",job="alertmanager"}
+    values: 3x9 2x25 stale
+  - series: alertmanager_cluster_members{instance="alertmanager-2:9093",job="alertmanager"}
+    values: 3x9 1x50
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: *id001
+    - exp_labels: *id002
+    - exp_labels: *id003
+  - eval_time: 35m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts:
+    - exp_labels: *id001
+    - exp_labels: *id002
+    - exp_labels: *id003
+  - eval_time: 45m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+  - eval_time: 58m
+    alertname: AlertmanagerMembersInconsistent
+    exp_alerts: []
+  promql_expr_test:
+  - expr: alertmanager_cluster_members{job="alertmanager"}
+    eval_time: 50m
+    exp_samples:
+    - labels: alertmanager_cluster_members{instance="alertmanager-2:9093",job="alertmanager"}
+      value: 1

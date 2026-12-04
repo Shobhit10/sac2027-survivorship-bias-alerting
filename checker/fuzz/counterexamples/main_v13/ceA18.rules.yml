@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: avg by () (count_over_time(g[5m]) + max_over_time(q{job="api"}[5m]))

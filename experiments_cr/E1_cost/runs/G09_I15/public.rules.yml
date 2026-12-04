@@ -1,0 +1,27 @@
+# C7 rule set (a): public-shape rules (plain pooled p99 alert verbatim from the v2c file, request-rate record, error-ratio alert, target-down alert)
+groups:
+- name: public
+  interval: 15s
+  rules:
+  - alert: paperS_H3q_dest
+    expr: histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))) > 150
+    for: 2m
+    labels:
+      severity: none
+      experiment: paper-s-rq4
+      app: sock-shop
+      rule_id: R-H3q-dest
+  - record: pub:catalogue_rps
+    expr: sum(rate(istio_requests_total{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m]))
+  - alert: Pub_error_ratio
+    expr: (sum(rate(istio_requests_total{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",response_code=~"5.."}[2m])) or on() vector(0)) / sum(rate(istio_requests_total{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination"}[2m])) > 0.05
+    for: 2m
+    labels:
+      severity: none
+      rule_id: P-err
+  - alert: Pub_target_down
+    expr: up{job="istio-pods-by-annotation",namespace="sock-shop"} == 0
+    for: 5m
+    labels:
+      severity: none
+      rule_id: P-down

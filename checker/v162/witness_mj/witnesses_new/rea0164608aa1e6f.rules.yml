@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrea0164608aa1e6f
+    expr: increase(node_network_receive_errs_total[5m]) * ON(instance) GROUP_LEFT(node_name) node_meta > 10
+    for: 5m

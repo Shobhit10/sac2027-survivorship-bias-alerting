@@ -1,0 +1,268 @@
+[
+ {
+  "run": "L1_longsoak",
+  "episodes": [
+   {
+    "name": "E1",
+    "T": 1792048868.9919758,
+    "fault": [
+     1792048868.9919758,
+     1792049468.9919758
+    ],
+    "loss": null,
+    "restarts": [],
+    "inst": {
+     "A": {
+      "paperS_H3q_dest": {
+       "first_firing_s": 165.00002431869507,
+       "last_firing_s": 700.0000243186951,
+       "firing_gaps_s": []
+      }
+     },
+     "C": {
+      "paperS_H3q_dest": {
+       "first_firing_s": 150.00002431869507,
+       "last_firing_s": 715.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_latch": {
+       "first_firing_s": 155.00002431869507,
+       "last_firing_s": 1075.000024318695,
+       "firing_gaps_s": []
+      },
+      "paperS_latch_hold": {
+       "first_firing_s": 155.00002431869507,
+       "last_firing_s": 1075.000024318695,
+       "firing_gaps_s": []
+      },
+      "paperS_unknown": {
+       "first_firing_s": 155.00002431869507,
+       "last_firing_s": 1075.000024318695,
+       "firing_gaps_s": [
+        [
+         630.0000243186951,
+         695.0000243186951
+        ]
+       ]
+      },
+      "paperS_insufficient": {
+       "first_firing_s": 2.4318695068359375e-05,
+       "last_firing_s": 1075.000024318695,
+       "firing_gaps_s": [
+        [
+         60.00002431869507,
+         125.00002431869507
+        ],
+        [
+         630.0000243186951,
+         695.0000243186951
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "name": "E2",
+    "T": 1792049948.9919758,
+    "fault": [
+     1792049948.9919758,
+     1792050788.9919758
+    ],
+    "loss": [
+     1792050248.9919758,
+     1792050908.9919758
+    ],
+    "restarts": [
+     [
+      1792050428.9919758,
+      0.0
+     ],
+     [
+      1792050548.9919758,
+      0.0
+     ]
+    ],
+    "inst": {
+     "A": {
+      "paperS_H3q_dest": {
+       "first_firing_s": 165.00002431869507,
+       "last_firing_s": 400.00002431869507,
+       "firing_gaps_s": []
+      }
+     },
+     "C": {
+      "paperS_H3q_dest": {
+       "first_firing_s": 150.00002431869507,
+       "last_firing_s": 385.00002431869507,
+       "firing_gaps_s": []
+      },
+      "paperS_latch": {
+       "first_firing_s": 2.4318695068359375e-05,
+       "last_firing_s": 750.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_latch_hold": {
+       "first_firing_s": 2.4318695068359375e-05,
+       "last_firing_s": 750.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_unknown": {
+       "first_firing_s": 2.4318695068359375e-05,
+       "last_firing_s": 750.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_insufficient": {
+       "first_firing_s": 2.4318695068359375e-05,
+       "last_firing_s": 1435.000024318695,
+       "firing_gaps_s": [
+        [
+         1350.000024318695,
+         1385.000024318695
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "name": "E3",
+    "T": 1792051388.9919758,
+    "fault": [
+     1792051388.9919758,
+     1792052468.9919758
+    ],
+    "loss": [
+     1792051688.9919758,
+     1792052588.9919758
+    ],
+    "restarts": [
+     [
+      1792051808.9919758,
+      390.0
+     ]
+    ],
+    "inst": {
+     "A": {
+      "paperS_H3q_dest": {
+       "first_firing_s": 165.00002431869507,
+       "last_firing_s": 400.00002431869507,
+       "firing_gaps_s": []
+      }
+     },
+     "C": {
+      "paperS_H3q_dest": {
+       "first_firing_s": 150.00002431869507,
+       "last_firing_s": 385.00002431869507,
+       "firing_gaps_s": []
+      },
+      "paperS_latch": {
+       "first_firing_s": 155.00002431869507,
+       "last_firing_s": 690.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_latch_hold": {
+       "first_firing_s": 155.00002431869507,
+       "last_firing_s": 690.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_unknown": {
+       "first_firing_s": 155.00002431869507,
+       "last_firing_s": 690.0000243186951,
+       "firing_gaps_s": []
+      },
+      "paperS_insufficient": {
+       "first_firing_s": 2.4318695068359375e-05,
+       "last_firing_s": 1795.000024318695,
+       "firing_gaps_s": [
+        [
+         30.00002431869507,
+         95.00002431869507
+        ],
+        [
+         690.0000243186951,
+         1175.000024318695
+        ],
+        [
+         1320.000024318695,
+         1595.000024318695
+        ]
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "restarts": [
+   {
+    "t": 1792050429.033726,
+    "event": "probe_kill",
+    "insts": [
+     "C"
+    ],
+    "outage_s": 0.0
+   },
+   {
+    "t": 1792050432.3171356,
+    "event": "probe_back",
+    "restarts": {
+     "C": {
+      "t_kill": 1792050429.0331573,
+      "old_pid": 1859,
+      "outage_req": 0.0,
+      "t_restore": 1792050429.0341196,
+      "t_ready": 1792050432.3169024,
+      "outage_s": 3.283745050430298,
+      "new_pid": 1940
+     }
+    }
+   },
+   {
+    "t": 1792050549.0358934,
+    "event": "probe_kill",
+    "insts": [
+     "C"
+    ],
+    "outage_s": 0.0
+   },
+   {
+    "t": 1792050563.8367214,
+    "event": "probe_back",
+    "restarts": {
+     "C": {
+      "t_kill": 1792050549.0352936,
+      "old_pid": 1940,
+      "outage_req": 0.0,
+      "t_restore": 1792050549.0363054,
+      "t_ready": 1792050563.8363516,
+      "outage_s": 14.801058053970337,
+      "new_pid": 1959
+     }
+    }
+   },
+   {
+    "t": 1792051809.0705175,
+    "event": "probe_kill",
+    "insts": [
+     "C"
+    ],
+    "outage_s": 390.0
+   },
+   {
+    "t": 1792052474.8347616,
+    "event": "probe_back",
+    "restarts": {
+     "C": {
+      "t_kill": 1792051809.0694592,
+      "old_pid": 1959,
+      "outage_req": 390.0,
+      "t_restore": 1792052199.0789683,
+      "t_ready": 1792052474.834481,
+      "outage_s": 665.7650218009949,
+      "new_pid": 2050
+     }
+    }
+   }
+  ]
+ }
+]

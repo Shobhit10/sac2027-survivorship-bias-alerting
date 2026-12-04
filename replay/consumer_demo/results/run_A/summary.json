@@ -1,0 +1,1194 @@
+{
+ "block": {
+  "t0_utc": "2026-10-13T07:51:36.130Z",
+  "events_rel_s": {
+   "run_start": -230.075,
+   "stack_started": -192.702,
+   "baseline_sufficient": -60.01,
+   "fault_start": 0.0,
+   "all_incidents_open": 150.127,
+   "operator_ack": 155.528,
+   "telemetry_loss": 210.538,
+   "non_latched_incidents_closed": 660.059,
+   "telemetry_restored": 780.071,
+   "plain_incident_reopened": 930.187,
+   "fault_repaired": 960.2,
+   "all_incidents_closed": 1410.563,
+   "end": 1440.568,
+   "run_stop": 1441.923
+  },
+  "sli": {
+   "baseline": [
+    1.0,
+    83.05069999999996,
+    480
+   ],
+   "fault_before_loss": [
+    0.5,
+    902.034,
+    1204
+   ],
+   "telemetry_lost": [
+    0.49978050921861283,
+    901.0324999999999,
+    4556
+   ],
+   "after_repair": [
+    0.9997342545841085,
+    83.68220000000002,
+    3763
+   ]
+  },
+  "startup_insufficient_alerta": [
+   [
+    -181.9,
+    "open"
+   ],
+   [
+    -61.9,
+    "closed"
+   ]
+  ],
+  "ticks_filled_from_rules_polls": [
+   -191.959,
+   -161.959
+  ],
+  "rules": [
+   {
+    "rule": "paperS_H3q_dest",
+    "name": "plain p99 rule (R-H3q-dest)",
+    "alerta_id": "f0c970b4-b066-4329-a210-812714d519d4",
+    "pending": 18.04117488861084,
+    "fire": 138.04117488861084,
+    "am_firing": 148.08117485046387,
+    "incident_open": 148.0601749420166,
+    "ack": 155.21317505836487,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 348.04117488861084,
+    "am_resolved": 358.05917501449585,
+    "incident_closed": 358.05917501449585,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 905.4145,
+    "sli_while_closed": 0.499780701754386,
+    "client_p99_while_closed_ms": 900.5586,
+    "probe_n_while_closed": 4560,
+    "closed_while_users_affected_s": 570.0,
+    "closed_during_fault_s": 570.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": 918.0411748886108,
+    "incident_reopened": 928.0501749515533,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 1098.0411748886108,
+    "incident_final_close": 1108.054174900055,
+    "alerta_transitions": [
+     [
+      148.06,
+      "open",
+      "new"
+     ],
+     [
+      155.213,
+      "ack",
+      "ack"
+     ],
+     [
+      358.059,
+      "closed",
+      "severity"
+     ],
+     [
+      928.05,
+      "open",
+      "severity"
+     ],
+     [
+      1108.054,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 18.041,
+      "fire": 138.041,
+      "resolve": 348.041
+     },
+     {
+      "pending": 798.041,
+      "fire": 918.041,
+      "resolve": 1098.041
+     }
+    ],
+    "am_notifications": [
+     [
+      148.081,
+      "firing"
+     ],
+     [
+      358.059,
+      "resolved"
+     ],
+     [
+      928.053,
+      "firing"
+     ],
+     [
+      1108.054,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_kff5m",
+    "name": "keep_firing_for: 5m (R-kff)",
+    "alerta_id": "b2a348a4-9e42-47c0-9f9f-ed759cf9a02f",
+    "pending": 18.04117488861084,
+    "fire": 138.04117488861084,
+    "am_firing": 148.0931749343872,
+    "incident_open": 148.0711748600006,
+    "ack": 155.36317491531372,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 648.0411748886108,
+    "am_resolved": 658.0791749954224,
+    "incident_closed": 658.0801749229431,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 887.7238,
+    "sli_while_closed": 0.5,
+    "client_p99_while_closed_ms": 899.8589,
+    "probe_n_while_closed": 2160,
+    "closed_while_users_affected_s": 270.0,
+    "closed_during_fault_s": 270.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": 918.0411748886108,
+    "incident_reopened": 928.0531749725342,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 1398.0411748886108,
+    "incident_final_close": 1408.0631749629974,
+    "alerta_transitions": [
+     [
+      148.071,
+      "open",
+      "new"
+     ],
+     [
+      155.363,
+      "ack",
+      "ack"
+     ],
+     [
+      658.08,
+      "closed",
+      "severity"
+     ],
+     [
+      928.053,
+      "open",
+      "severity"
+     ],
+     [
+      1408.063,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 18.041,
+      "fire": 138.041,
+      "resolve": 648.041
+     },
+     {
+      "pending": 798.041,
+      "fire": 918.041,
+      "resolve": 1398.041
+     }
+    ],
+    "am_notifications": [
+     [
+      148.093,
+      "firing"
+     ],
+     [
+      658.079,
+      "resolved"
+     ],
+     [
+      928.054,
+      "firing"
+     ],
+     [
+      1408.064,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_H2_gate",
+    "name": "up-count gate (R-H2)",
+    "alerta_id": "23025d72-c822-475b-a7f8-8c0c1d9cc08f",
+    "pending": 18.04117488861084,
+    "fire": 138.04117488861084,
+    "am_firing": 148.1021749973297,
+    "incident_open": 148.07217502593994,
+    "ack": 155.29617500305176,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 228.04117488861084,
+    "am_resolved": 238.06617498397827,
+    "incident_closed": 238.06617498397827,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 899.0610999999999,
+    "sli_while_closed": 0.49981884057971016,
+    "client_p99_while_closed_ms": 900.7426000000003,
+    "probe_n_while_closed": 5520,
+    "closed_while_users_affected_s": 690.0,
+    "closed_during_fault_s": 690.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": 918.0411748886108,
+    "incident_reopened": 928.0531749725342,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 1098.0411748886108,
+    "incident_final_close": 1108.0611748695374,
+    "alerta_transitions": [
+     [
+      148.072,
+      "open",
+      "new"
+     ],
+     [
+      155.296,
+      "ack",
+      "ack"
+     ],
+     [
+      238.066,
+      "closed",
+      "severity"
+     ],
+     [
+      928.053,
+      "open",
+      "severity"
+     ],
+     [
+      1108.061,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 18.041,
+      "fire": 138.041,
+      "resolve": 228.041
+     },
+     {
+      "pending": 798.041,
+      "fire": 918.041,
+      "resolve": 1098.041
+     }
+    ],
+    "am_notifications": [
+     [
+      148.102,
+      "firing"
+     ],
+     [
+      238.066,
+      "resolved"
+     ],
+     [
+      928.057,
+      "firing"
+     ],
+     [
+      1108.064,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_latch",
+    "name": "latch (R-latch)",
+    "alerta_id": "5e622e17-0ec4-476a-89b9-92c3b35ebef8",
+    "pending": 18.04117488861084,
+    "fire": 138.04117488861084,
+    "am_firing": 148.08517503738403,
+    "incident_open": 148.07017493247986,
+    "ack": 155.44317483901978,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 1098.0411748886108,
+    "am_resolved": 1108.0991749763489,
+    "incident_closed": 1108.096174955368,
+    "closed_before_repair": false,
+    "sli_60s_before_close": 1.0,
+    "client_p99_60s_before_close_ms": 83.15769999999999,
+    "sli_while_closed": null,
+    "client_p99_while_closed_ms": null,
+    "probe_n_while_closed": 0,
+    "closed_while_users_affected_s": 0.0,
+    "closed_during_fault_s": 0.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 1098.0411748886108,
+    "incident_final_close": 1108.096174955368,
+    "alerta_transitions": [
+     [
+      148.07,
+      "open",
+      "new"
+     ],
+     [
+      155.443,
+      "ack",
+      "ack"
+     ],
+     [
+      1108.096,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 18.041,
+      "fire": 138.041,
+      "resolve": 1098.041
+     }
+    ],
+    "am_notifications": [
+     [
+      148.085,
+      "firing"
+     ],
+     [
+      1108.099,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_latch_hold",
+    "name": "latch + hold (R-hold)",
+    "alerta_id": "40b3993f-4ffc-4fc7-92d2-f6b79c54826a",
+    "pending": 18.04117488861084,
+    "fire": 138.04117488861084,
+    "am_firing": 148.11317491531372,
+    "incident_open": 148.0731749534607,
+    "ack": 155.51517486572266,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 1158.0411748886108,
+    "am_resolved": 1168.0971748828888,
+    "incident_closed": 1168.0971748828888,
+    "closed_before_repair": false,
+    "sli_60s_before_close": 1.0,
+    "client_p99_60s_before_close_ms": 82.86869999999995,
+    "sli_while_closed": null,
+    "client_p99_while_closed_ms": null,
+    "probe_n_while_closed": 0,
+    "closed_while_users_affected_s": 0.0,
+    "closed_during_fault_s": 0.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 1158.0411748886108,
+    "incident_final_close": 1168.0971748828888,
+    "alerta_transitions": [
+     [
+      148.073,
+      "open",
+      "new"
+     ],
+     [
+      155.515,
+      "ack",
+      "ack"
+     ],
+     [
+      1168.097,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 18.041,
+      "fire": 138.041,
+      "resolve": 1158.041
+     }
+    ],
+    "am_notifications": [
+     [
+      148.113,
+      "firing"
+     ],
+     [
+      1168.097,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_unknown",
+    "name": "insufficient-evidence signal (R-unk)",
+    "alerta_id": "30552240-6280-4317-873e-540d54cceb51",
+    "pending": null,
+    "fire": 228.04117488861084,
+    "am_firing": 238.05517506599426,
+    "incident_open": 238.05617499351501,
+    "ack": null,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 888.0411748886108,
+    "am_resolved": 898.0951750278473,
+    "incident_closed": 898.085175037384,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 893.2066999999998,
+    "sli_while_closed": 0.5010060362173038,
+    "client_p99_while_closed_ms": 894.69,
+    "probe_n_while_closed": 497,
+    "closed_while_users_affected_s": 60.0,
+    "closed_during_fault_s": 60.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 888.0411748886108,
+    "incident_final_close": 898.085175037384,
+    "alerta_transitions": [
+     [
+      238.056,
+      "open",
+      "new"
+     ],
+     [
+      898.085,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": null,
+      "fire": 228.041,
+      "resolve": 888.041
+     }
+    ],
+    "am_notifications": [
+     [
+      238.055,
+      "firing"
+     ],
+     [
+      898.095,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_insufficient",
+    "name": "insufficient-evidence signal (R-insuff)",
+    "alerta_id": "738946d3-f39d-429b-b929-115c4b4bba5f",
+    "pending": null,
+    "fire": 228.04117488861084,
+    "am_firing": 238.05417490005493,
+    "incident_open": 238.05617499351501,
+    "ack": null,
+    "telemetry_loss": 210.53843641281128,
+    "rule_resolve": 888.0411748886108,
+    "am_resolved": 898.101175069809,
+    "incident_closed": 898.0891749858856,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 893.2066999999998,
+    "sli_while_closed": 0.5010060362173038,
+    "client_p99_while_closed_ms": 894.69,
+    "probe_n_while_closed": 497,
+    "closed_while_users_affected_s": 300.0,
+    "closed_during_fault_s": 300.0,
+    "telemetry_restored": 780.0709066390991,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 960.2000510692596,
+    "final_rule_resolve": 888.0411748886108,
+    "incident_final_close": 898.0891749858856,
+    "alerta_transitions": [
+     [
+      -181.944,
+      "open",
+      "new"
+     ],
+     [
+      -61.921,
+      "closed",
+      "severity"
+     ],
+     [
+      238.056,
+      "open",
+      "severity"
+     ],
+     [
+      898.089,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": null,
+      "fire": -191.959,
+      "resolve": -71.959
+     },
+     {
+      "pending": null,
+      "fire": 228.041,
+      "resolve": 888.041
+     }
+    ],
+    "am_notifications": [
+     [
+      -181.943,
+      "firing"
+     ],
+     [
+      -61.898,
+      "resolved"
+     ],
+     [
+      238.054,
+      "firing"
+     ],
+     [
+      898.101,
+      "resolved"
+     ]
+    ]
+   }
+  ],
+  "alerta_manifest": {
+   "build": "DEV",
+   "date": "2026-10-13T07:48:16Z",
+   "release": "9.1.0",
+   "revision": "HEAD"
+  },
+  "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit",
+  "prometheus_build": {
+   "version": "3.15.0",
+   "revision": "5241a27fe3c6983549fccc32f6e65917408c63cd",
+   "branch": "HEAD",
+   "buildUser": "root@3970d9ed3540",
+   "buildDate": "20260925-07:33:49",
+   "goVersion": "go1.27.1"
+  },
+  "alertmanager_version": {
+   "branch": "HEAD",
+   "buildDate": "20250307-15:04:23",
+   "buildUser": "root@4650c1400805",
+   "goVersion": "go1.23.7",
+   "revision": "b2099eaa2c9ebc25edb26517cb9c732738e93910",
+   "version": "0.28.1"
+  }
+ },
+ "sdremove": {
+  "t0_utc": "2026-10-13T08:28:05.018Z",
+  "events_rel_s": {
+   "run_start": -247.56,
+   "stack_started": -191.879,
+   "baseline_sufficient": -60.011,
+   "fault_start": 0.0,
+   "all_incidents_open": 150.203,
+   "operator_ack": 155.934,
+   "telemetry_loss": 210.995,
+   "non_latched_incidents_closed": 660.339,
+   "telemetry_restored": 780.6,
+   "plain_incident_reopened": 931.669,
+   "fault_repaired": 961.725,
+   "all_incidents_closed": 1410.525,
+   "end": 1440.536,
+   "run_stop": 1443.363
+  },
+  "sli": {
+   "baseline": [
+    1.0,
+    88.0919,
+    480
+   ],
+   "fault_before_loss": [
+    0.5,
+    903.4271000000001,
+    1208
+   ],
+   "telemetry_lost": [
+    0.4985736229975861,
+    907.644,
+    4557
+   ],
+   "after_repair": [
+    0.987716955941255,
+    157.9259999999999,
+    3745
+   ]
+  },
+  "startup_insufficient_alerta": [
+   [
+    -180.8,
+    "open"
+   ],
+   [
+    -60.8,
+    "closed"
+   ]
+  ],
+  "ticks_filled_from_rules_polls": [
+   -190.847,
+   -160.847
+  ],
+  "rules": [
+   {
+    "rule": "paperS_H3q_dest",
+    "name": "plain p99 rule (R-H3q-dest)",
+    "alerta_id": "71130cec-410f-4866-b274-c8d7aa058648",
+    "pending": 19.15346384048462,
+    "fire": 139.15346384048462,
+    "am_firing": 149.1684639453888,
+    "incident_open": 149.1664638519287,
+    "ack": 155.30046391487122,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 349.1534638404846,
+    "am_resolved": 359.18946385383606,
+    "incident_closed": 359.17646384239197,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 908.5921999999999,
+    "sli_while_closed": 0.4982456140350877,
+    "client_p99_while_closed_ms": 911.8127999999999,
+    "probe_n_while_closed": 4560,
+    "closed_while_users_affected_s": 570.0,
+    "closed_during_fault_s": 570.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": 919.1534638404846,
+    "incident_reopened": 929.1884639263153,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 1099.1534638404846,
+    "incident_final_close": 1109.2264637947083,
+    "alerta_transitions": [
+     [
+      149.166,
+      "open",
+      "new"
+     ],
+     [
+      155.3,
+      "ack",
+      "ack"
+     ],
+     [
+      359.176,
+      "closed",
+      "severity"
+     ],
+     [
+      929.188,
+      "open",
+      "severity"
+     ],
+     [
+      1109.226,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 19.153,
+      "fire": 139.153,
+      "resolve": 349.153
+     },
+     {
+      "pending": 799.153,
+      "fire": 919.153,
+      "resolve": 1099.153
+     }
+    ],
+    "am_notifications": [
+     [
+      149.168,
+      "firing"
+     ],
+     [
+      359.189,
+      "resolved"
+     ],
+     [
+      929.223,
+      "firing"
+     ],
+     [
+      1109.283,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_kff5m",
+    "name": "keep_firing_for: 5m (R-kff)",
+    "alerta_id": "81a78736-5455-4fc7-a285-d5b56ee4d377",
+    "pending": 19.15346384048462,
+    "fire": 139.15346384048462,
+    "am_firing": 149.1794638633728,
+    "incident_open": 149.1704638004303,
+    "ack": 155.62846398353577,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 649.1534638404846,
+    "am_resolved": 659.2534639835358,
+    "incident_closed": 659.2394638061523,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.49583333333333335,
+    "client_p99_60s_before_close_ms": 909.4985,
+    "sli_while_closed": 0.49745252431681336,
+    "client_p99_while_closed_ms": 914.8618000000001,
+    "probe_n_while_closed": 2159,
+    "closed_while_users_affected_s": 270.0,
+    "closed_during_fault_s": 270.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": 919.1534638404846,
+    "incident_reopened": 929.1854639053345,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 1399.1534638404846,
+    "incident_final_close": 1409.3024640083313,
+    "alerta_transitions": [
+     [
+      149.17,
+      "open",
+      "new"
+     ],
+     [
+      155.628,
+      "ack",
+      "ack"
+     ],
+     [
+      659.239,
+      "closed",
+      "severity"
+     ],
+     [
+      929.185,
+      "open",
+      "severity"
+     ],
+     [
+      1409.302,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 19.153,
+      "fire": 139.153,
+      "resolve": 649.153
+     },
+     {
+      "pending": 799.153,
+      "fire": 919.153,
+      "resolve": 1399.153
+     }
+    ],
+    "am_notifications": [
+     [
+      149.179,
+      "firing"
+     ],
+     [
+      659.253,
+      "resolved"
+     ],
+     [
+      929.252,
+      "firing"
+     ],
+     [
+      1409.344,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_H2_gate",
+    "name": "up-count gate (R-H2)",
+    "alerta_id": "e4386bd0-e756-40d1-9f1f-e7008c60b53a",
+    "pending": 19.15346384048462,
+    "fire": 139.15346384048462,
+    "am_firing": 149.17346382141113,
+    "incident_open": 149.1684639453888,
+    "ack": 155.50546383857727,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 229.15346384048462,
+    "am_resolved": 239.17646384239197,
+    "incident_closed": 239.1704638004303,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.5,
+    "client_p99_60s_before_close_ms": 902.8922,
+    "sli_while_closed": 0.4985507246376812,
+    "client_p99_while_closed_ms": 910.5853000000001,
+    "probe_n_while_closed": 5520,
+    "closed_while_users_affected_s": 690.0,
+    "closed_during_fault_s": 690.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": 919.1534638404846,
+    "incident_reopened": 929.1884639263153,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 1099.1534638404846,
+    "incident_final_close": 1109.2224638462067,
+    "alerta_transitions": [
+     [
+      149.168,
+      "open",
+      "new"
+     ],
+     [
+      155.505,
+      "ack",
+      "ack"
+     ],
+     [
+      239.17,
+      "closed",
+      "severity"
+     ],
+     [
+      929.188,
+      "open",
+      "severity"
+     ],
+     [
+      1109.222,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 19.153,
+      "fire": 139.153,
+      "resolve": 229.153
+     },
+     {
+      "pending": 799.153,
+      "fire": 919.153,
+      "resolve": 1099.153
+     }
+    ],
+    "am_notifications": [
+     [
+      149.173,
+      "firing"
+     ],
+     [
+      239.176,
+      "resolved"
+     ],
+     [
+      929.212,
+      "firing"
+     ],
+     [
+      1109.266,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_latch",
+    "name": "latch (R-latch)",
+    "alerta_id": "4bcb0551-8066-4535-abad-7eb4241c39eb",
+    "pending": 19.15346384048462,
+    "fire": 139.15346384048462,
+    "am_firing": 149.18646383285522,
+    "incident_open": 149.17446398735046,
+    "ack": 155.7364640235901,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 1099.1534638404846,
+    "am_resolved": 1109.354463815689,
+    "incident_closed": 1109.332463979721,
+    "closed_before_repair": false,
+    "sli_60s_before_close": 0.9539748953974896,
+    "client_p99_60s_before_close_ms": 265.92780000000033,
+    "sli_while_closed": null,
+    "client_p99_while_closed_ms": null,
+    "probe_n_while_closed": 0,
+    "closed_while_users_affected_s": 0.0,
+    "closed_during_fault_s": 0.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 1099.1534638404846,
+    "incident_final_close": 1109.332463979721,
+    "alerta_transitions": [
+     [
+      149.174,
+      "open",
+      "new"
+     ],
+     [
+      155.736,
+      "ack",
+      "ack"
+     ],
+     [
+      1109.332,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 19.153,
+      "fire": 139.153,
+      "resolve": 1099.153
+     }
+    ],
+    "am_notifications": [
+     [
+      149.186,
+      "firing"
+     ],
+     [
+      1109.354,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_latch_hold",
+    "name": "latch + hold (R-hold)",
+    "alerta_id": "5b002246-50ae-448c-98d6-563ad3b5d1e8",
+    "pending": 19.15346384048462,
+    "fire": 139.15346384048462,
+    "am_firing": 149.1884639263153,
+    "incident_open": 149.17346382141113,
+    "ack": 155.9204638004303,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 1159.1534638404846,
+    "am_resolved": 1169.3844640254974,
+    "incident_closed": 1169.3714640140533,
+    "closed_before_repair": false,
+    "sli_60s_before_close": 0.96,
+    "client_p99_60s_before_close_ms": 244.9765999999999,
+    "sli_while_closed": null,
+    "client_p99_while_closed_ms": null,
+    "probe_n_while_closed": 0,
+    "closed_while_users_affected_s": 0.0,
+    "closed_during_fault_s": 0.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 1159.1534638404846,
+    "incident_final_close": 1169.3714640140533,
+    "alerta_transitions": [
+     [
+      149.173,
+      "open",
+      "new"
+     ],
+     [
+      155.92,
+      "ack",
+      "ack"
+     ],
+     [
+      1169.371,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": 19.153,
+      "fire": 139.153,
+      "resolve": 1159.153
+     }
+    ],
+    "am_notifications": [
+     [
+      149.188,
+      "firing"
+     ],
+     [
+      1169.384,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_unknown",
+    "name": "insufficient-evidence signal (R-unk)",
+    "alerta_id": "6d7864f6-45cb-4f2b-8ab8-563a00620315",
+    "pending": null,
+    "fire": 229.15346384048462,
+    "am_firing": 239.205463886261,
+    "incident_open": 239.17546391487122,
+    "ack": null,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 919.1534638404846,
+    "am_resolved": 929.3384640216827,
+    "incident_closed": 929.2934639453888,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.4979166666666667,
+    "client_p99_60s_before_close_ms": 914.5672,
+    "sli_while_closed": 0.5,
+    "client_p99_while_closed_ms": 907.4858,
+    "probe_n_while_closed": 260,
+    "closed_while_users_affected_s": 30.0,
+    "closed_during_fault_s": 30.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 919.1534638404846,
+    "incident_final_close": 929.2934639453888,
+    "alerta_transitions": [
+     [
+      239.175,
+      "open",
+      "new"
+     ],
+     [
+      929.293,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": null,
+      "fire": 229.153,
+      "resolve": 919.153
+     }
+    ],
+    "am_notifications": [
+     [
+      239.205,
+      "firing"
+     ],
+     [
+      929.338,
+      "resolved"
+     ]
+    ]
+   },
+   {
+    "rule": "paperS_insufficient",
+    "name": "insufficient-evidence signal (R-insuff)",
+    "alerta_id": "46bf3d27-5087-4b35-8728-b876f4705739",
+    "pending": null,
+    "fire": 229.15346384048462,
+    "am_firing": 239.19846391677856,
+    "incident_open": 239.17246389389038,
+    "ack": null,
+    "telemetry_loss": 210.99490690231323,
+    "rule_resolve": 919.1534638404846,
+    "am_resolved": 929.3564639091492,
+    "incident_closed": 929.341463804245,
+    "closed_before_repair": true,
+    "sli_60s_before_close": 0.4979166666666667,
+    "client_p99_60s_before_close_ms": 914.5672,
+    "sli_while_closed": 0.4980694980694981,
+    "client_p99_while_closed_ms": 907.4996,
+    "probe_n_while_closed": 259,
+    "closed_while_users_affected_s": 270.0,
+    "closed_during_fault_s": 270.0,
+    "telemetry_restored": 780.6000664234161,
+    "rule_refire": null,
+    "incident_reopened": null,
+    "fault_repaired": 961.7254838943481,
+    "final_rule_resolve": 919.1534638404846,
+    "incident_final_close": 929.341463804245,
+    "alerta_transitions": [
+     [
+      -180.825,
+      "open",
+      "new"
+     ],
+     [
+      -60.821,
+      "closed",
+      "severity"
+     ],
+     [
+      239.172,
+      "open",
+      "severity"
+     ],
+     [
+      929.341,
+      "closed",
+      "severity"
+     ]
+    ],
+    "prom_segments": [
+     {
+      "pending": null,
+      "fire": -190.847,
+      "resolve": -70.847
+     },
+     {
+      "pending": null,
+      "fire": 229.153,
+      "resolve": 919.153
+     }
+    ],
+    "am_notifications": [
+     [
+      -180.822,
+      "firing"
+     ],
+     [
+      -60.816,
+      "resolved"
+     ],
+     [
+      239.198,
+      "firing"
+     ],
+     [
+      929.356,
+      "resolved"
+     ]
+    ]
+   }
+  ],
+  "alerta_manifest": {
+   "build": "DEV",
+   "date": "2026-10-13T08:24:45Z",
+   "release": "9.1.0",
+   "revision": "HEAD"
+  },
+  "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit",
+  "prometheus_build": {
+   "version": "3.15.0",
+   "revision": "5241a27fe3c6983549fccc32f6e65917408c63cd",
+   "branch": "HEAD",
+   "buildUser": "root@3970d9ed3540",
+   "buildDate": "20260925-07:33:49",
+   "goVersion": "go1.27.1"
+  },
+  "alertmanager_version": {
+   "branch": "HEAD",
+   "buildDate": "20250307-15:04:23",
+   "buildUser": "root@4650c1400805",
+   "goVersion": "go1.23.7",
+   "revision": "b2099eaa2c9ebc25edb26517cb9c732738e93910",
+   "version": "0.28.1"
+  }
+ }
+}

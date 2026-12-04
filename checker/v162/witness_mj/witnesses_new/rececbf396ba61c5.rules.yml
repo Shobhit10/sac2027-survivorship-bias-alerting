@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrececbf396ba61c5
+    expr: (sum(container_fs_io_current) BY (instance, name) * 100) > 80
+    for: 2m

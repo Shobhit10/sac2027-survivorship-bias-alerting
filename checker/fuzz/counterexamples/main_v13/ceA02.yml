@@ -1,0 +1,56 @@
+# ceA02: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2059806 (generator seed 2059806, template cond)
+# loss: removal of ['e1'] at 2025s; post-drain after 2385s (W* = 360s)
+# resolved key {} at 2400s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: sum((G / on(job,pod) group_right min_over_time(I{m}[w])))
+rule_files:
+- ceA02.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 100x184
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 100x184
+  - series: info{instance="e1",job="api",pod="p1",version="v1"}
+    values: 1x184
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 46m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 100x134 stale
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 100x184
+  - series: info{instance="e1",job="api",pod="p1",version="v1"}
+    values: 1x134 stale
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 46m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum (g / on(job, pod) group_right() min_over_time(info{version="v1"}[5m]))
+    eval_time: 40m
+    exp_samples: []

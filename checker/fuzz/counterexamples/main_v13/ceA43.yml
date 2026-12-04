@@ -1,0 +1,58 @@
+# ceA43: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2062662 (generator seed 2062662, template cond)
+# loss: scrape_failure of ['e4'] at 1560s; post-drain after 2220s (W* = 660s)
+# resolved key {'job': 'api'} at 2280s: level L3, class H3, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (count without(instance,pod,container)((G or on() vector(c))) >= c)
+rule_files:
+- ceA43.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: 3x43
+  - series: q{container="app",instance="e4",job="api",pod="p4"}
+    values: 50x43
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: q{container="side",instance="e3",job="api",pod="p3"}
+    values: 3x43
+  - series: q{container="app",instance="e4",job="api",pod="p4"}
+    values: 50x25 stale
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count without (instance, pod, container) (q offset 5m or on() vector(0))
+    eval_time: 38m
+    exp_samples:
+    - labels: '{job="api"}'
+      value: 1.0

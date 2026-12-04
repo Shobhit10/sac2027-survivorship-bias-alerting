@@ -1,0 +1,60 @@
+# ceA55: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1029567 (generator seed 1029567, template cond)
+# loss: gap of ['e3'] at 1980s; post-drain after 2640s (W* = 660s)
+# resolved key {'container': 'app'} at 2700s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: group by(container)((rate(C[w]) * G))
+rule_files:
+- ceA55.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{container="app",instance="e3",job="api",pod="p3"}
+    values: 50x100
+  - series: x_total{container="app",instance="e2",job="db",pod="p2"}
+    values: 0+6x100
+  - series: x_total{container="app",instance="e3",job="api",pod="p3"}
+    values: 0+60x100
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  - eval_time: 50m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{container="app",instance="e3",job="api",pod="p3"}
+    values: 50x65
+  - series: x_total{container="app",instance="e2",job="db",pod="p2"}
+    values: 0+6x100
+  - series: x_total{container="app",instance="e3",job="api",pod="p3"}
+    values: 0+60x65
+  alert_rule_test:
+  - eval_time: 32m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 50m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: group by (container) (rate(x_total[5m] offset 5m) * g)
+    eval_time: 45m
+    exp_samples: []

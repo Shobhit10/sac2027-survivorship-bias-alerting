@@ -1,0 +1,65 @@
+{
+ "alerta_manifest": {
+  "build": "DEV",
+  "date": "2026-10-13T11:28:15Z",
+  "release": "9.1.0",
+  "revision": "HEAD"
+ },
+ "postgres": "PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit",
+ "steps": [
+  {
+   "step": "AM firing",
+   "http": 201,
+   "status": "open",
+   "severity": "critical"
+  },
+  {
+   "step": "operator ack",
+   "http": 200,
+   "status": "ack",
+   "severity": "critical"
+  },
+  {
+   "step": "AM resolved",
+   "http": 201,
+   "status": "closed",
+   "severity": "normal"
+  },
+  {
+   "step": "AM firing again",
+   "http": 201,
+   "status": "open",
+   "severity": "critical"
+  }
+ ],
+ "history": [
+  {
+   "updateTime": "2026-10-13T11:28:17.037Z",
+   "type": "new",
+   "status": "open",
+   "severity": "critical",
+   "text": "consumer check: synthetic page"
+  },
+  {
+   "updateTime": "2026-10-13T11:28:17.202Z",
+   "type": "ack",
+   "status": "ack",
+   "severity": "critical",
+   "text": "on-call"
+  },
+  {
+   "updateTime": "2026-10-13T11:28:18.270Z",
+   "type": "severity",
+   "status": "closed",
+   "severity": "normal",
+   "text": "consumer check: synthetic page"
+  },
+  {
+   "updateTime": "2026-10-13T11:28:19.386Z",
+   "type": "severity",
+   "status": "open",
+   "severity": "critical",
+   "text": "consumer check: synthetic page"
+  }
+ ]
+}

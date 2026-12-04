@@ -1,0 +1,8 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "(time() - hermes_api_last_success_timestamp_seconds) > 21600 and on (provider, model) sum by (provider, model) (increase(hermes_api_calls_total[6h])) > 0"
+        for: "600s"
+        labels:
+          severity: "warning"

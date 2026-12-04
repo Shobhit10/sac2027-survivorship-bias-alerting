@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: q / g
+    labels:
+      team: t1
+  - alert: A
+    expr: min by (team) (fz:r1)

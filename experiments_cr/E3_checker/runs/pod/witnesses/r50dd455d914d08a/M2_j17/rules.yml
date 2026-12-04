@@ -1,0 +1,12 @@
+groups:
+  - name: "e3"
+    rules:
+      - record: "request_duration_p99"
+        expr: "histogram_quantile(0.99,\n  sum(rate(http_request_duration_seconds_bucket{job=\"product-service\"}[1m])) by (le)\n) * 1000\n"
+      - alert: "E3_ALERT"
+        expr: "request_duration_p99 > 1000"
+        for: "60s"
+        labels:
+          service: "product-service"
+          severity: "warning"
+          team: "flipkart-engineering"

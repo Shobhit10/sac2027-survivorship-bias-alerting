@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (((g > 0.5) or on() vector(0)) or vector(1)) > 0.9

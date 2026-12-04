@@ -1,0 +1,10 @@
+groups:
+  - name: "e3"
+    rules:
+      - alert: "E3_ALERT"
+        expr: "histogram_quantile(0.95, \n  sum(rate(thorbis_http_request_duration_seconds_bucket{job=\"thorbis-api\"}[5m])) by (le)\n) * 1000 > 1000\n"
+        for: "600s"
+        labels:
+          service: "thorbis-api"
+          severity: "warning"
+          team: "platform"

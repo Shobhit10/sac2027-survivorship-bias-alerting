@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (sum by (le) (rate(lat_bucket[5m]))) or vector(0)) > 1.87

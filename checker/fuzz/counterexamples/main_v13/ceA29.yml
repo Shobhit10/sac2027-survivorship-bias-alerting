@@ -1,0 +1,60 @@
+# ceA29: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2029759 (generator seed 2029759, template idiom:clamp_param)
+# loss: gap of ['e1'] at 1800s; post-drain after 2160s (W* = 360s)
+# resolved key {'job': 'api', 'instance': 'e2', 'pod': 'p2'} at 2220s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (clamp_max((sum_over_time(SS[w]) + c),scalar(G)) > c)
+rule_files:
+- ceA29.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 20x84
+  - series: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+    values: 1x84
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 20x59
+  - series: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+    values: 1x84
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []

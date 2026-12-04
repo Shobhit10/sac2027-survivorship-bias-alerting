@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(lat_count[10m]) * on(instance, job, pod) group_left() info
+    labels:
+      team: t1
+  - alert: A
+    expr: sum by (team) (fz:r1)

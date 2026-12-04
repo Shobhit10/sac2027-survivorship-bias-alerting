@@ -1,0 +1,6 @@
+groups:
+  - name: v16_xu1
+    interval: 1m
+    rules:
+      - alert: FilteredUnpinnedGate
+        expr: (x == 0) and on(instance) (x > 0)

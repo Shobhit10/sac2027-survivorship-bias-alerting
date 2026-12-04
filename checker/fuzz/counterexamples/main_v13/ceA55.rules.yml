@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: max by () (rate(x_total[5m]) atan2 irate(y_total[2m] offset 5m))

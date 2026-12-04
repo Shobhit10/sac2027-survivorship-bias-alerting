@@ -1,0 +1,32 @@
+{
+ "defaults": {"s": 30, "I": 30, "rd": 15, "od": 0, "grace": 20, "err": 0.001, "warm": 600, "soak": 1800,
+              "shards": 1, "churn": 0.01, "B": 20, "linger": 21600,
+              "instances": ["A", "A2", "C", "Cs", "Od", "Ob", "Oc", "Obc"]},
+ "cells": [
+  {"id": "G01_center",      "N": 100, "B": 20, "churn": 0.01, "seed": 101},
+  {"id": "G02_N10",         "N": 10,  "B": 20, "churn": 0.01, "seed": 102},
+  {"id": "G03_N50",         "N": 50,  "B": 20, "churn": 0.01, "seed": 103},
+  {"id": "G04_N125",        "N": 125, "B": 20, "churn": 0.01, "seed": 104, "shards": 2},
+  {"id": "G05_B10",         "N": 200, "B": 10, "churn": 0.01, "seed": 105},
+  {"id": "G06_B40",         "N": 100, "B": 40, "churn": 0.01, "seed": 106, "shards": 2},
+  {"id": "G07_churn0",      "N": 200, "B": 20, "churn": 0.0,  "seed": 107},
+  {"id": "G08_churn10",     "N": 50,  "B": 20, "churn": 0.10, "seed": 108},
+  {"id": "G09_I15",         "N": 100, "B": 20, "churn": 0.01, "seed": 109, "s": 15, "I": 15},
+  {"id": "G10_maxstatic",   "N": 125, "B": 40, "churn": 0.0,  "seed": 110, "shards": 3},
+  {"id": "G11_maxstress",   "N": 31,  "B": 40, "churn": 0.10, "seed": 111, "s": 15, "I": 15, "shards": 3},
+  {"id": "G12_study5s",     "N": 200, "B": 20, "churn": 0.0,  "seed": 112, "s": 5, "I": 30, "shards": 2},
+  {"id": "G13_oracledelay", "N": 100, "B": 20, "churn": 0.01, "seed": 113, "od": 150},
+  {"id": "G14_N200",        "N": 200, "B": 20, "churn": 0.01, "seed": 114},
+  {"id": "S1", "N": 10, "B": 20, "churn": 0.0, "seed": 401, "instances": ["A", "C", "Od", "Ob", "Oc", "Obc"],
+   "episodes": ["SW", "SP", "SW", "SP", "SW"]},
+  {"id": "S2", "N": 10, "B": 20, "churn": 0.0, "seed": 402, "instances": ["A", "C", "Od", "Ob", "Oc", "Obc"],
+   "episodes": ["SP", "SW", "SP", "SW", "SP"]},
+  {"id": "S3", "N": 10, "B": 20, "churn": 0.0, "seed": 403, "instances": ["A", "C", "Od", "Ob", "Oc", "Obc"],
+   "episodes": ["SW", "SP", "SW", "SP", "SW"]},
+  {"id": "S4", "N": 10, "B": 20, "churn": 0.0, "seed": 404, "instances": ["A", "C", "Od", "Ob", "Oc", "Obc"],
+   "episodes": ["SP", "SW", "SP", "SW", "SP"]},
+  {"id": "P0", "N": 50, "B": 20, "churn": 0.01, "seed": 99, "warm": 300, "soak": 600, "probe_sc": true},
+  {"id": "P0S", "N": 10, "B": 20, "churn": 0.0, "seed": 499, "instances": ["A", "C", "Od", "Ob", "Oc", "Obc"],
+   "episodes": ["SP"], "ep_first": 420, "ep_loss": 300, "ep_obs": 360}
+ ]
+}

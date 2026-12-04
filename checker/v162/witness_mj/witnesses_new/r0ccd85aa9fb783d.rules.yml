@@ -1,0 +1,12 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wr0ccd85aa9fb783d
+    expr: 'max by (instance) (node_hwmon_temp_celsius{chip=~"nvme.*"})
+
+      * on (instance) group_left (nodename) node_uname_info{cluster="k8s-prod"}
+
+      > 90
+
+      '
+    for: 5m

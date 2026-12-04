@@ -1,0 +1,54 @@
+# ceA36: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1016590 (generator seed 1016590, template idiom:kept_const)
+# loss: scrape_failure of ['e2'] at 1800s; post-drain after 2160s (W* = 360s)
+# resolved key {} at 2220s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (count(SS) < (scalar(G) + c))
+rule_files:
+- ceA36.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 1m
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 8x42
+  - series: scrape_samples_scraped{instance="e2",job="db",pod="p2"}
+    values: 1x42
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 1m
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 8x29 stale
+  - series: scrape_samples_scraped{instance="e2",job="db",pod="p2"}
+    values: 1x29 0x12
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 37m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count (scrape_samples_scraped)
+    eval_time: 37m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0

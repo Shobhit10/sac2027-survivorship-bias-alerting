@@ -1,0 +1,50 @@
+{
+ "campaign": "core_it5",
+ "checker": {
+  "spec": "v1.4-it5",
+  "path": "checker\\fuzz\\_snapshots\\v1.4-it5",
+  "version": "0.1.4",
+  "entry": "silencecheck.api.classify"
+ },
+ "tier": "A",
+ "input_ces": 2,
+ "coarse_groups": 2,
+ "shrunk": 1,
+ "distinct": 1,
+ "items": [
+  {
+   "name": "ceA01",
+   "expr": "(((rate(y_total[1m]) or on() vector(0)) unless on(job) rate(lat_bucket[5m])) or on() vector(1)) > 0.5",
+   "recs": [],
+   "loss": {
+    "targets": [
+     "e3"
+    ],
+    "event": "scrape_failure",
+    "at_ms": 1860000
+   },
+   "key": {},
+   "level": "L3",
+   "class": "?",
+   "m": "M-persist",
+   "warn_level": "L3",
+   "warn_pairs": [
+    [
+     "H3",
+     "M-vanish"
+    ]
+   ],
+   "checker_version": "0.1.4",
+   "skeleton": "((((rate(C[w]) or on() vector(c)) unless on(job) rate(B[w])) or on() vector(c)) > c)",
+   "n_merged": 1,
+   "sources": [
+    "s4427458"
+   ],
+   "promtool_pass": true,
+   "promtool_output": "SUCCESS",
+   "series": 2,
+   "targets": 2,
+   "file": "ceA01.yml"
+  }
+ ]
+}

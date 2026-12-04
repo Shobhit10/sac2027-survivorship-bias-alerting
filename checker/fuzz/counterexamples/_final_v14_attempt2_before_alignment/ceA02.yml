@@ -1,0 +1,60 @@
+# ceA02: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s6171875 (generator seed 6171875, template bare)
+# loss: scrape_failure of ['e1'] at 1755s; post-drain after 2715s (W* = 960s)
+# resolved key {'pod': 'p2'} at 2730s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: (rec[(last_over_time(SS[w]) and on(job) rate(C{m}[w])),static] / on(pod) G)
+rule_files:
+- ceA02.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="api",pod="p2"}
+    values: 0.5x194
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: '0x194'
+  - series: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+    values: 2x194
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+  - eval_time: 2730s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+  - eval_time: 2910s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e2",job="api",pod="p2"}
+    values: 0.5x194
+  - series: req_total{code="500",instance="e1",job="api",pod="p1"}
+    values: 0x116 stale
+  - series: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+    values: 2x194
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        pod: p2
+  - eval_time: 2730s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2910s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: fz:r1 / on(pod) q
+    eval_time: 2730s
+    exp_samples: []

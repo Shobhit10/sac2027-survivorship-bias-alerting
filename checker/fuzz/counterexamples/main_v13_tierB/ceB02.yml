@@ -1,0 +1,67 @@
+# ceB02: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2000169 (generator seed 2000169, template cond_and_gate)
+# loss: gap of ['e3'] at 1920s; post-drain after 2280s (W* = 360s)
+# resolved key {'job': 'api', 'pod': 'p3', 'instance': 'e3'} at 2340s: level L3, class H3, manifestation M-vanish (tier B)
+# checker: level L3, Warn(r) = [('H2', 'M-persist')]
+# skeleton: (avg_over_time(G[w]) and on() UP)
+rule_files:
+- ceB02.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 100x176
+  - series: up{instance="e1",job="api",pod="p1"}
+    values: 1x176
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e3",job="api",pod="p3"}
+    values: 100x127
+  - series: up{instance="e1",job="api",pod="p1"}
+    values: 1x176
+  alert_rule_test:
+  - eval_time: 31m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 39m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg_over_time(q[5m])
+    eval_time: 39m
+    exp_samples: []
+  - expr: avg_over_time(q[5m])
+    eval_time: 39m
+    exp_samples: []

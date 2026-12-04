@@ -1,0 +1,75 @@
+# ceA31: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it0)
+# source case s3016800 (generator seed 3016800, template idiom:gate_join)
+# loss: scrape_failure of ['e4'] at 2025s; post-drain after 2355s (W* = 330s)
+# resolved key {'pod': 'p5', 'job': 'db', 'instance': 'e5'} at 2370s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (avg_over_time(G{m}[w]) and (rate(C[w]) * on(job) group_left avg_over_time(G[w])))
+rule_files:
+- ceA31.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e5",job="db",pod="p5"}
+    values: 50x170
+  - series: q{instance="e4",job="db",pod="p4"}
+    values: 20x170
+  - series: y_total{instance="e5",job="db",pod="p5"}
+    values: 0+150x170
+  alert_rule_test:
+  - eval_time: 2010s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: db
+        pod: p5
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: db
+        pod: p5
+  - eval_time: 2550s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: db
+        pod: p5
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e5",job="db",pod="p5"}
+    values: 50x170
+  - series: q{instance="e4",job="db",pod="p4"}
+    values: 20x134 stale
+  - series: y_total{instance="e5",job="db",pod="p5"}
+    values: 0+150x170
+  alert_rule_test:
+  - eval_time: 2010s
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e5
+        job: db
+        pod: p5
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 2550s
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg_over_time(g{job!="api"}[1m])
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{instance="e5",job="db",pod="p5"}'
+      value: 50.0
+  - expr: avg_over_time(g{job!="api"}[1m])
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{instance="e5",job="db",pod="p5"}'
+      value: 50.0

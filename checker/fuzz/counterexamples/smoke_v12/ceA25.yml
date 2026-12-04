@@ -1,0 +1,62 @@
+# ceA25: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1014575 (generator seed 1014575, template idiom:fallback)
+# loss: removal of ['e1'] at 1800s; post-drain after 2460s (W* = 660s)
+# resolved key {'job': 'api'} at 2520s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: sum by(job)((G or on() resets(C[w])))
+rule_files:
+- ceA25.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 10x94
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+15x94
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 47m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: g{instance="e1",job="api",pod="p1"}
+    values: 10x59 stale
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+15x94
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: api
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 47m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  promql_expr_test:
+  - expr: sum by (job) (g offset 5m or on() resets(x_total[1m] offset 5m))
+    eval_time: 42m
+    exp_samples:
+    - labels: '{job="db"}'
+      value: 0.0

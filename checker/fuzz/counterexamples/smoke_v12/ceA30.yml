@@ -1,0 +1,64 @@
+# ceA30: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1027604 (generator seed 1027604, template idiom:ratio)
+# loss: gap of ['e2'] at 1845s; post-drain after 2205s (W* = 360s)
+# resolved key {'job': 'db'} at 2220s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: ((sum by(job)(rate(C[w])) or vector(c)) / (sum by(job)(rate(C[w])) or vector(c)))
+rule_files:
+- ceA30.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+750x172
+  - series: y_total{instance="e3",job="db",pod="p3"}
+    values: 0+0.15x172
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: x_total{instance="e2",job="db",pod="p2"}
+    values: 0+750x122
+  - series: y_total{instance="e3",job="db",pod="p3"}
+    values: 0+0.15x172
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+    - exp_labels:
+        job: db
+  - eval_time: 37m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  promql_expr_test:
+  - expr: (sum by (job) (rate(x_total[2m])) or vector(0)) / (sum by (job) (rate(y_total[2m])) or vector(1))
+    eval_time: 37m
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

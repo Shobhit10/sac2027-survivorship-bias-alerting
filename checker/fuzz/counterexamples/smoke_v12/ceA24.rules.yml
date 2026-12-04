@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (rate(x_total{job="api"}[1m] offset 1m) * on() group_left() min_over_time(g[2m])) or vector(1)) > 0.9

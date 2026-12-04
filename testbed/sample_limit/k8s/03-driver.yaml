@@ -1,0 +1,54 @@
+# C5 results volume + driver Job template (rendered by ops/run_driver.sh). No sidecar; driver SA; python stdlib only.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: cc-results, namespace: ps-cc}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: managed-csi
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: __JOB__, namespace: ps-cc, labels: {app: cc-driver}}
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 64800
+  template:
+    metadata:
+      labels: {app: cc-driver, sidecar.istio.io/inject: "false"}
+      annotations: {sidecar.istio.io/inject: "false"}
+    spec:
+      serviceAccountName: cc-driver
+      restartPolicy: OnFailure
+      terminationGracePeriodSeconds: 60
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [node-07, node-08]
+      containers:
+      - name: driver
+        image: python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          cd /code && sha256sum /code/* > /results/__RES__.code_sha256.txt 2>/dev/null; mkdir -p /results/__RES__ &&
+          CC_SMOKE=__SMOKE__ python3 -u /code/driver.py __MODE__ /code/__PLAN__ /results/__RES__ __SEL__ >> /results/__RES__.driver.log 2>&1;
+          echo "exit $?" >> /results/__RES__.driver.log; touch /results/__RES__.DONE; sleep 7200
+        resources:
+          requests: {cpu: 20m, memory: 64Mi}
+          limits: {cpu: "1", memory: 512Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+        volumeMounts:
+        - {name: code, mountPath: /code}
+        - {name: results, mountPath: /results}
+      volumes:
+      - name: code
+        configMap: {name: cc-driver-code}
+      - name: results
+        persistentVolumeClaim: {claimName: cc-results}

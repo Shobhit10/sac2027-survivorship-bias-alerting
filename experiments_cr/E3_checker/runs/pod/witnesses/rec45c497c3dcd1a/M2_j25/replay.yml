@@ -1,0 +1,54 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s25_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "pg_stat_activity_max_tx_duration{container=\"app\", datname=\"datname-a\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0.001+0x19 1000000+0x54"
+      - series: "pg_stat_activity_max_tx_duration{container=\"app\", datname=\"datname-b\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0.001+0x74"
+      - series: "pg_stat_activity_max_tx_duration{container=\"app\", datname=\"datname-a\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "0.001+0x19 1000000+0x54"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x74"
+    alert_rule_test:
+      - eval_time: "1050s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              datname: "datname-a"
+              severity: "warning"
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              datname: "datname-a"
+              severity: "warning"
+  - name: "s25_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "pg_stat_activity_max_tx_duration{container=\"app\", datname=\"datname-a\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "0.001+0x19 1000000+0x13 stale"
+      - series: "pg_stat_activity_max_tx_duration{container=\"app\", datname=\"datname-b\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "0.001+0x74"
+      - series: "pg_stat_activity_max_tx_duration{container=\"app\", datname=\"datname-a\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "0.001+0x19 1000000+0x13 stale"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x33 stale"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x74"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x33 stale"
+    alert_rule_test:
+      - eval_time: "1050s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2220s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

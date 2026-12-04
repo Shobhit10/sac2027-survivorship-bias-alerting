@@ -1,0 +1,82 @@
+# C6 otel-stack: namespace and RBAC (everything namespaced in ps-otel; no cluster-scoped objects).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ps-otel
+  labels:
+    istio-injection: disabled            # explicit: no Istio sidecars, no Istio metrics
+    app.kubernetes.io/part-of: paper-s-otel
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: otel-collector, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: otel-collector, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+rules:
+- apiGroups: [""]
+  resources: [pods]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: otel-collector, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: otel-collector}
+subjects: [{kind: ServiceAccount, name: otel-collector, namespace: ps-otel}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: kube-state-metrics, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: kube-state-metrics, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+rules:
+- apiGroups: [""]
+  resources: [pods]
+  verbs: [list, watch]
+- apiGroups: [discovery.k8s.io]
+  resources: [endpointslices]
+  verbs: [list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: kube-state-metrics, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: kube-state-metrics}
+subjects: [{kind: ServiceAccount, name: kube-state-metrics, namespace: ps-otel}]
+---
+# Driver: may only act inside ps-otel. exec (injector containers), ephemeral containers (create injectors), patch pods
+# (the T-b label), read pods/logs/endpointslices. No create/delete of pods, deployments, services, configmaps.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ps-otel-driver, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: ps-otel-driver, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+rules:
+- apiGroups: [""]
+  resources: [pods]
+  verbs: [get, list, watch, patch]
+- apiGroups: [""]
+  resources: [pods/log]
+  verbs: [get]
+- apiGroups: [""]
+  resources: [pods/exec]
+  verbs: [create, get]
+- apiGroups: [""]
+  resources: [pods/ephemeralcontainers]
+  verbs: [get, patch, update]
+- apiGroups: [discovery.k8s.io]
+  resources: [endpointslices]
+  verbs: [get, list]
+- apiGroups: [apps]
+  resources: [deployments, replicasets]
+  verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ps-otel-driver, namespace: ps-otel, labels: {app.kubernetes.io/part-of: paper-s-otel}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ps-otel-driver}
+subjects: [{kind: ServiceAccount, name: ps-otel-driver, namespace: ps-otel}]

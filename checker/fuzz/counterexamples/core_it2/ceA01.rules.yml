@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (max without (job) (last_over_time(q{job="db"}[5m]))) or vector(0)) > 1

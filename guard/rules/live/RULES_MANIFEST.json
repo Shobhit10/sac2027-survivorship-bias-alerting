@@ -1,0 +1,92 @@
+{
+ "sources": {
+  "locked_sock-shop": {
+   "path": "testbed/main/locked/paper-s-rq4.rules.yml",
+   "sha256": "dbe9540b01d889fbc67d53f1becdcd0e0f395d74de28023ba3c7c8ffec856262"
+  },
+  "locked_boutique": {
+   "path": "testbed/main/boutique_v2/kit/main/locked/boutique2/paper-s-rq4-ob2.rules.yml",
+   "sha256": "6aef2ed3e68b57ffd937c99a96ce7fb732080dc91a3f91769b0159c33dfa96ed"
+  },
+  "v2c": {
+   "path": "rq5_remedies/guard_contract/v2c/rules/v2c_paper-s-rq4.rules.yml",
+   "sha256": "a045e80ca9e5741ab3195032cea3a65423f9258a321172f99ed254f11e160786"
+  }
+ },
+ "outputs": {
+  "sock-shop": {
+   "file": "v2c_live_sock-shop.rules.yml",
+   "sha256": "d8a7be9be3e23b921bd515b6a23c71aa9d07c9e8be8ad31ebcd77e74b1b52d1e",
+   "n_rules": 30,
+   "names": [
+    "paperS:eval_tick",
+    "paperS:catalogue_p99_dest_ms",
+    "paperS:catalogue_p99_src_ms",
+    "paperS:catalogue_up_count",
+    "paperS:catalogue_expected_count",
+    "paperS:catalogue_coverage_min",
+    "paperS:catalogue_missing_count",
+    "paperS:catalogue_suff",
+    "paperS:catalogue_ok_suff",
+    "paperS_H3q_dest",
+    "paperS_H3q_src",
+    "paperS_H2_gate",
+    "paperS_kff5m",
+    "paperS_latch",
+    "paperS_latch_hold",
+    "paperS_unknown",
+    "paperS_insufficient",
+    "paperS:catalogue_slots_seen_v2c",
+    "paperS:catalogue_suff_v2c",
+    "paperS:catalogue_ok_suff_v2c",
+    "paperS_latch_v2c",
+    "paperS_latch_hold_v2c",
+    "paperS_unknown_v2c",
+    "paperS_insufficient_v2c",
+    "paperS_B_availhold",
+    "paperS_B_cstar",
+    "paperS_B_lot1h",
+    "paperS_S_avail",
+    "paperS_S_cov",
+    "paperS_S_absent"
+   ]
+  },
+  "boutique": {
+   "file": "v2c_live_boutique.rules.yml",
+   "sha256": "0dc4ac6db403a4aaea3ae406572cc47adebf8c02d82ee935b2b196a276e5db8e",
+   "n_rules": 30,
+   "names": [
+    "paperSOB2:eval_tick",
+    "paperSOB2:cs_p99_dest_ms",
+    "paperSOB2:cs_p99_src_ms",
+    "paperSOB2:cs_up_count",
+    "paperSOB2:cs_expected_count",
+    "paperSOB2:cs_coverage_min",
+    "paperSOB2:cs_missing_count",
+    "paperSOB2:cs_suff",
+    "paperSOB2:cs_ok_suff",
+    "paperSOB2_H3q_dest",
+    "paperSOB2_H3q_src",
+    "paperSOB2_H2_gate",
+    "paperSOB2_kff5m",
+    "paperSOB2_latch",
+    "paperSOB2_latch_hold",
+    "paperSOB2_unknown",
+    "paperSOB2_insufficient",
+    "paperSOB2:cs_slots_seen_v2c",
+    "paperSOB2:cs_suff_v2c",
+    "paperSOB2:cs_ok_suff_v2c",
+    "paperSOB2_latch_v2c",
+    "paperSOB2_latch_hold_v2c",
+    "paperSOB2_unknown_v2c",
+    "paperSOB2_insufficient_v2c",
+    "paperSOB2_B_availhold",
+    "paperSOB2_B_cstar",
+    "paperSOB2_B_lot1h",
+    "paperSOB2_S_avail",
+    "paperSOB2_S_cov",
+    "paperSOB2_S_absent"
+   ]
+  }
+ }
+}

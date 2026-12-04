@@ -1,0 +1,64 @@
+# ceA16: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1002330 (generator seed 1002330, template idiom:clamp_param)
+# loss: gap of ['e1'] at 1710s; post-drain after 2430s (W* = 720s)
+# resolved key {'job': 'api', 'pod': 'p3', 'instance': 'e3', 'code': '500'} at 2460s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (clamp_max(rate(C{m}[w]),scalar(rate(C[w]))) > c)
+rule_files:
+- ceA16.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: req_total{code="500",instance="e3",job="api",pod="p3"}
+    values: 0+7.5x188
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+30x188
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 41m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 47m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e3
+        job: api
+        pod: p3
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: req_total{code="500",instance="e3",job="api",pod="p3"}
+    values: 0+7.5x188
+  - series: y_total{instance="e1",job="api",pod="p1"}
+    values: 0+30x113
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        code: '500'
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 41m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 47m
+    alertname: A
+    exp_alerts: []

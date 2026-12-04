@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - record: fz:r1
+    expr: max_over_time(q[1m])
+    labels:
+      instance: agg
+  - alert: A
+    expr: min by (instance) (fz:r1) < 8.8

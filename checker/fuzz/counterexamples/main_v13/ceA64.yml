@@ -1,0 +1,58 @@
+# ceA64: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2172294 (generator seed 2172294, template idiom:fallback)
+# loss: removal of ['e2'] at 1710s; post-drain after 2340s (W* = 630s)
+# resolved key {} at 2370s: level L3, class ?, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist'), ('H3', 'M-persist'), ('H3', 'M-vanish')]
+# skeleton: (((histogram_quantile(c,sum by(le)(rate(B[w]))) / on() group_left count by()(rate(C[w]))) or vector(c)) < on() group_left rate(C[w]))
+rule_files:
+- ceA64.rules.yml
+evaluation_interval: 30s
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+3x168
+  - series: lat_bucket{instance="e1",job="api",le="0.1",pod="p1"}
+    values: 0+135x168
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+150x168
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+3x113 stale
+  - series: lat_bucket{instance="e1",job="api",le="0.1",pod="p1"}
+    values: 0+135x168
+  - series: lat_bucket{instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+150x168
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 2370s
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: (histogram_quantile(0.5, sum by (le) (rate(lat_bucket[5m]))) / on() group_left() count by () (rate(err_total[5m]))) or vector(0)
+    eval_time: 2370s
+    exp_samples:
+    - labels: '{}'
+      value: 0.0

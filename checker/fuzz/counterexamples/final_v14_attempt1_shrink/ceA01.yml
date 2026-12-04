@@ -1,0 +1,70 @@
+# ceA01: fuzz counterexample to T2 against checker 0.1.4 (v1.4)
+# source case s5527768 (generator seed 5527768, template idiom:vector_thr)
+# loss: removal of ['e1'] at 1830s; post-drain after 2490s (W* = 660s)
+# resolved key {'pod': 'p2', 'instance': 'e2', 'job': 'api'} at 2520s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-vanish')]
+# skeleton: (rate(C[w]) < on(pod) group_left min by(pod)((rate(C{m}[w]) and on(job) last_over_time(G{m}[w]))))
+rule_files:
+- ceA01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 3x192
+  - series: req_total{code="500",instance="e2",job="api",pod="p2"}
+    values: 0+30x192
+  - series: y_total{instance="e2",job="api",pod="p2"}
+    values: 0+7.5x192
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 48m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: q{instance="e1",job="api",pod="p1"}
+    values: 3x121 stale
+  - series: req_total{code="500",instance="e2",job="api",pod="p2"}
+    values: 0+30x192
+  - series: y_total{instance="e2",job="api",pod="p2"}
+    values: 0+7.5x192
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 48m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(y_total[1m] offset 5m)
+    eval_time: 42m
+    exp_samples:
+    - labels: '{instance="e2",job="api",pod="p2"}'
+      value: 0.49999999999999994

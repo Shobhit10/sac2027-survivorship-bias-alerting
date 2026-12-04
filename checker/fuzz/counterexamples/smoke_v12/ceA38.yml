@@ -1,0 +1,66 @@
+# ceA38: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1033526 (generator seed 1033526, template idiom:scalar_thr)
+# loss: gap of ['e3'] at 2025s; post-drain after 2685s (W* = 660s)
+# resolved key {'instance': 'e2', 'job': 'db', 'pod': 'p2'} at 2700s: level L3, class ?, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (rate(C[w]) < (scalar(G) * c))
+rule_files:
+- ceA38.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+1.5x204
+  - series: q{instance="e3",job="db",pod="p3"}
+    values: 100x204
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 51m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{instance="e2",job="db",pod="p2"}
+    values: 0+1.5x204
+  - series: q{instance="e3",job="db",pod="p3"}
+    values: 100x134
+  alert_rule_test:
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: db
+        pod: p2
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 51m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: rate(err_total[5m] offset 5m)
+    eval_time: 45m
+    exp_samples:
+    - labels: '{instance="e2",job="db",pod="p2"}'
+      value: 0.09999999999999999

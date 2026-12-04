@@ -1,0 +1,60 @@
+rule_files:
+  - "rules.yml"
+evaluation_interval: "30s"
+tests:
+  - name: "s61_control_replay"
+    interval: "30s"
+    input_series:
+      - series: "resilience4j_circuitbreaker_state{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", name=\"name-a\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", state=\"open\"}"
+        values: "0.01+0x80"
+      - series: "resilience4j_circuitbreaker_state{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", name=\"name-b\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", state=\"open\"}"
+        values: "0.01+0x19 1+0x60"
+      - series: "resilience4j_circuitbreaker_state{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", name=\"name-a\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\", state=\"open\"}"
+        values: "0.01+0x19 1+0x60"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x80"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x80"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x80"
+    alert_rule_test:
+      - eval_time: "1230s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              name: "name-a"
+              severity: "warning"
+          - exp_labels:
+              name: "name-b"
+              severity: "warning"
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts:
+          - exp_labels:
+              name: "name-a"
+              severity: "warning"
+          - exp_labels:
+              name: "name-b"
+              severity: "warning"
+  - name: "s61_loss_replay"
+    interval: "30s"
+    input_series:
+      - series: "resilience4j_circuitbreaker_state{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", name=\"name-a\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", state=\"open\"}"
+        values: "0.01+0x80"
+      - series: "resilience4j_circuitbreaker_state{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", name=\"name-b\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", state=\"open\"}"
+        values: "0.01+0x19 1+0x19 stale"
+      - series: "resilience4j_circuitbreaker_state{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", name=\"name-a\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\", state=\"open\"}"
+        values: "0.01+0x19 1+0x19 stale"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"}"
+        values: "1+0x80"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"}"
+        values: "1+0x39 stale"
+      - series: "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"}"
+        values: "1+0x39 stale"
+    alert_rule_test:
+      - eval_time: "1230s"
+        alertname: "E3_ALERT"
+        exp_alerts: []
+      - eval_time: "2400s"
+        alertname: "E3_ALERT"
+        exp_alerts: []

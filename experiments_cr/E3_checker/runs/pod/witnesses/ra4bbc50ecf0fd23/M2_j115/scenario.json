@@ -1,0 +1,900 @@
+{
+ "R": 3,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  1,
+  2
+ ],
+ "families": {
+  "harbor_project_quota_byte": {
+   "data_labels": {
+    "harbor_project_quota_usage_byte": {
+     "assign": [
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "harbor_project_quota_usage_byte-a"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "harbor_project_quota_usage_byte": {
+   "data_labels": {
+    "harbor_project_quota_usage_byte": {
+     "assign": [
+      0,
+      1,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "harbor_project_quota_usage_byte-a",
+      "harbor_project_quota_usage_byte-b"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 115,
+ "k": 2,
+ "levels": {
+  "harbor_project_quota_byte|": [
+   -1.0,
+   100.0
+  ],
+  "harbor_project_quota_usage_byte|": [
+   0.001,
+   0.5
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "harbor_project_quota_byte{container=\"app\", endpoint=\"http\", harbor_project_quota_usage_byte=\"harbor_project_quota_usage_byte-a\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} stale",
+   "harbor_project_quota_byte{container=\"app\", endpoint=\"http\", harbor_project_quota_usage_byte=\"harbor_project_quota_usage_byte-a\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"} stale",
+   "harbor_project_quota_usage_byte{container=\"app\", endpoint=\"http\", harbor_project_quota_usage_byte=\"harbor_project_quota_usage_byte-b\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} stale",
+   "harbor_project_quota_usage_byte{container=\"app\", endpoint=\"http\", harbor_project_quota_usage_byte=\"harbor_project_quota_usage_byte-b\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.12:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-2\", service=\"app\"} stale"
+  ],
+  "m3_choice": null,
+  "mode": "M2",
+  "na": null
+ },
+ "mode": "M2",
+ "n_series": 9,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ]
+  },
+  "loss": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    }
+   ],
+   "1800": [],
+   "1830": [],
+   "1860": [],
+   "1890": [],
+   "1920": [],
+   "1950": [],
+   "1980": [],
+   "2010": [],
+   "2040": [],
+   "2070": [],
+   "2100": [],
+   "2130": [],
+   "2160": [],
+   "2190": [],
+   "2220": [],
+   "2250": [],
+   "2280": [],
+   "2310": [],
+   "2340": [],
+   "2370": [],
+   "2400": [],
+   "2430": [],
+   "2460": [],
+   "2490": [],
+   "2520": [],
+   "2550": [],
+   "2580": [],
+   "2610": [],
+   "2640": [],
+   "2670": [],
+   "2700": [],
+   "2730": [],
+   "2760": [],
+   "2790": [],
+   "2820": [],
+   "2850": [],
+   "2880": [],
+   "2910": [],
+   "2940": [],
+   "2970": [],
+   "3000": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.11:8080",
+  "10.1.0.12:8080",
+  "app-7f9c6d5b8-1",
+  "app-7f9c6d5b8-2",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.12:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-2",
+   "service": "app"
+  }
+ ],
+ "rule_id": "ra4bbc50ecf0fd23",
+ "seed": "e3oom-20261124:ra4bbc50ecf0fd23:M2:115",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 3000,
+  "T_f": 600,
+  "T_l": 1800,
+  "W": 0.0,
+  "checkpoints": 43,
+  "for": 900.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 1830,
+    "key": {
+     "alertname": "E3_ALERT",
+     "container": "app",
+     "endpoint": "http",
+     "harbor_project_quota_usage_byte": "harbor_project_quota_usage_byte-a",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning"
+    },
+    "missing_checkpoints": 40,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

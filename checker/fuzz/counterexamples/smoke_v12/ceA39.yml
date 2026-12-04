@@ -1,0 +1,71 @@
+# ceA39: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1013059 (generator seed 1013059, template idiom:fallback)
+# loss: removal of ['e4'] at 1560s; post-drain after 1920s (W* = 360s)
+# resolved key {'job': 'api', 'instance': 'e3', 'pod': 'p3'} at 1980s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: (avg_over_time(UP{m}[w]) and on(job) (sum by(job)(count_over_time(G[w])) or vector(c)))
+rule_files:
+- ceA39.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: q{instance="e4",job="api",pod="p4"}
+    values: 50x76
+  - series: up{instance="e3",job="api",pod="p3"}
+    values: 1x76
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: q{instance="e4",job="api",pod="p4"}
+    values: 50x51 stale
+  - series: up{instance="e3",job="api",pod="p3"}
+    values: 1x76
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e3
+        job: api
+        pod: p3
+  - eval_time: 33m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: avg_over_time(up{job="api"}[5m])
+    eval_time: 33m
+    exp_samples:
+    - labels: '{instance="e3",job="api",pod="p3"}'
+      value: 1.0
+  - expr: avg_over_time(up{job="api"}[5m])
+    eval_time: 33m
+    exp_samples:
+    - labels: '{instance="e3",job="api",pod="p3"}'
+      value: 1.0

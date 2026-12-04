@@ -1,0 +1,45 @@
+{
+ "phase1_rederived_equal": true,
+ "per_stratum": {
+  "S1_flagged_witnessed": {
+   "N_units": 937,
+   "phase1": 100,
+   "final": 100,
+   "topup": 0,
+   "phase1_equal": true
+  },
+  "S2_flagged_unconfirmed": {
+   "N_units": 226,
+   "phase1": 60,
+   "final": 60,
+   "topup": 0,
+   "phase1_equal": true
+  },
+  "S3_conditional": {
+   "N_units": 145,
+   "phase1": 25,
+   "final": 145,
+   "topup": 120,
+   "phase1_equal": true
+  },
+  "S4_not_flagged": {
+   "N_units": 2778,
+   "phase1": 145,
+   "final": 400,
+   "topup": 255,
+   "phase1_equal": true
+  },
+  "S5_unsupported": {
+   "N_units": 170,
+   "phase1": 20,
+   "final": 170,
+   "topup": 150,
+   "phase1_equal": true
+  }
+ },
+ "disjoint_units": true,
+ "disjoint_rules": true,
+ "topup_units": 525,
+ "topup_unique_units": 525,
+ "repo_units_in_topup": 276
+}

@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: sum without (pod) (last_over_time(g[10m])) < 0.5
+    labels:
+      instance: agg
+  - alert: A
+    expr: fz:r1

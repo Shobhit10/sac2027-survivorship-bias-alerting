@@ -1,0 +1,74 @@
+# ceA72: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2253991 (generator seed 2253991, template rec_cond)
+# loss: scrape_failure of ['e5'] at 1590s; post-drain after 1950s (W* = 360s)
+# resolved key {'container': 'app'} at 1980s: level L3, class H3, manifestation M-vanish (tier A)
+# checker: level deletion-safe, Warn(r) = []
+# skeleton: min by(container)((rate(C[w]) or on(instance) increase(C[w])))
+rule_files:
+- ceA72.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: err_total{container="app",instance="e4",job="api",pod="p4"}
+    values: 0+750x156
+  - series: y_total{container="side",instance="e4",job="api",pod="p4"}
+    values: 0+150x156
+  - series: y_total{container="app",instance="e5",job="api",pod="p5"}
+    values: 0+3x156
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: err_total{container="app",instance="e4",job="api",pod="p4"}
+    values: 0+750x156
+  - series: y_total{container="side",instance="e4",job="api",pod="p4"}
+    values: 0+150x156
+  - series: y_total{container="app",instance="e5",job="api",pod="p5"}
+    values: 0+3x105 stale
+  alert_rule_test:
+  - eval_time: 26m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 33m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+  - eval_time: 39m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: side
+  promql_expr_test:
+  - expr: min by (container) (rate(y_total[2m]) or on(instance) increase(err_total[1m]))
+    eval_time: 33m
+    exp_samples:
+    - labels: '{container="side"}'
+      value: 9.999999999999998

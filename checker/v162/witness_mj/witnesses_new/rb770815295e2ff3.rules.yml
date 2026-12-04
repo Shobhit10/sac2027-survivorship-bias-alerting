@@ -1,0 +1,6 @@
+groups:
+- name: mjw
+  rules:
+  - alert: Wrb770815295e2ff3
+    expr: (time() - node_boot_time_seconds) * ON(instance) GROUP_LEFT(node_name) node_meta < 300
+    for: 1m

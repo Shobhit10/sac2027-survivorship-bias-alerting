@@ -1,0 +1,31 @@
+rule_files: [filtered_gate_rules.yml]
+evaluation_interval: 1m
+tests:
+  # XU1, contract (iii): `instance` pins only with `job` (one host:port scraped by two jobs, e.g. two scrape configs
+  # or paths). The gate partner `x > 0` is a filtered, unaggregated series; the kept element's own series is filtered
+  # out of the gate, so the gate is supplied by the other job's target. Losing that target closes the gate while the
+  # gated series (job a) still reports: (H2, M-persist). v1.5 and v1.6-before-XU1 call it L2-only under contract (iii).
+  - name: filtered_gate_control
+    interval: 1m
+    input_series:
+      - series: 'x{instance="h:9100",job="a"}'
+        values: '0x90'
+      - series: 'x{instance="h:9100",job="b"}'
+        values: '1x90'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FilteredUnpinnedGate, exp_alerts: [{exp_labels: {instance: "h:9100", job: a}}]}
+      - {eval_time: 60m, alertname: FilteredUnpinnedGate, exp_alerts: [{exp_labels: {instance: "h:9100", job: a}}]}
+  - name: filtered_gate_loss
+    interval: 1m
+    input_series:
+      - series: 'x{instance="h:9100",job="a"}'
+        values: '0x90'
+      - series: 'x{instance="h:9100",job="b"}'
+        values: '1x20 stale'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FilteredUnpinnedGate, exp_alerts: [{exp_labels: {instance: "h:9100", job: a}}]}
+      - {eval_time: 60m, alertname: FilteredUnpinnedGate, exp_alerts: []}
+    promql_expr_test:
+      - expr: x{job="a"}
+        eval_time: 60m
+        exp_samples: [{labels: 'x{instance="h:9100",job="a"}', value: 0}]

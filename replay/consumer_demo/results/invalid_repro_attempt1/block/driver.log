@@ -1,0 +1,3 @@
+2026-10-13T09:19:00.977Z [block] EVENT run_start {"mode": "block", "detail": "scrape blocked: the faulty pods' metrics port silently drops scrapes (up = 0, series stale)"}
+2026-10-13T09:20:49.926Z [block] postgres up: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+2026-10-13T09:22:02.277Z [block] EVENT run_stop {"poll_gaps_over_6s": []}

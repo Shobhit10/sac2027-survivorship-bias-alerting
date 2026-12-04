@@ -1,0 +1,763 @@
+{
+ "R": 2,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  1
+ ],
+ "families": {
+  "keycloak_failed_login_attempts_total": {
+   "data_labels": {
+    "realm": {
+     "assign": [
+      0,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "realm-a",
+      "realm-b"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "keycloak_logins_total": {
+   "data_labels": {
+    "realm": {
+     "assign": [
+      0,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "realm-a",
+      "realm-b"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 52,
+ "k": 1,
+ "levels": {
+  "keycloak_failed_login_attempts_total|": [
+   50.0,
+   0.9
+  ],
+  "keycloak_logins_total|": [
+   100.0,
+   0.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "keycloak_failed_login_attempts_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", realm=\"realm-b\", service=\"app\"} stale",
+   "keycloak_logins_total{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", realm=\"realm-b\", service=\"app\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"app\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} zero"
+  ],
+  "m3_choice": null,
+  "mode": "M1",
+  "na": null
+ },
+ "mode": "M1",
+ "n_series": 6,
+ "notes": [],
+ "observed": {
+  "control": {
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3030": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3060": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3090": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3120": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3150": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3180": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3210": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3240": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3270": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3300": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3330": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3360": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3390": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3420": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3450": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3480": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3510": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3540": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3570": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "3600": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ]
+  },
+  "loss": {
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    }
+   ],
+   "2940": [],
+   "2970": [],
+   "3000": [],
+   "3030": [],
+   "3060": [],
+   "3090": [],
+   "3120": [],
+   "3150": [],
+   "3180": [],
+   "3210": [],
+   "3240": [],
+   "3270": [],
+   "3300": [],
+   "3330": [],
+   "3360": [],
+   "3390": [],
+   "3420": [],
+   "3450": [],
+   "3480": [],
+   "3510": [],
+   "3540": [],
+   "3570": [],
+   "3600": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.11:8080",
+  "app-7f9c6d5b8-1",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  }
+ ],
+ "rule_id": "r1fc594fb734d40a",
+ "seed": "e3oom-20261124:r1fc594fb734d40a:M1:52",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 3600,
+  "T_f": 600,
+  "T_l": 2100,
+  "W": 900.0,
+  "checkpoints": 53,
+  "for": 300.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2940,
+    "key": {
+     "alertname": "E3_ALERT",
+     "realm": "realm-b",
+     "severity": "critical"
+    },
+    "missing_checkpoints": 23,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

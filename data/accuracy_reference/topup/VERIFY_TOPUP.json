@@ -1,0 +1,414 @@
+{
+ "n_sample": 525,
+ "rows": 525,
+ "duplicates": [],
+ "missing": [],
+ "extra": [],
+ "status": {
+  "NONE-WITHIN-BOUND": 411,
+  "OUT-OF-MODEL": 92,
+  "HAZARD-WITNESSED": 22
+ },
+ "status_by_stratum": {
+  "S4_not_flagged|NONE-WITHIN-BOUND": 255,
+  "S5_unsupported|OUT-OF-MODEL": 92,
+  "S3_conditional|NONE-WITHIN-BOUND": 120,
+  "S5_unsupported|HAZARD-WITNESSED": 22,
+  "S5_unsupported|NONE-WITHIN-BOUND": 36
+ },
+ "oom_reasons": {
+  "undefined_recording_rule": 32,
+  "name_matcher": 12,
+  "parse_error": 18,
+  "multiple_recording_definitions": 3,
+  "label_function": 11,
+  "subquery": 11,
+  "aggregation_with_parameter": 5
+ },
+ "checks": {
+  "N_ok": 411,
+  "N_full_bound": 411,
+  "N_vacuous": 36,
+  "OOM_with_reason": 92,
+  "H_ok": 22
+ },
+ "witness_files_on_disk": 22,
+ "orphan_witness_files": [],
+ "witness_sha256": {
+  "r79be7168986b5e3": {
+   "test": "2ea81a7d61c871df5a9f6a5e9ce66cd2f32f028b5add16d380123fc6a6aca71d",
+   "rules": null
+  },
+  "r6899bb6736c1f58": {
+   "test": "f61d2b7de6661ee2bc598b3022fe78b135ad92703d7b314562705304fd4b8cd2",
+   "rules": null
+  },
+  "rfb30c7d5c9a8ab5": {
+   "test": "5003db398241be77bbbd6b13181b621415439c0b9b4507852dd9e3620ff53d4e",
+   "rules": null
+  },
+  "rb0166f8c1d0b2f9": {
+   "test": "d405396013fe637e3296164609e6cefdbe181a09ba99ffbe1a7bfbee7a4e2ab3",
+   "rules": null
+  },
+  "rb54fc2b8bb6da6f": {
+   "test": "41b3bf226d418ef5c934b21a83b62afb91beb518854df7d3c31eec88b9972310",
+   "rules": null
+  },
+  "r99b32800712e55c": {
+   "test": "456edee47fdd8ad1afbeae548fc3852fa811c99ef3ad412ad65803d3a3b3b6f9",
+   "rules": "bc95b38282077d3941d462121411f29d74363c8023030aa2bd4b2462e9e27674"
+  },
+  "r33b14e86435975b": {
+   "test": "b71bcc3eb1b58cadf40d1f4f63060bcac519092bb25a567e28bbe46f8b06ba13",
+   "rules": null
+  },
+  "rc77a0c43e5c57f7": {
+   "test": "d2a197a2f8d8ee593a9190d932451ef27fe9f1e39e0ff3031b49bcdebb63aa48",
+   "rules": "1bca3181950a67c0e14fe2bfbe7a1e97c6207a1a42939089654d9e5774440d9f"
+  },
+  "r81072eca2f0ef39": {
+   "test": "ef20e9c9a49c5edda76b7a8dac65836e08bd9a8ee16deacda2d58ea4ea683d23",
+   "rules": "32b3df1830eb38233ed7c5764f44e981d2ca694add35b58aa738d91b69e3e8f1"
+  },
+  "r529a1ef3cd55a77": {
+   "test": "de66eb50a0e0aff17e53277d04105b41c336567136a1a7d5cf51073274cefa05",
+   "rules": "97673110cc02fb36ddc4001859642917d2324b961b26ceb74770111aacfca1dd"
+  },
+  "rdcad6ea838ad299": {
+   "test": "b85d06dcf1629f6b2119fbd064afeb7df774d0295322634c0f93f70303b6542c",
+   "rules": "dedd8c00f7b74f97f1f6bdbee713ff3a10c6a3e4a7bd4a7b81f918752a6e685c"
+  },
+  "r376b04ec54e93c6": {
+   "test": "046d034db9ed03c73121d066fd35e52d4ad97fb5e2bf323ef6978ea3ec6f52ce",
+   "rules": null
+  },
+  "r8a1d887edaefa90": {
+   "test": "252f9ec71bac0cad022260fa8d150aa10f07c65c06622c668fc71029fe2bd8a6",
+   "rules": null
+  },
+  "r2ce27a988ad33d6": {
+   "test": "89d535e1c25599439b7ef0d8f32dd2ac8f32f54b4ea9c8b8d15bbdc04831befe",
+   "rules": null
+  },
+  "rd0da3e5ec92b7a2": {
+   "test": "ca2b131750527517eea3a413fd4e10b966fea53635151a67bfc4299cc03dc6c6",
+   "rules": "2120cb6c286f184099ea8a676b0abf5dd25f47a67426d071c17c94b5ca707672"
+  },
+  "r4a9e59f606439e5": {
+   "test": "3af532f2e27f631ca16b265327868ba4065a76d8ffd59993fde4229cedd13e30",
+   "rules": "34001830b3486ccd718100bdb80e60066b5792eb28c3efb73f05d637135675e1"
+  },
+  "r1aeadbd1e7242fc": {
+   "test": "7810ef2e2878ee42a1cf15cad804a03c597dd900d2ced05c3a053f2f010fbb16",
+   "rules": null
+  },
+  "r86a1b7cf57ffaed": {
+   "test": "4f194b832b161e17ef20d50a6405d2e0a188b5e98f239edc0d79c51c6e1e1df9",
+   "rules": null
+  },
+  "r9fb07d169aea20f": {
+   "test": "c321ed4299050cb8ca0f4f78f2e8fa5b1f93ce0e81eb3bf8e005023b23dc5a74",
+   "rules": "0faafc748854b28c9db477b2e7b230b96d505c06c41d13be929bdd1e4b77005e"
+  },
+  "r1f36ad6b1ee534c": {
+   "test": "279a6739a5277ca2e1e09e26e9e1a9474e26f95e1ba071483e734b408bdd1892",
+   "rules": null
+  },
+  "r8377f7905e03e22": {
+   "test": "9f699df9d725cc787a7dc20e54d610da75e73960c77c0643c9d8124aebac3423",
+   "rules": "49a2d92a3ecce14d686d5b988114fa971187c2d43cbf2a62ffce31afcd09ba46"
+  },
+  "rb1f3bb2f1c42e45": {
+   "test": "75fdcd03e2dedb9e1f3a7c1942cd7eea21b4bd1482672c0935a427ca906d579e",
+   "rules": "b7b86b564040b691d8645bc7ba83b217386796c619580b7579000fa03f865e8a"
+  }
+ },
+ "replays": [
+  {
+   "rule_id": "r79be7168986b5e3",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r6899bb6736c1f58",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rfb30c7d5c9a8ab5",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rb0166f8c1d0b2f9",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rb54fc2b8bb6da6f",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r99b32800712e55c",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r33b14e86435975b",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rc77a0c43e5c57f7",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r81072eca2f0ef39",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r529a1ef3cd55a77",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rdcad6ea838ad299",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r376b04ec54e93c6",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r8a1d887edaefa90",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r2ce27a988ad33d6",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rd0da3e5ec92b7a2",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r4a9e59f606439e5",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r1aeadbd1e7242fc",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r86a1b7cf57ffaed",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r9fb07d169aea20f",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r1f36ad6b1ee534c",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "r8377f7905e03e22",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  },
+  {
+   "rule_id": "rb1f3bb2f1c42e45",
+   "stratum": "S5_unsupported",
+   "ok": true,
+   "file_unchanged": true,
+   "tail": ""
+  }
+ ],
+ "negative_controls": [
+  {
+   "rule_id": "r79be7168986b5e3",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r6899bb6736c1f58",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "rfb30c7d5c9a8ab5",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "rb0166f8c1d0b2f9",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "rb54fc2b8bb6da6f",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r99b32800712e55c",
+   "failed_as_expected": true,
+   "tail": ":{alertname=\"A\", instance=\"e5\", job=\"prometheus\"}\n              Annotations:{},\n            3:\n              Labels:{alertname=\"A\", instance=\"e6\", job=\"zz\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r33b14e86435975b",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "rc77a0c43e5c57f7",
+   "failed_as_expected": true,
+   "tail": "  Labels:{alertname=\"A\", instance=\"e3\", job=\"j3\"}\n              Annotations:{},\n            1:\n              Labels:{alertname=\"A\", instance=\"e4\", job=\"j4\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r81072eca2f0ef39",
+   "failed_as_expected": true,
+   "tail": "ame=\"A\", instance=\"e4\", job=\"prometheus\"}\n              Annotations:{},\n            2:\n              Labels:{alertname=\"A\", instance=\"e5\", job=\"prometheus\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r529a1ef3cd55a77",
+   "failed_as_expected": true,
+   "tail": "e=\"e4\", job=\"prometheus\"}\n              Annotations:{},\n            4:\n              Labels:{alertname=\"A\", id=\"/docker/x\", instance=\"e5\", job=\"prometheus\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "rdcad6ea838ad299",
+   "failed_as_expected": true,
+   "tail": "name: hazard,\n    alertname: A, time: 38m30s, \n        exp:[], \n        got:[\n            0:\n              Labels:{alertname=\"A\", instance=\"e1\", job=\"vybe\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r376b04ec54e93c6",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r8a1d887edaefa90",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r2ce27a988ad33d6",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "rd0da3e5ec92b7a2",
+   "failed_as_expected": true,
+   "tail": "tance=\"e1\", job=\"j5\", nodename=\"a\"}\n              Annotations:{},\n            2:\n              Labels:{alertname=\"A\", instance=\"e6\", job=\"j6\", nodename=\"a\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r4a9e59f606439e5",
+   "failed_as_expected": true,
+   "tail": ":{alertname=\"A\", instance=\"e2\", job=\"zz\"}\n              Annotations:{},\n            3:\n              Labels:{alertname=\"A\", instance=\"e4\", job=\"prometheus\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r1aeadbd1e7242fc",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r86a1b7cf57ffaed",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r9fb07d169aea20f",
+   "failed_as_expected": true,
+   "tail": "tions:{}\n            ]\n    name: hazard,\n    alertname: A, time: 38m30s, \n        exp:[], \n        got:[\n            0:\n              Labels:{alertname=\"A\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "r1f36ad6b1ee534c",
+   "failed_as_expected": true,
+   "tail": null,
+   "text_withheld": true
+  },
+  {
+   "rule_id": "r8377f7905e03e22",
+   "failed_as_expected": true,
+   "tail": "ame: hazard,\n    alertname: A, time: 2d36m, \n        exp:[], \n        got:[\n            0:\n              Labels:{alertname=\"A\", horizontalpodautoscaler=\"a\"}\n              Annotations:{}\n            ]\n"
+  },
+  {
+   "rule_id": "rb1f3bb2f1c42e45",
+   "failed_as_expected": true,
+   "tail": "ame=\"A\", instance=\"e4\", job=\"prometheus\"}\n              Annotations:{},\n            4:\n              Labels:{alertname=\"A\", instance=\"e5\", job=\"prometheus\"}\n              Annotations:{}\n            ]\n"
+  }
+ ],
+ "replay_summary": {
+  "replayed": 22,
+  "success": 22,
+  "files_unchanged": 22,
+  "neg_failed_as_expected": 22
+ },
+ "problems": []
+}

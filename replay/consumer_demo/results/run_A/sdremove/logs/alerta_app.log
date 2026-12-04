@@ -1,0 +1,1226 @@
+2026-10-13 13:54:46,628 alerta.plugins[71552]: [INFO] 
+
+    Add originating IP address of HTTP client as an alert attribute. This information
+    can be used for debugging, access control, or generating geolocation data.
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\plugins\__init__.py:17]
+2026-10-13 13:54:46,628 alerta.plugins[71552]: [INFO] Server plugin 'remote_ip' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:47]
+2026-10-13 13:54:46,633 alerta.plugins[71552]: [INFO] 
+
+    Default reject policy will block alerts that do not have the following
+    required attributes:
+    1) environment - must match an allowed environment. By default it should
+       be either "Production" or "Development". Config setting is `ALLOWED_ENVIRONMENTS`.
+    2) service - must supply a value for service. Any value is acceptable.
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\plugins\__init__.py:17]
+2026-10-13 13:54:46,633 alerta.plugins[71552]: [INFO] Server plugin 'reject' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:47]
+2026-10-13 13:54:46,637 alerta.plugins[71552]: [INFO] 
+
+    Default heartbeat receiver intercepts alerts with event='Heartbeat', converts
+    them into heartbeats and will return a 202 Accept HTTP status code.
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\plugins\__init__.py:17]
+2026-10-13 13:54:46,637 alerta.plugins[71552]: [INFO] Server plugin 'heartbeat' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:47]
+2026-10-13 13:54:46,641 alerta.plugins[71552]: [INFO] 
+
+    Default suppression blackout handler will drop alerts that match a blackout
+    period and will return a 202 Accept HTTP status code.
+
+    If "NOTIFICATION_BLACKOUT" is set to ``True`` then the alert is processed
+    but alert status is set to "blackout" and the alert will not be passed to
+    any plugins for further notification.
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\plugins\__init__.py:17]
+2026-10-13 13:54:46,641 alerta.plugins[71552]: [INFO] Server plugin 'blackout' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:47]
+2026-10-13 13:54:46,655 alerta.plugins[71552]: [INFO] 
+
+    Alert and action forwarder for federated Alerta deployments
+    See https://docs.alerta.io/en/latest/federated.html
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\plugins\__init__.py:17]
+2026-10-13 13:54:46,658 alerta.plugins[71552]: [INFO] Server plugin 'forwarder' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:47]
+2026-10-13 13:54:46,658 alerta.plugins[71552]: [INFO] All server plugins enabled: remote_ip, reject, heartbeat, blackout, forwarder [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:50]
+2026-10-13 13:54:46,724 alerta.plugins[71552]: [INFO] No plugin routing rules found. All plugins will be evaluated. [in <demo>\.venv\Lib\site-packages\alerta\utils\plugin.py:61]
+2026-10-13 13:54:46,807 alerta.webhooks[71552]: [INFO] 
+
+    Amazon CloudWatch notifications via SNS HTTPS endpoint subscription
+    See https://docs.aws.amazon.com/sns/latest/dg/sns-http-https-endpoint-as-subscriber.html
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,807 alerta.app[71552]: [INFO] Server webhook 'cloudwatch' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,813 alerta.webhooks[71552]: [INFO] 
+
+    Grafana Alert alert notification webhook
+    See http://docs.grafana.org/alerting/notifications/#webhook
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,813 alerta.app[71552]: [INFO] Server webhook 'grafana' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,819 alerta.webhooks[71552]: [INFO] 
+
+    Graylog Log Management HTTP alert notifications
+    See http://docs.graylog.org/en/3.0/pages/streams/alerts.html#http-alert-notification
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,819 alerta.app[71552]: [INFO] Server webhook 'graylog' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,823 alerta.webhooks[71552]: [INFO] 
+
+    New Relic webhook notification channel
+    See https://docs.newrelic.com/docs/alerts/new-relic-alerts/managing-notification-channels/notification-channels-control-where-send-alerts
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,823 alerta.app[71552]: [INFO] Server webhook 'newrelic' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,828 alerta.webhooks[71552]: [INFO] 
+
+    PagerDuty incident webhook
+    See https://v2.developer.pagerduty.com/docs/webhooks-v2-overview
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,828 alerta.app[71552]: [INFO] Server webhook 'pagerduty' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,833 alerta.webhooks[71552]: [INFO] 
+
+    Pingdom state change webhook
+    See https://www.pingdom.com/resources/webhooks/
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,833 alerta.app[71552]: [INFO] Server webhook 'pingdom' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,836 alerta.webhooks[71552]: [INFO] 
+
+    Prometheus Alertmanager webhook receiver
+    See https://prometheus.io/docs/operating/integrations/#alertmanager-webhook-receiver
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,838 alerta.app[71552]: [INFO] Server webhook 'prometheus' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,842 alerta.webhooks[71552]: [INFO] 
+
+    Riemann HTTP client
+    http://riemann.io/clients.html
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,842 alerta.app[71552]: [INFO] Server webhook 'riemann' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,845 alerta.webhooks[71552]: [INFO] 
+
+    Server Density notification webhook
+    See https://support.serverdensity.com/hc/en-us/articles/360001067183-Setting-up-webhooks
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,845 alerta.app[71552]: [INFO] Server webhook 'serverdensity' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,849 alerta.webhooks[71552]: [INFO] 
+
+    Slack apps
+    See https://api.slack.com/slack-apps
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,850 alerta.app[71552]: [INFO] Server webhook 'slack' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,854 alerta.webhooks[71552]: [INFO] 
+
+    StackDriver Notification webhook
+    See https://cloud.google.com/monitoring/support/notification-options#webhooks
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,854 alerta.app[71552]: [INFO] Server webhook 'stackdriver' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:46,857 alerta.webhooks[71552]: [INFO] 
+
+    Telegram Bot API
+    See https://core.telegram.org/bots/api
+    
+ [in <demo>\.venv\Lib\site-packages\alerta\webhooks\__init__.py:35]
+2026-10-13 13:54:46,857 alerta.app[71552]: [INFO] Server webhook 'telegram' loaded. [in <demo>\.venv\Lib\site-packages\alerta\utils\webhook.py:36]
+2026-10-13 13:54:47,421 alerta.app[71552]: [INFO] "GET /management/healthcheck HTTP/1.1" 200 2 request_id=87ce13ce-ef4e-4b8d-a7ce-0ff361f47b8a ip=127.0.0.1
+2026-10-13 13:54:53,264 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 224 request_id=a0b15b2f-b6a5-42f6-aba4-8f8eaba1b26b ip=127.0.0.1
+2026-10-13 13:54:55,259 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 224 request_id=a2b47958-0193-4100-8ee3-6a0af6539eab ip=127.0.0.1
+2026-10-13 13:54:57,257 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 224 request_id=819247fa-e095-4027-8a6a-a86da6de3c18 ip=127.0.0.1
+2026-10-13 13:54:59,255 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 224 request_id=b08461db-4fbd-462f-aed5-0f9f64ed9d5b ip=127.0.0.1
+2026-10-13 13:55:01,247 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 224 request_id=8ce2f4d9-c18e-472f-a121-ec98095f5bd8 ip=127.0.0.1
+2026-10-13 13:55:03,274 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 224 request_id=4bf54478-27fb-445c-b693-6cf5cabcdce1 ip=127.0.0.1
+2026-10-13 13:55:04,194 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1020
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"annotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"startsAt":"2026-10-13T08:24:54.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=paperS%3Acatalogue_suff+%3D%3D+0\u0026g0.tab=1","fingerprint":"76aab7f60d37b842"}],"groupLabels":{"alertname":"paperS_insufficient"},"commonLabels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"commonAnnotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_insufficient\"}","truncatedAlerts":0}
+ request_id=c008f65b-e54f-44bf-ab95-a6616af0d6e2 ip=127.0.0.1
+2026-10-13 13:55:04,296 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> informational HISTORY=open    -> open     => SEVERITY=informational, STATUS=open     request_id=c008f65b-e54f-44bf-ab95-a6616af0d6e2 ip=127.0.0.1
+2026-10-13 13:55:04,315 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 2305 request_id=c008f65b-e54f-44bf-ab95-a6616af0d6e2 ip=127.0.0.1
+2026-10-13 13:55:05,318 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=774428eb-ee73-4caf-8e01-9ed7934bc0b7 ip=127.0.0.1
+2026-10-13 13:55:07,334 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=e9608cac-a3ae-49fe-8b75-0d7a958570dd ip=127.0.0.1
+2026-10-13 13:55:09,296 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=04051e5f-18a7-4b42-a66b-8f66669cdc0a ip=127.0.0.1
+2026-10-13 13:55:11,245 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=79028f6c-5500-4484-a3ea-fa52ed4e02b1 ip=127.0.0.1
+2026-10-13 13:55:13,255 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=6a55cfc5-9e22-4171-9a01-f79c816bae91 ip=127.0.0.1
+2026-10-13 13:55:15,302 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=7054ae01-59ac-45fd-9abc-022e56014864 ip=127.0.0.1
+2026-10-13 13:55:17,341 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=43660016-2943-489f-bb78-cdda3efae93d ip=127.0.0.1
+2026-10-13 13:55:19,330 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=215bd9eb-b014-446c-87e6-8e26d92fe6ab ip=127.0.0.1
+2026-10-13 13:55:21,277 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=ff994696-099f-440c-b690-7fbd61e5ce08 ip=127.0.0.1
+2026-10-13 13:55:23,527 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=4cf88e72-efc9-4b6e-8917-a0b8a79d920d ip=127.0.0.1
+2026-10-13 13:55:25,312 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=9f1cdce0-3b7f-4167-852d-a45fcf2bfbab ip=127.0.0.1
+2026-10-13 13:55:27,713 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=f11c5995-42d4-447a-9c2c-d998f40a36fe ip=127.0.0.1
+2026-10-13 13:55:29,311 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=dcc414b3-c4df-4d0c-a769-a5827fc2b3ea ip=127.0.0.1
+2026-10-13 13:55:31,312 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=8c605d47-dcf6-48b2-a1b0-07d9233fca5b ip=127.0.0.1
+2026-10-13 13:55:33,297 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=8c4e4de3-bcf2-4b58-98ec-c7577f8e7a1d ip=127.0.0.1
+2026-10-13 13:55:35,485 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=4bda5425-65cd-4940-9bd3-319c572bc97e ip=127.0.0.1
+2026-10-13 13:55:37,279 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=e374fc15-758a-45c1-bea7-fb57fe877a44 ip=127.0.0.1
+2026-10-13 13:55:39,271 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=88bdb9f3-2050-449c-8682-3b33d6b65fed ip=127.0.0.1
+2026-10-13 13:55:41,249 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=eea4cbb9-4724-4e55-919f-1f70beb6c1df ip=127.0.0.1
+2026-10-13 13:55:43,237 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=e7fffe95-d52a-4d69-b5b2-213d7eb9ba94 ip=127.0.0.1
+2026-10-13 13:55:45,317 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=45287163-2014-46fb-8fbc-583cda00483c ip=127.0.0.1
+2026-10-13 13:55:47,259 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=065ae632-f69f-41fe-bfa6-6403066bf60b ip=127.0.0.1
+2026-10-13 13:55:49,294 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=14ec71ba-af13-4e20-8ddf-45f435013d5d ip=127.0.0.1
+2026-10-13 13:55:51,246 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=bc348461-07d3-4ae7-bcf6-e6965ec58bfb ip=127.0.0.1
+2026-10-13 13:55:53,249 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=8bcfbe43-92d1-410e-a7e2-8c142d24482e ip=127.0.0.1
+2026-10-13 13:55:55,260 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=5750d186-4d8b-435a-9e8f-c45ad00c8ae9 ip=127.0.0.1
+2026-10-13 13:55:57,259 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=187173f0-4a08-44f7-a25f-a43921aa1929 ip=127.0.0.1
+2026-10-13 13:55:59,256 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=1a60e1f7-fc1d-428a-b008-ac38023dfc54 ip=127.0.0.1
+2026-10-13 13:56:01,238 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=910b64ac-0dc8-44b6-b062-8ce1f2c0cdc7 ip=127.0.0.1
+2026-10-13 13:56:03,251 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=0d4ab47f-e3b3-477c-909f-28d093b6c59a ip=127.0.0.1
+2026-10-13 13:56:05,266 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=62f3ab4e-7b90-4d30-acd3-cfd26defafe5 ip=127.0.0.1
+2026-10-13 13:56:07,275 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=b69be88b-a4cf-45f2-8a8e-2ba1c9c0dd04 ip=127.0.0.1
+2026-10-13 13:56:09,499 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=e570fef8-c8a7-4566-82b1-2b07556a25c7 ip=127.0.0.1
+2026-10-13 13:56:11,237 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=fd4b1296-a65d-42a5-aacf-495fd470bc70 ip=127.0.0.1
+2026-10-13 13:56:13,250 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=716bdf91-557e-40a5-ac2a-6da0f976cc41 ip=127.0.0.1
+2026-10-13 13:56:20,253 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=eb452745-00ff-4eb0-afa8-417e8e59dbaa ip=127.0.0.1
+2026-10-13 13:56:20,366 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=c7690e7c-adb4-4463-a6d0-22e8152ffe3d ip=127.0.0.1
+2026-10-13 13:56:22,397 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=21d1bc4c-1bf2-46a1-a99b-64c89795c444 ip=127.0.0.1
+2026-10-13 13:56:24,371 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=de4c1972-d02a-450d-8f4f-49e99074a9b8 ip=127.0.0.1
+2026-10-13 13:56:26,387 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=893c785f-9811-427e-bf27-d38860a4dbed ip=127.0.0.1
+2026-10-13 13:56:28,481 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=5014463b-26a8-4cbc-80e7-7ca345867cfc ip=127.0.0.1
+2026-10-13 13:56:30,458 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=7800c762-2935-4c25-8b7a-203db9da79f8 ip=127.0.0.1
+2026-10-13 13:56:32,532 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=6e2f5fe1-4aef-4bbb-801e-b315545ffef2 ip=127.0.0.1
+2026-10-13 13:56:34,435 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=521b9812-4e87-45c5-8cec-62d40ebc4812 ip=127.0.0.1
+2026-10-13 13:56:36,384 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=2cb07122-35b3-4e18-924c-751bf5b8cfcf ip=127.0.0.1
+2026-10-13 13:56:38,484 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=3ff7fbdd-7a55-45c5-94b6-755e344f2934 ip=127.0.0.1
+2026-10-13 13:56:40,418 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=039f048c-f2a2-47e6-9e7d-01cdfd943195 ip=127.0.0.1
+2026-10-13 13:56:42,461 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=c76a94d4-17e5-46ff-b83a-4b0427051f31 ip=127.0.0.1
+2026-10-13 13:56:44,404 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=2722f7e0-7751-4ca2-a022-3ece59918133 ip=127.0.0.1
+2026-10-13 13:56:46,425 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=0a7d3e31-87b8-4e33-b6e1-213f5086763e ip=127.0.0.1
+2026-10-13 13:56:48,402 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=454b33c1-096c-4337-b8fc-6b1f1293777f ip=127.0.0.1
+2026-10-13 13:56:50,631 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=3c1875c9-0cdc-40e0-afcc-3f2312ad9227 ip=127.0.0.1
+2026-10-13 13:56:52,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=520ca8e7-ff11-416e-948a-503492fe928d ip=127.0.0.1
+2026-10-13 13:56:54,398 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=0559e181-486f-40ec-b4ca-53460b1be249 ip=127.0.0.1
+2026-10-13 13:56:56,390 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=908c1d8b-060e-4af7-adba-ca83d3caad4f ip=127.0.0.1
+2026-10-13 13:56:58,417 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=c757c551-b94a-40d4-aad8-2fcd5ced0ebc ip=127.0.0.1
+2026-10-13 13:57:00,424 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=06b2ffed-3e49-4af1-a5a7-334707cefcf2 ip=127.0.0.1
+2026-10-13 13:57:02,399 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 782 request_id=de91775f-aca8-4bd2-9b98-e83b4461812d ip=127.0.0.1
+2026-10-13 13:57:04,197 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1028
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"annotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"startsAt":"2026-10-13T08:24:54.172Z","endsAt":"2026-10-13T08:26:54.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=paperS%3Acatalogue_suff+%3D%3D+0\u0026g0.tab=1","fingerprint":"76aab7f60d37b842"}],"groupLabels":{"alertname":"paperS_insufficient"},"commonLabels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"commonAnnotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_insufficient\"}","truncatedAlerts":0}
+ request_id=e76fbbcc-fe40-4d2a-8e02-6e1ace462a2c ip=127.0.0.1
+2026-10-13 13:57:04,280 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=open     ACTION=         SET=open     SEVERITY=informational-> normal   HISTORY=open    -> open     => SEVERITY=normal  , STATUS=closed   request_id=e76fbbcc-fe40-4d2a-8e02-6e1ace462a2c ip=127.0.0.1
+2026-10-13 13:57:04,301 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 2734 request_id=e76fbbcc-fe40-4d2a-8e02-6e1ace462a2c ip=127.0.0.1
+2026-10-13 13:57:04,398 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=7382f4c5-f742-4d19-8eeb-3f720eed9ae2 ip=127.0.0.1
+2026-10-13 13:57:06,390 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=7d0403d8-6162-4415-9523-d8c9ddd4fc14 ip=127.0.0.1
+2026-10-13 13:57:08,401 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=1cd12804-0b99-4732-9bb0-9398651ebcd7 ip=127.0.0.1
+2026-10-13 13:57:10,401 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=5982e7d1-3220-44c1-be31-cf953a380ba9 ip=127.0.0.1
+2026-10-13 13:57:12,395 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=6d6b2236-8781-4349-92b8-2210b6486af4 ip=127.0.0.1
+2026-10-13 13:57:14,380 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=95b555ff-2cce-418b-8ac4-095062a6d9e7 ip=127.0.0.1
+2026-10-13 13:57:16,393 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=c626f2af-0c87-43e2-ad3a-7866e0a2f98c ip=127.0.0.1
+2026-10-13 13:57:18,401 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4d167c7c-0212-4dc5-b2e7-5a4feb4f2961 ip=127.0.0.1
+2026-10-13 13:57:20,395 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=a0708bd0-ff3e-4022-bb0d-b129d6ae3059 ip=127.0.0.1
+2026-10-13 13:57:22,397 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=1349ce2c-95d4-4138-a6dd-4ea2834a64f3 ip=127.0.0.1
+2026-10-13 13:57:24,489 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=b1490df0-e49b-49d0-ad98-b43bd0231e1d ip=127.0.0.1
+2026-10-13 13:57:26,391 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=21df24b7-03a1-42e2-8fe3-81169545c5c5 ip=127.0.0.1
+2026-10-13 13:57:28,401 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=dabe6d31-b55a-4e94-a875-c65b73338fa6 ip=127.0.0.1
+2026-10-13 13:57:30,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=f382dd40-ab50-41ad-b691-028ee0dcc90e ip=127.0.0.1
+2026-10-13 13:57:32,426 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=db41bdbe-0e81-4a67-a9a4-cd6dba16bcf8 ip=127.0.0.1
+2026-10-13 13:57:34,450 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=8dee7ce9-efa3-4e01-a989-9406c6180779 ip=127.0.0.1
+2026-10-13 13:57:36,399 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=2b605def-4108-4e4d-a99c-8801899fc881 ip=127.0.0.1
+2026-10-13 13:57:38,397 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=0c04ffed-44cd-442f-8395-aa5fdf23dc47 ip=127.0.0.1
+2026-10-13 13:57:40,393 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=6c662c92-a5fb-46a8-8671-ad83a3b01d3e ip=127.0.0.1
+2026-10-13 13:57:42,389 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=3e1248d2-676c-4d47-abc4-aa63d460cfa1 ip=127.0.0.1
+2026-10-13 13:57:44,442 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=6d4d1e01-dd75-4db6-9ad2-0821cde04d7b ip=127.0.0.1
+2026-10-13 13:57:46,434 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=ebfe3572-0083-4eee-95e5-4f241977bd0f ip=127.0.0.1
+2026-10-13 13:57:48,424 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=fe44f208-7861-49a4-b3e7-758719ccc099 ip=127.0.0.1
+2026-10-13 13:57:50,448 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=8e27e1ee-c8ec-4b25-bc9b-5fc1a2805160 ip=127.0.0.1
+2026-10-13 13:57:52,434 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=f81ef41d-82d7-4644-aed4-58385f1cf7d0 ip=127.0.0.1
+2026-10-13 13:57:54,440 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=5e93783b-792e-4112-8f3f-0af17846bd8a ip=127.0.0.1
+2026-10-13 13:57:56,425 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=bc1dd379-a5c3-4ea5-b3c2-5ff37c223cf2 ip=127.0.0.1
+2026-10-13 13:57:58,414 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=914a7c5f-4d83-4df3-8756-39a7eec58453 ip=127.0.0.1
+2026-10-13 13:58:00,417 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=f6bf633c-acc9-478b-98ed-29ff42970f00 ip=127.0.0.1
+2026-10-13 13:58:02,451 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=00bb382b-e566-4641-a871-e0787435797f ip=127.0.0.1
+2026-10-13 13:58:04,603 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4a5f5a63-279c-4daf-8088-01b741e37aa9 ip=127.0.0.1
+2026-10-13 13:58:06,464 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=77c34118-9c95-4c4f-80d1-a676b469ae03 ip=127.0.0.1
+2026-10-13 13:58:08,577 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=92fd6010-6bfe-49c3-b9d2-7ea26f33e774 ip=127.0.0.1
+2026-10-13 13:58:10,560 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=5f93dd64-f99b-4cc9-bea7-55ef7473fc3a ip=127.0.0.1
+2026-10-13 13:58:12,429 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=909ffc85-3621-4144-a6ce-6c76d88ff7e1 ip=127.0.0.1
+2026-10-13 13:58:14,475 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=3144c69a-a249-46bb-927b-21d3daf32fd3 ip=127.0.0.1
+2026-10-13 13:58:16,445 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=e0a358fa-8679-4e2c-b24d-ea5762b35e18 ip=127.0.0.1
+2026-10-13 13:58:18,426 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=b9fa1417-1560-43b2-928a-9c576c6d0ef1 ip=127.0.0.1
+2026-10-13 13:58:20,536 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=459fc2d4-d08b-4acf-b479-b4e2b05a0992 ip=127.0.0.1
+2026-10-13 13:58:22,461 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4a1ad4c7-5884-4b7d-ba4d-99e4d4d56fe8 ip=127.0.0.1
+2026-10-13 13:58:24,472 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=614ca1cd-6b94-462b-bf4a-2e9520af436d ip=127.0.0.1
+2026-10-13 13:58:26,461 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=34a818ba-de14-4a79-8089-474bafedc403 ip=127.0.0.1
+2026-10-13 13:58:28,443 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=3ba22096-c738-406c-99f7-729a60430822 ip=127.0.0.1
+2026-10-13 13:58:30,438 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=28fbbca3-7064-4e5a-a13f-36e2c77bfd32 ip=127.0.0.1
+2026-10-13 13:58:32,420 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=873d317d-44a4-4c59-b08f-0db180b86cde ip=127.0.0.1
+2026-10-13 13:58:34,486 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=44bb9f02-58f7-4c57-adea-23013b1e25a4 ip=127.0.0.1
+2026-10-13 13:58:36,436 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=0b03f363-003c-45b3-b08c-d1bcc8a82ad9 ip=127.0.0.1
+2026-10-13 13:58:38,438 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=c717f1b8-b8d2-4e31-8127-77f62003f0a6 ip=127.0.0.1
+2026-10-13 13:58:40,434 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=fa533716-9fda-44e9-85d6-1b2b420aa709 ip=127.0.0.1
+2026-10-13 13:58:42,457 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=bf80c252-ddd5-4b9b-873b-b09de89f6122 ip=127.0.0.1
+2026-10-13 13:58:44,432 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=56bc1b1b-b5b8-4ec9-991f-73926d72e810 ip=127.0.0.1
+2026-10-13 13:58:46,448 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=9d431680-5b55-4061-b372-028a554a6ef8 ip=127.0.0.1
+2026-10-13 13:58:48,482 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=1ad33091-03bd-422f-ad89-1182d8950af4 ip=127.0.0.1
+2026-10-13 13:58:50,445 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4bfe45f7-f278-429a-aa65-d8ad9c2bf50c ip=127.0.0.1
+2026-10-13 13:58:52,477 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=13007208-2753-473b-825b-dbdfc35e43e4 ip=127.0.0.1
+2026-10-13 13:58:54,453 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=aa9db233-c9d5-42b1-b0b2-877f80a71540 ip=127.0.0.1
+2026-10-13 13:58:56,433 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=87c7de65-0908-4af7-aa6b-b44155f299b7 ip=127.0.0.1
+2026-10-13 13:58:58,458 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4a840489-94dd-4118-bb56-8ab637760b61 ip=127.0.0.1
+2026-10-13 13:59:00,461 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=8722aa6d-f75f-4d4e-8ab7-0c2d4861e4b8 ip=127.0.0.1
+2026-10-13 13:59:02,440 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=ce92b6a2-eb62-4d13-a45e-59bf837723e2 ip=127.0.0.1
+2026-10-13 13:59:04,421 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=ef5ffcc7-c971-4abc-afc9-76227f53b6be ip=127.0.0.1
+2026-10-13 13:59:06,435 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=590ed85e-e87b-45d8-81e2-2f41ab2950c1 ip=127.0.0.1
+2026-10-13 13:59:08,465 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=27a61a9f-59b4-4717-a003-5f024ac53f3d ip=127.0.0.1
+2026-10-13 13:59:10,458 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4a07b1d9-a35d-46a8-8975-a83ddbb55429 ip=127.0.0.1
+2026-10-13 13:59:12,444 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=2d6a6757-c248-486b-88da-78c7adb80226 ip=127.0.0.1
+2026-10-13 13:59:14,450 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=677e6724-9b68-4572-8042-d62cc1a02b99 ip=127.0.0.1
+2026-10-13 13:59:16,445 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=75d612a2-7a83-46f7-a69f-0df57546bc14 ip=127.0.0.1
+2026-10-13 13:59:18,458 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=9cbf15ac-34e2-4ecb-b1b4-bbf18b9ded7d ip=127.0.0.1
+2026-10-13 13:59:20,417 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=43949680-d836-4bec-b637-e82e1e489289 ip=127.0.0.1
+2026-10-13 13:59:22,427 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=e70c358e-5fee-476d-bcec-2670efccf8ad ip=127.0.0.1
+2026-10-13 13:59:24,446 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=64c8a6f7-7f94-4987-a408-d7f771c44668 ip=127.0.0.1
+2026-10-13 13:59:26,442 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=ac91ef0b-b927-4218-ae13-6f44afe59014 ip=127.0.0.1
+2026-10-13 13:59:28,448 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=ea75d7c6-ed3a-4ec8-b13a-5e4382b39b9c ip=127.0.0.1
+2026-10-13 13:59:30,445 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=78dbc08a-3483-4bba-b034-cb41c900ecc7 ip=127.0.0.1
+2026-10-13 13:59:32,440 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=d86fbde8-9ff0-4ffc-9be6-ef7cb0ef8444 ip=127.0.0.1
+2026-10-13 13:59:34,456 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=7a224007-c522-4766-bbf6-2b96dbfd81ba ip=127.0.0.1
+2026-10-13 13:59:36,437 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=e16ce06a-917e-42ff-a814-efd613190bda ip=127.0.0.1
+2026-10-13 13:59:38,433 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=2f1c99dc-4bc8-4258-9400-3f63c6a46401 ip=127.0.0.1
+2026-10-13 13:59:40,457 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=d853eab0-2ca8-47e6-8c2e-32f4b05d7dc7 ip=127.0.0.1
+2026-10-13 13:59:42,421 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=29f80efe-15ae-4dfc-8464-b66217cf6fbe ip=127.0.0.1
+2026-10-13 13:59:44,451 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=2760727d-e019-4ded-b31d-35454afa451f ip=127.0.0.1
+2026-10-13 13:59:46,474 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=7a19aa7c-d487-4294-9404-06b0e7471036 ip=127.0.0.1
+2026-10-13 13:59:48,488 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=848cfe10-45e9-45bb-b4bf-b0cb45affc2d ip=127.0.0.1
+2026-10-13 13:59:50,502 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=eea08b57-35de-45a0-b79d-37a71cb8ac3e ip=127.0.0.1
+2026-10-13 13:59:52,479 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=bf883654-512e-4e0e-9f37-ba7e11d59264 ip=127.0.0.1
+2026-10-13 13:59:54,613 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=b4dc2764-04aa-4824-9b6a-568930978702 ip=127.0.0.1
+2026-10-13 13:59:56,486 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=ce4e2545-04da-4796-b7e2-59fb8c53ba40 ip=127.0.0.1
+2026-10-13 13:59:58,489 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=c8ea06aa-6c84-4fa2-a1f8-d8b4e3724c29 ip=127.0.0.1
+2026-10-13 14:00:00,472 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=3f3b7e01-2841-4f5d-8ea4-b8b741e8d76e ip=127.0.0.1
+2026-10-13 14:00:02,467 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=47dc3cd6-75b1-4339-80d8-129b467cddc2 ip=127.0.0.1
+2026-10-13 14:00:04,457 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=86453364-10aa-475c-81bf-50939d94f1c2 ip=127.0.0.1
+2026-10-13 14:00:06,498 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=9b9632fb-0517-4364-b38c-bcf346fcccf1 ip=127.0.0.1
+2026-10-13 14:00:08,491 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=de151ffd-63d1-4832-a07b-824653365f71 ip=127.0.0.1
+2026-10-13 14:00:10,466 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4d5f4cec-c81d-449a-a41d-546973c19a2c ip=127.0.0.1
+2026-10-13 14:00:12,473 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=4335bbe1-b447-4b02-8141-41bf02735bac ip=127.0.0.1
+2026-10-13 14:00:14,489 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=e0f54eea-013c-45ed-b133-c2bdc8724749 ip=127.0.0.1
+2026-10-13 14:00:16,558 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=18902baf-b092-4c39-9658-e10056b041c3 ip=127.0.0.1
+2026-10-13 14:00:18,476 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=56020ff5-c461-49bf-868d-236d1353b5c2 ip=127.0.0.1
+2026-10-13 14:00:20,481 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=77b0cf23-f481-40d6-841c-90fe4ce7bedb ip=127.0.0.1
+2026-10-13 14:00:22,493 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=47fc7534-2ec6-4b8b-ab68-a4d19b87664f ip=127.0.0.1
+2026-10-13 14:00:24,473 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=69057d6a-e563-4f2b-b165-9f443b332441 ip=127.0.0.1
+2026-10-13 14:00:26,474 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=361688e3-ffc3-4259-bf22-2ecd439b29b3 ip=127.0.0.1
+2026-10-13 14:00:28,467 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=a2cf02fd-f93b-4704-ac26-7e3777b9a2d6 ip=127.0.0.1
+2026-10-13 14:00:30,495 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=5c1f03e7-3c49-4235-8980-7d4127ba28fe ip=127.0.0.1
+2026-10-13 14:00:32,456 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 801 request_id=41b3296f-6c5d-4613-8952-fba347aee3f0 ip=127.0.0.1
+2026-10-13 14:00:34,183 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1166
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"annotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"6647b47b846b3a4e"}],"groupLabels":{"alertname":"paperS_H3q_dest"},"commonLabels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"commonAnnotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H3q_dest\"}","truncatedAlerts":0}
+ request_id=65b560ea-b87f-42ae-b8e0-42c5ab316709 ip=127.0.0.1
+2026-10-13 14:00:34,187 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1373
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"annotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+and+on+%28%29+%28count%28up%7Bjob%3D%22istio-pods-by-annotation%22%2Cnamespace%3D%22sock-shop%22%2Cpod%3D~%22catalogue-%5B0-9a-z%5D%2B-%5B0-9a-z%5D%7B5%7D%22%7D+%3D%3D+1%29+%3E%3D+3%29\u0026g0.tab=1","fingerprint":"0b56ae8c14bbba24"}],"groupLabels":{"alertname":"paperS_H2_gate"},"commonLabels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"commonAnnotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H2_gate\"}","truncatedAlerts":0}
+ request_id=c1b8d290-0fc0-4f10-ba17-278b35d198a4 ip=127.0.0.1
+2026-10-13 14:00:34,187 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1158
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"annotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"434052703e0c3aac"}],"groupLabels":{"alertname":"paperS_kff5m"},"commonLabels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"commonAnnotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_kff5m\"}","truncatedAlerts":0}
+ request_id=cef0411c-0766-4c9e-aff2-d6d17ae98556 ip=127.0.0.1
+2026-10-13 14:00:34,191 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1513
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_latch_hold","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-hold","severity":"critical"},"annotations":{"summary":"R-hold: latch that also requires 3 consecutive sufficient-and-OK evaluations to resolve"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+or+on+%28%29+%28max%28ALERTS%7Balertname%3D%22paperS_latch_hold%22%2Calertstate%3D%22firing%22%7D%29+unless+on+%28%29+%28count_over_time%28paperS%3Acatalogue_ok_suff%5B1m30s%5D%29+%3D%3D+3+and+on+%28%29+min_over_time%28paperS%3Acatalogue_ok_suff%5B1m30s%5D%29+%3D%3D+1%29%29\u0026g0.tab=1","fingerprint":"93ca37c922f6c645"}],"groupLabels":{"alertname":"paperS_latch_hold"},"commonLabels":{"alertname":"paperS_latch_hold","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-hold","severity":"critical"},"commonAnnotations":{"summary":"R-hold: latch that also requires 3 consecutive sufficient-and-OK evaluations to resolve"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_latch_hold\"}","truncatedAlerts":0}
+ request_id=64b5f7f6-0f03-4383-bcc5-75a1c6290e3c ip=127.0.0.1
+2026-10-13 14:00:34,193 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1363
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_latch","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-latch","severity":"critical"},"annotations":{"summary":"R-latch: catalogue p99 \u003e 150 ms; stays firing while evidence is insufficient"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+or+on+%28%29+%28max%28ALERTS%7Balertname%3D%22paperS_latch%22%2Calertstate%3D%22firing%22%7D%29+unless+on+%28%29+%28paperS%3Acatalogue_suff+%3D%3D+1%29%29\u0026g0.tab=1","fingerprint":"35ecf284c2e2ea58"}],"groupLabels":{"alertname":"paperS_latch"},"commonLabels":{"alertname":"paperS_latch","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-latch","severity":"critical"},"commonAnnotations":{"summary":"R-latch: catalogue p99 \u003e 150 ms; stays firing while evidence is insufficient"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_latch\"}","truncatedAlerts":0}
+ request_id=9e8dbffd-3719-4a3e-900e-69d7645da701 ip=127.0.0.1
+2026-10-13 14:00:34,252 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=open     request_id=65b560ea-b87f-42ae-b8e0-42c5ab316709 ip=127.0.0.1
+2026-10-13 14:00:34,259 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=open     request_id=c1b8d290-0fc0-4f10-ba17-278b35d198a4 ip=127.0.0.1
+2026-10-13 14:00:34,268 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 2627 request_id=65b560ea-b87f-42ae-b8e0-42c5ab316709 ip=127.0.0.1
+2026-10-13 14:00:34,285 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=open     request_id=cef0411c-0766-4c9e-aff2-d6d17ae98556 ip=127.0.0.1
+2026-10-13 14:00:34,301 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 2629 request_id=cef0411c-0766-4c9e-aff2-d6d17ae98556 ip=127.0.0.1
+2026-10-13 14:00:34,303 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3027 request_id=c1b8d290-0fc0-4f10-ba17-278b35d198a4 ip=127.0.0.1
+2026-10-13 14:00:34,320 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=open     request_id=64b5f7f6-0f03-4383-bcc5-75a1c6290e3c ip=127.0.0.1
+2026-10-13 14:00:34,337 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3301 request_id=64b5f7f6-0f03-4383-bcc5-75a1c6290e3c ip=127.0.0.1
+2026-10-13 14:00:34,345 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=open     request_id=9e8dbffd-3719-4a3e-900e-69d7645da701 ip=127.0.0.1
+2026-10-13 14:00:34,358 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3015 request_id=9e8dbffd-3719-4a3e-900e-69d7645da701 ip=127.0.0.1
+2026-10-13 14:00:34,480 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1773 request_id=01871bac-678f-4041-a023-925b889a44ba ip=127.0.0.1
+2026-10-13 14:00:36,492 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1773 request_id=07b13508-bf8a-4e0a-8c25-517da4f77311 ip=127.0.0.1
+2026-10-13 14:00:38,474 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1773 request_id=76376bc2-3503-4441-a6d6-d81552aaa1d1 ip=127.0.0.1
+2026-10-13 14:00:40,322 alerta.app[71552]: [INFO] State Transition: Rule #OPEN-1 STATE=open     ACTION=ack      SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=ack      request_id=502b302a-b16c-47a4-9fe8-bbe0336ba179 ip=127.0.0.1
+2026-10-13 14:00:40,333 alerta.app[71552]: [INFO] "PUT /alert/71130cec-410f-4866-b274-c8d7aa058648/action HTTP/1.1" 200 16 request_id=502b302a-b16c-47a4-9fe8-bbe0336ba179 ip=127.0.0.1
+2026-10-13 14:00:40,524 alerta.app[71552]: [INFO] State Transition: Rule #OPEN-1 STATE=open     ACTION=ack      SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=ack      request_id=20a4fde4-6c4b-4fe1-ab4f-d56d32ce2b68 ip=127.0.0.1
+2026-10-13 14:00:40,537 alerta.app[71552]: [INFO] "PUT /alert/e4386bd0-e756-40d1-9f1f-e7008c60b53a/action HTTP/1.1" 200 16 request_id=20a4fde4-6c4b-4fe1-ab4f-d56d32ce2b68 ip=127.0.0.1
+2026-10-13 14:00:40,556 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1790 request_id=b8df145b-55ea-4a53-9961-39e88e9929cf ip=127.0.0.1
+2026-10-13 14:00:40,648 alerta.app[71552]: [INFO] State Transition: Rule #OPEN-1 STATE=open     ACTION=ack      SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=ack      request_id=01252c67-998c-400a-9277-a679d41a504f ip=127.0.0.1
+2026-10-13 14:00:40,658 alerta.app[71552]: [INFO] "PUT /alert/81a78736-5455-4fc7-a285-d5b56ee4d377/action HTTP/1.1" 200 16 request_id=01252c67-998c-400a-9277-a679d41a504f ip=127.0.0.1
+2026-10-13 14:00:40,759 alerta.app[71552]: [INFO] State Transition: Rule #OPEN-1 STATE=open     ACTION=ack      SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=ack      request_id=cbab4507-cba0-4e4e-b489-426049b5c01f ip=127.0.0.1
+2026-10-13 14:00:40,768 alerta.app[71552]: [INFO] "PUT /alert/4bcb0551-8066-4535-abad-7eb4241c39eb/action HTTP/1.1" 200 16 request_id=cbab4507-cba0-4e4e-b489-426049b5c01f ip=127.0.0.1
+2026-10-13 14:00:40,940 alerta.app[71552]: [INFO] State Transition: Rule #OPEN-1 STATE=open     ACTION=ack      SET=open     SEVERITY=indeterminate-> critical HISTORY=open    -> open     => SEVERITY=critical, STATUS=ack      request_id=5d5e68f0-0b45-4ab4-9c83-3cc239b91b12 ip=127.0.0.1
+2026-10-13 14:00:40,950 alerta.app[71552]: [INFO] "PUT /alert/5b002246-50ae-448c-98d6-563ad3b5d1e8/action HTTP/1.1" 200 16 request_id=5d5e68f0-0b45-4ab4-9c83-3cc239b91b12 ip=127.0.0.1
+2026-10-13 14:00:42,513 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=7922c0f0-544e-4847-a628-4c66a2d473e8 ip=127.0.0.1
+2026-10-13 14:00:44,548 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=d5677df5-fff7-4e78-9708-852c43e80dc2 ip=127.0.0.1
+2026-10-13 14:00:46,514 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=080ba391-ef29-4be5-81e9-1a67c493e725 ip=127.0.0.1
+2026-10-13 14:00:48,514 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=f89518a9-a73f-468e-b48d-d795b0a4c179 ip=127.0.0.1
+2026-10-13 14:00:50,507 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=e1199391-9b79-4754-8464-3ed8a9c2f44f ip=127.0.0.1
+2026-10-13 14:00:52,541 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=286f9454-9af7-4f7a-9c72-fd6b12bd6314 ip=127.0.0.1
+2026-10-13 14:00:54,498 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=d2fb49f2-a353-4d25-9910-afcbeaa22f0d ip=127.0.0.1
+2026-10-13 14:00:56,494 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=a6dfd147-8840-4bc7-a2db-db3e938f79e3 ip=127.0.0.1
+2026-10-13 14:00:58,555 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=80b3fb21-d1a2-4ace-bb0f-1119022f481b ip=127.0.0.1
+2026-10-13 14:01:00,492 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=5b334ba7-452e-4865-a8f0-84fb9261a1b7 ip=127.0.0.1
+2026-10-13 14:01:02,481 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=b04158c2-3bd4-4560-9f20-79a733d87c0b ip=127.0.0.1
+2026-10-13 14:01:04,488 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=ec643fe1-a654-43a9-9852-6f4176ced99a ip=127.0.0.1
+2026-10-13 14:01:06,477 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=f131525f-f03c-4297-aede-973810423521 ip=127.0.0.1
+2026-10-13 14:01:08,476 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=219c8108-d6d2-498a-a943-b0c4fe801ed3 ip=127.0.0.1
+2026-10-13 14:01:10,472 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=2208e154-0dbb-476f-ba40-8bb1b4898315 ip=127.0.0.1
+2026-10-13 14:01:12,479 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=c82e8ee5-64de-4052-86f8-a8c1310df7e4 ip=127.0.0.1
+2026-10-13 14:01:14,471 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=63e49282-24ba-453d-9bbf-f5e4cb7842ce ip=127.0.0.1
+2026-10-13 14:01:16,481 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=4f91bcc3-d9a0-4ff1-96e5-6a1d3d6b888f ip=127.0.0.1
+2026-10-13 14:01:18,474 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=b8fef2ba-4b1b-4f1d-8211-9472a984875e ip=127.0.0.1
+2026-10-13 14:01:20,473 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=a2d8c11d-1a66-40dc-9a1d-560a359cc256 ip=127.0.0.1
+2026-10-13 14:01:22,480 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=f9cf4827-a0c3-4c41-9c7d-5a0f23e13a72 ip=127.0.0.1
+2026-10-13 14:01:24,481 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=854b94de-2b8f-441d-8f1a-f77786ab8101 ip=127.0.0.1
+2026-10-13 14:01:26,485 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=6d20e474-def7-445c-baab-d05dc9a34e37 ip=127.0.0.1
+2026-10-13 14:01:28,545 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=2a695fd5-c2e0-401a-be3e-9bcc77185ea1 ip=127.0.0.1
+2026-10-13 14:01:30,488 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=19151216-4eeb-4119-a2bc-89cba72d56b9 ip=127.0.0.1
+2026-10-13 14:01:32,680 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=e6b64f68-6e8f-4383-80d8-36514463013b ip=127.0.0.1
+2026-10-13 14:01:34,544 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=a6db5433-fa20-4796-9c6b-a37159c61858 ip=127.0.0.1
+2026-10-13 14:01:36,482 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=d314d1db-5fdb-4daa-bbb7-f83296550386 ip=127.0.0.1
+2026-10-13 14:01:38,492 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=90ea0b9e-8b1c-405e-815b-a84675239214 ip=127.0.0.1
+2026-10-13 14:01:40,497 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=cf1d38d9-4cd5-4bc3-99d9-10c0b2959c6a ip=127.0.0.1
+2026-10-13 14:01:42,509 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=79bf7fa3-0630-4318-8ad4-58cbf59e6e57 ip=127.0.0.1
+2026-10-13 14:01:44,513 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=76a5718c-069d-4b3e-9db1-f87d28994db0 ip=127.0.0.1
+2026-10-13 14:01:46,593 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=76a65561-b7c3-4fbc-85d6-e6bd2c2d9003 ip=127.0.0.1
+2026-10-13 14:01:48,490 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=607cf733-eeb5-4daa-bf81-2acd6f1d0765 ip=127.0.0.1
+2026-10-13 14:01:50,496 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=471086a0-ebe1-43f3-852f-20761ddbc79a ip=127.0.0.1
+2026-10-13 14:01:52,514 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=5e406ad3-0e65-4d17-b60b-02b5f859dd4c ip=127.0.0.1
+2026-10-13 14:01:54,508 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=39822a52-0662-4b2f-ada9-d35d68182cde ip=127.0.0.1
+2026-10-13 14:01:56,534 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=acab7950-8e6e-45b6-a787-837f1b35d7ab ip=127.0.0.1
+2026-10-13 14:01:58,537 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=2144f1c7-9199-4acc-9067-2777f7ffcdc5 ip=127.0.0.1
+2026-10-13 14:02:00,502 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=ac42080f-9249-4d6e-89ac-659d14d1dc83 ip=127.0.0.1
+2026-10-13 14:02:02,514 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1778 request_id=4074a269-b427-4269-a7bf-96bee7287611 ip=127.0.0.1
+2026-10-13 14:02:04,188 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1381
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"annotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"2026-10-13T08:31:54.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+and+on+%28%29+%28count%28up%7Bjob%3D%22istio-pods-by-annotation%22%2Cnamespace%3D%22sock-shop%22%2Cpod%3D~%22catalogue-%5B0-9a-z%5D%2B-%5B0-9a-z%5D%7B5%7D%22%7D+%3D%3D+1%29+%3E%3D+3%29\u0026g0.tab=1","fingerprint":"0b56ae8c14bbba24"}],"groupLabels":{"alertname":"paperS_H2_gate"},"commonLabels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"commonAnnotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H2_gate\"}","truncatedAlerts":0}
+ request_id=9447c442-8f24-4c13-b810-be13bff50b3a ip=127.0.0.1
+2026-10-13 14:02:04,191 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1020
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"annotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"startsAt":"2026-10-13T08:31:54.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=paperS%3Acatalogue_suff+%3D%3D+0\u0026g0.tab=1","fingerprint":"76aab7f60d37b842"}],"groupLabels":{"alertname":"paperS_insufficient"},"commonLabels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"commonAnnotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_insufficient\"}","truncatedAlerts":0}
+ request_id=fb21180f-2c5e-44c1-ae2d-80d061a38cdc ip=127.0.0.1
+2026-10-13 14:02:04,193 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1107
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_unknown","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-unk","severity":"informational"},"annotations":{"summary":"R-unk: INSUFFICIENT EVIDENCE - latched catalogue alert cannot be confirmed resolved"},"startsAt":"2026-10-13T08:31:54.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=max%28ALERTS%7Balertname%3D%22paperS_latch%22%2Calertstate%3D%22firing%22%7D%29+unless+on+%28%29+%28paperS%3Acatalogue_suff+%3D%3D+1%29\u0026g0.tab=1","fingerprint":"793225e0e9381a64"}],"groupLabels":{"alertname":"paperS_unknown"},"commonLabels":{"alertname":"paperS_unknown","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-unk","severity":"informational"},"commonAnnotations":{"summary":"R-unk: INSUFFICIENT EVIDENCE - latched catalogue alert cannot be confirmed resolved"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_unknown\"}","truncatedAlerts":0}
+ request_id=80ea24f5-00fc-490f-80e4-cbd267497e64 ip=127.0.0.1
+2026-10-13 14:02:04,268 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=ack      ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=open    -> ack      => SEVERITY=normal  , STATUS=closed   request_id=9447c442-8f24-4c13-b810-be13bff50b3a ip=127.0.0.1
+2026-10-13 14:02:04,278 alerta.app[71552]: [INFO] State Transition: Rule #CLS-3 STATE=closed   ACTION=         SET=open     SEVERITY=normal       -> informational HISTORY=open    -> closed   => SEVERITY=normal  , STATUS=open     request_id=fb21180f-2c5e-44c1-ae2d-80d061a38cdc ip=127.0.0.1
+2026-10-13 14:02:04,289 alerta.app[71552]: [INFO] State Transition: Rule #ALL-* STATE=open     ACTION=         SET=open     SEVERITY=indeterminate-> informational HISTORY=open    -> open     => SEVERITY=informational, STATUS=open     request_id=80ea24f5-00fc-490f-80e4-cbd267497e64 ip=127.0.0.1
+2026-10-13 14:02:04,294 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3787 request_id=9447c442-8f24-4c13-b810-be13bff50b3a ip=127.0.0.1
+2026-10-13 14:02:04,303 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3125 request_id=fb21180f-2c5e-44c1-ae2d-80d061a38cdc ip=127.0.0.1
+2026-10-13 14:02:04,307 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 2505 request_id=80ea24f5-00fc-490f-80e4-cbd267497e64 ip=127.0.0.1
+2026-10-13 14:02:04,545 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=69e6bfca-a989-4d59-bee5-b9bd2c337a09 ip=127.0.0.1
+2026-10-13 14:02:06,614 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=70ebb334-a8c8-4e9b-a782-13b5e690ec72 ip=127.0.0.1
+2026-10-13 14:02:08,597 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=c5a3cbd2-d7e3-4c61-b326-8f7b9960d2f1 ip=127.0.0.1
+2026-10-13 14:02:10,551 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=912a1717-bc8d-4d13-a707-cc273dd07c38 ip=127.0.0.1
+2026-10-13 14:02:12,589 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=05249615-7882-4d9b-a4c9-2884596a27bc ip=127.0.0.1
+2026-10-13 14:02:14,529 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=cf83094a-68f1-47c7-ba59-e17785a7082e ip=127.0.0.1
+2026-10-13 14:02:16,514 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=41d69440-0181-451e-addd-7d26f9fb007d ip=127.0.0.1
+2026-10-13 14:02:18,538 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=340a5308-2673-4b98-92d1-dc6afd73a635 ip=127.0.0.1
+2026-10-13 14:02:20,579 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=8e30c0c2-e8ab-48f1-befc-2f9d98e4f7b7 ip=127.0.0.1
+2026-10-13 14:02:22,543 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=897e5dc9-9ab6-4069-9f39-c5ceb02773e2 ip=127.0.0.1
+2026-10-13 14:02:24,549 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=c4d68546-c3c6-460c-af5a-c0cbd57b40e2 ip=127.0.0.1
+2026-10-13 14:02:26,517 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=37c27ce3-81db-465b-b8ad-eacc89e89b98 ip=127.0.0.1
+2026-10-13 14:02:28,529 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=c7c45b7d-308b-4e82-a338-56c1f12e0c1b ip=127.0.0.1
+2026-10-13 14:02:30,611 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=fd591ca1-7a41-4951-80c6-86c5eff6c612 ip=127.0.0.1
+2026-10-13 14:02:32,561 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=354fec73-a3d2-417d-9532-c9e5920bd77f ip=127.0.0.1
+2026-10-13 14:02:34,601 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=c117e359-84ad-4a25-8192-1b1338e55aea ip=127.0.0.1
+2026-10-13 14:02:36,578 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=3dac1eaf-6a14-4a79-b7bd-d84535970907 ip=127.0.0.1
+2026-10-13 14:02:38,538 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=274cf797-002e-4ba1-8bbe-bbc4296c0621 ip=127.0.0.1
+2026-10-13 14:02:40,589 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=c0a37121-b29b-4028-ab6d-80145ad671f6 ip=127.0.0.1
+2026-10-13 14:02:42,585 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=8761dd0a-a76a-4c74-92e3-32ce67ab8915 ip=127.0.0.1
+2026-10-13 14:02:44,567 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=002b3fff-44d8-4956-8410-f5d3f9b5967a ip=127.0.0.1
+2026-10-13 14:02:46,563 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=dfc6a1d7-54b4-455f-8e56-6821b0dab353 ip=127.0.0.1
+2026-10-13 14:02:48,561 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=bd341e66-585d-4325-a724-db96da654137 ip=127.0.0.1
+2026-10-13 14:02:50,725 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=0a05d0b5-2a58-4d0d-9e0b-9efa0867c572 ip=127.0.0.1
+2026-10-13 14:02:52,571 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=2eb974d8-67e5-499f-93bd-40297c16b935 ip=127.0.0.1
+2026-10-13 14:02:54,583 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=2c6b09c7-ef1f-4bee-b3ff-ad079ddeb58f ip=127.0.0.1
+2026-10-13 14:02:56,742 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=7becc19d-a9f0-4aa8-9ba9-430fbd076fe4 ip=127.0.0.1
+2026-10-13 14:02:58,576 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=2b244df3-18e7-4f97-8927-4d4342646148 ip=127.0.0.1
+2026-10-13 14:03:00,562 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=ee5b3062-9fd6-443d-89e8-e30dfe5af87f ip=127.0.0.1
+2026-10-13 14:03:02,599 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=dcccd81e-1851-4b0d-91f9-714e08f512b2 ip=127.0.0.1
+2026-10-13 14:03:04,563 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=952b54d2-f7fe-4687-97a6-19c55783ac68 ip=127.0.0.1
+2026-10-13 14:03:06,580 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=b9d18c18-ec9d-4dae-8d6c-4dac5f48abfe ip=127.0.0.1
+2026-10-13 14:03:08,574 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=f550622f-11b8-4534-8bef-251b200365b9 ip=127.0.0.1
+2026-10-13 14:03:10,570 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=7e88b866-0a31-4170-b4f8-418c5c0f6f25 ip=127.0.0.1
+2026-10-13 14:03:12,641 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=b5211d5a-e54d-4c8d-84d4-397db5379aa8 ip=127.0.0.1
+2026-10-13 14:03:14,589 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=b44c6e81-139a-4adc-bacf-72068de029fd ip=127.0.0.1
+2026-10-13 14:03:16,610 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=bee268b5-36d1-458e-8aef-66c7a15e6822 ip=127.0.0.1
+2026-10-13 14:03:18,583 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=471a8449-5201-4180-92ae-0acd2521f44c ip=127.0.0.1
+2026-10-13 14:03:20,586 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=3b41ca5d-0c49-4c53-bad1-9c4bc3dd1d1b ip=127.0.0.1
+2026-10-13 14:03:22,576 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=9ad8d916-49c6-41a1-9f18-190bd1616e19 ip=127.0.0.1
+2026-10-13 14:03:24,580 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=85782c40-6b3f-4e31-b69d-8c7a2b49ab55 ip=127.0.0.1
+2026-10-13 14:03:26,580 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=741917cf-1bb4-430b-a401-5d7401e08a14 ip=127.0.0.1
+2026-10-13 14:03:28,661 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=5d26bdca-2505-4fc9-b83d-bcf44ac67e20 ip=127.0.0.1
+2026-10-13 14:03:30,590 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=d01bb28d-b551-4c36-a85d-9848ab7185fd ip=127.0.0.1
+2026-10-13 14:03:32,640 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=183630bf-434d-41d7-baff-7b819dc317b7 ip=127.0.0.1
+2026-10-13 14:03:34,647 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=69077532-4b2a-44c5-8ca1-b98e7b113f25 ip=127.0.0.1
+2026-10-13 14:03:36,612 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=0799bc49-3ad8-4a83-bf90-79be7810756f ip=127.0.0.1
+2026-10-13 14:03:38,670 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=f7d90ddb-3343-43dd-94c3-f3d53213f91e ip=127.0.0.1
+2026-10-13 14:03:40,582 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=a0ef77b9-7e78-4c2f-8f70-1b3228a907b9 ip=127.0.0.1
+2026-10-13 14:03:42,664 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=6710be51-c049-41f4-baf0-491a5289fa53 ip=127.0.0.1
+2026-10-13 14:03:44,571 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=d7e0d25d-b306-42eb-9526-060bbe385b62 ip=127.0.0.1
+2026-10-13 14:03:46,816 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=23ea4dbe-af79-4cb3-b1ea-9f3790a5caae ip=127.0.0.1
+2026-10-13 14:03:48,715 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=7e8d0070-c551-4417-98b1-f0edb5993026 ip=127.0.0.1
+2026-10-13 14:03:50,580 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=e0acae16-229a-439f-b18f-3e4e8b563808 ip=127.0.0.1
+2026-10-13 14:03:52,622 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=9caa17f6-7d0b-4550-939a-d27e90529114 ip=127.0.0.1
+2026-10-13 14:03:54,574 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=54652507-7bc9-4012-b3a3-31688e08ca08 ip=127.0.0.1
+2026-10-13 14:03:56,628 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=9d158e65-5f45-450c-b70e-4565826efdeb ip=127.0.0.1
+2026-10-13 14:03:58,623 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=f967369f-73b4-4519-b1ba-847ae9f0db06 ip=127.0.0.1
+2026-10-13 14:04:00,590 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=d3a317d8-c962-40b3-8ff3-dfcf898cf526 ip=127.0.0.1
+2026-10-13 14:04:02,725 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1966 request_id=02ecaf80-3f87-4924-8529-1ccc03d8a995 ip=127.0.0.1
+2026-10-13 14:04:04,194 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1174
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"annotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"2026-10-13T08:33:54.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"6647b47b846b3a4e"}],"groupLabels":{"alertname":"paperS_H3q_dest"},"commonLabels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"commonAnnotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H3q_dest\"}","truncatedAlerts":0}
+ request_id=46681fd4-304d-4557-a45e-63f8173f4b31 ip=127.0.0.1
+2026-10-13 14:04:04,334 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=ack      ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=open    -> ack      => SEVERITY=normal  , STATUS=closed   request_id=46681fd4-304d-4557-a45e-63f8173f4b31 ip=127.0.0.1
+2026-10-13 14:04:04,354 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3378 request_id=46681fd4-304d-4557-a45e-63f8173f4b31 ip=127.0.0.1
+2026-10-13 14:04:04,880 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=f3db8963-0878-4d34-8b48-9035565a8167 ip=127.0.0.1
+2026-10-13 14:04:06,636 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4d456dd6-7e71-4bfe-9eac-9fd65bcae575 ip=127.0.0.1
+2026-10-13 14:04:08,627 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=afb1b7e1-cf25-486b-b872-fbb540b00cc3 ip=127.0.0.1
+2026-10-13 14:04:10,610 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=f4ae192c-a1a2-47fd-ad4c-3d16230fd768 ip=127.0.0.1
+2026-10-13 14:04:12,596 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=eb55896f-8725-4acb-916c-6557141e955c ip=127.0.0.1
+2026-10-13 14:04:14,573 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b3116480-31a7-43e2-ba64-7fe2bc661452 ip=127.0.0.1
+2026-10-13 14:04:16,574 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8cf5250c-4d27-4aba-9ee4-7853307886b6 ip=127.0.0.1
+2026-10-13 14:04:18,644 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=53475504-f850-4360-a0b1-c988e95b711e ip=127.0.0.1
+2026-10-13 14:04:20,560 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=41fb3e17-f1d2-4a90-a29e-929f71f225c9 ip=127.0.0.1
+2026-10-13 14:04:22,586 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=d3132e8e-025d-45c7-9644-39022734ef38 ip=127.0.0.1
+2026-10-13 14:04:24,650 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e6ac2281-a39d-4132-9804-68b837f8f35d ip=127.0.0.1
+2026-10-13 14:04:26,639 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=ed649af3-855c-4707-9c95-52f85ed383dd ip=127.0.0.1
+2026-10-13 14:04:28,593 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=0476042b-eeae-406b-9780-7d9140e37526 ip=127.0.0.1
+2026-10-13 14:04:30,573 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4fbebd48-3b49-4e91-a570-5e6847cdef41 ip=127.0.0.1
+2026-10-13 14:04:32,630 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=c55da11f-dbf8-45a6-b01c-04c8d22a96ae ip=127.0.0.1
+2026-10-13 14:04:34,683 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b60ec375-a4ab-4a87-a850-095362cb1f1c ip=127.0.0.1
+2026-10-13 14:04:36,620 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=a95d70a4-a2c1-432d-a1cf-a5712b4fac08 ip=127.0.0.1
+2026-10-13 14:04:38,569 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=329cb686-e326-4769-878c-87b23b4ce28d ip=127.0.0.1
+2026-10-13 14:04:40,583 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=2136f69a-d8f5-43a7-a631-f4269fdb0b6c ip=127.0.0.1
+2026-10-13 14:04:42,591 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=bb3e9bb5-20de-47fa-b5f4-da2ee8a9f82f ip=127.0.0.1
+2026-10-13 14:04:44,599 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=488c85d9-e67f-4caf-9655-7e5623417b40 ip=127.0.0.1
+2026-10-13 14:04:46,673 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=c0f1bcfc-e817-4519-8cc8-d5b77f00a5da ip=127.0.0.1
+2026-10-13 14:04:48,671 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4783a94d-7c3f-4ce9-8224-b47fe4dfc9d0 ip=127.0.0.1
+2026-10-13 14:04:50,615 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=6c3d10c7-7ef5-48ce-b26a-45d51e172446 ip=127.0.0.1
+2026-10-13 14:04:52,660 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=283ce57c-49c9-4048-bf3b-23961138ad2d ip=127.0.0.1
+2026-10-13 14:04:54,573 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b58b92ac-0987-4afe-ba27-a3c0c10d24ec ip=127.0.0.1
+2026-10-13 14:04:56,630 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=82b678dc-4e58-441c-a093-974c46cdc69d ip=127.0.0.1
+2026-10-13 14:04:58,619 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=decca170-acd6-4fdd-8af3-f0e6a3fbb19d ip=127.0.0.1
+2026-10-13 14:05:00,582 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=f5941e7d-918d-435c-8271-0b2c1b31e805 ip=127.0.0.1
+2026-10-13 14:05:02,575 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=3e41705f-b343-48d0-9fdd-83ec341104fd ip=127.0.0.1
+2026-10-13 14:05:04,574 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=c8588189-1571-453f-9a0d-a11e693cf3d3 ip=127.0.0.1
+2026-10-13 14:05:06,593 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=97280977-97c8-4b36-97aa-c0541841d587 ip=127.0.0.1
+2026-10-13 14:05:08,573 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=1b6096e2-75a5-4640-b2fd-afc8c439be9f ip=127.0.0.1
+2026-10-13 14:05:10,587 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=0f387348-48b4-40d8-ba9d-9e70f337da2e ip=127.0.0.1
+2026-10-13 14:05:12,573 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7594b618-e1a5-4704-858a-e52f97be3dd8 ip=127.0.0.1
+2026-10-13 14:05:14,642 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7bb33bc1-a6ee-4050-8d40-463707502b8b ip=127.0.0.1
+2026-10-13 14:05:16,570 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=19397037-91d1-4e55-8e3d-aeda6a3904d5 ip=127.0.0.1
+2026-10-13 14:05:18,586 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=fc8eeb75-350d-4893-ae51-040d71eb8bb0 ip=127.0.0.1
+2026-10-13 14:05:20,565 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=0ca9c4b1-0e6a-4960-a82b-1d69f0df0249 ip=127.0.0.1
+2026-10-13 14:05:22,639 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=ce1ac37b-1309-44ea-9c8a-49efc07a6a86 ip=127.0.0.1
+2026-10-13 14:05:24,581 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=6454ea4f-94c9-4daa-80b0-3a922f74435b ip=127.0.0.1
+2026-10-13 14:05:26,666 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=9c6d6eaf-25e9-4dcc-a952-5baf4dac59ee ip=127.0.0.1
+2026-10-13 14:05:28,606 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=672ff138-57b7-4eee-bf99-f3cfd1039a82 ip=127.0.0.1
+2026-10-13 14:05:30,591 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4d159ca0-44b0-4f0e-99ef-766adb30a795 ip=127.0.0.1
+2026-10-13 14:05:32,598 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8da75786-dc1d-4a65-a0f1-375a6615e4c9 ip=127.0.0.1
+2026-10-13 14:05:34,642 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=eabfcffa-b9bc-440c-bcfc-0f944426c09f ip=127.0.0.1
+2026-10-13 14:05:36,591 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=9b7489b9-e0e5-47ba-be5c-eba2f3208630 ip=127.0.0.1
+2026-10-13 14:05:38,571 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=65eadc90-5ae6-4147-813b-e0db3c41f5ba ip=127.0.0.1
+2026-10-13 14:05:40,588 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8bab480e-f450-408b-b8bd-478b472ce1b8 ip=127.0.0.1
+2026-10-13 14:05:42,564 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e589c284-6d0e-4d49-b051-e915ef441fa3 ip=127.0.0.1
+2026-10-13 14:05:44,558 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=1510c5e7-6a11-45c7-ad2f-4c568d05e0b0 ip=127.0.0.1
+2026-10-13 14:05:46,565 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=1398cdb1-e1e5-45c9-bcf9-0c0236626319 ip=127.0.0.1
+2026-10-13 14:05:48,589 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e1e7460b-b87b-4aac-a206-31bf4348b252 ip=127.0.0.1
+2026-10-13 14:05:50,783 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=5554062f-59a5-4f5a-979f-fb1b071e71ff ip=127.0.0.1
+2026-10-13 14:05:52,577 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8e414174-555e-4a83-b81d-75a5c3c70786 ip=127.0.0.1
+2026-10-13 14:05:54,593 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e8cfd610-7837-43b0-a69e-2a3aa2444c54 ip=127.0.0.1
+2026-10-13 14:05:56,606 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8ee68c00-09d8-4c3f-a41c-21f33fa58712 ip=127.0.0.1
+2026-10-13 14:05:58,626 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=61bd8517-ef88-4b8d-933d-a0f3e46ac81c ip=127.0.0.1
+2026-10-13 14:06:00,635 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=6088b166-2a59-4cb2-9b7c-d886736c94f7 ip=127.0.0.1
+2026-10-13 14:06:02,671 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=51a21331-25a3-4be3-adf0-b3cd73ffb573 ip=127.0.0.1
+2026-10-13 14:06:04,647 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=efdbfc78-a118-40f3-8954-0b58207152e6 ip=127.0.0.1
+2026-10-13 14:06:06,590 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=c1b62e1f-9a91-4eed-af37-e4b8d89406d8 ip=127.0.0.1
+2026-10-13 14:06:08,604 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=5c61353e-4519-4225-b249-9813e32c75e6 ip=127.0.0.1
+2026-10-13 14:06:10,603 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=ca76dc10-54f0-412a-9411-3bb81eb94630 ip=127.0.0.1
+2026-10-13 14:06:12,603 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=599b2ee9-2fca-48bc-8293-323e276c3555 ip=127.0.0.1
+2026-10-13 14:06:14,631 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=6011f065-158e-49ec-8ab6-2646e20eb153 ip=127.0.0.1
+2026-10-13 14:06:16,615 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=933842aa-16f5-403c-b016-d14d6351d9ae ip=127.0.0.1
+2026-10-13 14:06:18,661 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=424e0b44-31a5-499f-81aa-0c1b8245ce97 ip=127.0.0.1
+2026-10-13 14:06:20,622 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b0c70424-1265-4e4f-ba38-fceb977ebde2 ip=127.0.0.1
+2026-10-13 14:06:22,621 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=eca13291-944c-4d13-af5f-72751f355afc ip=127.0.0.1
+2026-10-13 14:06:24,603 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7ec0450e-4415-4d86-9d4b-c3d74aeb67cf ip=127.0.0.1
+2026-10-13 14:06:26,591 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=64f515b1-77f1-4958-86ee-b4c7dcb5bb2a ip=127.0.0.1
+2026-10-13 14:06:28,575 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=aa5eff05-5a67-4c94-8787-615411abc922 ip=127.0.0.1
+2026-10-13 14:06:30,635 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4bcc216e-7d00-493a-b60e-e7c6c6c49f4f ip=127.0.0.1
+2026-10-13 14:06:32,624 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=2da17063-cc1b-4c68-8876-3653cabb3d70 ip=127.0.0.1
+2026-10-13 14:06:34,589 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=2839ce3f-9442-43f8-b813-f4cb59985d55 ip=127.0.0.1
+2026-10-13 14:06:36,587 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=eec3ba1e-3651-4971-8e61-0cb5fae5870b ip=127.0.0.1
+2026-10-13 14:06:39,345 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=14659ff8-05de-4441-beaa-62d59b498065 ip=127.0.0.1
+2026-10-13 14:06:40,597 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=02bfc7ca-ce28-4e97-b9a2-c35d50c0abb5 ip=127.0.0.1
+2026-10-13 14:06:42,605 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=ca463e98-a0a0-423b-b827-019fb8ed698f ip=127.0.0.1
+2026-10-13 14:06:44,638 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=5725238b-0e3e-4be3-b39c-22707e26eabe ip=127.0.0.1
+2026-10-13 14:06:46,649 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=aa4309ae-561b-480e-bf52-cd9c675bc2ff ip=127.0.0.1
+2026-10-13 14:06:48,614 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8f8bf82e-2b11-4b27-a781-c72ecd6b6f03 ip=127.0.0.1
+2026-10-13 14:06:50,592 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=17184fa9-c8e0-4bf9-8627-3b1d4569b205 ip=127.0.0.1
+2026-10-13 14:06:52,588 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=90202fbb-0966-42fd-a814-e5630c188851 ip=127.0.0.1
+2026-10-13 14:06:54,604 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=9dc7c436-f215-4bf9-9c36-ee2b79febab3 ip=127.0.0.1
+2026-10-13 14:06:56,606 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=28004b1f-3071-49f1-a3b8-2910580aa106 ip=127.0.0.1
+2026-10-13 14:06:58,621 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=35cfd6f9-062a-44b8-bbfc-c0016596d725 ip=127.0.0.1
+2026-10-13 14:07:00,596 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=1de48ab2-5ec4-4c57-a5e5-f8302cfe52f5 ip=127.0.0.1
+2026-10-13 14:07:02,708 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=25d332f4-460a-414c-b274-ea06c2091696 ip=127.0.0.1
+2026-10-13 14:07:04,778 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8934ffe9-d544-44b3-adda-6afc53a33eae ip=127.0.0.1
+2026-10-13 14:07:06,623 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e0b98e92-5e96-4997-ada1-1ebae21c5e36 ip=127.0.0.1
+2026-10-13 14:07:08,724 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=14adc1f2-8608-4906-91bf-63def5ce0bd5 ip=127.0.0.1
+2026-10-13 14:07:10,644 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=3c564ba0-ff67-45db-bab5-56532d1d7363 ip=127.0.0.1
+2026-10-13 14:07:12,590 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8c89eb1b-5c80-46b2-9c4d-711c876cbe4d ip=127.0.0.1
+2026-10-13 14:07:14,640 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=9764aec0-5c2f-4cf9-8e93-a91c1363e004 ip=127.0.0.1
+2026-10-13 14:07:16,596 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=32d9f56d-d656-4f68-a71e-3824fa54f25d ip=127.0.0.1
+2026-10-13 14:07:18,600 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=edab9ac6-ecba-4b1e-b947-23579e240f31 ip=127.0.0.1
+2026-10-13 14:07:20,583 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=924ae52e-9a55-4906-a0c5-e1f2d292614e ip=127.0.0.1
+2026-10-13 14:07:22,606 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=3a0ea931-dd37-4cca-a3c0-f7afaa41a93d ip=127.0.0.1
+2026-10-13 14:07:24,591 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b627d740-7ac2-4d01-89cb-388f8de2b2f7 ip=127.0.0.1
+2026-10-13 14:07:26,650 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=5bfd526d-da00-4c66-bbf4-8e3b3ae90737 ip=127.0.0.1
+2026-10-13 14:07:28,598 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=795b1b25-0637-482a-8144-ce3d56b54c3f ip=127.0.0.1
+2026-10-13 14:07:30,615 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=28d9c461-834b-4b28-9ca1-23655a112eae ip=127.0.0.1
+2026-10-13 14:07:32,620 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=121b34d2-93d0-46b5-8f1b-7cd7f91e361d ip=127.0.0.1
+2026-10-13 14:07:34,690 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=fc32fc26-f09c-4e36-a37f-6b1f96d29ec5 ip=127.0.0.1
+2026-10-13 14:07:36,615 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=069f8a01-6183-4952-b64b-5ce3f3754dfc ip=127.0.0.1
+2026-10-13 14:07:38,622 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=f9592738-00bd-4601-9820-57e202f67ded ip=127.0.0.1
+2026-10-13 14:07:40,605 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4154c162-fb29-4be2-8d7c-d051c6ebf943 ip=127.0.0.1
+2026-10-13 14:07:42,624 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=148a8aec-330b-417c-8667-aa146f188771 ip=127.0.0.1
+2026-10-13 14:07:44,601 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=95ec19bb-b5bb-4771-8d09-fddb5ca6de42 ip=127.0.0.1
+2026-10-13 14:07:46,601 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=11337990-2c06-4f37-a7df-ab76b00911cb ip=127.0.0.1
+2026-10-13 14:07:48,647 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8f492291-a363-4b75-9cac-4e48af01d936 ip=127.0.0.1
+2026-10-13 14:07:50,764 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7da27a87-9cdd-4492-88f4-8c15a3169ae5 ip=127.0.0.1
+2026-10-13 14:07:52,688 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=44c86ae1-c618-48e3-b01e-8cf418c370df ip=127.0.0.1
+2026-10-13 14:07:54,741 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=847231f4-e14e-4a37-ab41-cbde1c715187 ip=127.0.0.1
+2026-10-13 14:07:56,664 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=df123996-7d13-4999-8e62-1f9083f487a9 ip=127.0.0.1
+2026-10-13 14:07:58,734 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=942eb328-5277-44b5-947e-afdf5586b150 ip=127.0.0.1
+2026-10-13 14:08:00,729 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e028a657-2207-43fa-8d4a-79869e4c96db ip=127.0.0.1
+2026-10-13 14:08:02,656 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b31f749a-3bc4-4deb-92fd-155d67dd604a ip=127.0.0.1
+2026-10-13 14:08:04,673 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=56ff816e-94ea-49e3-b092-b72d6411a240 ip=127.0.0.1
+2026-10-13 14:08:06,725 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=4c418c0c-a350-4354-ab63-b3678027164f ip=127.0.0.1
+2026-10-13 14:08:08,761 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=1717093f-9cc4-433d-97fd-96a660ef0ef4 ip=127.0.0.1
+2026-10-13 14:08:10,658 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=f346e59a-a689-4b34-b318-1b918c5e6b66 ip=127.0.0.1
+2026-10-13 14:08:12,736 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=02a00078-7d00-4fe4-a452-e5b8411e950c ip=127.0.0.1
+2026-10-13 14:08:14,654 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7e0f3c51-2b82-4995-a43a-affcafe2d9d5 ip=127.0.0.1
+2026-10-13 14:08:16,753 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8f1bd3e5-70fb-47c4-a463-29081f8bdeec ip=127.0.0.1
+2026-10-13 14:08:18,740 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e4ac0cfb-1957-4f50-9e8a-076bf948d806 ip=127.0.0.1
+2026-10-13 14:08:20,672 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7ede36a6-960c-43b2-995c-8f4994328d42 ip=127.0.0.1
+2026-10-13 14:08:22,658 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=db2d3ac3-5539-43ae-b87e-90f004d1a71e ip=127.0.0.1
+2026-10-13 14:08:24,714 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=5e93061d-736e-46e4-a43e-c9f1b731c892 ip=127.0.0.1
+2026-10-13 14:08:26,694 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=dfbc3c6d-996a-402f-a03e-40a8dca17df4 ip=127.0.0.1
+2026-10-13 14:08:28,825 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=45e112b8-db46-4afb-ad2b-f88cd9811123 ip=127.0.0.1
+2026-10-13 14:08:30,703 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=8f7061c6-4e43-47b4-8753-d8784a7a52d8 ip=127.0.0.1
+2026-10-13 14:08:32,794 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=63309878-03db-4a60-b0a7-08742666a5f7 ip=127.0.0.1
+2026-10-13 14:08:34,753 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=5269d3a9-be62-44dc-8948-ad3b61fd0856 ip=127.0.0.1
+2026-10-13 14:08:36,671 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=e907940c-d6c3-4c57-b5c1-b75e6baf1b08 ip=127.0.0.1
+2026-10-13 14:08:38,737 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=25752be1-65e9-4c1d-8ea9-4405f0ff5b70 ip=127.0.0.1
+2026-10-13 14:08:41,053 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=b27936f3-f184-4703-9ba7-43bcf4d27840 ip=127.0.0.1
+2026-10-13 14:08:42,663 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7b04004d-768e-48b5-b34c-227f1acf3aa9 ip=127.0.0.1
+2026-10-13 14:08:44,641 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=d45acf60-fdb3-40f1-a873-00a0a493bf54 ip=127.0.0.1
+2026-10-13 14:08:46,726 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=bb26ede7-6315-4715-9191-50bb8cf09fc4 ip=127.0.0.1
+2026-10-13 14:08:48,748 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=826f2446-9e8b-472f-916c-7449a2dd2f5f ip=127.0.0.1
+2026-10-13 14:08:50,672 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=9cd4550e-d1f0-4acf-8d72-37adb4b1f24d ip=127.0.0.1
+2026-10-13 14:08:52,707 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=95f1ec6a-844e-4af5-a858-40dc332bfa1a ip=127.0.0.1
+2026-10-13 14:08:54,672 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=7baa1086-078f-4c19-a62e-24762669de0f ip=127.0.0.1
+2026-10-13 14:08:57,088 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=1f70c7da-bc82-415c-a6aa-15c97b003f89 ip=127.0.0.1
+2026-10-13 14:08:58,691 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=bb06d30b-e92e-42a8-9cdd-740026573363 ip=127.0.0.1
+2026-10-13 14:09:00,711 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=d220e0c4-3d91-4396-9d5b-a6c4520d5b55 ip=127.0.0.1
+2026-10-13 14:09:02,769 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2023 request_id=df32e2c3-e103-4d6e-ac61-405a4c1ebb77 ip=127.0.0.1
+2026-10-13 14:09:04,258 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1166
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"annotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"2026-10-13T08:38:54.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"434052703e0c3aac"}],"groupLabels":{"alertname":"paperS_kff5m"},"commonLabels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"commonAnnotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_kff5m\"}","truncatedAlerts":0}
+ request_id=c336ca88-9fea-448e-8c2c-68c4a7944570 ip=127.0.0.1
+2026-10-13 14:09:04,373 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=ack      ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=open    -> ack      => SEVERITY=normal  , STATUS=closed   request_id=c336ca88-9fea-448e-8c2c-68c4a7944570 ip=127.0.0.1
+2026-10-13 14:09:04,393 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3381 request_id=c336ca88-9fea-448e-8c2c-68c4a7944570 ip=127.0.0.1
+2026-10-13 14:09:04,676 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=658242fe-b04a-4a52-bd41-aecc2419ace4 ip=127.0.0.1
+2026-10-13 14:09:06,749 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=af005f4a-28ba-48c7-ae86-53cd274dbcad ip=127.0.0.1
+2026-10-13 14:09:08,691 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f5aac458-636b-4267-9a99-bb10aa490828 ip=127.0.0.1
+2026-10-13 14:09:10,735 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=34022e74-aa42-4a27-b88d-80e56c7e4362 ip=127.0.0.1
+2026-10-13 14:09:12,696 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=9866acbd-81a3-47ea-9e29-8fd50597ec75 ip=127.0.0.1
+2026-10-13 14:09:14,728 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=e5362f45-1dbe-421c-ade9-8bcd2844a90a ip=127.0.0.1
+2026-10-13 14:09:16,834 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=558980b9-7435-486c-a961-b7502098eded ip=127.0.0.1
+2026-10-13 14:09:18,694 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=c1151d64-2026-4955-aa95-7953ba8bbe09 ip=127.0.0.1
+2026-10-13 14:09:20,728 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ebf4e018-334b-4088-9578-08b049082d4b ip=127.0.0.1
+2026-10-13 14:09:22,810 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=bddb58ba-432b-4e58-8921-d1f137a798e7 ip=127.0.0.1
+2026-10-13 14:09:24,748 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=e4937fd5-4e5d-44f7-b6e7-e8b1d19f303f ip=127.0.0.1
+2026-10-13 14:09:26,750 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=cdea739b-f62d-4dc1-b703-9d93b57e468d ip=127.0.0.1
+2026-10-13 14:09:28,751 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ce3c9acf-6c1a-4917-84d9-539e4490a45f ip=127.0.0.1
+2026-10-13 14:09:30,757 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=56153788-04ff-40eb-98e5-5965c5c30092 ip=127.0.0.1
+2026-10-13 14:09:32,693 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=a5054ee9-8c3d-4a9c-b7a4-ed9a0813ed8f ip=127.0.0.1
+2026-10-13 14:09:34,783 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=e3c14576-b545-4e97-a736-da7ecbac42c1 ip=127.0.0.1
+2026-10-13 14:09:36,814 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=25ba9d73-dcbc-4887-8d19-91a70e393c76 ip=127.0.0.1
+2026-10-13 14:09:38,766 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=e2ab784a-c5dc-4d32-a066-a2cc68faa36f ip=127.0.0.1
+2026-10-13 14:09:40,703 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=b585db44-b55f-4c90-b296-61c6d5e3aa57 ip=127.0.0.1
+2026-10-13 14:09:42,704 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=47303e40-a271-4f24-b221-7a7ab0d06de5 ip=127.0.0.1
+2026-10-13 14:09:44,701 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ce584587-1c3f-4659-89a4-98f3e6f87108 ip=127.0.0.1
+2026-10-13 14:09:46,691 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=bce89619-6999-4a01-abb3-8d7a017069eb ip=127.0.0.1
+2026-10-13 14:09:48,716 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=8fb34ffb-0021-4aa9-8dd7-fa693a6b093f ip=127.0.0.1
+2026-10-13 14:09:50,761 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=12b67801-de7f-43f9-a563-5addbf3e75e7 ip=127.0.0.1
+2026-10-13 14:09:52,878 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=e96d407f-8a41-4954-a207-72036d2cfa6e ip=127.0.0.1
+2026-10-13 14:09:54,774 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=221bc55c-dd00-4333-8d1b-eed5e0b5397d ip=127.0.0.1
+2026-10-13 14:09:56,766 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=5f20867a-c2bf-49a1-97ff-cb037ab4436a ip=127.0.0.1
+2026-10-13 14:09:58,771 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=9a34b6b0-13f5-4e52-b5f8-403ad365a293 ip=127.0.0.1
+2026-10-13 14:10:00,775 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=95513e00-4fea-4224-9e2e-c60b1a741850 ip=127.0.0.1
+2026-10-13 14:10:02,700 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=447381b6-606d-41c6-b840-cecd6b1e75d0 ip=127.0.0.1
+2026-10-13 14:10:04,718 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=39ad696a-445b-454a-9403-75e3c0c168b7 ip=127.0.0.1
+2026-10-13 14:10:06,778 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f63ed0a3-fc7b-42da-8f0e-f25a8c487112 ip=127.0.0.1
+2026-10-13 14:10:08,757 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=22454a50-e168-488a-8686-b64648f555f4 ip=127.0.0.1
+2026-10-13 14:10:10,770 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=7cb8cb87-3689-4776-b5c8-e25971a2b865 ip=127.0.0.1
+2026-10-13 14:10:13,118 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=32d51c12-2369-42af-975c-7dbe84481edd ip=127.0.0.1
+2026-10-13 14:10:14,795 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=70107474-471f-4af8-bc77-6e33153d4f3f ip=127.0.0.1
+2026-10-13 14:10:16,759 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=d37d9695-30d7-40f7-b115-1aba4abdb7b2 ip=127.0.0.1
+2026-10-13 14:10:18,890 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=0ec9e357-dc29-4ffc-a6b3-10879eb5d6dd ip=127.0.0.1
+2026-10-13 14:10:20,805 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=bc52ddd0-548a-4dfc-94c2-0d172cc59df5 ip=127.0.0.1
+2026-10-13 14:10:22,722 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=32a7c83a-e43d-4175-9701-0a2798a915b3 ip=127.0.0.1
+2026-10-13 14:10:24,899 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=57fe793b-dc59-4dc6-ae75-f082bad3df41 ip=127.0.0.1
+2026-10-13 14:10:26,683 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=5a8f5d5e-46b2-438f-86ca-3e49c845b02c ip=127.0.0.1
+2026-10-13 14:10:28,783 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=d8e31b64-7ac5-41d7-a9e7-04c9e0677d77 ip=127.0.0.1
+2026-10-13 14:10:30,771 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ae74ba61-2e82-456c-b5c9-e0de283f3e6d ip=127.0.0.1
+2026-10-13 14:10:32,698 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=cc8bcf08-fe0d-40ec-8e2b-9617babfd36f ip=127.0.0.1
+2026-10-13 14:10:34,701 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=80ff3c14-dd2b-435c-a0f3-11cbce500b40 ip=127.0.0.1
+2026-10-13 14:10:36,684 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=935b36cd-d2bc-4892-b89a-765ebd8e9fbe ip=127.0.0.1
+2026-10-13 14:10:38,750 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=453a476c-4c4b-425f-b5f1-640d1f2d4981 ip=127.0.0.1
+2026-10-13 14:10:40,736 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=55effa2a-5fb7-4337-963c-31e8268b69b3 ip=127.0.0.1
+2026-10-13 14:10:42,780 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f5aa0756-e46e-4cbe-804b-d9f3fb60a44b ip=127.0.0.1
+2026-10-13 14:10:44,737 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=02c178d6-484d-4b1f-abe3-0959f4977057 ip=127.0.0.1
+2026-10-13 14:10:46,818 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=29de1573-9bd0-46ea-91dd-35402a65bf2e ip=127.0.0.1
+2026-10-13 14:10:48,735 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=4c6eae20-b878-4e86-b34d-da6c2bb47683 ip=127.0.0.1
+2026-10-13 14:10:50,718 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=78069d19-3d88-45ca-b57d-ca175b737ca6 ip=127.0.0.1
+2026-10-13 14:10:53,314 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=2ca64c46-e124-45ef-8a48-fe604621dc1b ip=127.0.0.1
+2026-10-13 14:10:54,743 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=4b2401fc-62f8-4ae1-b928-a64f0bf8dd1c ip=127.0.0.1
+2026-10-13 14:10:56,770 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=4eace6e8-6a44-4fbc-8049-614eb0426f1a ip=127.0.0.1
+2026-10-13 14:10:58,759 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=2a8fb0aa-1fed-468e-8b75-f58046bd4de2 ip=127.0.0.1
+2026-10-13 14:11:00,768 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=72ea572e-ca9e-478c-9e33-fba2a99cc30c ip=127.0.0.1
+2026-10-13 14:11:02,708 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=4ed7f124-410d-4f4c-988d-f72fb758c485 ip=127.0.0.1
+2026-10-13 14:11:04,730 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=62ae1dfd-462d-408a-b321-1eb0b438dca8 ip=127.0.0.1
+2026-10-13 14:11:06,719 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=fdd2bb60-410b-40b4-88e5-74fad519fa7d ip=127.0.0.1
+2026-10-13 14:11:08,748 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f1775f57-92ae-4a47-8880-eec370b3a256 ip=127.0.0.1
+2026-10-13 14:11:10,752 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=c2ff985b-167e-449b-a559-032e03276ec2 ip=127.0.0.1
+2026-10-13 14:11:12,834 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=06aaad11-e308-4137-871b-556ba3444cf2 ip=127.0.0.1
+2026-10-13 14:11:14,799 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=fa184d08-b8ce-4029-8c60-6877b646eda4 ip=127.0.0.1
+2026-10-13 14:11:16,789 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=440a4ab6-6517-44f4-abd0-636be2655621 ip=127.0.0.1
+2026-10-13 14:11:18,757 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=4bc38998-8379-4be8-a2a6-0e71c3dd0502 ip=127.0.0.1
+2026-10-13 14:11:20,820 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=9fb6661b-3fc1-4dcd-91f1-a4ee33e0d9b2 ip=127.0.0.1
+2026-10-13 14:11:22,776 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=01d5b198-a131-462b-a6bc-0687e35122c7 ip=127.0.0.1
+2026-10-13 14:11:24,754 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=65c635ba-0eb8-471d-8d07-b2b2dae555b0 ip=127.0.0.1
+2026-10-13 14:11:26,767 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ea45662c-b089-4b6b-8912-4abcb383c24f ip=127.0.0.1
+2026-10-13 14:11:28,805 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=d65c1ecc-827d-4d7c-8d11-1f6724adccc7 ip=127.0.0.1
+2026-10-13 14:11:30,804 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f2c015ca-0426-4680-9747-990a15240370 ip=127.0.0.1
+2026-10-13 14:11:32,753 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=9f2a8345-f38d-4c4b-8a41-9dc2114b4a13 ip=127.0.0.1
+2026-10-13 14:11:34,794 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f7d09a95-8caa-4882-8aa2-efe7488e232c ip=127.0.0.1
+2026-10-13 14:11:36,736 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=d889eb0d-4c49-40fe-96fe-0227e5dc9183 ip=127.0.0.1
+2026-10-13 14:11:38,902 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=99084b49-981b-4239-a1b0-d6dc2cd4e647 ip=127.0.0.1
+2026-10-13 14:11:40,925 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=19d939d4-3d11-44a5-bd04-45a4afb1db25 ip=127.0.0.1
+2026-10-13 14:11:42,783 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=78c2efcc-49a1-4d27-9639-5f246acd1a42 ip=127.0.0.1
+2026-10-13 14:11:44,774 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=048e928d-2faf-48cf-9637-0eebe7b06e79 ip=127.0.0.1
+2026-10-13 14:11:46,994 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=0a8088f3-da60-48b0-96a6-8074b0fb8494 ip=127.0.0.1
+2026-10-13 14:11:48,758 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=cbce545c-dc5f-443e-b19d-a33217b63705 ip=127.0.0.1
+2026-10-13 14:11:50,797 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=6923efeb-7834-4f06-a3be-06599fb21981 ip=127.0.0.1
+2026-10-13 14:11:52,714 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=207c35f0-3f6a-41ad-8264-6ef3f0e7bf7f ip=127.0.0.1
+2026-10-13 14:11:54,806 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=0021d942-f1dd-4db1-b565-d2b0022080a5 ip=127.0.0.1
+2026-10-13 14:11:56,827 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=1257566c-18dc-41ed-8d21-c91725f37a6f ip=127.0.0.1
+2026-10-13 14:11:58,773 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=b58ec5db-572a-4ae0-86b0-7c9493f4661c ip=127.0.0.1
+2026-10-13 14:12:00,844 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=8986aced-3a73-4278-a7b9-bdbbf0fefcd4 ip=127.0.0.1
+2026-10-13 14:12:02,793 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=2ddd93f2-6ebd-48e3-8a84-4a725342e600 ip=127.0.0.1
+2026-10-13 14:12:04,718 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=2e2120e4-dd3b-46f7-a98c-8673d0588b85 ip=127.0.0.1
+2026-10-13 14:12:06,791 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=0037f215-0347-4f5d-b57c-6cec3f5079c6 ip=127.0.0.1
+2026-10-13 14:12:08,791 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=28cbfb4c-219b-4f3c-b91b-e3d971ca8f18 ip=127.0.0.1
+2026-10-13 14:12:10,726 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ccb5c3a6-be89-4add-bd86-492d4066b8da ip=127.0.0.1
+2026-10-13 14:12:12,782 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=dd41bab7-eff6-423e-8db2-9c4e0f660f4e ip=127.0.0.1
+2026-10-13 14:12:14,911 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=699406eb-1657-4f9f-8bed-267c0654aa4d ip=127.0.0.1
+2026-10-13 14:12:16,737 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=9ff125b9-ae91-48bd-96a5-128035523fa0 ip=127.0.0.1
+2026-10-13 14:12:20,973 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ba84e45f-c42c-4aad-82a3-4368cee8d56a ip=127.0.0.1
+2026-10-13 14:12:21,172 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=deb5ac21-b110-4fc2-959a-a03bc169d74b ip=127.0.0.1
+2026-10-13 14:12:23,316 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ac53f66f-537e-4b0c-aeca-608ffa478bd6 ip=127.0.0.1
+2026-10-13 14:12:25,282 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=941838d5-7474-4dae-a4f2-9c4221dd55e3 ip=127.0.0.1
+2026-10-13 14:12:27,439 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=96004e07-40db-4666-a924-ffbf5feb8c83 ip=127.0.0.1
+2026-10-13 14:12:31,751 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=48a22bb8-08f9-4123-9002-115fe0b4c09e ip=127.0.0.1
+2026-10-13 14:12:31,973 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=b4dadf1b-42da-49ff-ac61-61e5c5b0bc8d ip=127.0.0.1
+2026-10-13 14:12:33,938 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=4c2b9eb1-167f-4dc4-a790-ff68bbf9eade ip=127.0.0.1
+2026-10-13 14:12:40,037 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=dbe5ce0c-de12-4260-b9b3-083dcadbf9f0 ip=127.0.0.1
+2026-10-13 14:12:40,182 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=fa2e416a-e6eb-491d-85a7-1a8c50601178 ip=127.0.0.1
+2026-10-13 14:12:42,256 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=aa613c5a-6bc5-4a1f-a0b6-66a6a34e9a4a ip=127.0.0.1
+2026-10-13 14:12:44,152 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=8aeafb0f-ec6d-449f-bf7e-dd7bc16b4c5f ip=127.0.0.1
+2026-10-13 14:12:46,202 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=657d5199-9bfa-4360-83df-0a3e7fa02d2d ip=127.0.0.1
+2026-10-13 14:12:48,233 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=a6f75bf9-ca0f-4b6f-84b3-ab624fba6c43 ip=127.0.0.1
+2026-10-13 14:12:50,229 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=ab5a6e59-795c-4acb-89c9-dd723db44e91 ip=127.0.0.1
+2026-10-13 14:12:52,160 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=5a33f611-7b8f-48fd-886b-3a02878527ff ip=127.0.0.1
+2026-10-13 14:12:54,231 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=cd019955-1251-4685-80da-25ecb21a381a ip=127.0.0.1
+2026-10-13 14:12:56,272 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=58dbd95b-fa02-413e-a80b-f583b10863bb ip=127.0.0.1
+2026-10-13 14:12:58,236 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=2bfc2b93-7a98-4b88-918b-570339c84cfb ip=127.0.0.1
+2026-10-13 14:13:00,268 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=24b39eb4-c114-4d2a-bc6d-5c1c8ab77954 ip=127.0.0.1
+2026-10-13 14:13:02,174 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=8ab32680-8244-4e1a-b2a7-5b8a51030d00 ip=127.0.0.1
+2026-10-13 14:13:04,218 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=adb2c311-d8c5-421f-97d2-3b0cceed7558 ip=127.0.0.1
+2026-10-13 14:13:06,198 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=04cd0ae5-d8df-4271-a7c6-dc7b183cc398 ip=127.0.0.1
+2026-10-13 14:13:08,235 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=1bf9fb42-6e75-4c55-9b2e-18becd59507b ip=127.0.0.1
+2026-10-13 14:13:10,366 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=7d1bf38e-b9ab-44d5-b02e-3465b18e418f ip=127.0.0.1
+2026-10-13 14:13:12,229 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=5ae368a4-0da8-4580-9928-db079dcf551a ip=127.0.0.1
+2026-10-13 14:13:14,372 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=2bd7cc92-ed9b-4e32-b5e8-c34f5b7071d8 ip=127.0.0.1
+2026-10-13 14:13:16,237 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=bc01f80b-d41c-4f25-9536-055ab7965b38 ip=127.0.0.1
+2026-10-13 14:13:18,525 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=206b355e-69a3-4d8e-9176-12e5aa730605 ip=127.0.0.1
+2026-10-13 14:13:20,194 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=587ef36b-6d8a-47a3-967c-d17402e12b23 ip=127.0.0.1
+2026-10-13 14:13:22,379 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=73cbd3cb-e50a-4be0-902c-b30a0dcc25f2 ip=127.0.0.1
+2026-10-13 14:13:24,321 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=aaf64798-d9a2-41ba-90f2-0eee35e2d86e ip=127.0.0.1
+2026-10-13 14:13:26,277 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=51d24095-a425-4358-bf5f-63310340a05c ip=127.0.0.1
+2026-10-13 14:13:28,288 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=0b1b13c7-b1a7-4846-a14c-201b8571d88d ip=127.0.0.1
+2026-10-13 14:13:30,248 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=f5a7e3d5-a19c-485f-93eb-ae800a931f34 ip=127.0.0.1
+2026-10-13 14:13:32,427 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2037 request_id=305417d8-7462-42ac-b320-d384f418fed7 ip=127.0.0.1
+2026-10-13 14:13:34,204 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1158
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"annotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"startsAt":"2026-10-13T08:43:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"434052703e0c3aac"}],"groupLabels":{"alertname":"paperS_kff5m"},"commonLabels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"commonAnnotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_kff5m\"}","truncatedAlerts":0}
+ request_id=6e5d6da4-fe63-4e4c-80ca-6326b421dc89 ip=127.0.0.1
+2026-10-13 14:13:34,204 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1166
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"annotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"startsAt":"2026-10-13T08:43:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"6647b47b846b3a4e"}],"groupLabels":{"alertname":"paperS_H3q_dest"},"commonLabels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"commonAnnotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H3q_dest\"}","truncatedAlerts":0}
+ request_id=c48b7a04-4cf7-4247-a3fe-851900c702c7 ip=127.0.0.1
+2026-10-13 14:13:34,206 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1373
+Content-Type: application/json
+
+{"receiver":"alerta","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"annotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"startsAt":"2026-10-13T08:43:24.172Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+and+on+%28%29+%28count%28up%7Bjob%3D%22istio-pods-by-annotation%22%2Cnamespace%3D%22sock-shop%22%2Cpod%3D~%22catalogue-%5B0-9a-z%5D%2B-%5B0-9a-z%5D%7B5%7D%22%7D+%3D%3D+1%29+%3E%3D+3%29\u0026g0.tab=1","fingerprint":"0b56ae8c14bbba24"}],"groupLabels":{"alertname":"paperS_H2_gate"},"commonLabels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"commonAnnotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H2_gate\"}","truncatedAlerts":0}
+ request_id=b263d468-6bcd-4558-b838-009c66a2b552 ip=127.0.0.1
+2026-10-13 14:13:34,300 alerta.app[71552]: [INFO] State Transition: Rule #CLS-3 STATE=closed   ACTION=         SET=open     SEVERITY=normal       -> critical HISTORY=ack     -> closed   => SEVERITY=normal  , STATUS=open     request_id=6e5d6da4-fe63-4e4c-80ca-6326b421dc89 ip=127.0.0.1
+2026-10-13 14:13:34,302 alerta.app[71552]: [INFO] State Transition: Rule #CLS-3 STATE=closed   ACTION=         SET=open     SEVERITY=normal       -> critical HISTORY=ack     -> closed   => SEVERITY=normal  , STATUS=open     request_id=b263d468-6bcd-4558-b838-009c66a2b552 ip=127.0.0.1
+2026-10-13 14:13:34,312 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1115
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_unknown","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-unk","severity":"informational"},"annotations":{"summary":"R-unk: INSUFFICIENT EVIDENCE - latched catalogue alert cannot be confirmed resolved"},"startsAt":"2026-10-13T08:31:54.172Z","endsAt":"2026-10-13T08:43:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=max%28ALERTS%7Balertname%3D%22paperS_latch%22%2Calertstate%3D%22firing%22%7D%29+unless+on+%28%29+%28paperS%3Acatalogue_suff+%3D%3D+1%29\u0026g0.tab=1","fingerprint":"793225e0e9381a64"}],"groupLabels":{"alertname":"paperS_unknown"},"commonLabels":{"alertname":"paperS_unknown","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-unk","severity":"informational"},"commonAnnotations":{"summary":"R-unk: INSUFFICIENT EVIDENCE - latched catalogue alert cannot be confirmed resolved"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_unknown\"}","truncatedAlerts":0}
+ request_id=359b6565-3fe0-4af5-8fa2-13ea10012b14 ip=127.0.0.1
+2026-10-13 14:13:34,316 alerta.app[71552]: [INFO] State Transition: Rule #CLS-3 STATE=closed   ACTION=         SET=open     SEVERITY=normal       -> critical HISTORY=ack     -> closed   => SEVERITY=normal  , STATUS=open     request_id=c48b7a04-4cf7-4247-a3fe-851900c702c7 ip=127.0.0.1
+2026-10-13 14:13:34,338 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3731 request_id=c48b7a04-4cf7-4247-a3fe-851900c702c7 ip=127.0.0.1
+2026-10-13 14:13:34,346 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3738 request_id=6e5d6da4-fe63-4e4c-80ca-6326b421dc89 ip=127.0.0.1
+2026-10-13 14:13:34,350 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 4150 request_id=b263d468-6bcd-4558-b838-009c66a2b552 ip=127.0.0.1
+2026-10-13 14:13:34,360 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1028
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"annotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"startsAt":"2026-10-13T08:31:54.172Z","endsAt":"2026-10-13T08:43:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=paperS%3Acatalogue_suff+%3D%3D+0\u0026g0.tab=1","fingerprint":"76aab7f60d37b842"}],"groupLabels":{"alertname":"paperS_insufficient"},"commonLabels":{"alertname":"paperS_insufficient","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-insuff","severity":"informational"},"commonAnnotations":{"summary":"R-insuff: INSUFFICIENT EVIDENCE - expected catalogue pods lack fresh telemetry"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_insufficient\"}","truncatedAlerts":0}
+ request_id=f1333107-cf88-4f80-9de8-a4073ce4d0e9 ip=127.0.0.1
+2026-10-13 14:13:34,462 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1494 request_id=e28c74aa-479f-48c6-a7d0-0283b1305866 ip=127.0.0.1
+2026-10-13 14:13:34,501 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=open     ACTION=         SET=open     SEVERITY=informational-> normal   HISTORY=open    -> open     => SEVERITY=normal  , STATUS=closed   request_id=359b6565-3fe0-4af5-8fa2-13ea10012b14 ip=127.0.0.1
+2026-10-13 14:13:34,516 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 2934 request_id=359b6565-3fe0-4af5-8fa2-13ea10012b14 ip=127.0.0.1
+2026-10-13 14:13:34,667 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=open     ACTION=         SET=open     SEVERITY=informational-> normal   HISTORY=closed  -> open     => SEVERITY=normal  , STATUS=closed   request_id=f1333107-cf88-4f80-9de8-a4073ce4d0e9 ip=127.0.0.1
+2026-10-13 14:13:34,685 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3535 request_id=f1333107-cf88-4f80-9de8-a4073ce4d0e9 ip=127.0.0.1
+2026-10-13 14:13:36,239 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=cd45ff56-be7c-4778-9070-59656a546f63 ip=127.0.0.1
+2026-10-13 14:13:38,636 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=3e86b9c0-f034-4a06-998a-3e26b888d7c1 ip=127.0.0.1
+2026-10-13 14:13:40,402 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=2650447f-d96d-4fe1-9d5c-7482be6bcac1 ip=127.0.0.1
+2026-10-13 14:13:42,247 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=d590e745-f350-493f-b16f-557f8dc927e5 ip=127.0.0.1
+2026-10-13 14:13:44,432 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=393b5417-5d81-4294-8026-cac6021d407a ip=127.0.0.1
+2026-10-13 14:13:46,652 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6e7c4642-38e8-4cfc-a170-760e467b9d08 ip=127.0.0.1
+2026-10-13 14:13:48,362 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=f81e54b7-5ee8-4413-b9ef-a26969dd739c ip=127.0.0.1
+2026-10-13 14:13:50,482 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=99478a46-265c-4693-9fc9-273d7aabe8b7 ip=127.0.0.1
+2026-10-13 14:13:52,251 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=c079c2c3-5e30-433c-9f6d-07f7c99f6754 ip=127.0.0.1
+2026-10-13 14:13:54,285 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=c903af57-711e-4761-87c9-9cfc95e3359e ip=127.0.0.1
+2026-10-13 14:13:56,286 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=4390fb7c-f0a9-47a5-939b-eb432c03a19f ip=127.0.0.1
+2026-10-13 14:13:58,260 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=2cfe8b33-bd1b-4995-a140-a0c2ac11cc03 ip=127.0.0.1
+2026-10-13 14:14:00,267 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=18a4b6cd-c6f5-458e-a486-9905424b47df ip=127.0.0.1
+2026-10-13 14:14:02,292 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=0c3215d4-6758-4857-9112-11a13f93ecee ip=127.0.0.1
+2026-10-13 14:14:04,250 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=10f3e680-a4e5-43da-93bd-b90bfed3ddea ip=127.0.0.1
+2026-10-13 14:14:06,267 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=12db7ce7-c026-4a1d-9332-93bc6a393280 ip=127.0.0.1
+2026-10-13 14:14:08,274 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=323d48d3-9971-4259-833c-9dc4f24baac0 ip=127.0.0.1
+2026-10-13 14:14:10,291 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=444b14e9-db5d-4090-85d1-d01505495972 ip=127.0.0.1
+2026-10-13 14:14:12,287 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=b1adbde8-e709-4388-9588-e75428f33e55 ip=127.0.0.1
+2026-10-13 14:14:14,404 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=340b5c7d-e08b-46fc-9118-b1fec954792c ip=127.0.0.1
+2026-10-13 14:14:16,306 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=c4950b0d-2fb1-4a92-9e52-3094176e7082 ip=127.0.0.1
+2026-10-13 14:14:18,264 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=8c2a559b-1f9f-45d1-8e36-0e968fe265d8 ip=127.0.0.1
+2026-10-13 14:14:20,345 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=64c68b67-87f3-43e7-b5de-11cf9dec1501 ip=127.0.0.1
+2026-10-13 14:14:22,372 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6592d734-11c1-473b-af21-a222f5a8103e ip=127.0.0.1
+2026-10-13 14:14:24,350 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=fca4dbdd-0194-4a09-aa06-71495ed86b3a ip=127.0.0.1
+2026-10-13 14:14:26,287 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=3e1cfad9-3934-4329-bfd5-69183918f9a4 ip=127.0.0.1
+2026-10-13 14:14:28,420 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=1aa144b8-d293-4893-b6e5-20a725f7aa0d ip=127.0.0.1
+2026-10-13 14:14:30,390 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=8a374dbc-8e4c-48b3-93ae-7fb4bd489730 ip=127.0.0.1
+2026-10-13 14:14:32,295 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=2f73643f-af92-40a2-a1dd-fa2499d0b2e2 ip=127.0.0.1
+2026-10-13 14:14:34,295 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=e3dbe30c-52cc-4539-896d-0be6b3102aa1 ip=127.0.0.1
+2026-10-13 14:14:36,272 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=0b1ad8d4-693e-4593-9002-d92a7f25e6f5 ip=127.0.0.1
+2026-10-13 14:14:38,256 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=ae5c93fb-35da-4884-924a-63d0e1bbd7bb ip=127.0.0.1
+2026-10-13 14:14:40,291 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=a16aecbb-26cd-4d97-8f5d-d5fcc14fe374 ip=127.0.0.1
+2026-10-13 14:14:42,655 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=f48e4ea8-466f-4247-b164-e2280fda7fe0 ip=127.0.0.1
+2026-10-13 14:14:44,291 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=3f868615-fe4f-4512-a867-345f885e9254 ip=127.0.0.1
+2026-10-13 14:14:46,356 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=17b4fc67-dbe9-4a2b-880c-07f12c4e7259 ip=127.0.0.1
+2026-10-13 14:14:48,550 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=095e267b-e3e1-48a2-96e0-fdc3cb2acf06 ip=127.0.0.1
+2026-10-13 14:14:50,391 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=c13432e0-e893-4240-a3ae-177295c1e5ea ip=127.0.0.1
+2026-10-13 14:14:52,267 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=709c5995-43dc-41a2-a4bf-82630263e0e2 ip=127.0.0.1
+2026-10-13 14:14:54,603 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=d81581a5-c3e5-47ac-adcb-fb88793a333b ip=127.0.0.1
+2026-10-13 14:14:56,287 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=e97d198a-cd2f-4dfd-b7ee-3332105107a7 ip=127.0.0.1
+2026-10-13 14:14:58,331 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=315b6bea-fcd9-4a1c-9d0a-feb485bf5020 ip=127.0.0.1
+2026-10-13 14:15:00,331 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=4f35051f-6359-4441-94c6-ec05c7ea8e78 ip=127.0.0.1
+2026-10-13 14:15:02,434 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=3001a627-9e4d-440b-804e-e27a335c76f6 ip=127.0.0.1
+2026-10-13 14:15:04,295 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=98c5157e-c114-4702-b57c-eb0d53c04824 ip=127.0.0.1
+2026-10-13 14:15:06,350 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=9bdb38e3-d40a-4894-89c6-2cce14f9c03d ip=127.0.0.1
+2026-10-13 14:15:08,397 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=c427acf9-5010-4941-8550-64a085d853fa ip=127.0.0.1
+2026-10-13 14:15:10,509 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=033d550f-46c0-489d-982f-982b27643662 ip=127.0.0.1
+2026-10-13 14:15:12,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=adf6d233-737d-472d-99fe-7335d5c53357 ip=127.0.0.1
+2026-10-13 14:15:14,370 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=21a3d58a-dc10-4d54-bd73-fff2d850631f ip=127.0.0.1
+2026-10-13 14:15:16,284 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6747f2fd-0273-488b-a302-b8da644c19c7 ip=127.0.0.1
+2026-10-13 14:15:18,362 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=a49db7ec-b39f-44a9-9a57-e5362a90f9b3 ip=127.0.0.1
+2026-10-13 14:15:20,334 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=5937083d-c420-4549-b415-108ecc9d1fae ip=127.0.0.1
+2026-10-13 14:15:22,368 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=ea419725-0aa9-4efb-9f40-f4262dc86f37 ip=127.0.0.1
+2026-10-13 14:15:24,353 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=0158388c-0042-40dd-b43d-3336641d052e ip=127.0.0.1
+2026-10-13 14:15:26,338 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6f4fe79f-6ece-4034-92eb-38b10a876005 ip=127.0.0.1
+2026-10-13 14:15:28,333 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=05c5cf37-5cc9-4526-afad-2827d1f9bfe3 ip=127.0.0.1
+2026-10-13 14:15:30,290 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=583c5ed0-e890-47b7-8e28-958b70ac8140 ip=127.0.0.1
+2026-10-13 14:15:32,323 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6b0c9f12-f259-4254-9d54-8aba45bacf3d ip=127.0.0.1
+2026-10-13 14:15:34,303 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=ebe76ff5-83d7-46a2-8018-e77b9f62ff95 ip=127.0.0.1
+2026-10-13 14:15:36,300 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=09666af6-6643-46cf-9e1c-644c862b8f6e ip=127.0.0.1
+2026-10-13 14:15:38,322 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=950daa7e-30a9-46e7-9696-c29668c66817 ip=127.0.0.1
+2026-10-13 14:15:40,471 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=fc8fb903-1f58-4a1d-85c0-fbdd31d839eb ip=127.0.0.1
+2026-10-13 14:15:42,424 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=4614a11a-c158-45bc-b488-402be1cb31af ip=127.0.0.1
+2026-10-13 14:15:44,295 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=76021e12-9f5a-49df-a6d3-cfd56065e36b ip=127.0.0.1
+2026-10-13 14:15:46,688 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=897bd630-96f6-4c0a-b079-1a2f41c6c126 ip=127.0.0.1
+2026-10-13 14:15:48,529 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=715e635e-4476-40bb-b786-fb74ddd83b34 ip=127.0.0.1
+2026-10-13 14:15:50,563 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=0672e1ad-3347-470a-9a5c-d7f05dc3d9ee ip=127.0.0.1
+2026-10-13 14:15:52,321 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=0a2277ed-ccb3-4470-8fb4-4d2c70dddd6a ip=127.0.0.1
+2026-10-13 14:15:54,334 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=5b5208ce-fdb5-4ff6-a957-2c51eddc46d3 ip=127.0.0.1
+2026-10-13 14:15:56,555 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=18e3c08b-bef6-49e1-8c11-4d0ba1a1ca98 ip=127.0.0.1
+2026-10-13 14:15:58,313 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=178bf71e-63e6-492d-bc43-8aa4458dfaaf ip=127.0.0.1
+2026-10-13 14:16:00,298 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=0d8eb5ed-4f7e-4a98-9a6a-ab08596d17fd ip=127.0.0.1
+2026-10-13 14:16:02,322 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=3e6ce3d0-19c8-46cf-9ebd-76b0c5b639b4 ip=127.0.0.1
+2026-10-13 14:16:04,282 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=15e83dc5-470f-47c2-9462-f5d94e7ff62c ip=127.0.0.1
+2026-10-13 14:16:06,316 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=2ba669c3-bc13-48f6-b7e5-c649bc5e338d ip=127.0.0.1
+2026-10-13 14:16:08,370 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=e68d8d78-4233-4293-8b56-6c2e55e1747e ip=127.0.0.1
+2026-10-13 14:16:10,318 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=cc9d6361-bbf4-4beb-9632-514a910a2e55 ip=127.0.0.1
+2026-10-13 14:16:12,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=a35913ec-15ef-42cc-bebe-f0476ea74e62 ip=127.0.0.1
+2026-10-13 14:16:14,452 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=c3e6bbe8-4ac1-4576-a854-0534d046bcb7 ip=127.0.0.1
+2026-10-13 14:16:16,440 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=3bbfe7ee-e780-4d16-a6b7-13a3630be23f ip=127.0.0.1
+2026-10-13 14:16:18,867 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=9eedbb20-8266-4945-bf51-4877913ddeae ip=127.0.0.1
+2026-10-13 14:16:21,401 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6bb1a155-6d0d-47a7-ab9b-8fbeed640e47 ip=127.0.0.1
+2026-10-13 14:16:22,427 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=268a6504-e213-4c8c-b02f-917e78230045 ip=127.0.0.1
+2026-10-13 14:16:24,347 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=b5d9421f-ca59-47c7-854e-ccf39ee05eba ip=127.0.0.1
+2026-10-13 14:16:26,575 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=6278ebb3-7314-4adb-b070-25ebe54f6704 ip=127.0.0.1
+2026-10-13 14:16:29,198 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=45a5c509-65f2-4751-98d6-299f42db1421 ip=127.0.0.1
+2026-10-13 14:16:30,340 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=683ddc52-dc4e-48f9-acd0-0b40ab714c3a ip=127.0.0.1
+2026-10-13 14:16:32,388 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2002 request_id=683e3816-e016-4044-b855-67f07881529f ip=127.0.0.1
+2026-10-13 14:16:34,240 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1381
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"annotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"startsAt":"2026-10-13T08:43:24.172Z","endsAt":"2026-10-13T08:46:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+and+on+%28%29+%28count%28up%7Bjob%3D%22istio-pods-by-annotation%22%2Cnamespace%3D%22sock-shop%22%2Cpod%3D~%22catalogue-%5B0-9a-z%5D%2B-%5B0-9a-z%5D%7B5%7D%22%7D+%3D%3D+1%29+%3E%3D+3%29\u0026g0.tab=1","fingerprint":"0b56ae8c14bbba24"}],"groupLabels":{"alertname":"paperS_H2_gate"},"commonLabels":{"alertname":"paperS_H2_gate","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H2","severity":"critical"},"commonAnnotations":{"summary":"R-H2 (gate): catalogue p99 \u003e 150 ms and \u003e= 3 pods up, for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H2_gate\"}","truncatedAlerts":0}
+ request_id=2b012c78-6580-4c90-bb17-3d0fbbd8d541 ip=127.0.0.1
+2026-10-13 14:16:34,245 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1174
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"annotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"startsAt":"2026-10-13T08:43:24.172Z","endsAt":"2026-10-13T08:46:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"6647b47b846b3a4e"}],"groupLabels":{"alertname":"paperS_H3q_dest"},"commonLabels":{"alertname":"paperS_H3q_dest","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-H3q-dest","severity":"critical"},"commonAnnotations":{"summary":"R-H3q-dest (plain): catalogue p99 \u003e 150 ms for 2m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_H3q_dest\"}","truncatedAlerts":0}
+ request_id=76fabe8e-a05f-4349-bcc9-523eaa8a09f0 ip=127.0.0.1
+2026-10-13 14:16:34,351 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1371
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_latch","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-latch","severity":"critical"},"annotations":{"summary":"R-latch: catalogue p99 \u003e 150 ms; stays firing while evidence is insufficient"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"2026-10-13T08:46:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+or+on+%28%29+%28max%28ALERTS%7Balertname%3D%22paperS_latch%22%2Calertstate%3D%22firing%22%7D%29+unless+on+%28%29+%28paperS%3Acatalogue_suff+%3D%3D+1%29%29\u0026g0.tab=1","fingerprint":"35ecf284c2e2ea58"}],"groupLabels":{"alertname":"paperS_latch"},"commonLabels":{"alertname":"paperS_latch","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-latch","severity":"critical"},"commonAnnotations":{"summary":"R-latch: catalogue p99 \u003e 150 ms; stays firing while evidence is insufficient"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_latch\"}","truncatedAlerts":0}
+ request_id=29225c61-1d03-4a2d-907c-cf8fc8d5e19e ip=127.0.0.1
+2026-10-13 14:16:34,667 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=open     ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=closed  -> open     => SEVERITY=normal  , STATUS=closed   request_id=76fabe8e-a05f-4349-bcc9-523eaa8a09f0 ip=127.0.0.1
+2026-10-13 14:16:34,667 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=ack      ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=open    -> ack      => SEVERITY=normal  , STATUS=closed   request_id=29225c61-1d03-4a2d-907c-cf8fc8d5e19e ip=127.0.0.1
+2026-10-13 14:16:34,706 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 3787 request_id=29225c61-1d03-4a2d-907c-cf8fc8d5e19e ip=127.0.0.1
+2026-10-13 14:16:34,714 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 4108 request_id=76fabe8e-a05f-4349-bcc9-523eaa8a09f0 ip=127.0.0.1
+2026-10-13 14:16:34,768 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1776 request_id=0d9647fe-27ba-4366-b231-a5ede2636fa4 ip=127.0.0.1
+2026-10-13 14:16:34,835 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=open     ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=closed  -> open     => SEVERITY=normal  , STATUS=closed   request_id=2b012c78-6580-4c90-bb17-3d0fbbd8d541 ip=127.0.0.1
+2026-10-13 14:16:34,856 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 4537 request_id=2b012c78-6580-4c90-bb17-3d0fbbd8d541 ip=127.0.0.1
+2026-10-13 14:16:36,734 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=25a6be61-1228-4a3d-bdf2-9b996fbfbc6c ip=127.0.0.1
+2026-10-13 14:16:38,451 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b665cb48-d2ef-403b-98a6-aec3639b79ee ip=127.0.0.1
+2026-10-13 14:16:40,646 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=5b36e4e7-f165-4e5b-8649-7a2109c25c68 ip=127.0.0.1
+2026-10-13 14:16:42,695 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=3d522391-88cf-4c98-9c7d-061127314198 ip=127.0.0.1
+2026-10-13 14:16:44,445 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b7bc54e5-f47b-45cf-93eb-4f71c08b96b3 ip=127.0.0.1
+2026-10-13 14:16:46,646 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=2b61859a-1a6f-4769-a271-bb2ac738c2c5 ip=127.0.0.1
+2026-10-13 14:16:48,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=ccc057b8-4380-4f62-9f43-b1ae9ec1479e ip=127.0.0.1
+2026-10-13 14:16:50,394 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b39c0f3e-c04d-4c87-9814-7f45ba227085 ip=127.0.0.1
+2026-10-13 14:16:52,752 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=d6c3aa6e-8703-470f-8be3-68d986b40dd6 ip=127.0.0.1
+2026-10-13 14:16:54,389 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=67d636ca-52e8-4bca-a3dc-612717920992 ip=127.0.0.1
+2026-10-13 14:16:56,329 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=3d5cec33-6efc-46f6-b855-c9fcb4ebce48 ip=127.0.0.1
+2026-10-13 14:16:58,462 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=76d05502-5e2d-43ae-b86c-559058bce3f5 ip=127.0.0.1
+2026-10-13 14:17:00,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=2b37ba8c-34b9-4e97-bf4f-3b035a838e14 ip=127.0.0.1
+2026-10-13 14:17:02,416 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b54e7fbc-6c6a-44b4-b523-a377d28ea183 ip=127.0.0.1
+2026-10-13 14:17:04,408 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=46eac205-6d49-437c-8165-2b7902b07146 ip=127.0.0.1
+2026-10-13 14:17:06,361 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b3590371-6ee2-4254-89f0-e1580900885b ip=127.0.0.1
+2026-10-13 14:17:09,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=e395c3f4-7894-4f4a-b67d-b069b7f5339c ip=127.0.0.1
+2026-10-13 14:17:10,331 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=41566028-bc77-4c80-a7b7-f4c56aa58cbc ip=127.0.0.1
+2026-10-13 14:17:12,373 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b6ca3b8e-f6f7-4fe4-8b24-d0e8d683210d ip=127.0.0.1
+2026-10-13 14:17:14,335 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=829ed354-da54-41da-a939-dfce9110b4ed ip=127.0.0.1
+2026-10-13 14:17:16,379 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=c56583ff-47b1-4a59-8b7a-c44a28cd82d9 ip=127.0.0.1
+2026-10-13 14:17:18,459 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b0603911-bf74-4183-844f-c70c63c4ad5c ip=127.0.0.1
+2026-10-13 14:17:20,424 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=a245feaa-012c-4a66-a5b0-9e4acafa4edb ip=127.0.0.1
+2026-10-13 14:17:22,518 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=b9727eae-c715-43f7-9ba2-9184cef34a7e ip=127.0.0.1
+2026-10-13 14:17:24,479 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=abfa32f3-19d0-4544-b752-f50ff3a47567 ip=127.0.0.1
+2026-10-13 14:17:26,495 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=637346c2-eca7-4418-b80a-34593a55ed5e ip=127.0.0.1
+2026-10-13 14:17:28,385 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=691041ef-c646-42fb-acf5-667bf6f766c6 ip=127.0.0.1
+2026-10-13 14:17:30,395 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=55716a2c-3737-405a-b661-bfa80cf8f686 ip=127.0.0.1
+2026-10-13 14:17:32,352 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=8a5bd942-039c-48ca-87cc-8b2f6fb51867 ip=127.0.0.1
+2026-10-13 14:17:34,355 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2090 request_id=745cc9c6-5f87-4da2-a850-dc9f7f893fad ip=127.0.0.1
+2026-10-13 14:17:34,390 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1521
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_latch_hold","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-hold","severity":"critical"},"annotations":{"summary":"R-hold: latch that also requires 3 consecutive sufficient-and-OK evaluations to resolve"},"startsAt":"2026-10-13T08:30:24.172Z","endsAt":"2026-10-13T08:47:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=%28histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150%29+or+on+%28%29+%28max%28ALERTS%7Balertname%3D%22paperS_latch_hold%22%2Calertstate%3D%22firing%22%7D%29+unless+on+%28%29+%28count_over_time%28paperS%3Acatalogue_ok_suff%5B1m30s%5D%29+%3D%3D+3+and+on+%28%29+min_over_time%28paperS%3Acatalogue_ok_suff%5B1m30s%5D%29+%3D%3D+1%29%29\u0026g0.tab=1","fingerprint":"93ca37c922f6c645"}],"groupLabels":{"alertname":"paperS_latch_hold"},"commonLabels":{"alertname":"paperS_latch_hold","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-hold","severity":"critical"},"commonAnnotations":{"summary":"R-hold: latch that also requires 3 consecutive sufficient-and-OK evaluations to resolve"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_latch_hold\"}","truncatedAlerts":0}
+ request_id=4d8865e3-f4e5-4c50-8374-9ab5258b650e ip=127.0.0.1
+2026-10-13 14:17:34,455 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=ack      ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=open    -> ack      => SEVERITY=normal  , STATUS=closed   request_id=4d8865e3-f4e5-4c50-8374-9ab5258b650e ip=127.0.0.1
+2026-10-13 14:17:34,470 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 4094 request_id=4d8865e3-f4e5-4c50-8374-9ab5258b650e ip=127.0.0.1
+2026-10-13 14:17:36,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=222ca33a-566e-466c-ae0f-8c20efaec0e9 ip=127.0.0.1
+2026-10-13 14:17:38,432 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=f7dc0a92-efdb-4212-9323-c9d8d22c63bd ip=127.0.0.1
+2026-10-13 14:17:40,359 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=69a03cd6-69b8-45f0-8e9f-c579bd002618 ip=127.0.0.1
+2026-10-13 14:17:42,435 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=7aabeec6-161f-4451-a9a2-ea4383a903b8 ip=127.0.0.1
+2026-10-13 14:17:44,423 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4cd1a5e5-43bc-4822-b0fc-c8f25f38a30b ip=127.0.0.1
+2026-10-13 14:17:46,394 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=b2443977-5c46-4f24-81bb-74dda3043494 ip=127.0.0.1
+2026-10-13 14:17:48,371 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=496016da-46eb-41ed-8d99-7219884f7971 ip=127.0.0.1
+2026-10-13 14:17:50,344 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=61880e0b-22fc-4ef4-bca8-716cfc85ca69 ip=127.0.0.1
+2026-10-13 14:17:52,391 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=17f80b59-0ab1-4ecd-8421-41b8d4f2ee0f ip=127.0.0.1
+2026-10-13 14:17:54,371 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=07c711ab-95f9-42a6-b520-b36951b76e64 ip=127.0.0.1
+2026-10-13 14:17:56,376 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=db3695aa-3c62-4b37-9591-9235add343d4 ip=127.0.0.1
+2026-10-13 14:17:58,357 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=d6307042-84b1-4342-b38f-59616f24fa60 ip=127.0.0.1
+2026-10-13 14:18:00,383 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=52e36c81-5d83-42bc-ab7f-bdef4922cb0b ip=127.0.0.1
+2026-10-13 14:18:02,387 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=89fa69f4-b81e-4d3f-9185-ee4c8e92c544 ip=127.0.0.1
+2026-10-13 14:18:04,390 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=65e8ed46-775a-4040-98fc-a72e92763022 ip=127.0.0.1
+2026-10-13 14:18:06,362 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=870f4d47-bf62-4704-801e-ad225fd9be5a ip=127.0.0.1
+2026-10-13 14:18:08,366 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=cbcaea04-9cf2-4fe5-8af7-d0782273b9a1 ip=127.0.0.1
+2026-10-13 14:18:10,396 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=ccdab08d-82c4-4847-80d8-981643021063 ip=127.0.0.1
+2026-10-13 14:18:12,359 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a125db57-6628-45cc-8610-5b0fadc88316 ip=127.0.0.1
+2026-10-13 14:18:14,419 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=9c71e099-4ba6-478a-9c9f-496a968a5913 ip=127.0.0.1
+2026-10-13 14:18:16,376 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=d8bc34a0-6768-4ce9-a4ce-e204315e03b3 ip=127.0.0.1
+2026-10-13 14:18:18,425 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4a7ae3e7-81a5-42ae-acc1-4c1fed751727 ip=127.0.0.1
+2026-10-13 14:18:20,591 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=371edcbb-c8a4-4a33-95c5-051ffd4b1994 ip=127.0.0.1
+2026-10-13 14:18:22,375 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=7d484811-dbd1-4767-ae6a-6ed527631bf1 ip=127.0.0.1
+2026-10-13 14:18:24,409 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a22d75fb-c411-4010-a7ba-dc0bbe9d2299 ip=127.0.0.1
+2026-10-13 14:18:26,450 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=8e7367bb-5bb0-463b-aa55-775ba22e6865 ip=127.0.0.1
+2026-10-13 14:18:28,377 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a3c63c9b-0183-41e7-9db5-b1c70af63844 ip=127.0.0.1
+2026-10-13 14:18:30,428 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=1dcc5a23-fe87-4450-b935-bf08601cb6fc ip=127.0.0.1
+2026-10-13 14:18:32,404 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=0092526d-f8d6-4633-aeb3-1fc07f7a26bf ip=127.0.0.1
+2026-10-13 14:18:34,459 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=f6c7ecc4-5507-4662-8de0-202677ccc991 ip=127.0.0.1
+2026-10-13 14:18:36,435 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=f7451c47-9c15-4614-a173-bc21e7f85eef ip=127.0.0.1
+2026-10-13 14:18:38,425 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=7869a083-7c63-4fd0-b62c-71c8050d2595 ip=127.0.0.1
+2026-10-13 14:18:40,439 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=287b0d04-91a1-47da-a1e2-b0444cc1494e ip=127.0.0.1
+2026-10-13 14:18:42,601 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=743f2c0e-77a2-42ec-bda0-6131931f4c61 ip=127.0.0.1
+2026-10-13 14:18:44,825 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=56fff357-7ff0-4cb3-a9c5-06ee95cbe7e6 ip=127.0.0.1
+2026-10-13 14:18:46,532 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a89c1e23-469a-4662-be56-6964872355fa ip=127.0.0.1
+2026-10-13 14:18:48,434 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=fefe6888-8c3c-472e-8125-d5404dc7f77f ip=127.0.0.1
+2026-10-13 14:18:50,595 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4802bf20-df6d-4a18-863d-5a9b49d23659 ip=127.0.0.1
+2026-10-13 14:18:52,415 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=b96dd250-397b-4026-a76b-fdf167b8b072 ip=127.0.0.1
+2026-10-13 14:18:54,421 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=cf021275-dab5-4b75-a2c2-95973e269a0b ip=127.0.0.1
+2026-10-13 14:18:56,417 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=bfd6a5ed-a29c-448b-861e-d2c66f67f92e ip=127.0.0.1
+2026-10-13 14:18:58,466 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=dda4e34d-1720-45d5-a5a2-1ddad84c9e39 ip=127.0.0.1
+2026-10-13 14:19:00,521 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=ebedd6e9-d8d9-4bf0-9d74-df8a79085458 ip=127.0.0.1
+2026-10-13 14:19:02,406 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c4351846-f54c-4f6d-a47d-34b24c3dd7a1 ip=127.0.0.1
+2026-10-13 14:19:04,404 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a19a88dc-d9d9-4416-bfe1-fc9941ccb0f7 ip=127.0.0.1
+2026-10-13 14:19:06,404 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c94149ac-5660-4223-84bf-1f8156568bf8 ip=127.0.0.1
+2026-10-13 14:19:08,404 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=f5bc34cf-862e-42fe-bc8b-81e2dab304b0 ip=127.0.0.1
+2026-10-13 14:19:10,437 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a8428e65-316f-40c4-afaa-41dc1d478d02 ip=127.0.0.1
+2026-10-13 14:19:12,455 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=3ca14d4d-ab44-4d01-b5dd-a37e85e9e74c ip=127.0.0.1
+2026-10-13 14:19:14,498 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a2b28072-b4d5-4571-88f3-3a9f732eea4f ip=127.0.0.1
+2026-10-13 14:19:16,389 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=3b4f4435-d689-4ef4-835d-9ac8aeff0b89 ip=127.0.0.1
+2026-10-13 14:19:18,412 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=2c37f376-0162-4bb0-bea5-037c40bfce20 ip=127.0.0.1
+2026-10-13 14:19:20,434 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=9b88a640-5edb-45ed-988c-7cc0bab43c56 ip=127.0.0.1
+2026-10-13 14:19:22,485 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=df43ff22-6b9b-4189-9ddf-080b098fa995 ip=127.0.0.1
+2026-10-13 14:19:24,558 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=0f721619-5d5e-4456-a4e1-4cd212d34cb5 ip=127.0.0.1
+2026-10-13 14:19:26,435 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4990acf0-94c5-47a8-a1b9-a1ec9fbf88ce ip=127.0.0.1
+2026-10-13 14:19:28,371 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=af072577-f53d-4759-bc7a-d122686ca6b7 ip=127.0.0.1
+2026-10-13 14:19:30,458 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=db89725f-0c8f-4a5d-a18e-ee33e7476fd2 ip=127.0.0.1
+2026-10-13 14:19:32,394 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=8303e96b-66d1-4d5a-8f94-76c21142bda8 ip=127.0.0.1
+2026-10-13 14:19:34,594 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=21efe759-e27c-49bd-85af-03a97ea622d9 ip=127.0.0.1
+2026-10-13 14:19:36,504 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=717d92c1-a1d4-4071-ba63-552a072a32d6 ip=127.0.0.1
+2026-10-13 14:19:38,448 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=781bb2ee-40a3-4de8-9b2f-66234431f581 ip=127.0.0.1
+2026-10-13 14:19:40,506 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=2ada1ef0-02eb-4702-be23-b430242543fa ip=127.0.0.1
+2026-10-13 14:19:42,517 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=5607924e-257d-4ece-b3bb-b417602e5b35 ip=127.0.0.1
+2026-10-13 14:19:44,409 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=9a0f3766-47b0-428c-a33e-feba99789c4a ip=127.0.0.1
+2026-10-13 14:19:46,408 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4234dcc4-4dad-440c-9453-d2b9bdf697be ip=127.0.0.1
+2026-10-13 14:19:48,409 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c707ce57-8f80-4a10-b949-3950abd24a9f ip=127.0.0.1
+2026-10-13 14:19:50,473 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=aa62ed74-2b94-457f-8504-1a3aa885dae7 ip=127.0.0.1
+2026-10-13 14:19:52,489 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=ff5c4d17-191d-430d-85cb-b8860cf926a2 ip=127.0.0.1
+2026-10-13 14:19:54,451 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=2fe28ccd-5100-4f18-823c-589fb5da7d1e ip=127.0.0.1
+2026-10-13 14:19:56,430 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=7f9fa826-e559-4120-a907-6e2211a72b11 ip=127.0.0.1
+2026-10-13 14:19:58,411 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=f6f6f8b2-ddc3-4560-a942-97ee9597550d ip=127.0.0.1
+2026-10-13 14:20:00,455 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=176df051-88f9-4ef6-9afc-94e3e4cfcba7 ip=127.0.0.1
+2026-10-13 14:20:02,495 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=86aee332-8f9c-44c0-b415-e8c47bfbeec6 ip=127.0.0.1
+2026-10-13 14:20:04,495 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c4b22f1b-80ab-4e61-bb39-484d10af72fc ip=127.0.0.1
+2026-10-13 14:20:06,513 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=b65e5dd4-2ef0-4917-aef4-833f6d398725 ip=127.0.0.1
+2026-10-13 14:20:08,422 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=459ec75c-a856-4883-9fa8-f25b67b75bac ip=127.0.0.1
+2026-10-13 14:20:10,402 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4c0b3f17-0316-4599-8a97-24fed5039aac ip=127.0.0.1
+2026-10-13 14:20:12,420 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=43cfcf56-86f5-4f58-86d9-ebe78336e099 ip=127.0.0.1
+2026-10-13 14:20:14,458 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=ad105aee-9dc0-4097-a114-f37ea36c0ad3 ip=127.0.0.1
+2026-10-13 14:20:16,419 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=8f13d0b0-510b-4ada-a9f0-4bc003c19426 ip=127.0.0.1
+2026-10-13 14:20:18,400 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4de2f4ca-6beb-4504-a522-b22ec49bad47 ip=127.0.0.1
+2026-10-13 14:20:20,441 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=fa8015dd-7ac6-43d8-bcbd-97187194dc37 ip=127.0.0.1
+2026-10-13 14:20:22,425 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=f45f9671-14a4-4376-9c70-6033db8752a2 ip=127.0.0.1
+2026-10-13 14:20:24,500 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=53ff4522-d3b4-45ed-a0af-4757f829c008 ip=127.0.0.1
+2026-10-13 14:20:26,595 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=77060a0c-00a1-4c2e-ae56-c4bbd511af84 ip=127.0.0.1
+2026-10-13 14:20:28,470 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=04157ea1-14ca-4791-a85e-f0b1e95a0aa1 ip=127.0.0.1
+2026-10-13 14:20:30,451 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=92d6e42a-7165-4bfd-87bc-09201d0e4c2a ip=127.0.0.1
+2026-10-13 14:20:32,422 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=13938a8a-7eeb-4675-9eb0-67cb15dd12ff ip=127.0.0.1
+2026-10-13 14:20:34,460 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=00e1c09f-5628-4e6c-b658-288c752513e7 ip=127.0.0.1
+2026-10-13 14:20:36,441 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=6384a233-f9df-4af4-ad3d-53e4cc28d0b0 ip=127.0.0.1
+2026-10-13 14:20:38,462 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4bfbe163-37bc-4bde-9854-4b139a434d90 ip=127.0.0.1
+2026-10-13 14:20:40,454 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4d12c5fc-e883-4a46-800d-a3ec033495f0 ip=127.0.0.1
+2026-10-13 14:20:42,480 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=0716d6b0-a3d9-4637-b60f-b925ed73171a ip=127.0.0.1
+2026-10-13 14:20:44,456 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=3955c882-0abc-4164-abdb-7e451d2c4d96 ip=127.0.0.1
+2026-10-13 14:20:46,543 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=17ac46c3-402f-4af9-a693-d1e176ce3121 ip=127.0.0.1
+2026-10-13 14:20:48,467 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=b7719987-1951-46b0-9983-9b3847c877cf ip=127.0.0.1
+2026-10-13 14:20:50,461 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=5653db4a-d260-430f-ad7c-ae3b12dc5403 ip=127.0.0.1
+2026-10-13 14:20:52,490 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=a0969acc-3f84-4fcf-982b-ab80db7e2bb0 ip=127.0.0.1
+2026-10-13 14:20:54,460 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c5f8051a-f187-40df-abdf-6cf099365044 ip=127.0.0.1
+2026-10-13 14:20:56,499 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=b75860e1-cb79-442b-a74f-b4def67a501d ip=127.0.0.1
+2026-10-13 14:20:58,486 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=66471a4c-572b-4c0f-ae2a-0d24351e84c0 ip=127.0.0.1
+2026-10-13 14:21:00,488 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=65a3e8af-d316-439a-819e-a4179fda75ac ip=127.0.0.1
+2026-10-13 14:21:02,508 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c07b6cfb-d1d2-4a3b-8ec9-b3e110386b9b ip=127.0.0.1
+2026-10-13 14:21:04,479 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=ca6844b0-22cb-44ec-bb1a-29d099835f84 ip=127.0.0.1
+2026-10-13 14:21:06,495 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=1d81f0f4-cdf0-4c37-bf92-7a21851e508f ip=127.0.0.1
+2026-10-13 14:21:08,494 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=3d6903c2-0d27-49d2-978a-5704ba8377f0 ip=127.0.0.1
+2026-10-13 14:21:10,490 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=ff0e8b0d-faa4-4602-81cc-9e646b71f2eb ip=127.0.0.1
+2026-10-13 14:21:12,515 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c8ec59c8-43b2-4330-8b00-5fa8a2160380 ip=127.0.0.1
+2026-10-13 14:21:14,508 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=582b4977-4a63-40c3-b53b-6780e653dc10 ip=127.0.0.1
+2026-10-13 14:21:16,492 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c72bca0a-1d35-4946-a70a-4d7ef0dcc425 ip=127.0.0.1
+2026-10-13 14:21:18,482 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=2a2db94c-3582-4354-a869-bdf115baf3d7 ip=127.0.0.1
+2026-10-13 14:21:20,506 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=c383a5e7-8dc5-4d0b-8b91-543574d318ca ip=127.0.0.1
+2026-10-13 14:21:22,548 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=b1dc2c47-c77b-4b0a-beee-bd28d3ba9403 ip=127.0.0.1
+2026-10-13 14:21:24,627 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=630d0b41-5da3-4143-8234-9fffaaf5b8b2 ip=127.0.0.1
+2026-10-13 14:21:26,466 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=264ec9a4-7cd2-4bf4-b6ea-18f8e6341342 ip=127.0.0.1
+2026-10-13 14:21:28,514 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=4955d637-0465-4426-a3ec-0eb66420f304 ip=127.0.0.1
+2026-10-13 14:21:30,604 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=3be81c53-7497-4063-94d3-5359381ce505 ip=127.0.0.1
+2026-10-13 14:21:32,665 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2087 request_id=361ec804-4cca-42c2-b3db-0a5fe1166126 ip=127.0.0.1
+2026-10-13 14:21:34,321 alerta.app[71552]: [INFO] Webhook Request:
+POST http://127.0.0.1:19122/webhooks/prometheus
+
+Host: 127.0.0.1:19122
+User-Agent: Alertmanager/0.28.1
+Content-Length: 1166
+Content-Type: application/json
+
+{"receiver":"alerta","status":"resolved","alerts":[{"status":"resolved","labels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"annotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"startsAt":"2026-10-13T08:43:24.172Z","endsAt":"2026-10-13T08:51:24.172Z","generatorURL":"http://Shobhit-Lappy:19120/graph?g0.expr=histogram_quantile%280.99%2C+sum+by+%28le%29+%28rate%28istio_request_duration_milliseconds_bucket%7Bdestination_workload%3D%22catalogue%22%2Cdestination_workload_namespace%3D%22sock-shop%22%2Creporter%3D%22destination%22%7D%5B2m%5D%29%29%29+%3E+150\u0026g0.tab=1","fingerprint":"434052703e0c3aac"}],"groupLabels":{"alertname":"paperS_kff5m"},"commonLabels":{"alertname":"paperS_kff5m","app":"sock-shop","experiment":"paper-s-rq4","monitor":"rq4-consumer-demo","rule_id":"R-kff","severity":"critical"},"commonAnnotations":{"summary":"R-kff: catalogue p99 \u003e 150 ms for 2m, keep_firing_for 5m"},"externalURL":"http://Shobhit-Lappy:19121","version":"4","groupKey":"{}:{alertname=\"paperS_kff5m\"}","truncatedAlerts":0}
+ request_id=8e2b1689-648e-4b67-8cf7-0d38ce7ee553 ip=127.0.0.1
+2026-10-13 14:21:34,519 alerta.app[71552]: [INFO] State Transition: Rule #CLS-* STATE=open     ACTION=         SET=open     SEVERITY=critical     -> normal   HISTORY=closed  -> open     => SEVERITY=normal  , STATUS=closed   request_id=8e2b1689-648e-4b67-8cf7-0d38ce7ee553 ip=127.0.0.1
+2026-10-13 14:21:34,538 alerta.app[71552]: [INFO] "POST /webhooks/prometheus HTTP/1.1" 201 4119 request_id=8e2b1689-648e-4b67-8cf7-0d38ce7ee553 ip=127.0.0.1
+2026-10-13 14:21:34,583 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 1906 request_id=f858d324-29a5-4c38-ad72-56607987fd81 ip=127.0.0.1
+2026-10-13 14:21:36,544 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=59ccc99c-2a9f-4976-9045-9b4297fac0b1 ip=127.0.0.1
+2026-10-13 14:21:38,486 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=676167a6-310a-41ac-a9d6-bd25ef9cea07 ip=127.0.0.1
+2026-10-13 14:21:40,571 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=364b1eff-2376-423b-b2ae-78e0b066c757 ip=127.0.0.1
+2026-10-13 14:21:42,478 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=840376fa-4770-485b-a312-d380fb27afc9 ip=127.0.0.1
+2026-10-13 14:21:44,481 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=ba7f1ff5-332b-461a-a285-0a123f69dee3 ip=127.0.0.1
+2026-10-13 14:21:46,483 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=6443273a-aa27-486f-a347-541f5f4c86ae ip=127.0.0.1
+2026-10-13 14:21:48,498 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=bb39ab45-7d52-4281-a342-557b2857b903 ip=127.0.0.1
+2026-10-13 14:21:50,761 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=a0a0e1bf-e524-4d18-a7ad-f00fe113d011 ip=127.0.0.1
+2026-10-13 14:21:52,508 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=4a06fdef-6fda-43c2-b902-b59fb065ee1a ip=127.0.0.1
+2026-10-13 14:21:54,497 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=21eca67a-9c4c-4c1c-bd79-030b11ddca14 ip=127.0.0.1
+2026-10-13 14:21:56,491 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=6e66c082-b203-4feb-ad54-94e364dc3ff7 ip=127.0.0.1
+2026-10-13 14:21:58,505 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=7881ee63-43cf-49d8-a447-e627616265f9 ip=127.0.0.1
+2026-10-13 14:22:00,574 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=a4c445c3-8343-4523-a43e-4ecf3848be25 ip=127.0.0.1
+2026-10-13 14:22:02,543 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=0301baa6-c348-4f54-9d45-bb7035edf0d9 ip=127.0.0.1
+2026-10-13 14:22:04,504 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=25803631-7806-4272-b719-75f5e2427360 ip=127.0.0.1
+2026-10-13 14:22:05,836 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=502f8695-daf1-4f64-9438-3bf10562f3b8 ip=127.0.0.1
+2026-10-13 14:22:05,950 alerta.app[71552]: [INFO] "GET /alert/4bcb0551-8066-4535-abad-7eb4241c39eb HTTP/1.1" 200 1220 request_id=769baae4-b2ed-4967-8fd3-a4c2630cd248 ip=127.0.0.1
+2026-10-13 14:22:06,041 alerta.app[71552]: [INFO] "GET /alert/81a78736-5455-4fc7-a285-d5b56ee4d377 HTTP/1.1" 200 1217 request_id=380f18d6-f6a7-4662-acf6-20f051291500 ip=127.0.0.1
+2026-10-13 14:22:06,110 alerta.app[71552]: [INFO] "GET /alert/71130cec-410f-4866-b274-c8d7aa058648 HTTP/1.1" 200 1223 request_id=b22422d7-f2d4-4cea-81f8-6a788e32b60d ip=127.0.0.1
+2026-10-13 14:22:06,217 alerta.app[71552]: [INFO] "GET /alert/e4386bd0-e756-40d1-9f1f-e7008c60b53a HTTP/1.1" 200 1322 request_id=9d19c4a8-8f21-48b0-8ad2-539c83591762 ip=127.0.0.1
+2026-10-13 14:22:06,297 alerta.app[71552]: [INFO] "GET /alert/6d7864f6-45cb-4f2b-8ab8-563a00620315 HTTP/1.1" 200 1043 request_id=46030a1a-4303-4509-8886-e72634faa1fe ip=127.0.0.1
+2026-10-13 14:22:06,395 alerta.app[71552]: [INFO] "GET /alert/46bf3d27-5087-4b35-8728-b876f4705739 HTTP/1.1" 200 1076 request_id=bbc0812c-7bfc-49d5-9d30-fadab833c7d0 ip=127.0.0.1
+2026-10-13 14:22:06,573 alerta.app[71552]: [INFO] "GET /alerts HTTP/1.1" 200 2030 request_id=d09a5114-9a8b-411b-af09-c6c4232b68c0 ip=127.0.0.1
+2026-10-13 14:22:06,574 alerta.app[71552]: [INFO] "GET /alert/5b002246-50ae-448c-98d6-563ad3b5d1e8 HTTP/1.1" 200 1275 request_id=4a03dde4-782b-420d-bdec-dda39f3ab9b4 ip=127.0.0.1
+2026-10-13 14:22:06,579 alerta.app[71552]: [INFO] "GET /management/manifest HTTP/1.1" 200 88 request_id=4864fcca-0df3-477c-b854-4d32f18a25e2 ip=127.0.0.1

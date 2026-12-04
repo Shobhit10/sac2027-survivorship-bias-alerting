@@ -1,0 +1,12 @@
+# C7 v2c guard group (gen_rules.py: s=30s I=30s B=40 cov=3); source: G-guard v2c (v2b + offset-invariance obligation X; v2c\make_v2c_rules.py) derived from the locked RQ4 v1.1 rules for sock-shop (gen_rules.py): THRESH=150 ms, D=30s, M=3, for=2m, kff=5m, coverage N=22 of 24 samples per 2m window
+groups:
+- name: paper-s-v2c-slots
+  interval: 30s
+  rules:
+  - record: paperS:eval_tick
+    expr: vector(1)
+  - record: paperS:catalogue_slots_seen
+    expr: |-
+      ((1 + 0 * istio_request_duration_milliseconds_bucket{destination_workload="catalogue",destination_workload_namespace="sock-shop",reporter="destination",namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}"}) and on(pod) (kube_pod_status_ready{namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1))
+      or
+      (paperS:catalogue_slots_seen and on(pod) (kube_pod_status_ready{namespace="sock-shop",pod=~"catalogue-[0-9a-z]+-[0-9a-z]{5}",condition="true"} == 1))

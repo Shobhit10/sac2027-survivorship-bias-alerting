@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: (sum by (job) (avg by (instance) (rate(err_total[5m]))) or vector(0)) > 0.075

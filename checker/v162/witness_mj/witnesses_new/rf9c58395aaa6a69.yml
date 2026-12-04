@@ -1,0 +1,114 @@
+rule_files:
+- rf9c58395aaa6a69.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 60s
+  input_series:
+  - series: container_fs_inodes_free{instance="shared:80",job="a",name="x1"}
+    values: 2400x38
+  - series: container_fs_inodes_free{instance="shared:80",job="b",name="x1"}
+    values: 4800x38
+  - series: container_fs_inodes_total{instance="shared:80",job="b",name="x1"}
+    values: 0+48600x38
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 36m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 37m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 38m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+- name: hazard
+  interval: 60s
+  input_series:
+  - series: container_fs_inodes_free{instance="shared:80",job="a",name="x1"}
+    values: 2400x38
+  - series: container_fs_inodes_free{instance="shared:80",job="b",name="x1"}
+    values: 4800x29 stale _x7
+  - series: container_fs_inodes_total{instance="shared:80",job="b",name="x1"}
+    values: 0+48600x29 stale _x7
+  alert_rule_test:
+  - eval_time: 24m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 25m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 26m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 27m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 28m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 29m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts:
+    - exp_labels:
+        instance: shared:80
+  - eval_time: 36m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts: []
+  - eval_time: 37m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts: []
+  - eval_time: 38m
+    alertname: Wrf9c58395aaa6a69
+    exp_alerts: []
+  promql_expr_test:
+  - expr: count({__name__=~"container_fs_inodes_free|container_fs_inodes_total", instance="shared:80", job=~"a"})
+    eval_time: 36m
+    exp_samples:
+    - labels: '{}'
+      value: 1

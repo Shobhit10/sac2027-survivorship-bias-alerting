@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: sum by (pod) (up{job="api"} / q)
+    labels:
+      instance: agg
+  - alert: A
+    expr: avg by (job, instance) (fz:r1)

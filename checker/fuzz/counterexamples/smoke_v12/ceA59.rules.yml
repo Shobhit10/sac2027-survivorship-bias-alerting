@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - alert: A
+    expr: min by (pod) (rate(x_total[5m] offset 1m) and on() g)

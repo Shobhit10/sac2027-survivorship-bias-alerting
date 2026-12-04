@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: count without (instance, pod) (g offset 5m + on(instance) group_right() g)

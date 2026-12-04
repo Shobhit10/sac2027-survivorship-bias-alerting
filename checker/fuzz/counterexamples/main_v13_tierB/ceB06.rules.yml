@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: increase(req_total{code=~"5.."}[5m])
+    labels:
+      instance: agg
+  - alert: A
+    expr: fz:r1 > on() group_left() rate(lat_bucket[2m])

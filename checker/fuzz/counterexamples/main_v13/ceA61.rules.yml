@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: min by () (rate(err_total[10m] offset 1m) * on(instance, job, pod) group_right() irate(lat_count[5m]))
+    labels:
+      instance: agg
+  - alert: A
+    expr: avg_over_time(fz:r1[2m])

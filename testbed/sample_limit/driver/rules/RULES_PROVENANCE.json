@@ -1,0 +1,18 @@
+{
+ "v11": {
+  "source": "testbed\\main\\locked\\paper-s-rq4.rules.yml",
+  "source_sha256": "DBE9540B01D889FBC67D53F1BECDCD0E0F395D74DE28023BA3C7C8FFEC856262",
+  "replacements_sock-shop": 39,
+  "output": "rules/cc-v11.rules.yml",
+  "output_sha256": "CABE3B0AF8D149FDB2B005535AAD2798C3B1F566793DD8F879FC9532C71FAFA3"
+ },
+ "v2c": {
+  "source": "rq5_remedies\\guard_contract\\v2c\\rules\\v2c_paper-s-rq4.rules.yml",
+  "source_sha256": "A045E80CA9E5741AB3195032CEA3A65423F9258A321172F99ED254F11E160786",
+  "replacements_sock-shop": 65,
+  "renamed_alert_tokens": 11,
+  "renamed_record_tokens": 20,
+  "output": "rules/cc-v2c.rules.yml",
+  "output_sha256": "5D4360B102A37F49A7CBCB1F271E00A5A4DA384B1D14CA37CDC1A76DEE0FF03C"
+ }
+}

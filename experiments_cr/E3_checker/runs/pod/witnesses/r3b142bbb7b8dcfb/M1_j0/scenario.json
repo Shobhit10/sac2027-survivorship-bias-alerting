@@ -1,0 +1,599 @@
+{
+ "R": 4,
+ "archetype": "hosts",
+ "collisions": 0,
+ "degraded_replicas": [
+  2
+ ],
+ "families": {
+  "fraud_decisions_total": {
+   "data_labels": {
+    "decision": {
+     "assign": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "decision-a"
+     ]
+    }
+   },
+   "kind": "counter",
+   "read": true,
+   "templates": [
+    [],
+    [
+     [
+      "decision",
+      "=",
+      "BLOCK"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 0,
+ "k": 1,
+ "levels": {
+  "fraud_decisions_total|": [
+   0.1,
+   99.0
+  ],
+  "fraud_decisions_total|decision=BLOCK": [
+   0.01,
+   100.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "fraud_decisions_total{decision=\"decision-a\", instance=\"host-2:9100\", job=\"node\"} stale",
+   "fraud_decisions_total{decision=\"BLOCK\", instance=\"host-2:9100\", job=\"node\"} stale",
+   "up{instance=\"host-2:9100\", job=\"node\"} zero"
+  ],
+  "m3_choice": null,
+  "mode": "M1",
+  "na": null
+ },
+ "mode": "M1",
+ "n_series": 12,
+ "notes": [],
+ "observed": {
+  "control": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2340": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2370": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2400": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2430": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2460": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2490": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2520": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2550": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2580": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2610": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ]
+  },
+  "loss": {
+   "1740": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1770": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1800": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1830": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1860": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1890": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1920": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1950": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "1980": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2010": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2040": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2070": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2100": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2130": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2160": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2190": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2220": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2250": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2280": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2310": [
+    {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    }
+   ],
+   "2340": [],
+   "2370": [],
+   "2400": [],
+   "2430": [],
+   "2460": [],
+   "2490": [],
+   "2520": [],
+   "2550": [],
+   "2580": [],
+   "2610": [],
+   "2640": [],
+   "2670": [],
+   "2700": [],
+   "2730": [],
+   "2760": [],
+   "2790": [],
+   "2820": [],
+   "2850": [],
+   "2880": [],
+   "2910": [],
+   "2940": [],
+   "2970": [],
+   "3000": []
+  }
+ },
+ "owned_values_lost_only": [
+  "host-2:9100"
+ ],
+ "replica_target_values": [
+  {
+   "instance": "host-0:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-1:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-2:9100",
+   "job": "node"
+  },
+  {
+   "instance": "host-3:9100",
+   "job": "node"
+  }
+ ],
+ "rule_id": "r3b142bbb7b8dcfb",
+ "seed": "e3oom-20261124:r3b142bbb7b8dcfb:M1:0",
+ "target_labels": [
+  "job",
+  "instance"
+ ],
+ "timeline": {
+  "T_end": 3000,
+  "T_f": 600,
+  "T_l": 1800,
+  "W": 600.0,
+  "checkpoints": 43,
+  "for": 300.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2340,
+    "key": {
+     "alertname": "E3_ALERT",
+     "service": "fraud-detection",
+     "severity": "warning"
+    },
+    "missing_checkpoints": 23,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

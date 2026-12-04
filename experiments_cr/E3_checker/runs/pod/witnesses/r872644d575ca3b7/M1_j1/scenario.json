@@ -1,0 +1,522 @@
+{
+ "R": 3,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  0,
+  1
+ ],
+ "families": {
+  "cockroachdb_build_timestamp": {
+   "data_labels": {
+    "cluster": {
+     "assign": [
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "cluster-a"
+     ]
+    },
+    "tag": {
+     "assign": [
+      0,
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "tag-a"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    [
+     [
+      "job",
+      "=",
+      "cockroachdb-public"
+     ]
+    ]
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 1,
+ "k": 2,
+ "levels": {
+  "cockroachdb_build_timestamp|job=cockroachdb-public": [
+   1.1,
+   50.0
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", tag=\"tag-a\"} stale",
+   "cockroachdb_build_timestamp{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\", tag=\"tag-a\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"} zero",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.11:8080\", job=\"cockroachdb-public\", namespace=\"prod\", node=\"node-b\", pod=\"app-7f9c6d5b8-1\", service=\"app\"} zero"
+  ],
+  "m3_choice": null,
+  "mode": "M1",
+  "na": null
+ },
+ "mode": "M1",
+ "n_series": 6,
+ "notes": [],
+ "observed": {
+  "control": {
+   "4440": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4470": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4500": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4530": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4560": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4590": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4620": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4650": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4680": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4710": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4740": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4770": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4800": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4830": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4860": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4890": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4920": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4950": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4980": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5010": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5040": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5070": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5100": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5130": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5160": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5190": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5220": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5250": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5280": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5310": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5340": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5370": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5400": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5430": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5460": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5490": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5520": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5550": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5580": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5610": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5640": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5670": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "5700": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ]
+  },
+  "loss": {
+   "4440": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4470": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    }
+   ],
+   "4500": [],
+   "4530": [],
+   "4560": [],
+   "4590": [],
+   "4620": [],
+   "4650": [],
+   "4680": [],
+   "4710": [],
+   "4740": [],
+   "4770": [],
+   "4800": [],
+   "4830": [],
+   "4860": [],
+   "4890": [],
+   "4920": [],
+   "4950": [],
+   "4980": [],
+   "5010": [],
+   "5040": [],
+   "5070": [],
+   "5100": [],
+   "5130": [],
+   "5160": [],
+   "5190": [],
+   "5220": [],
+   "5250": [],
+   "5280": [],
+   "5310": [],
+   "5340": [],
+   "5370": [],
+   "5400": [],
+   "5430": [],
+   "5460": [],
+   "5490": [],
+   "5520": [],
+   "5550": [],
+   "5580": [],
+   "5610": [],
+   "5640": [],
+   "5670": [],
+   "5700": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.10:8080",
+  "10.1.0.11:8080",
+  "app-7f9c6d5b8-0",
+  "app-7f9c6d5b8-1",
+  "node-b"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "cockroachdb-public",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "cockroachdb-public",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.12:8080",
+   "job": "cockroachdb-public",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-2",
+   "service": "app"
+  }
+ ],
+ "rule_id": "r872644d575ca3b7",
+ "seed": "e3oom-20261124:r872644d575ca3b7:M1:1",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 5700,
+  "T_f": 600,
+  "T_l": 4500,
+  "W": 0.0,
+  "checkpoints": 43,
+  "for": 3600.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 4530,
+    "key": {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "severity": "warning"
+    },
+    "missing_checkpoints": 40,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [],
+  "persistent_keys": 1,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

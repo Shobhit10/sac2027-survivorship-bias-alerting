@@ -1,0 +1,63 @@
+# ceA05: fuzz counterexample to T2 against checker 0.1.3 (v1.4-it2)
+# source case s3366231 (generator seed 3366231, template cond_and_gate)
+# loss: removal of ['e2'] at 1815s; post-drain after 2235s (W* = 420s)
+# resolved key {} at 2280s: level L1, class H2, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H2', 'M-persist'), ('H3', 'M-vanish')]
+# skeleton: (((sum(G) or on() vector(c)) < c) and histogram_quantile(c,sum by(le)(rate(B[w]))))
+rule_files:
+- ceA05.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 1x176
+  - series: lat_bucket{instance="e2",job="db",le="2.5",pod="p2"}
+    values: 0+15x176
+  - series: lat_bucket{instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+15x176
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 44m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{instance="e2",job="db",pod="p2"}
+    values: 1x120 stale
+  - series: lat_bucket{instance="e2",job="db",le="2.5",pod="p2"}
+    values: 0+15x120 stale
+  - series: lat_bucket{instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+15x120 stale
+  alert_rule_test:
+  - eval_time: 30m
+    alertname: A
+    exp_alerts:
+    - exp_labels: {}
+  - eval_time: 38m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 44m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum (g offset 1m) or on() vector(1)
+    eval_time: 38m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0
+  - expr: (sum (g offset 1m) or on() vector(1)) < 16.5
+    eval_time: 38m
+    exp_samples:
+    - labels: '{}'
+      value: 1.0

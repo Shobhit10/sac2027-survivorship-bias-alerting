@@ -1,0 +1,77 @@
+# ceH01: pre-registered holdout counterexample to T2 against the frozen checker 0.1.4 (v1.4)
+# source case s20419816 (generator seed 20419816, template cond)
+# loss: scrape_failure of ['e1'] at 1710s; post-drain after 2130s
+# resolved key {'container': 'side'} at 2160s: level L3, exact class H3, manifestation M-vanish; walk ['H3:pooled group vanished@sum without (instance) (histogram_quantile(0.99, sum by (le, instance) (rate(lat_bucket[2m] offset 1m))) + on(instance) ']
+# checker: level deletion-safe, Warn(r) = []
+rule_files:
+- ceH01.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: lat_bucket{container="side",instance="e1",job="api",le="2.5",pod="p1"}
+    values: 0+48x84
+  - series: lat_bucket{container="side",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+60x84
+  - series: lat_bucket{container="app",instance="e2",job="db",le="2.5",pod="p2"}
+    values: 0+3x84
+  - series: lat_bucket{container="app",instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+3x84
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: lat_bucket{container="side",instance="e1",job="api",le="2.5",pod="p1"}
+    values: 0+48x56 stale
+  - series: lat_bucket{container="side",instance="e1",job="api",le="+Inf",pod="p1"}
+    values: 0+60x56 stale
+  - series: lat_bucket{container="app",instance="e2",job="db",le="2.5",pod="p2"}
+    values: 0+3x84
+  - series: lat_bucket{container="app",instance="e2",job="db",le="+Inf",pod="p2"}
+    values: 0+3x84
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+    - exp_labels:
+        container: side
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        container: app
+  promql_expr_test:
+  - expr: sum without (instance) (histogram_quantile(0.99, sum by (le, instance) (rate(lat_bucket[2m] offset 1m))) + on(instance) group_left(container) histogram_quantile(0.5, rate(lat_bucket[5m])))
+    eval_time: 36m
+    exp_samples:
+    - labels: '{container="app"}'
+      value: 3.725

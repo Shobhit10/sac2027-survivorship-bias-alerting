@@ -1,0 +1,2046 @@
+{
+ "R": 2,
+ "archetype": "pods",
+ "collisions": 0,
+ "degraded_replicas": [
+  0
+ ],
+ "families": {
+  "kafka_burrow_partition_current_offset": {
+   "data_labels": {
+    "cluster": {
+     "assign": [
+      0,
+      1
+     ],
+     "policy": "split",
+     "values": [
+      "cluster-a",
+      "cluster-b"
+     ]
+    },
+    "partition": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "partition-a"
+     ]
+    },
+    "topic": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "topic-a"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "kafka_burrow_topic_partition_offset": {
+   "data_labels": {
+    "cluster": {
+     "assign": [
+      1,
+      0
+     ],
+     "policy": "split",
+     "values": [
+      "cluster-a",
+      "cluster-b"
+     ]
+    },
+    "partition": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "partition-a"
+     ]
+    },
+    "topic": {
+     "assign": [
+      0,
+      0
+     ],
+     "policy": "shared",
+     "values": [
+      "topic-a"
+     ]
+    }
+   },
+   "kind": "gauge",
+   "read": true,
+   "templates": [
+    []
+   ]
+  },
+  "up": {
+   "data_labels": {},
+   "kind": "up",
+   "read": false,
+   "templates": [
+    []
+   ]
+  }
+ },
+ "histograms": {},
+ "j": 8,
+ "k": 1,
+ "levels": {
+  "kafka_burrow_partition_current_offset|": [
+   0.1,
+   0.0
+  ],
+  "kafka_burrow_topic_partition_offset|": [
+   0.001,
+   0.9
+  ]
+ },
+ "loss": {
+  "lost_series": [
+   "kafka_burrow_partition_current_offset{cluster=\"cluster-a\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", topic=\"topic-a\"} stale",
+   "kafka_burrow_topic_partition_offset{cluster=\"cluster-b\", container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", partition=\"partition-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\", topic=\"topic-a\"} stale",
+   "up{container=\"app\", endpoint=\"http\", instance=\"10.1.0.10:8080\", job=\"app\", namespace=\"prod\", node=\"node-a\", pod=\"app-7f9c6d5b8-0\", service=\"app\"} zero"
+  ],
+  "m3_choice": null,
+  "mode": "M1",
+  "na": null
+ },
+ "mode": "M1",
+ "n_series": 6,
+ "notes": [],
+ "observed": {
+  "control": {
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2700": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2730": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2760": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2790": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2820": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2850": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2880": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2910": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2940": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2970": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3000": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3030": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3060": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3090": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3120": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3150": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3180": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3210": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3240": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3270": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3300": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3330": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3360": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3390": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3420": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3450": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3480": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3510": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3540": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3570": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3600": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3630": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3660": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3690": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3720": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3750": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3780": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3810": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3840": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3870": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3900": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3930": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3960": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "3990": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4020": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4050": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4080": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4110": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4140": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4170": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "4200": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ]
+  },
+  "loss": {
+   "2640": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2670": [
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    }
+   ],
+   "2700": [],
+   "2730": [],
+   "2760": [],
+   "2790": [],
+   "2820": [],
+   "2850": [],
+   "2880": [],
+   "2910": [],
+   "2940": [],
+   "2970": [],
+   "3000": [],
+   "3030": [],
+   "3060": [],
+   "3090": [],
+   "3120": [],
+   "3150": [],
+   "3180": [],
+   "3210": [],
+   "3240": [],
+   "3270": [],
+   "3300": [],
+   "3330": [],
+   "3360": [],
+   "3390": [],
+   "3420": [],
+   "3450": [],
+   "3480": [],
+   "3510": [],
+   "3540": [],
+   "3570": [],
+   "3600": [],
+   "3630": [],
+   "3660": [],
+   "3690": [],
+   "3720": [],
+   "3750": [],
+   "3780": [],
+   "3810": [],
+   "3840": [],
+   "3870": [],
+   "3900": [],
+   "3930": [],
+   "3960": [],
+   "3990": [],
+   "4020": [],
+   "4050": [],
+   "4080": [],
+   "4110": [],
+   "4140": [],
+   "4170": [],
+   "4200": []
+  }
+ },
+ "owned_values_lost_only": [
+  "10.1.0.10:8080",
+  "app-7f9c6d5b8-0",
+  "node-a"
+ ],
+ "replica_target_values": [
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.10:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-a",
+   "pod": "app-7f9c6d5b8-0",
+   "service": "app"
+  },
+  {
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.1.0.11:8080",
+   "job": "app",
+   "namespace": "prod",
+   "node": "node-b",
+   "pod": "app-7f9c6d5b8-1",
+   "service": "app"
+  }
+ ],
+ "rule_id": "r6c6ed87a39b3e0b",
+ "seed": "e3oom-20261124:r6c6ed87a39b3e0b:M1:8",
+ "target_labels": [
+  "job",
+  "instance",
+  "namespace",
+  "pod",
+  "container",
+  "service",
+  "endpoint",
+  "node"
+ ],
+ "timeline": {
+  "T_end": 4200,
+  "T_f": 600,
+  "T_l": 2700,
+  "W": 900.0,
+  "checkpoints": 53,
+  "for": 900.0,
+  "keep_firing_for": 0.0
+ },
+ "unsatisfied_matchers": [],
+ "verdict": {
+  "hazard": true,
+  "hazards": [
+   {
+    "first_missing_t": 2730,
+    "key": {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-b",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.11:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-b",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-1",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    "missing_checkpoints": 50,
+    "not_firing_at_T_end": true,
+    "owned_values": []
+   }
+  ],
+  "owned": [
+   {
+    "first_missing_t": 2730,
+    "key": {
+     "alertname": "E3_ALERT",
+     "cluster": "cluster-a",
+     "container": "app",
+     "endpoint": "http",
+     "instance": "10.1.0.10:8080",
+     "job": "app",
+     "namespace": "prod",
+     "node": "node-a",
+     "partition": "partition-a",
+     "pod": "app-7f9c6d5b8-0",
+     "service": "app",
+     "severity": "warning",
+     "topic": "topic-a"
+    },
+    "missing_checkpoints": 50,
+    "not_firing_at_T_end": true,
+    "owned_values": [
+     "10.1.0.10:8080",
+     "app-7f9c6d5b8-0",
+     "node-a"
+    ]
+   }
+  ],
+  "persistent_keys": 2,
+  "pre_loss_equal": true,
+  "valid": true
+ }
+}

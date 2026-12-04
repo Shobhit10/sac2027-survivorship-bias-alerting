@@ -1,0 +1,75 @@
+# ceA74: fuzz counterexample to T2 against checker 0.1.3 (v1.3)
+# source case s2265462 (generator seed 2265462, template cond_and_gate)
+# loss: scrape_failure of ['e1'] at 1710s; post-drain after 2130s (W* = 420s)
+# resolved key {'job': 'api', 'instance': 'e2', 'pod': 'p2'} at 2160s: level L3, class H2, manifestation M-persist (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: (SS and (rate(C[w]) / on(job) group_left rate(C[w])))
+rule_files:
+- ceA74.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: 0+6x84
+  - series: y_total{instance="e2",job="api",pod="p2"}
+    values: 0+150x84
+  - series: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+    values: 1x84
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 36m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 42m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: req_total{code="200",instance="e1",job="api",pod="p1"}
+    values: 0+6x56 stale
+  - series: y_total{instance="e2",job="api",pod="p2"}
+    values: 0+150x84
+  - series: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+    values: 1x84
+  alert_rule_test:
+  - eval_time: 28m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: e2
+        job: api
+        pod: p2
+  - eval_time: 36m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 42m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: scrape_samples_scraped
+    eval_time: 36m
+    exp_samples:
+    - labels: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+      value: 1.0
+  - expr: scrape_samples_scraped
+    eval_time: 36m
+    exp_samples:
+    - labels: scrape_samples_scraped{instance="e2",job="api",pod="p2"}
+      value: 1.0

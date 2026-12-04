@@ -1,0 +1,58 @@
+# ceA12: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1004994 (generator seed 1004994, template idiom:two_branch_or)
+# loss: scrape_failure of ['e2'] at 1680s; post-drain after 2340s (W* = 660s)
+# resolved key {'job': 'db'} at 2400s: level L3, class H3, manifestation M-fallback (tier A)
+# checker: level L3, Warn(r) = [('H3', 'M-persist')]
+# skeleton: ((sum by(job)(rate(C[w])) or sum by(job)(rate(C[w]))) < c)
+rule_files:
+- ceA12.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 30s
+  input_series:
+  - series: req_total{code="500",instance="e2",job="db",pod="p2"}
+    values: 0+60x90
+  - series: x_total{instance="e4",job="db",pod="p4"}
+    values: 0+150x90
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 40m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 45m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+- name: hazard
+  interval: 30s
+  input_series:
+  - series: req_total{code="500",instance="e2",job="db",pod="p2"}
+    values: 0+60x55 stale
+  - series: x_total{instance="e4",job="db",pod="p4"}
+    values: 0+150x90
+  alert_rule_test:
+  - eval_time: 27m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        job: db
+  - eval_time: 40m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 45m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: sum by (job) (rate(req_total[10m])) or sum by (job) (rate(x_total[10m]))
+    eval_time: 40m
+    exp_samples:
+    - labels: '{job="db"}'
+      value: 4.999999999999999

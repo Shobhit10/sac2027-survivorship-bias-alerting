@@ -1,0 +1,60 @@
+# ceA20: fuzz counterexample to T2 against checker 0.1.2 (v1.2)
+# source case s1008671 (generator seed 1008671, template idiom:rec_static)
+# loss: removal of ['e4'] at 1800s; post-drain after 2520s (W* = 720s)
+# resolved key {'instance': 'agg'} at 2580s: level L3, class ?, manifestation M-vanish (tier A)
+# checker: level L2-only, Warn(r) = []
+# skeleton: max by(instance)(rec[(G / rate(C[w])),static])
+rule_files:
+- ceA20.rules.yml
+evaluation_interval: 1m
+tests:
+- name: control
+  interval: 15s
+  input_series:
+  - series: g{container="app",instance="e4",job="db",pod="p4"}
+    values: 3x192
+  - series: lat_count{container="side",instance="e2",job="db",pod="p2"}
+    values: 0+7.5x192
+  - series: lat_count{container="app",instance="e4",job="db",pod="p4"}
+    values: 0+1.5x192
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 43m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 48m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+- name: hazard
+  interval: 15s
+  input_series:
+  - series: g{container="app",instance="e4",job="db",pod="p4"}
+    values: 3x119 stale
+  - series: lat_count{container="side",instance="e2",job="db",pod="p2"}
+    values: 0+7.5x192
+  - series: lat_count{container="app",instance="e4",job="db",pod="p4"}
+    values: 0+1.5x119 stale
+  alert_rule_test:
+  - eval_time: 29m
+    alertname: A
+    exp_alerts:
+    - exp_labels:
+        instance: agg
+  - eval_time: 43m
+    alertname: A
+    exp_alerts: []
+  - eval_time: 48m
+    alertname: A
+    exp_alerts: []
+  promql_expr_test:
+  - expr: max by (instance) (fz:r1)
+    eval_time: 43m
+    exp_samples: []

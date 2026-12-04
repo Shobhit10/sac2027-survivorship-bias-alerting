@@ -1,0 +1,71 @@
+cell,N,B,churn,s_I,variant,variant_name,cpu_overhead_pct,memory_overhead_pct,budget_pct
+G01_center,100,20,0.01,30/30,C,v2c as published,352.1,86.8,50
+G01_center,100,20,0.01,30/30,Od,drop diagnostics,298.9,91.3,50
+G01_center,100,20,0.01,30/30,Ob,deciding buckets,88.9,24.5,50
+G01_center,100,20,0.01,30/30,Oc,4x guard interval,89.7,77.8,50
+G01_center,100,20,0.01,30/30,Obc,combined (lean),21.8,11.8,50
+G02_N10,10,20,0.01,30/30,C,v2c as published,96.6,18.8,50
+G02_N10,10,20,0.01,30/30,Od,drop diagnostics,90.1,17.9,50
+G02_N10,10,20,0.01,30/30,Ob,deciding buckets,32.0,5.6,50
+G02_N10,10,20,0.01,30/30,Oc,4x guard interval,24.9,10.2,50
+G02_N10,10,20,0.01,30/30,Obc,combined (lean),6.6,-0.2,50
+G03_N50,50,20,0.01,30/30,C,v2c as published,254.6,41.9,50
+G03_N50,50,20,0.01,30/30,Od,drop diagnostics,222.2,40.8,50
+G03_N50,50,20,0.01,30/30,Ob,deciding buckets,59.5,17.2,50
+G03_N50,50,20,0.01,30/30,Oc,4x guard interval,66.0,60.8,50
+G03_N50,50,20,0.01,30/30,Obc,combined (lean),12.5,5.1,50
+G04_N125,125,20,0.01,30/30,C,v2c as published,386.9,105.5,50
+G04_N125,125,20,0.01,30/30,Od,drop diagnostics,336.1,97.6,50
+G04_N125,125,20,0.01,30/30,Ob,deciding buckets,93.8,26.6,50
+G04_N125,125,20,0.01,30/30,Oc,4x guard interval,98.0,84.0,50
+G04_N125,125,20,0.01,30/30,Obc,combined (lean),20.9,16.1,50
+G05_B10,200,10,0.01,30/30,C,v2c as published,291.7,72.5,50
+G05_B10,200,10,0.01,30/30,Od,drop diagnostics,240.0,68.3,50
+G05_B10,200,10,0.01,30/30,Ob,deciding buckets,138.5,35.3,50
+G05_B10,200,10,0.01,30/30,Oc,4x guard interval,70.7,73.3,50
+G05_B10,200,10,0.01,30/30,Obc,combined (lean),29.7,28.3,50
+G06_B40,100,40,0.01,30/30,C,v2c as published,541.2,122.0,50
+G06_B40,100,40,0.01,30/30,Od,drop diagnostics,470.9,136.0,50
+G06_B40,100,40,0.01,30/30,Ob,deciding buckets,63.6,18.0,50
+G06_B40,100,40,0.01,30/30,Oc,4x guard interval,134.8,113.7,50
+G06_B40,100,40,0.01,30/30,Obc,combined (lean),15.9,9.4,50
+G07_churn0,200,20,0.0,30/30,C,v2c as published,433.1,126.0,50
+G07_churn0,200,20,0.0,30/30,Od,drop diagnostics,373.6,126.3,50
+G07_churn0,200,20,0.0,30/30,Ob,deciding buckets,105.9,25.1,50
+G07_churn0,200,20,0.0,30/30,Oc,4x guard interval,111.0,114.8,50
+G07_churn0,200,20,0.0,30/30,Obc,combined (lean),22.0,21.1,50
+G08_churn10,50,20,0.1,30/30,C,v2c as published,294.5,72.7,50
+G08_churn10,50,20,0.1,30/30,Od,drop diagnostics,255.6,74.3,50
+G08_churn10,50,20,0.1,30/30,Ob,deciding buckets,74.4,17.7,50
+G08_churn10,50,20,0.1,30/30,Oc,4x guard interval,74.4,77.3,50
+G08_churn10,50,20,0.1,30/30,Obc,combined (lean),15.9,18.3,50
+G09_I15,100,20,0.01,15/15,C,v2c as published,496.5,80.3,50
+G09_I15,100,20,0.01,15/15,Od,drop diagnostics,417.7,82.8,50
+G09_I15,100,20,0.01,15/15,Ob,deciding buckets,119.4,26.5,50
+G09_I15,100,20,0.01,15/15,Oc,4x guard interval,120.8,79.1,50
+G09_I15,100,20,0.01,15/15,Obc,combined (lean),24.8,18.6,50
+G10_maxstatic,125,40,0.0,30/30,C,v2c as published,623.5,135.5,50
+G10_maxstatic,125,40,0.0,30/30,Od,drop diagnostics,510.1,130.0,50
+G10_maxstatic,125,40,0.0,30/30,Ob,deciding buckets,80.0,17.4,50
+G10_maxstatic,125,40,0.0,30/30,Oc,4x guard interval,151.7,133.9,50
+G10_maxstatic,125,40,0.0,30/30,Obc,combined (lean),17.7,10.9,50
+G11_maxstress,31,40,0.1,15/15,C,v2c as published,574.7,84.4,50
+G11_maxstress,31,40,0.1,15/15,Od,drop diagnostics,482.7,78.8,50
+G11_maxstress,31,40,0.1,15/15,Ob,deciding buckets,73.5,15.2,50
+G11_maxstress,31,40,0.1,15/15,Oc,4x guard interval,131.6,85.5,50
+G11_maxstress,31,40,0.1,15/15,Obc,combined (lean),19.6,11.1,50
+G12_study5s,200,20,0.0,5/30,C,v2c as published,211.6,101.9,50
+G12_study5s,200,20,0.0,5/30,Od,drop diagnostics,167.3,100.8,50
+G12_study5s,200,20,0.0,5/30,Ob,deciding buckets,51.1,18.5,50
+G12_study5s,200,20,0.0,5/30,Oc,4x guard interval,48.6,107.4,50
+G12_study5s,200,20,0.0,5/30,Obc,combined (lean),10.9,17.9,50
+G13_oracledelay,100,20,0.01,30/30,C,v2c as published,401.4,91.2,50
+G13_oracledelay,100,20,0.01,30/30,Od,drop diagnostics,323.6,85.7,50
+G13_oracledelay,100,20,0.01,30/30,Ob,deciding buckets,92.8,22.6,50
+G13_oracledelay,100,20,0.01,30/30,Oc,4x guard interval,103.7,102.0,50
+G13_oracledelay,100,20,0.01,30/30,Obc,combined (lean),19.8,14.0,50
+G14_N200,200,20,0.01,30/30,C,v2c as published,476.5,112.6,50
+G14_N200,200,20,0.01,30/30,Od,drop diagnostics,376.4,127.3,50
+G14_N200,200,20,0.01,30/30,Ob,deciding buckets,126.3,26.6,50
+G14_N200,200,20,0.01,30/30,Oc,4x guard interval,115.7,107.5,50
+G14_N200,200,20,0.01,30/30,Obc,combined (lean),29.7,15.7,50

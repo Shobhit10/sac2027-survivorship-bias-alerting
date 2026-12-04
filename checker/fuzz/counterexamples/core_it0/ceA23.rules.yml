@@ -1,0 +1,10 @@
+groups:
+- name: fuzz
+  interval: 1m
+  rules:
+  - record: fz:r1
+    expr: rate(req_total[5m]) + on(job, pod) group_left() avg_over_time(g[1m] offset 1m)
+    labels:
+      team: t1
+  - alert: A
+    expr: avg by (job) (fz:r1)

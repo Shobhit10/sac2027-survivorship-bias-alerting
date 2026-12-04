@@ -1,0 +1,6 @@
+groups:
+- name: fuzz
+  interval: 30s
+  rules:
+  - alert: A
+    expr: ((avg by (job) (rate(err_total{job="api"}[2m] offset 1m)) < 4.39) or vector(0)) * 100

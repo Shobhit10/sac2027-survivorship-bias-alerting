@@ -1,0 +1,8 @@
+groups:
+  - name: e5
+    interval: 1m
+    rules:
+      - alert: OneToOneOwn
+        expr: x * on(namespace) y > 1
+      - alert: BoolGate
+        expr: (clamp_min(rate(err_total[5m] offset 5m), 0.5) and on(job) sum by (job) (rate(y_total[10m]))) > bool 1
