@@ -1,6 +1,6 @@
 # Survivorship Bias in Cloud Alerting: When Missing Telemetry Makes Failing Services Look Healthy
 
-> Numbering: release v1.0.0 (Zenodo 10.5281/zenodo.24842391) uses the 10-page camera-ready numbering of 5 Dec 2026; for the published 9-page paper see [NUMBERING_9PAGE.md](NUMBERING_9PAGE.md). No number, file or result differs.
+> Numbering: release v1.0.0 (Zenodo 10.5281/zenodo.24842391) uses the 10-page camera-ready numbering of 5 Dec 2026; for the published 9-page paper see [NUMBERING_9PAGE.md](NUMBERING_9PAGE.md). No file or result differs.
 
 Code and data for the paper by Shobhit Gupta and Suchi Kumari (Shiv Nadar Institution of Eminence).
 **Status: accepted at ACM SAC 2027 (Dependable, Adaptive, and Secure Distributed Systems track); this is the camera-ready version.**
